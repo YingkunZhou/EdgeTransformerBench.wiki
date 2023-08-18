@@ -4,6 +4,24 @@
 
 ## utils
 
+- [activate the Cooling Fan in VIM3](https://forum.khadas.com/t/activating-the-cooling-fan-in-vim3-running-libreelec/5097?page=2)
+
+use oowow, enter shell:
+
+- enable fan
+
+```bash
+i2cset -y 0 0x18 0x88 3 b # max speed
+i2cset -y 0 0x18 0x88 2 b # mid
+i2cset -y 0 0x18 0x88 1 b # low
+```
+
+- disable fan
+
+```bash
+i2cset -y 0 0x18 0x88 0 b
+```
+
 - [Max out the Vim3 performance (Optional)](https://forum.khadas.com/t/guide-best-option-for-armbian-afterburner-image-by-monkablyat/19261)
 
 ```bash
