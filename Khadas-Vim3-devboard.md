@@ -8,7 +8,7 @@
 
 use oowow, enter shell:
 
-- enable fan
+  - enable fan
 
 ```bash
 i2cset -y 0 0x18 0x88 3 b # max speed
@@ -16,7 +16,7 @@ i2cset -y 0 0x18 0x88 2 b # mid
 i2cset -y 0 0x18 0x88 1 b # low
 ```
 
-- disable fan
+  - disable fan
 
 ```bash
 i2cset -y 0 0x18 0x88 0 b
