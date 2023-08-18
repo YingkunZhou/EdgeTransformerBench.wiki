@@ -16,4 +16,6 @@ g++ -O3 -o ncnn_perf ncnn_perf.cpp utils.cpp  -std=c++17 \
     -lncnn -lopencv_imgproc -lopencv_imgcodecs -lopencv_core -lopencv_dnn
 
 export LD_LIBRARY_PATH=$OPENCV_LIB:$NCNN_LIB
+
+./ncnn_perf [--only-test xxx] [--backend=?]
 ```
