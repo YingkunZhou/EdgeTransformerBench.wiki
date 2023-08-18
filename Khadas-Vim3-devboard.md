@@ -32,6 +32,8 @@ alias powersave="echo powersave | sudo tee /sys/bus/cpu/devices/cpu[046]/cpufreq
 
 ## Mali-G52
 
+- [Mali-G52](https://developer.arm.com/Processors/Mali-G52)
+
 - [PanfrostLima](https://wiki.debian.org/PanfrostLima)
 
 The Panfrost driver on Mali-G52 is conformant for OpenGL ES 3.1. However, OpenGL ES on other hardware is non-conformant, as per the official documentation. OpenGL 3.1 support is work-in-progress and non-conformant.
