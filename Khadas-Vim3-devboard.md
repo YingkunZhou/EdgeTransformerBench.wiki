@@ -141,3 +141,7 @@ $ glmark2-es2
                                   glmark2 Score: 630 
 =======================================================
 ```
+
+### MISC
+
+- [panvk: Drop support for Midgard](https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/16915)
