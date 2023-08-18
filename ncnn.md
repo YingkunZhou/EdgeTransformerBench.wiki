@@ -6,8 +6,8 @@ mkdir build && cd build
 cmake -D NCNN_SHARED_LIB=ON -D NCNN_VULKAN=ON .. -D CMAKE_BUILD_TYPE=Release -D CMAKE_INSTALL_PREFIX=../install-vul
 kan
 
-export OPENCV_LIB=$HOME/miniforge3/envs/py3.9/lib                                              
-export OPENCV_INC=$HOME/miniforge3/envs/py3.9/include/opencv4
+export OPENCV_LIB=$HOME/miniforge3/envs/py3.8/lib                                              
+export OPENCV_INC=$HOME/miniforge3/envs/py3.8/include/opencv4
 export NCNN_LIB=$HOME/work/ncnn/install-vulkan/lib
 export NCNN_INC=$HOME/work/ncnn/install-vulkan/include/ncnn          
 
