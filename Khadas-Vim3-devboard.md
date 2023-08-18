@@ -2,6 +2,14 @@
 
 - [Images 23.08.04-rpardini-369](https://github.com/rpardini/armbian-release/releases/tag/23.08.04-rpardini-369)
 
+## utils
+
+- [Max out the Vim3 performance (Optional)](https://forum.khadas.com/t/guide-best-option-for-armbian-afterburner-image-by-monkablyat/19261)
+
+alias performance="echo performance | sudo tee /sys/bus/cpu/devices/cpu[02]/cpufreq/scaling_governor /sys/class/devfreq/ffe40000.gpu/governor"
+alias ondemand="echo ondemand | sudo tee /sys/bus/cpu/devices/cpu[02]/cpufreq/scaling_governor && echo simple_ondemand | sudo tee /sys/class/devfreq/ffe40000.gpu/governor"
+alias powersave="echo powersave | sudo tee /sys/bus/cpu/devices/cpu[046]/cpufreq/scaling_governor /sys/class/devfreq/ffe40000.gpu/governor"
+
 ## Mali-G52
 
 - [PanfrostLima](https://wiki.debian.org/PanfrostLima)
@@ -11,3 +19,56 @@ The Panfrost driver on Mali-G52 is conformant for OpenGL ES 3.1. However, OpenGL
 Both the Panfrost and Lima drivers are included in Mesa and should work out-of-the-box after installing the relevant packages (which are, in practice, libglx-mesa0 and libgl1-mesa-dri).
 
 OpenCL support is not implemented yet. Hardware video acceleration is not within the scope of the Panfrost or Lima drivers.
+
+- first performace
+
+```bash
+$ glmark2
+=======================================================
+    glmark2 2023.01
+=======================================================
+    OpenGL Information
+    GL_VENDOR:      Panfrost
+    GL_RENDERER:    Mali-G52 (Panfrost)
+    GL_VERSION:     3.1 Mesa 22.3.6
+    Surface Config: buf=32 r=8 g=8 b=8 a=8 depth=24 stencil=0 samples=0
+    Surface Size:   800x600 windowed
+=======================================================
+[build] use-vbo=false: FPS: 802 FrameTime: 1.248 ms
+[build] use-vbo=true: FPS: 897 FrameTime: 1.115 ms
+[texture] texture-filter=nearest: FPS: 812 FrameTime: 1.232 ms
+[texture] texture-filter=linear: FPS: 817 FrameTime: 1.224 ms
+[texture] texture-filter=mipmap: FPS: 818 FrameTime: 1.223 ms
+[shading] shading=gouraud: FPS: 738 FrameTime: 1.355 ms
+[shading] shading=blinn-phong-inf: FPS: 742 FrameTime: 1.348 ms
+[shading] shading=phong: FPS: 600 FrameTime: 1.669 ms
+[shading] shading=cel: FPS: 664 FrameTime: 1.507 ms
+[bump] bump-render=high-poly: FPS: 455 FrameTime: 2.201 ms
+[bump] bump-render=normals: FPS: 1047 FrameTime: 0.955 ms
+[bump] bump-render=height: FPS: 1015 FrameTime: 0.986 ms
+[effect2d] kernel=0,1,0;1,-4,1;0,1,0;: FPS: 580 FrameTime: 1.726 ms
+[effect2d] kernel=1,1,1,1,1;1,1,1,1,1;1,1,1,1,1;: FPS: 306 FrameTime: 3.276 ms
+[pulsar] light=false:quads=5:texture=false: FPS: 704 FrameTime: 1.421 ms
+[desktop] blur-radius=5:effect=blur:passes=1:separable=true:windows=4: FPS: 283 FrameTime: 3.537 ms
+[desktop] effect=shadow:windows=4: FPS: 753 FrameTime: 1.329 ms
+[buffer] columns=200:interleave=false:update-dispersion=0.9:update-fraction=0.5:update-method=map: FPS: 255 FrameTime: 3.931 ms
+[buffer] columns=200:interleave=false:update-dispersion=0.9:update-fraction=0.5:update-method=subdata: FPS: 260 FrameTime: 3.851 ms
+[buffer] columns=200:interleave=true:update-dispersion=0.9:update-fraction=0.5:update-method=map: FPS: 311 FrameTime: 3.220 ms
+[ideas] speed=duration: FPS: 385 FrameTime: 2.604 ms
+[jellyfish] <default>: FPS: 492 FrameTime: 2.033 ms
+[terrain] <default>: FPS: 59 FrameTime: 17.003 ms
+[shadow] <default>: FPS: 451 FrameTime: 2.217 ms
+[refract] <default>: FPS: 112 FrameTime: 8.938 ms
+[conditionals] fragment-steps=0:vertex-steps=0: FPS: 640 FrameTime: 1.563 ms
+[conditionals] fragment-steps=5:vertex-steps=0: FPS: 633 FrameTime: 1.580 ms
+[conditionals] fragment-steps=0:vertex-steps=5: FPS: 640 FrameTime: 1.564 ms
+[function] fragment-complexity=low:fragment-steps=5: FPS: 623 FrameTime: 1.606 ms
+[function] fragment-complexity=medium:fragment-steps=5: FPS: 633 FrameTime: 1.582 ms
+[loop] fragment-loop=false:fragment-steps=5:vertex-steps=5: FPS: 635 FrameTime: 1.577 ms
+[loop] fragment-steps=5:fragment-uniform=false:vertex-steps=5: FPS: 612 FrameTime: 1.636 ms
+[loop] fragment-steps=5:fragment-uniform=true:vertex-steps=5: FPS: 630 FrameTime: 1.588 ms
+=======================================================
+                                  glmark2 Score: 587 
+=======================================================
+```
+
