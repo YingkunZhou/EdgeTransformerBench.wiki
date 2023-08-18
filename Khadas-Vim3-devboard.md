@@ -6,9 +6,11 @@
 
 - [Max out the Vim3 performance (Optional)](https://forum.khadas.com/t/guide-best-option-for-armbian-afterburner-image-by-monkablyat/19261)
 
+```bash
 alias performance="echo performance | sudo tee /sys/bus/cpu/devices/cpu[02]/cpufreq/scaling_governor /sys/class/devfreq/ffe40000.gpu/governor"
 alias ondemand="echo ondemand | sudo tee /sys/bus/cpu/devices/cpu[02]/cpufreq/scaling_governor && echo simple_ondemand | sudo tee /sys/class/devfreq/ffe40000.gpu/governor"
 alias powersave="echo powersave | sudo tee /sys/bus/cpu/devices/cpu[046]/cpufreq/scaling_governor /sys/class/devfreq/ffe40000.gpu/governor"
+```
 
 ## Mali-G52
 
