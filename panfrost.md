@@ -33,3 +33,6 @@ ln -s /usr/include/X11/extensions/dri2proto.h $PREFIX/include/X11/extensions
 ln -s /usr/include/KHR $PREFIX/include/
 ln -s /usr/include/EGL $PREFIX/include/
 ```
+
+Q: [how to run mnn opengl backend on linux?](https://github.com/alibaba/MNN/issues/413)
+
