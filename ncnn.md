@@ -3,8 +3,7 @@ git clone --depth=50 https://github.com/Tencent/ncnn.git
 git checkout 07b840087b57a671a1b0f6f7814e05be8a8d71ef 
 git submodule update --init
 mkdir build && cd build
-cmake -D NCNN_SHARED_LIB=ON -D NCNN_VULKAN=ON .. -D CMAKE_BUILD_TYPE=Release -D CMAKE_INSTALL_PREFIX=../install-vul
-kan
+cmake -D NCNN_SHARED_LIB=ON -D NCNN_VULKAN=ON .. -D CMAKE_BUILD_TYPE=Release -D CMAKE_INSTALL_PREFIX=../install-vulkan
 
 export OPENCV_LIB=$HOME/miniforge3/envs/py3.8/lib
 export OPENCV_INC=$HOME/miniforge3/envs/py3.8/include/opencv4
