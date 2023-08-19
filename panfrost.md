@@ -37,3 +37,4 @@ ln -s /usr/include/EGL $PREFIX/include/
 Q: [how to run mnn opengl backend on linux?](https://github.com/alibaba/MNN/issues/413)
 
 - [GPU Acceleration with ARM Mali Panfrost](http://docs.linuxfactory.or.kr/guides/gpu_panfrost.html)
+- [Perfetto Profiler Now Supports Mali GPU Hardware Counters via Panfrost](https://www.cnx-software.com/2020/08/23/perfetto-profiler-now-supports-mali-gpu-hardware-counters-via-panfrost/)
