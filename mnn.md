@@ -2,8 +2,8 @@
 ```bash
 export OPENCV_LIB=$HOME/miniforge3/envs/py3.8/lib
 export OPENCV_INC=$HOME/miniforge3/envs/py3.8/include/opencv4
-export MNN_LIB=$HOME/work/MNN/install-opencl/lib
-export MNN_INC=$HOME/work/MNN/install-opencl/include
+export MNN_LIB=$HOME/work/MNN/install-opengl/lib
+export MNN_INC=$HOME/work/MNN/install-opengl/include
 
 g++ -O3 -o mnn_perf mnn_perf.cpp utils.cpp  -std=c++17 \
     -I$MNN_INC -I$OPENCV_INC -L$MNN_LIB -L$OPENCV_LIB \
