@@ -44,6 +44,18 @@ Both the Panfrost and Lima drivers are included in Mesa and should work out-of-t
 
 OpenCL support is not implemented yet. Hardware video acceleration is not within the scope of the Panfrost or Lima drivers.
 
+```bash
+$ sudo dmesg | grep panfrost
+[sudo] password for albert: 
+[    7.787988] panfrost ffe40000.gpu: clock rate = 24000000
+[    7.788061] panfrost ffe40000.gpu: error -ENODEV: _opp_set_regulators: no regulator (mali) found
+[    7.800299] panfrost ffe40000.gpu: mali-g52 id 0x7212 major 0x0 minor 0x0 status 0x0
+[    7.809936] panfrost ffe40000.gpu: features: 00000000,00000cf7, issues: 00000000,00000400
+[    7.825795] panfrost ffe40000.gpu: Features: L2:0x07110206 Shader:0x00000000 Tiler:0x00000809 Mem:0x1 MMU:0x00002830 AS:0xff JS:0x7
+[    7.862762] panfrost ffe40000.gpu: shader_present=0x3 l2_present=0x1
+[    7.878129] [drm] Initialized panfrost 1.2.0 20180908 for ffe40000.gpu on minor 1
+```
+
 - first performace
 
 ```bash
