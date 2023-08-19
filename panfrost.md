@@ -1,5 +1,6 @@
 
 - [Panfrost](https://docs.mesa3d.org/drivers/panfrost.html)
+- [Compilation and Installation Using Meson](https://docs.mesa3d.org/meson.html)
 
 ```bash
 conda install meson --yes
