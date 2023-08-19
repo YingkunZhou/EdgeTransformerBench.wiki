@@ -225,6 +225,8 @@ export VK_ICD_FILENAMES=$HOME/work/mesa/build/src/panfrost/vulkan/panfrost_deven
 PAN_I_WANT_A_BROKEN_VULKAN_DRIVER=1 <cmd>
 ```
 
+#### performance
+
 ```bash
 PAN_I_WANT_A_BROKEN_VULKAN_DRIVER=1 ./ncnn_perf --backend=v
 WARNING: panvk is not a conformant Vulkan implementation, testing use only.
