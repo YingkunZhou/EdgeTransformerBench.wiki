@@ -40,3 +40,4 @@ Q: [how to run mnn opengl backend on linux?](https://github.com/alibaba/MNN/issu
 - [Perfetto Profiler Now Supports Mali GPU Hardware Counters via Panfrost](https://www.cnx-software.com/2020/08/23/perfetto-profiler-now-supports-mali-gpu-hardware-counters-via-panfrost/)
 - [Panfrost performance counters with Perfetto](https://www.collabora.com/news-and-blog/blog/2020/08/21/panfrost-performance-counters-with-perfetto/)
 - [The Panfrost Driver PPT](https://freebsdfoundation.org/wp-content/uploads/2021/08/The-Panfrost-Driver.pdf)
+- https://bakhi.github.io/mobileGPU/panfrost/
