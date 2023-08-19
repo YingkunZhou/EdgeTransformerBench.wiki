@@ -7,7 +7,7 @@ conda install meson --yes
 conda install mako --yes
 
 meson . build/ -Dvulkan-drivers= -Dgallium-drivers=panfrost -Dllvm=disabled
-# meson . build/ -Dvulkan-drivers= -Dgallium-drivers=panfrost -Dllvm=disabled --prefix $HOME/lib -Dplatforms=x11
+# meson . build/ -Dvulkan-drivers= -Dgallium-drivers=panfrost -Dllvm=disabled --prefix $HOME/miniforge3/envs/py3.8 -Dplatforms=x11
 
 conda install libdrm --yes
 # only needed for wayland
