@@ -60,6 +60,23 @@ Creating ncnn net: tf_efficientnetv2_b2
 Creating ncnn net: tf_efficientnetv2_b3
 (index: 985,  score: 9.179182), (index: 955,  score: 2.849432), (index: 310,  score: 2.222686), 
 [39 iters] min = 516.07ms max = 538.01ms median = 525.87ms mean = 526.05ms
+
+ ./ncnn_perf --only-test tf_ --threads 4
+Creating ncnn net: resnet50
+(index: 985,  score: 7.983943), (index: 113,  score: -5.249212), (index: 310,  score: -5.446063), 
+[96 iters] min = 204.54ms max = 231.50ms median = 208.07ms mean = 208.84ms
+Creating ncnn net: tf_efficientnetv2_b0
+(index: 985,  score: 9.721805), (index: 309,  score: 2.590875), (index: 310,  score: 2.397092), 
+[370 iters] min =  52.84ms max =  74.72ms median =  53.49ms mean =  54.11ms
+Creating ncnn net: tf_efficientnetv2_b1
+(index: 985,  score: 9.678869), (index: 309,  score: 2.285041), (index: 310,  score: 2.220064), 
+[235 iters] min =  83.50ms max = 106.01ms median =  84.37ms mean =  85.44ms
+Creating ncnn net: tf_efficientnetv2_b2
+(index: 985,  score: 10.020288), (index: 883,  score: 2.626308), (index: 309,  score: 2.171777), 
+[163 iters] min = 120.65ms max = 144.46ms median = 121.97ms mean = 123.43ms
+Creating ncnn net: tf_efficientnetv2_b3
+(index: 985,  score: 9.179182), (index: 955,  score: 2.849432), (index: 310,  score: 2.222686), 
+[92 iters] min = 212.75ms max = 246.69ms median = 216.13ms mean = 218.83ms
 ```
 
 ## Mali-G52
@@ -191,6 +208,22 @@ $ glmark2-es2
 ```
 
 ### Vulkan
+
+#### how to build panfrost vulkan(panvk)
+
+- [尝鲜 ARM Mali 开源 Vulkan 驱动 panvk](https://zhuanlan.zhihu.com/p/480270449)
+
+```bash
+git clone https://gitlab.freedesktop.org/mesa/mesa.git --depth=1
+sudo apt install meson python3-mako libdrm-dev
+cd mesa
+meson build -Db_ndebug=true -Dplatforms= -Dglx=disabled -Dgallium-drivers=panfrost -Dvulkan-drivers=panfrost
+ninja -C build -j10
+find -name libvulkan_panfrost.so
+# how to use
+export VK_ICD_FILENAMES=$HOME/work/mesa/build/src/panfrost/vulkan/panfrost_devenv_icd.aarch64.json
+PAN_I_WANT_A_BROKEN_VULKAN_DRIVER=1 <cmd>
+```
 
 ```bash
 PAN_I_WANT_A_BROKEN_VULKAN_DRIVER=1 ./ncnn_perf --backend=v
