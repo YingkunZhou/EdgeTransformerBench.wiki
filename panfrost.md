@@ -29,6 +29,6 @@ ln -s /usr/include/GL/glxmd.h $PREFIX/include/GL/
 ln -s /usr/include/X11/extensions/dri2tokens.h $PREFIX/include/X11/extensions
 ln -s /usr/include/X11/extensions/dri2proto.h $PREFIX/include/X11/extensions
 
-ln -s /usr/include/KHR ~/miniforge3/envs/py3.8/include/
-ln -s /usr/include/EGL ~/miniforge3/envs/py3.8/include/
+ln -s /usr/include/KHR $PREFIX/include/
+ln -s /usr/include/EGL $PREFIX/include/
 ```
