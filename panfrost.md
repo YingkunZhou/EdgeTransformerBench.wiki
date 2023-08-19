@@ -1,6 +1,7 @@
 
 - [Panfrost](https://docs.mesa3d.org/drivers/panfrost.html)
 
+```bash
 conda install meson --yes
 conda install mako --yes
 
@@ -31,4 +32,4 @@ ln -s /usr/include/X11/extensions/dri2proto.h ~/miniforge3/envs/py3.8/include/X1
 
 ln -s /usr/include/KHR ~/miniforge3/envs/py3.8/include/
 ln -s /usr/include/EGL ~/miniforge3/envs/py3.8/include/
-
+```
