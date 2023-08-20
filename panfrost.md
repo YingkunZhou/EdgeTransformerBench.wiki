@@ -52,7 +52,8 @@ Q: [how to run mnn opengl backend on linux?](https://github.com/alibaba/MNN/issu
 
 ```bash
 git clone https://gitlab.freedesktop.org/mesa/mesa.git --depth=1
-sudo apt install meson python3-mako libdrm-dev
+sudo apt install meson libdrm-dev
+pip install mako # sudo apt install python3-mako
 cd mesa
 meson build -Dgles1=disabled -Dgles2=disabled -Degl=disabled -Dplatforms= -Dglx=disabled -Dgallium-drivers=panfrost -Dvulkan-drivers=panfrost # -Db_ndebug=true
 ninja -C build -j10
