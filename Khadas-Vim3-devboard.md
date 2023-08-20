@@ -209,22 +209,6 @@ $ glmark2-es2
 
 ### Vulkan
 
-#### how to build panfrost vulkan(panvk)
-
-- [尝鲜 ARM Mali 开源 Vulkan 驱动 panvk](https://zhuanlan.zhihu.com/p/480270449)
-
-```bash
-git clone https://gitlab.freedesktop.org/mesa/mesa.git --depth=1
-sudo apt install meson python3-mako libdrm-dev
-cd mesa
-meson build -Db_ndebug=true -Dplatforms= -Dglx=disabled -Dgallium-drivers=panfrost -Dvulkan-drivers=panfrost
-ninja -C build -j10
-find -name libvulkan_panfrost.so
-# how to use
-export VK_ICD_FILENAMES=$HOME/work/mesa/build/src/panfrost/vulkan/panfrost_devenv_icd.aarch64.json
-PAN_I_WANT_A_BROKEN_VULKAN_DRIVER=1 <cmd>
-```
-
 #### performance
 
 ```bash
