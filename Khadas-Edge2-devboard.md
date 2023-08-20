@@ -164,3 +164,17 @@ $ glmark2-es2-wayland
 ### vulkan?
 
 - [Vulkan not working in Mali-G610](https://gitlab.freedesktop.org/panfrost/mesa/-/issues/17)
+
+### opencl
+
+```bash
+$ apt search g610              
+Sorting... Done
+Full Text Search... Done
+libmali-g610-x11/jammy,now 1.0.5-2 arm64 [installed]
+  This is libmali g610 x11 blobs
+
+mali-g610-firmware/jammy,now 1.0.2 all [installed]
+  <insert up to 60 chars description>
+```
+
