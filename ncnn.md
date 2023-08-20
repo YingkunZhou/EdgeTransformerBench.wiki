@@ -1,4 +1,6 @@
 ```bash
+sudo apt install libvulkan-dev 
+
 git clone --depth=50 https://github.com/Tencent/ncnn.git
 git checkout 07b840087b57a671a1b0f6f7814e05be8a8d71ef 
 git submodule update --init
