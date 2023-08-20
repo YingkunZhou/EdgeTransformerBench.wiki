@@ -32,18 +32,20 @@ Cflags: -I${includedir}
 ```
 
 
-```
+```bash
 conda install libxxf86vm-devel-cos7-aarch64 --yes
 conda install libxrandr-devel-cos7-aarch64 --yes
+vim ~/miniforge3/envs/py3.8/aarch64-conda-linux-gnu/sysroot/usr/lib64/pkgconfig/randrproto.pc
+```
 
-ln -s /usr/include/GL/gl.h $PREFIX/include/GL
-ln -s /usr/include/GL/glxproto.h $PREFIX/include/GL/
-ln -s /usr/include/GL/glxmd.h $PREFIX/include/GL/
-ln -s /usr/include/X11/extensions/dri2tokens.h $PREFIX/include/X11/extensions
-ln -s /usr/include/X11/extensions/dri2proto.h $PREFIX/include/X11/extensions
-
-ln -s /usr/include/KHR $PREFIX/include/
-ln -s /usr/include/EGL $PREFIX/include/
+```pc
+prefix=/usr
+includedir=${prefix}/include
+ 
+Name: RandrProto
+Description: Randr extension headers
+Version: 1.6.0
+Cflags: -I${includedir}
 ```
 
 Q: [how to run mnn opengl backend on linux?](https://github.com/alibaba/MNN/issues/413)
