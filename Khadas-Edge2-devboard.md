@@ -20,6 +20,8 @@ alias fanon="echo 30 | sudo tee /sys/class/fan/trigger_temp_low && echo 40 | sud
 
 ## Mail G610
 
+- [Mali-G610](https://developer.arm.com/Processors/Mali-G610)
+
 ```bash
 $ sudo dmesg | grep gpu     
 [   25.487203] vdd_gpu_s0: supplied by vcc5v0_sys
@@ -180,3 +182,27 @@ mali-g610-firmware/jammy,now 1.0.2 all [installed]
   <insert up to 60 chars description>
 ```
 
+- performance
+
+```bash
+Creating MNN Interpreter: resnet50
+The device support i8sdot:1, support fp16:1, support i8mm: 0
+arm_release_ver: g13p0-01eac0, rk_so_ver: 3
+(index: 985,  score: 7.988281), (index: 113,  score: -5.160156), (index: 307,  score: -5.410156), 
+[441 iters] min =   1.60ms max =   7.19ms median =   1.78ms mean =   1.83ms mean =  45.41ms
+Creating MNN Interpreter: mobilenetv3_large_100
+(index: 985,  score: 9.687500), (index: 310,  score: 2.724609), (index: 308,  score: 2.384766), 
+[1021 iters] min =  16.77ms max =  20.56ms median =  16.95ms mean =  17.87ms mean =  19.59ms
+Creating MNN Interpreter: tf_efficientnetv2_b0
+(index: 985,  score: 9.703125), (index: 309,  score: 2.578125), (index: 310,  score: 2.404297), 
+[534 iters] min =  35.15ms max =  61.21ms median =  35.62ms mean =  35.86ms mean =  37.48ms
+Creating MNN Interpreter: tf_efficientnetv2_b1
+(index: 985,  score: 9.671875), (index: 309,  score: 2.289062), (index: 310,  score: 2.210938), 
+[393 iters] min =  48.29ms max =  52.21ms median =  49.01ms mean =  49.19ms mean =  50.91ms
+Creating MNN Interpreter: tf_efficientnetv2_b2
+(index: 985,  score: 10.054688), (index: 883,  score: 2.615234), (index: 309,  score: 2.158203), 
+[294 iters] min =  64.48ms max =  70.46ms median =  66.18ms mean =  66.01ms mean =  68.12ms
+Creating MNN Interpreter: tf_efficientnetv2_b3
+(index: 985,  score: 9.234375), (index: 955,  score: 2.845703), (index: 310,  score: 2.205078), 
+[193 iters] min = 100.24ms max = 103.27ms median = 102.26ms mean = 101.53ms mean = 104.08ms
+```
