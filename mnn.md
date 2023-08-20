@@ -43,3 +43,16 @@ g++ -O3 -o mnn_perf mnn_perf.cpp utils.cpp  -std=c++17 \
 
 export LD_LIBRARY_PATH=$OPENCV_LIB:$MNN_LIB
 ```
+
+seems cannot run!!
+
+```bash
+$ ./mnn_perf --only-test res --backend g
+Creating MNN Interpreter: resnet50
+The device support i8sdot:1, support fp16:1, support i8mm: 0
+eglChooseConfig error !!! 
+mContext error !!! 
+terminate called after throwing an instance of 'std::logic_error'
+  what():  basic_string: construction from null is not valid
+[1]    174026 abort      ./mnn_perf --only-test res --backend g
+```
