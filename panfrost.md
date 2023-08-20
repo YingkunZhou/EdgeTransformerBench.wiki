@@ -48,6 +48,10 @@ Version: 1.6.0
 Cflags: -I${includedir}
 ```
 
+```bash
+ninja -C build install -j12
+```
+
 Q: [how to run mnn opengl backend on linux?](https://github.com/alibaba/MNN/issues/413)
 
 - [GPU Acceleration with ARM Mali Panfrost](http://docs.linuxfactory.or.kr/guides/gpu_panfrost.html)
