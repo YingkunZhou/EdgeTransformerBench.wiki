@@ -18,7 +18,7 @@ alias powersave="echo powersave | sudo tee /sys/bus/cpu/devices/cpu[046]/cpufreq
 alias fanon="echo 30 | sudo tee /sys/class/fan/trigger_temp_low && echo 40 | sudo tee /sys/class/fan/trigger_temp_mid && echo 50 | sudo tee /sys/class/fan/trigger_temp_high"
 ```
 
-## GPU
+## Mail G610
 
 ```bash
 $ sudo dmesg | grep gpu     
@@ -160,3 +160,7 @@ $ glmark2-es2-wayland
                                   glmark2 Score: 1185 
 =======================================================
 ```
+
+### vulkan?
+
+- [Vulkan not working in Mali-G610](https://gitlab.freedesktop.org/panfrost/mesa/-/issues/17)
