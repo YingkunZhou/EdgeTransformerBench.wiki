@@ -42,3 +42,4 @@ Q: [how to run mnn opengl backend on linux?](https://github.com/alibaba/MNN/issu
 - [Profiling virtualized GPU acceleration with Perfetto](https://www.collabora.com/news-and-blog/blog/2021/04/22/profiling-virtualized-gpu-acceleration-with-perfetto/)
 - [The Panfrost Driver PPT](https://freebsdfoundation.org/wp-content/uploads/2021/08/The-Panfrost-Driver.pdf)
 - https://bakhi.github.io/mobileGPU/panfrost/
+- [Valhall v10 "CSF" support branch—for Mali G710/G610.](https://gitlab.com/panfork/mesa)
