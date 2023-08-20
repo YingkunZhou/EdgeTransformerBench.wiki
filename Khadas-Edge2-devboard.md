@@ -164,6 +164,7 @@ $ glmark2-es2-wayland
 ### vulkan?
 
 - [Vulkan not working in Mali-G610](https://gitlab.freedesktop.org/panfrost/mesa/-/issues/17)
+- [Vulcan for Panfrost](https://www.reddit.com/r/OrangePI/comments/15667ng/vulcan_for_panfrost/)
 
 ### opencl
 
