@@ -55,10 +55,10 @@ git clone https://gitlab.freedesktop.org/mesa/mesa.git --depth=1
 sudo apt install meson libdrm-dev
 pip install mako # sudo apt install python3-mako
 cd mesa
-meson vulkan -Dgles1=disabled -Dgles2=disabled -Degl=disabled -Dplatforms= -Dglx=disabled -Dgallium-drivers=panfrost -Dvulkan-drivers=panfrost # -Db_ndebug=true
+meson build-vulkan -Dgles1=disabled -Dgles2=disabled -Degl=disabled -Dplatforms= -Dglx=disabled -Dgallium-drivers=panfrost -Dvulkan-drivers=panfrost # -Db_ndebug=true
 ninja -C build -j10
 find -name libvulkan_panfrost.so
 # how to use
-export VK_ICD_FILENAMES=$HOME/work/mesa/vulkan/src/panfrost/vulkan/panfrost_devenv_icd.aarch64.json
+export VK_ICD_FILENAMES=$HOME/work/mesa/build-vulkan/src/panfrost/vulkan/panfrost_devenv_icd.aarch64.json
 PAN_I_WANT_A_BROKEN_VULKAN_DRIVER=1 <cmd>
 ```
