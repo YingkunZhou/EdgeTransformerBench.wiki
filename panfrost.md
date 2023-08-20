@@ -60,5 +60,6 @@ ninja -C build-vulkan -j12
 find -name libvulkan_panfrost.so
 # how to use
 export VK_ICD_FILENAMES=$HOME/work/mesa/build-vulkan/src/panfrost/vulkan/panfrost_devenv_icd.aarch64.json
-PAN_I_WANT_A_BROKEN_VULKAN_DRIVER=1 <cmd>
+# PAN_I_WANT_A_BROKEN_VULKAN_DRIVER=1 <cmd>
+PAN_I_WANT_A_BROKEN_VULKAN_DRIVER=1 vulkaninfo | less
 ```
