@@ -22,8 +22,10 @@ index 32d8043..cb45e75 100644
 ```
 
 ```bash
+export CPLUS_INCLUDE_PATH=$HOME/miniforge3/envs/py3.8/include
 export LD_LIBRARY_PATH=${HOME}/miniforge3/envs/py3.8/lib:${HOME}/miniforge3/envs/py3.8/lib/aarch64-linux-gnu
-cmake -D CMAKE_BUILD_TYPE=Release -D MNN_OPENGL=ON .. -D CMAKE_INSTALL_PREFIX=../install-opengl -D CMAKE_CXX_FLAGS="-L${HOME}/miniforge3/envs/py3.8/lib -L${HOME}/miniforge3/envs/py3.8/lib/aarch64-linux-gnu"
+export LIBRARY_PATH=$LD_LIBRARY_PATH
+cmake -D CMAKE_BUILD_TYPE=Release -D MNN_OPENGL=ON .. -D CMAKE_INSTALL_PREFIX=../install-opengl
 make install -j10
 ```
 
