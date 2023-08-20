@@ -14,7 +14,7 @@ conda install libdrm --yes
 # only needed for wayland
 conda install wayland --yes
 conda install wayland-protocols --yes
-export PREFIX=$HOME/miniforge3/envs/py3.8
+export PKG_CONFIG_PATH=$HOME/miniforge3/envs/py3.8/aarch64-conda-linux-gnu/sysroot/usr/lib64/pkgconfig
 conda install libxshmfence-devel-cos7-aarch64 --yes
 conda install libx11-devel-cos7-aarch64 --yes
 conda install xorg-x11-proto-devel-cos7-aarch64 --yes
