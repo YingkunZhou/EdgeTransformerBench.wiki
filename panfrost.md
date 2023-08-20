@@ -56,7 +56,7 @@ sudo apt install meson libdrm-dev
 pip install mako # sudo apt install python3-mako
 cd mesa
 meson build-vulkan -Dgles1=disabled -Dgles2=disabled -Degl=disabled -Dplatforms= -Dglx=disabled -Dgallium-drivers=panfrost -Dvulkan-drivers=panfrost # -Db_ndebug=true
-ninja -C build -j10
+ninja -C build-vulkan -j12
 find -name libvulkan_panfrost.so
 # how to use
 export VK_ICD_FILENAMES=$HOME/work/mesa/build-vulkan/src/panfrost/vulkan/panfrost_devenv_icd.aarch64.json
