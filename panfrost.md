@@ -54,7 +54,7 @@ Q: [how to run mnn opengl backend on linux?](https://github.com/alibaba/MNN/issu
 git clone https://gitlab.freedesktop.org/mesa/mesa.git --depth=1
 sudo apt install meson python3-mako libdrm-dev
 cd mesa
-meson build -Db_ndebug=true -Dplatforms= -Dglx=disabled -Dgallium-drivers=panfrost -Dvulkan-drivers=panfrost
+meson build -Dgles1=disabled -Dgles2=disabled -Degl=disabled -Dplatforms= -Dglx=disabled -Dgallium-drivers=panfrost -Dvulkan-drivers=panfrost # -Db_ndebug=true
 ninja -C build -j10
 find -name libvulkan_panfrost.so
 # how to use
