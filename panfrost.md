@@ -12,7 +12,7 @@ meson . build/ -Dvulkan-drivers= -Dgallium-drivers=panfrost -Dllvm=disabled
 
 conda install libdrm --yes
 # only needed for wayland
-conda install wayland-scanner --yes
+conda install wayland --yes
 conda install wayland-protocols --yes
 conda install libxshmfence-devel-cos7-aarch64 --yes
 export PREFIX=$HOME/miniforge3/envs/py3.8
