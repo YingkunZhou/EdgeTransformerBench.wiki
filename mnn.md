@@ -1,4 +1,8 @@
 
+git clone --depth=10 https://github.com/alibaba/MNN.git
+git checkout d8266f9697650d4a90cccea337c2ae3ee070c373
+
+
 ## opengl backend in linux
 
 ```diff
