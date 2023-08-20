@@ -7,23 +7,34 @@
 conda install meson --yes
 conda install mako --yes
 
-meson . build/ -Dvulkan-drivers= -Dgallium-drivers=panfrost -Dllvm=disabled
-# meson . build/ -Dvulkan-drivers= -Dgallium-drivers=panfrost -Dllvm=disabled --prefix $HOME/miniforge3/envs/py3.8 -Dplatforms=x11
+# meson . build/ -Dvulkan-drivers= -Dgallium-drivers=panfrost -Dllvm=disabled
+meson . build/ -Dvulkan-drivers= -Dgallium-drivers=panfrost -Dllvm=disabled --prefix $HOME/miniforge3/envs/py3.8 -Dplatforms=x11
 
 conda install libdrm --yes
 # only needed for wayland
 conda install wayland --yes
 conda install wayland-protocols --yes
-conda install libxshmfence-devel-cos7-aarch64 --yes
 export PREFIX=$HOME/miniforge3/envs/py3.8
-cp $PREFIX/aarch64-conda-linux-gnu/sysroot/usr/lib64/pkgconfig/xshmfence.pc $PREFIX/lib/pkgconfig/
-vim $PREFIX/lib/pkgconfig/xshmfence.pc
+conda install libxshmfence-devel-cos7-aarch64 --yes
+conda install libx11-devel-cos7-aarch64 --yes
+conda install xorg-x11-proto-devel-cos7-aarch64 --yes
+vim ~/miniforge3/envs/py3.8/aarch64-conda-linux-gnu/sysroot/usr/lib64/pkgconfig/dri2proto.pc
+```
+
+```pc
+prefix=/usr
+includedir=${prefix}/include
+ 
+Name: DRI2Proto
+Description: DRI2 extension headers
+Version: 2.8
+Cflags: -I${includedir}
+```
+
+
+```
 conda install libxxf86vm-devel-cos7-aarch64 --yes
-cp $PREFIX/aarch64-conda-linux-gnu/sysroot/usr/lib64/pkgconfig/xxf86vm.pc $PREFIX/lib/pkgconfig/
-vim $PREFIX/lib/pkgconfig/xxf86vm.pc
 conda install libxrandr-devel-cos7-aarch64 --yes
-cp $PREFIX/aarch64-conda-linux-gnu/sysroot/usr/lib64/pkgconfig/xrandr.pc $PREFIX/lib/pkgconfig/
-vim $PREFIX/lib/pkgconfig/xrandr.pc
 
 ln -s /usr/include/GL/gl.h $PREFIX/include/GL
 ln -s /usr/include/GL/glxproto.h $PREFIX/include/GL/
