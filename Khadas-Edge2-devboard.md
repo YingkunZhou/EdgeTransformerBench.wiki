@@ -60,3 +60,103 @@ $ sudo dmesg | grep gpu
 [   49.253576] mali fb000000.gpu: Loading Mali firmware 0x1010000
 [   49.257998] mali fb000000.gpu: Mali firmware git_sha: ee476db42870778306fa8d559a605a73f13e455c 
 ```
+
+- first performace
+
+```bash
+$ echo $XDG_SESSION_TYPE
+wayland
+
+$ glmark2-wayland
+=======================================================
+    glmark2 2021.02
+=======================================================
+    OpenGL Information
+    GL_VENDOR:     Panfrost
+    GL_RENDERER:   Mali-G610 (Panfrost)
+    GL_VERSION:    3.3 (Compatibility Profile) Mesa 23.0.0-devel
+=======================================================
+[build] use-vbo=false: FPS: 1261 FrameTime: 0.793 ms
+[build] use-vbo=true: FPS: 1602 FrameTime: 0.624 ms
+[texture] texture-filter=nearest: FPS: 1607 FrameTime: 0.622 ms
+[texture] texture-filter=linear: FPS: 1575 FrameTime: 0.635 ms
+[texture] texture-filter=mipmap: FPS: 1562 FrameTime: 0.640 ms
+[shading] shading=gouraud: FPS: 1475 FrameTime: 0.678 ms
+[shading] shading=blinn-phong-inf: FPS: 1441 FrameTime: 0.694 ms
+[shading] shading=phong: FPS: 1364 FrameTime: 0.733 ms
+[shading] shading=cel: FPS: 1374 FrameTime: 0.728 ms
+[bump] bump-render=high-poly: FPS: 1025 FrameTime: 0.976 ms
+[bump] bump-render=normals: FPS: 1593 FrameTime: 0.628 ms
+[bump] bump-render=height: FPS: 1592 FrameTime: 0.628 ms
+[effect2d] kernel=0,1,0;1,-4,1;0,1,0;: FPS: 1330 FrameTime: 0.752 ms
+[effect2d] kernel=1,1,1,1,1;1,1,1,1,1;1,1,1,1,1;: FPS: 908 FrameTime: 1.101 ms
+[pulsar] light=false:quads=5:texture=false: FPS: 1336 FrameTime: 0.749 ms
+[desktop] blur-radius=5:effect=blur:passes=1:separable=true:windows=4: FPS: 273 FrameTime: 3.663 ms
+[desktop] effect=shadow:windows=4: FPS: 736 FrameTime: 1.359 ms
+[buffer] columns=200:interleave=false:update-dispersion=0.9:update-fraction=0.5:update-method=map: FPS: 194 FrameTime: 5.155 ms
+[buffer] columns=200:interleave=false:update-dispersion=0.9:update-fraction=0.5:update-method=subdata: FPS: 188 FrameTime: 5.319 ms
+[buffer] columns=200:interleave=true:update-dispersion=0.9:update-fraction=0.5:update-method=map: FPS: 264 FrameTime: 3.788 ms
+[ideas] speed=duration: FPS: 417 FrameTime: 2.398 ms
+[jellyfish] <default>: FPS: 1137 FrameTime: 0.880 ms
+[terrain] <default>: FPS: 61 FrameTime: 16.393 ms
+[shadow] <default>: FPS: 865 FrameTime: 1.156 ms
+[refract] <default>: FPS: 332 FrameTime: 3.012 ms
+[conditionals] fragment-steps=0:vertex-steps=0: FPS: 1543 FrameTime: 0.648 ms
+[conditionals] fragment-steps=5:vertex-steps=0: FPS: 1327 FrameTime: 0.754 ms
+[conditionals] fragment-steps=0:vertex-steps=5: FPS: 1311 FrameTime: 0.763 ms
+[function] fragment-complexity=low:fragment-steps=5: FPS: 1297 FrameTime: 0.771 ms
+[function] fragment-complexity=medium:fragment-steps=5: FPS: 1279 FrameTime: 0.782 ms
+[loop] fragment-loop=false:fragment-steps=5:vertex-steps=5: FPS: 1309 FrameTime: 0.764 ms
+[loop] fragment-steps=5:fragment-uniform=false:vertex-steps=5: FPS: 1313 FrameTime: 0.762 ms
+[loop] fragment-steps=5:fragment-uniform=true:vertex-steps=5: FPS: 1298 FrameTime: 0.770 ms
+=======================================================
+                                  glmark2 Score: 1096 
+=======================================================
+
+
+$ glmark2-es2-wayland 
+=======================================================
+    glmark2 2021.02
+=======================================================
+    OpenGL Information
+    GL_VENDOR:     Panfrost
+    GL_RENDERER:   Mali-G610 (Panfrost)
+    GL_VERSION:    OpenGL ES 3.1 Mesa 23.0.0-devel
+=======================================================
+[build] use-vbo=false: FPS: 1293 FrameTime: 0.773 ms
+[build] use-vbo=true: FPS: 1638 FrameTime: 0.611 ms
+[texture] texture-filter=nearest: FPS: 1644 FrameTime: 0.608 ms
+[texture] texture-filter=linear: FPS: 1665 FrameTime: 0.601 ms
+[texture] texture-filter=mipmap: FPS: 1646 FrameTime: 0.608 ms
+[shading] shading=gouraud: FPS: 1513 FrameTime: 0.661 ms
+[shading] shading=blinn-phong-inf: FPS: 1491 FrameTime: 0.671 ms
+[shading] shading=phong: FPS: 1412 FrameTime: 0.708 ms
+[shading] shading=cel: FPS: 1420 FrameTime: 0.704 ms
+[bump] bump-render=high-poly: FPS: 1070 FrameTime: 0.935 ms
+[bump] bump-render=normals: FPS: 1651 FrameTime: 0.606 ms
+[bump] bump-render=height: FPS: 1646 FrameTime: 0.608 ms
+[effect2d] kernel=0,1,0;1,-4,1;0,1,0;: FPS: 1488 FrameTime: 0.672 ms
+[effect2d] kernel=1,1,1,1,1;1,1,1,1,1;1,1,1,1,1;: FPS: 1189 FrameTime: 0.841 ms
+[pulsar] light=false:quads=5:texture=false: FPS: 1531 FrameTime: 0.653 ms
+[desktop] blur-radius=5:effect=blur:passes=1:separable=true:windows=4: FPS: 280 FrameTime: 3.571 ms
+[desktop] effect=shadow:windows=4: FPS: 752 FrameTime: 1.330 ms
+[buffer] columns=200:interleave=false:update-dispersion=0.9:update-fraction=0.5:update-method=map: FPS: 194 FrameTime: 5.155 ms
+[buffer] columns=200:interleave=false:update-dispersion=0.9:update-fraction=0.5:update-method=subdata: FPS: 179 FrameTime: 5.587 ms
+[buffer] columns=200:interleave=true:update-dispersion=0.9:update-fraction=0.5:update-method=map: FPS: 269 FrameTime: 3.717 ms
+[ideas] speed=duration: FPS: 423 FrameTime: 2.364 ms
+[jellyfish] <default>: FPS: 1119 FrameTime: 0.894 ms
+[terrain] <default>: FPS: 60 FrameTime: 16.667 ms
+[shadow] <default>: FPS: 880 FrameTime: 1.136 ms
+[refract] <default>: FPS: 333 FrameTime: 3.003 ms
+[conditionals] fragment-steps=0:vertex-steps=0: FPS: 1563 FrameTime: 0.640 ms
+[conditionals] fragment-steps=5:vertex-steps=0: FPS: 1502 FrameTime: 0.666 ms
+[conditionals] fragment-steps=0:vertex-steps=5: FPS: 1563 FrameTime: 0.640 ms
+[function] fragment-complexity=low:fragment-steps=5: FPS: 1556 FrameTime: 0.643 ms
+[function] fragment-complexity=medium:fragment-steps=5: FPS: 1520 FrameTime: 0.658 ms
+[loop] fragment-loop=false:fragment-steps=5:vertex-steps=5: FPS: 1564 FrameTime: 0.639 ms
+[loop] fragment-steps=5:fragment-uniform=false:vertex-steps=5: FPS: 1557 FrameTime: 0.642 ms
+[loop] fragment-steps=5:fragment-uniform=true:vertex-steps=5: FPS: 1523 FrameTime: 0.657 ms
+=======================================================
+                                  glmark2 Score: 1185 
+=======================================================
+```
