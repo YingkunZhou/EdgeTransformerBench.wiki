@@ -206,3 +206,67 @@ Creating MNN Interpreter: tf_efficientnetv2_b3
 (index: 985,  score: 9.234375), (index: 955,  score: 2.845703), (index: 310,  score: 2.205078), 
 [193 iters] min = 100.24ms max = 103.27ms median = 102.26ms mean = 101.53ms mean = 104.08ms
 ```
+
+## khadas linux image version
+
+- [OS images collection for online installation](https://dl.khadas.com/.images/edge2/) via [oowow-wizard](https://docs.khadas.com/software/oowow/getting-started#oowow-wizard)
+https://dl.khadas.com/.images/edge2/edge2-ubuntu-22.04-gnome-linux-5.10-fenix-1.5-230425.img.xz
+
+### GPU
+
+- first glance
+
+```bash
+$ glmark2-es2-wayland 
+arm_release_ver of this libmali is 'g6p0-01eac0', rk_so_ver is '6'.
+arm_release_ver of this libmali is 'g6p0-01eac0', rk_so_ver is '6'.
+=======================================================
+    glmark2 2021.02
+=======================================================
+    OpenGL Information
+    GL_VENDOR:     ARM
+    GL_RENDERER:   Mali-LODX
+    GL_VERSION:    OpenGL ES 3.2 v1.g6p0-01eac0.ba52c908d926792b8f5fe28f383a2b03
+=======================================================
+[build] use-vbo=false: FPS: 2872 FrameTime: 0.348 ms
+[build] use-vbo=true: FPS: 3909 FrameTime: 0.256 ms
+[texture] texture-filter=nearest: FPS: 4280 FrameTime: 0.234 ms
+[texture] texture-filter=linear: FPS: 4385 FrameTime: 0.228 ms
+[texture] texture-filter=mipmap: FPS: 4379 FrameTime: 0.228 ms
+[shading] shading=gouraud: FPS: 3516 FrameTime: 0.284 ms
+[shading] shading=blinn-phong-inf: FPS: 3310 FrameTime: 0.302 ms
+[shading] shading=phong: FPS: 3268 FrameTime: 0.306 ms
+[shading] shading=cel: FPS: 3819 FrameTime: 0.262 ms
+[bump] bump-render=high-poly: FPS: 2376 FrameTime: 0.421 ms
+[bump] bump-render=normals: FPS: 5207 FrameTime: 0.192 ms
+[bump] bump-render=height: FPS: 5019 FrameTime: 0.199 ms
+[effect2d] kernel=0,1,0;1,-4,1;0,1,0;: FPS: 4609 FrameTime: 0.217 ms
+[effect2d] kernel=1,1,1,1,1;1,1,1,1,1;1,1,1,1,1;: FPS: 2958 FrameTime: 0.338 ms
+[pulsar] light=false:quads=5:texture=false: FPS: 4689 FrameTime: 0.213 ms
+[desktop] blur-radius=5:effect=blur:passes=1:separable=true:windows=4: FPS: 1535 FrameTime: 0.651 ms
+[desktop] effect=shadow:windows=4: FPS: 2799 FrameTime: 0.357 ms
+[buffer] columns=200:interleave=false:update-dispersion=0.9:update-fraction=0.5:update-method=map: FPS: 480 FrameTime: 2.083 ms
+[buffer] columns=200:interleave=false:update-dispersion=0.9:update-fraction=0.5:update-method=subdata: FPS: 254 FrameTime: 3.937 ms
+[buffer] columns=200:interleave=true:update-dispersion=0.9:update-fraction=0.5:update-method=map: FPS: 783 FrameTime: 1.277 ms
+[ideas] speed=duration: FPS: 2187 FrameTime: 0.457 ms
+[jellyfish] <default>: FPS: 3038 FrameTime: 0.329 ms
+[terrain] <default>: FPS: 296 FrameTime: 3.378 ms
+[shadow] <default>: FPS: 2961 FrameTime: 0.338 ms
+[refract] <default>: FPS: 603 FrameTime: 1.658 ms
+[conditionals] fragment-steps=0:vertex-steps=0: FPS: 4445 FrameTime: 0.225 ms
+[conditionals] fragment-steps=5:vertex-steps=0: FPS: 4050 FrameTime: 0.247 ms
+[conditionals] fragment-steps=0:vertex-steps=5: FPS: 4458 FrameTime: 0.224 ms
+[function] fragment-complexity=low:fragment-steps=5: FPS: 4405 FrameTime: 0.227 ms
+[function] fragment-complexity=medium:fragment-steps=5: FPS: 4220 FrameTime: 0.237 ms
+[loop] fragment-loop=false:fragment-steps=5:vertex-steps=5: FPS: 4102 FrameTime: 0.244 ms
+[loop] fragment-steps=5:fragment-uniform=false:vertex-steps=5: FPS: 4097 FrameTime: 0.244 ms
+[loop] fragment-steps=5:fragment-uniform=true:vertex-steps=5: FPS: 3868 FrameTime: 0.259 ms
+=======================================================
+                                  glmark2 Score: 3247 
+=======================================================
+```
+
+
+# MISC
+
+- [Khadas Edge2 Pro review – A Rockchip RK3588S SBC tested with Ubuntu 22.04](https://www.cnx-software.com/2022/09/20/khadas-edge2-pro-review-rockchip-rk3588s-sbc-ubuntu-22-04/)
