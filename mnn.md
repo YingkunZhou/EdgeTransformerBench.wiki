@@ -44,7 +44,7 @@ g++ -O3 -o mnn_perf mnn_perf.cpp utils.cpp  -std=c++17 \
 export LD_LIBRARY_PATH=$OPENCV_LIB:$MNN_LIB
 ```
 
-seems cannot run!!
+**panfrost opengl** seems cannot run!!
 
 ```bash
 $ ./mnn_perf --only-test res --backend g
