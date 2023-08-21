@@ -210,13 +210,73 @@ Creating MNN Interpreter: tf_efficientnetv2_b3
 ## khadas linux image version
 
 - [OS images collection for online installation](https://dl.khadas.com/.images/edge2/) via [oowow-wizard](https://docs.khadas.com/software/oowow/getting-started#oowow-wizard)
-https://dl.khadas.com/.images/edge2/edge2-ubuntu-22.04-gnome-linux-5.10-fenix-1.5-230425.img.xz
+- https://dl.khadas.com/.images/edge2/edge2-ubuntu-22.04-gnome-linux-5.10-fenix-1.5-230425.img.xz
+- [Khadas Edge2 Pro review – A Rockchip RK3588S SBC tested with Ubuntu 22.04](https://www.cnx-software.com/2022/09/20/khadas-edge2-pro-review-rockchip-rk3588s-sbc-ubuntu-22-04/)
 
 ### GPU
 
 - first glance
 
 ```bash
+$ eglinfo
+EGL client extensions string:
+    EGL_EXT_client_extensions EGL_EXT_platform_base
+    EGL_KHR_client_get_all_proc_addresses EGL_KHR_platform_gbm
+    EGL_KHR_platform_wayland EGL_EXT_platform_wayland
+
+GBM platform:
+arm_release_ver of this libmali is 'g6p0-01eac0', rk_so_ver is '6'.
+eglinfo: eglInitialize failed
+
+Wayland platform:
+EGL API version: 1.4
+EGL vendor string: ARM
+EGL version string: 1.4 Valhall-"g6p0-01eac0"
+EGL client APIs: OpenGL_ES
+EGL extensions string:
+    EGL_WL_bind_wayland_display EGL_NV_context_priority_realtime
+    EGL_KHR_partial_update EGL_EXT_swap_buffers_with_damage
+    EGL_KHR_swap_buffers_with_damage EGL_KHR_config_attribs EGL_KHR_image
+    EGL_KHR_image_base EGL_KHR_fence_sync EGL_KHR_wait_sync
+    EGL_KHR_gl_colorspace EGL_KHR_get_all_proc_addresses
+    EGL_IMG_context_priority EGL_KHR_no_config_context
+    EGL_EXT_image_dma_buf_import EGL_EXT_image_dma_buf_import_modifiers
+    EGL_EXT_yuv_surface EGL_EXT_pixel_format_float
+    EGL_ARM_pixmap_multisample_discard EGL_KHR_gl_texture_2D_image
+    EGL_KHR_gl_renderbuffer_image EGL_KHR_create_context
+    EGL_KHR_surfaceless_context EGL_KHR_gl_texture_cubemap_image
+    EGL_EXT_image_gl_colorspace EGL_EXT_create_context_robustness
+Configurations:
+     bf lv colorbuffer dp st  ms    vis   cav bi  renderable  supported
+  id sz  l  r  g  b  a th cl ns b    id   eat nd gl es es2 vg surfaces 
+---------------------------------------------------------------------
+0x01 32  0  8  8  8  8  0  0  0 0 0x00--      a     y  y     win,pb
+0x02 32  0  8  8  8  8 24  0  0 0 0x00--      a     y  y     win,pb
+0x03 32  0  8  8  8  8 24  8  0 0 0x00--      a     y  y     win,pb
+0x04 32  0  8  8  8  8 24  8  4 1 0x00--      a     y  y     win,pb
+0x05 16  0  5  6  5  0  0  0  0 0 0x00--      y     y  y     win,pb
+0x06 16  0  5  6  5  0 24  0  0 0 0x00--      y     y  y     win,pb
+0x07 16  0  5  6  5  0 24  8  0 0 0x00--      y     y  y     win,pb
+0x08 16  0  5  6  5  0 24  8  4 1 0x00--      y     y  y     win,pb
+0x09 24  0  8  8  8  0  0  0  0 0 0x00--      y     y  y     win,pb
+0x0a 24  0  8  8  8  0 24  8  0 0 0x00--      y     y  y     win,pb
+0x0b 24  0  8  8  8  0  0  0  4 1 0x00--      y     y  y     win,pb
+0x0c 24  0  8  8  8  0 24  8  4 1 0x00--      y     y  y     win,pb
+0x0d 16  0  5  5  5  1 24  8  0 0 0x00--      a     y  y     win,pb
+0x0e 16  0  5  5  5  1 24  8  4 1 0x00--      a     y  y     win,pb
+0x0f 16  0  4  4  4  4 24  8  0 0 0x00--      a     y  y     win,pb
+0x10 16  0  4  4  4  4 24  8  4 1 0x00--      a     y  y     win,pb
+0x11 32  0  8  8  8  8 24  8  8 1 0x00--      a     y  y     win,pb
+0x12 16  0  5  6  5  0 24  8  8 1 0x00--      y     y  y     win,pb
+0x13 24  0  8  8  8  0 24  8  8 1 0x00--      y     y  y     win,pb
+0x14 32  0  8  8  8  8 24  8 16 1 0x00--      a     y  y     win,pb
+0x15 16  0  5  6  5  0 24  8 16 1 0x00--      y     y  y     win,pb
+0x16 24  0  8  8  8  0 24  8 16 1 0x00--      y     y  y     win,pb
+0x17 24  0  8  8  8  0  0  0  0 0 0x00--            y  y     pb
+0x18 64  0 16 16 16 16 24  8  0 0 0x00--            y  y     pb
+0x19 32  0 10 10 10  2 24  8  0 0 0x00--      a     y  y     pb
+0x1a 24  0  8  8  8  0  0  0  0 0 0x00--      y     y  y     win,pb
+
 $ glmark2-es2-wayland 
 arm_release_ver of this libmali is 'g6p0-01eac0', rk_so_ver is '6'.
 arm_release_ver of this libmali is 'g6p0-01eac0', rk_so_ver is '6'.
@@ -269,4 +329,3 @@ arm_release_ver of this libmali is 'g6p0-01eac0', rk_so_ver is '6'.
 
 # MISC
 
-- [Khadas Edge2 Pro review – A Rockchip RK3588S SBC tested with Ubuntu 22.04](https://www.cnx-software.com/2022/09/20/khadas-edge2-pro-review-rockchip-rk3588s-sbc-ubuntu-22-04/)
