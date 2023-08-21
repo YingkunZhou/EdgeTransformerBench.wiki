@@ -57,4 +57,27 @@ terminate called after throwing an instance of 'std::logic_error'
 [1]    174026 abort      ./mnn_perf --only-test res --backend g
 ```
 
+## opengl in android
+
+can build and run, but emmmm......:
+```bash
+Creating MNN Interpreter: resnet50
+parsed /proc/cpuinfo Hardware = "Amlogic"
+The device support i8sdot:0, support fp16:0, support i8mm: 0
+gpu type : Mali-G52 
+gl version : OpenGL ES 3.2 v1.r16p0-01rel0-32c0b2f.a081bcdde22f85278903af76f9cc56e9 
+gpu type : Mali-G52 
+gl version : OpenGL ES 3.2 v1.r16p0-01rel0-32c0b2f.a081bcdde22f85278903af76f9cc56e9 
+Don't support type 112, /global_pool/pool/GlobalAveragePool_output_0
+Don't support type [Pooling3D], /global_pool/pool/GlobalAveragePool_output_0
+Create exection error : 112
+Can't run session because not resized
+(index: 999,  score: 0.000000), (index: 998,  score: 0.000000), (index: 997,  score: 0.000000), 
+```
+
+- [MNN运行opengl报错，运行vulkan正常](https://github.com/alibaba/MNN/issues/2387)
+> MNN OpenGL 后端后续不再维护，建议用 opencl / vulkan 。这个出错原因是没有 opengl 后端没有适配几何计算。
+> 看着是驱动不支持，只能跑 mnn vulkan 了
+
+
 - [如何评价阿里开源的移动端深度学习推理框架mnn？](https://www.zhihu.com/question/323117048/answer/692155927)
