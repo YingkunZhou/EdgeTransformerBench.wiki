@@ -56,3 +56,5 @@ terminate called after throwing an instance of 'std::logic_error'
   what():  basic_string: construction from null is not valid
 [1]    174026 abort      ./mnn_perf --only-test res --backend g
 ```
+
+- [如何评价阿里开源的移动端深度学习推理框架mnn？](https://www.zhihu.com/question/323117048/answer/692155927)
