@@ -279,3 +279,27 @@ See also: Free and open-source device drivers: graphics § ARM
 On January 21, 2012, Phoronix reported that Luc Verhaegen was driving a reverse-engineering attempt aimed at the Mali series of GPUs, specifically the Mali 200 and Mali 400 versions. The project was known as Lima and targeted support for OpenGL ES 2.0.[117] The reverse-engineering project was presented at FOSDEM, February 4, 2012,[118][119] followed by the opening of a website[120] demonstrating some renders. On February 2, 2013, Verhaegen demonstrated Quake III Arena in timedemo mode, running on top of the Lima driver.[121] In May 2018, a Lima developer posted the driver for inclusion in the Linux kernel.[122] In May 2019, the Lima driver became part of the mainline Linux kernel.[123] The Mesa userspace counterpart was merged at the same time. It currently supports [OpenGL ES](https://en.wikipedia.org/wiki/OpenGL_ES) 1.1, 2.0 and parts of Desktop OpenGL 2.1, and the fallback emulation in MESA provides full support for graphical desktop environments.[124]
 
 Panfrost is a reverse-engineered driver effort for Mali Txxx (Midgard) and Gxx (Bifrost) GPUs. Introducing Panfrost[125] talk was presented at X.Org Developer's Conference 2018. As of May 2019, the Panfrost driver is part of the mainline Linux kernel.[126] and MESA. Panfrost supports [OpenGL ES](https://en.wikipedia.org/wiki/OpenGL_ES) 2.0, 3.0 and 3.1, as well as [OpenGL](https://en.wikipedia.org/wiki/OpenGL) 3.1.[[127]](https://en.wikipedia.org/wiki/Mali_(processor)#cite_note-127)
+
+
+# andorid
+
+## vulkan
+
+### MNN
+
+```bash
+Creating MNN Interpreter: tf_efficientnetv2_b0
+parsed /proc/cpuinfo Hardware = "Amlogic"
+The device support i8sdot:0, support fp16:0, support i8mm: 0
+(index: 985,  score: 9.679688), (index: 309,  score: 2.583984), (index: 310,  score: 2.398438), 
+[203 iters] min =  94.67ms max = 185.23ms median =  96.66ms mean =  98.41ms mean =  98.74ms
+Creating MNN Interpreter: tf_efficientnetv2_b1
+(index: 985,  score: 9.656250), (index: 309,  score: 2.291016), (index: 310,  score: 2.214844), 
+[144 iters] min = 132.80ms max = 233.61ms median = 136.19ms mean = 138.95ms mean = 139.42ms
+Creating MNN Interpreter: tf_efficientnetv2_b2
+(index: 985,  score: 10.031250), (index: 883,  score: 2.625000), (index: 309,  score: 2.160156), 
+[101 iters] min = 189.62ms max = 212.26ms median = 194.26ms mean = 198.03ms mean = 198.76ms
+Creating MNN Interpreter: tf_efficientnetv2_b3
+(index: 985,  score: 9.179688), (index: 955,  score: 2.820312), (index: 310,  score: 2.199219), 
+[63 iters] min = 308.76ms max = 331.63ms median = 314.95ms mean = 316.58ms mean = 317.51ms
+```
