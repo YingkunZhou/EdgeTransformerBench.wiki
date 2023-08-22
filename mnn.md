@@ -37,7 +37,7 @@ $ grep GLES -rIn . --exclude-dir=project
 
 ```diff
 diff --git a/source/backend/opengl/GLHead.hpp b/source/backend/opengl/GLHead.hpp
-index 96be807.. 348f9cf 100644
+index 96be807..348f9cf 100644
 --- a/source/backend/opengl/GLHead.hpp
 +++ b/source/backend/opengl/GLHead.hpp
 @@ -17,7 +17,7 @@
@@ -49,6 +49,19 @@ index 96be807.. 348f9cf 100644
  #include <GLES2/gl2.h>
  #include <GLES2/gl2ext.h>
  #include <GLES3/gl31.h>
+diff --git a/source/shape/ShapePool3D.cpp b/source/shape/ShapePool3D.cpp
+index a346b79..406795a 100644
+--- a/source/shape/ShapePool3D.cpp
++++ b/source/shape/ShapePool3D.cpp
+@@ -77,6 +77,7 @@ public:
+         auto size  = (float)outputs[0]->elementSize() / 1024.0f / 1024.0f;
+         auto layer = op->main_as_Pool3D();
+         float flopsPerElement = 1;
++        return size * flopsPerElement;
+         for (auto kernel: *layer->kernels()) {
+             flopsPerElement *= kernel;
+         }
+
 ```
 
 ```bash
