@@ -84,11 +84,11 @@ make install -j10
 #    -I$MNN_INC -I$OPENCV_INC -L$MNN_LIB -L$OPENCV_LIB \
 #    -lMNN_GL -lMNN -lopencv_imgproc -lopencv_imgcodecs -lopencv_core -lopencv_dnn
 
-g++ -O3 -o mnn_perf mnn_perf.cpp utils.cpp -std=c++17 \ 
+g++ -O3 -o mnn_perf mnn_perf.cpp utils.cpp -std=c++17 \
     -I$MNN_INC -L$MNN_LIB -I/usr/include/opencv4 -lMNN \
     -lopencv_imgproc -lopencv_imgcodecs -lopencv_core -lopencv_dnn
 
-g++ -g -DTEST -o mnn_perf-test mnn_perf.cpp utils.cpp -std=c++17 \ 
+g++ -g -DTEST -o mnn_perf-test mnn_perf.cpp utils.cpp -std=c++17 \
     -I$MNN_INC -L$MNN_LIB -I/usr/include/opencv4 -lMNN \
     -lopencv_imgproc -lopencv_imgcodecs -lopencv_core -lopencv_dnn
 
