@@ -88,6 +88,10 @@ g++ -O3 -o mnn_perf mnn_perf.cpp utils.cpp -std=c++17 \
     -I$MNN_INC -L$MNN_LIB -I/usr/include/opencv4 -lMNN \
     -lopencv_imgproc -lopencv_imgcodecs -lopencv_core -lopencv_dnn
 
+g++ -g -DTEST -o mnn_perf-test mnn_perf.cpp utils.cpp -std=c++17 \ 
+    -I$MNN_INC -L$MNN_LIB -I/usr/include/opencv4 -lMNN \
+    -lopencv_imgproc -lopencv_imgcodecs -lopencv_core -lopencv_dnn
+
 # export LD_LIBRARY_PATH=$OPENCV_LIB:$MNN_LIB
 export LD_LIBRARY_PATH=$MNN_LIB
 ```
