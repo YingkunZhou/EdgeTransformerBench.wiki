@@ -1,3 +1,10 @@
+support matrix
+
+| System            | CPU  | Vulkan  | OpenCL  | OpenGL |
+| :---------------- | :------ | :------ | :------ | :------- |
+| Edge2 Linux       |  ✅     |  -      | ✅      |  -   |
+
+
 - [推理框架Linux / macOS编译](https://www.yuque.com/mnn/cn/build_linux)
 
 ```bash
@@ -111,9 +118,9 @@ Can't run session because not resized
 (index: 999,  score: 0.000000), (index: 998,  score: 0.000000), (index: 997,  score: 0.000000), 
 ```
 
-- [MNN运行opengl报错，运行vulkan正常](https://github.com/alibaba/MNN/issues/2387)
-> MNN OpenGL 后端后续不再维护，建议用 opencl / vulkan 。这个出错原因是没有 opengl 后端没有适配几何计算。
-> 看着是驱动不支持，只能跑 mnn vulkan 了
+- [MNN运行opengl报错，运行vulkan正常](https:github.com/alibaba/MNN/issues/2387)
+> MNN OpenGL backend is no longer maintained, it is recommended to use opencl / vulkan. The reason for this error is that there is no OpenGL backend and no adaptation geometry calculation.
+> Seeing that the driver does not support it, I can only run mnn vulkan anymore
 
 
-- [如何评价阿里开源的移动端深度学习推理框架mnn？](https://www.zhihu.com/question/323117048/answer/692155927)
+- [How to evaluate Alibaba Open Source's mobile deep learning inference framework MNN?] ](https:www.zhihu.com/question/323117048/answer/692155927)
