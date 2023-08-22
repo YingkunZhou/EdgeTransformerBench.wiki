@@ -1,31 +1,55 @@
+- [推理框架Linux / macOS编译](https://www.yuque.com/mnn/cn/build_linux)
+
 ```bash
 git clone --depth=10 https://github.com/alibaba/MNN.git
+cd MNN
 git checkout d8266f9697650d4a90cccea337c2ae3ee070c373
+./schema/generate.sh
+$ grep GLES -rIn . --exclude-dir=project
+./CMakeLists.txt:564:    list(APPEND MNN_EXTRA_DEPENDS GLESv3)
+./schema/default/MNN.fbs:428:    OPENGLES,
+./schema/current/MNN_generated.h:2548:  ForwardType_OPENGLES = 3,
+./schema/current/MNN_generated.h:2559:    ForwardType_OPENGLES,
+./schema/current/MNN_generated.h:2570:    "OPENGLES",
+./schema/current/MNN_generated.h:7949:    "OPENGLES",
+./source/backend/vulkan/vulkan/vulkan_core.h:6365:#define VK_EXT_DISCARD_RECTANGLES_SPEC_VERSION 1
+./source/backend/vulkan/vulkan/vulkan_core.h:6366:#define VK_EXT_DISCARD_RECTANGLES_EXTENSION_NAME "VK_EXT_discard_rectangles"
+./source/backend/opencl/core/runtime/OpenCLWrapper.cpp:33:        "libGLES_mali.so",
+./source/backend/opencl/core/runtime/OpenCLWrapper.cpp:41:        "/system/vendor/lib64/egl/libGLES_mali.so",
+./source/backend/opencl/core/runtime/OpenCLWrapper.cpp:42:        "/system/lib64/egl/libGLES_mali.so",
+./source/backend/opencl/core/runtime/OpenCLWrapper.cpp:47:        "/system/vendor/lib/egl/libGLES_mali.so", "/system/lib/egl/libGLES_mali.so",
+./source/backend/opengl/CMakeLists.txt:8:    target_link_libraries(MNN_GL MNN GLESv3 EGL)
+./source/backend/opengl/GLHead.hpp:21:#include <GLES2/gl2.h>
+./source/backend/opengl/GLHead.hpp:22:#include <GLES2/gl2ext.h>
+./source/backend/opengl/GLHead.hpp:23:#include <GLES3/gl31.h>
+./3rd_party/OpenCLHeaders/CL/cl_gl_ext.h:56: *  This allows us to avoid having to decide whether to include GL headers or GLES here.
+./3rd_party/OpenCLHeaders/CL/cl_platform.h:380:/* Mirror types to GL types. Mirror types allow us to avoid deciding which 87s to load based on whether we are using GL or GLES here. */
 ```
 
 ## opengl backend in linux
 
 ```diff
-diff --git a/source/backend/opengl/CMakeLists.txt b/source/backend/opengl/CMakeLists.txt
-index 32d8043..cb45e75 100644
---- a/source/backend/opengl/CMakeLists.txt
-+++ b/source/backend/opengl/CMakeLists.txt
-@@ -5,7 +5,7 @@ IF(MNN_SEP_BUILD)
-         set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "../../../")
-     endif()
-     add_library(MNN_GL SHARED ${MNN_OpenGL_SRC} "${CMAKE_CURRENT_LIST_DIR}/AllShader.cpp")
--    target_link_libraries(MNN_GL MNN GLESv3 EGL)
-+    target_link_libraries(MNN_GL MNN GLESv3 GLEW EGL)
- ELSE()
-     add_library(MNN_GL OBJECT ${MNN_OpenGL_SRC} "${CMAKE_CURRENT_LIST_DIR}/AllShader.cpp")
- ENDIF()
+diff --git a/source/backend/opengl/GLHead.hpp b/source/backend/opengl/GLHead.hpp
+index 96be807..348f9cf 100644
+--- a/source/backend/opengl/GLHead.hpp
++++ b/source/backend/opengl/GLHead.hpp
+@@ -17,7 +17,7 @@
+ #define CONTEXT_FREE_API
+ #include <assert.h>
+ #include <stdlib.h>
+-#ifdef __ANDROID__
++#ifndef __ANDROID__
+ #include <GLES2/gl2.h>
+ #include <GLES2/gl2ext.h>
+ #include <GLES3/gl31.h>
 ```
 
 ```bash
-export CPLUS_INCLUDE_PATH=$HOME/miniforge3/envs/py3.8/include
-export LD_LIBRARY_PATH=${HOME}/miniforge3/envs/py3.8/lib:${HOME}/miniforge3/envs/py3.8/lib/aarch64-linux-gnu
-export LIBRARY_PATH=$LD_LIBRARY_PATH
-cmake -D CMAKE_BUILD_TYPE=Release -D MNN_OPENGL=ON .. -D CMAKE_INSTALL_PREFIX=../install-opengl
+mkdir -p build && build
+git clone https://gitlab.freedesktop.org/panfrost/mesa.git --depth=1
+sudo apt install libx11-dev
+export CPLUS_INCLUDE_PATH=$PWD/mesa/include
+export LIBRARY_PATH=$HOME/work/opengl
 make install -j10
 ```
 
