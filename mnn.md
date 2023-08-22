@@ -8,7 +8,7 @@ support matrix
 - [推理框架Linux / macOS编译](https://www.yuque.com/mnn/cn/build_linux)
 
 ```bash
-git clone --depth=10 https://github.com/alibaba/MNN.git
+git clone --depth=10 https:github.com/alibaba/MNN.git
 cd MNN
 git checkout d8266f9697650d4a90cccea337c2ae3ee070c373
 ./schema/generate.sh
@@ -37,7 +37,7 @@ $ grep GLES -rIn . --exclude-dir=project
 
 ```diff
 diff --git a/source/backend/opengl/GLHead.hpp b/source/backend/opengl/GLHead.hpp
-index 96be807..348f9cf 100644
+index 96be807.. 348f9cf 100644
 --- a/source/backend/opengl/GLHead.hpp
 +++ b/source/backend/opengl/GLHead.hpp
 @@ -17,7 +17,7 @@
@@ -53,7 +53,7 @@ index 96be807..348f9cf 100644
 
 ```bash
 mkdir -p build && build
-git clone https://gitlab.freedesktop.org/panfrost/mesa.git --depth=1
+git clone https:gitlab.freedesktop.org/panfrost/mesa.git --depth=1
 sudo apt install libx11-dev
 export CPLUS_INCLUDE_PATH=$PWD/mesa/include
 export LIBRARY_PATH=$HOME/work/opengl
@@ -68,23 +68,28 @@ lrwxrwxrwx 1 albert albert  10 Aug 22 16:31 libGLESv3.so.3.1.0 -> libmali.so
 lrwxrwxrwx 1 albert albert  12 Aug 22 11:40 libmali.so -> libmali.so.1
 lrwxrwxrwx 1 albert albert  37 Aug 22 16:38 libmali.so.1 -> libmali-valhall-g610-g15p0-wayland.so
 -rw-r--r-- 1 albert albert 42M Aug 22 11:38 libmali-valhall-g610-g15p0-wayland.so
-cmake -D CMAKE_BUILD_TYPE=Release -D MNN_OPENGL=ON .. -D CMAKE_INSTALL_PREFIX=../install-opengl -D MNN_SEP_BUILD=OFF
+cmake -D CMAKE_BUILD_TYPE=Release -D MNN_OPENGL=ON .. -D CMAKE_INSTALL_PREFIX=.. /install-opengl -D MNN_SEP_BUILD=OFF
 make install -j10
 ```
 
 ---
 
 ```bash
-export OPENCV_LIB=$HOME/miniforge3/envs/py3.8/lib
-export OPENCV_INC=$HOME/miniforge3/envs/py3.8/include/opencv4
-export MNN_LIB=$HOME/work/MNN/install-opengl/lib
-export MNN_INC=$HOME/work/MNN/install-opengl/include
+#export OPENCV_LIB=$HOME/miniforge3/envs/py3.8/lib
+#export OPENCV_INC=$HOME/miniforge3/envs/py3.8/include/opencv4
+#export MNN_LIB=$HOME/work/MNN/install-opengl/lib
+#export MNN_INC=$HOME/work/MNN/install-opengl/include
 
-g++ -O3 -o mnn_perf mnn_perf.cpp utils.cpp  -std=c++17 \
-    -I$MNN_INC -I$OPENCV_INC -L$MNN_LIB -L$OPENCV_LIB \
-    -lMNN_GL -lMNN -lopencv_imgproc -lopencv_imgcodecs -lopencv_core -lopencv_dnn
+#g++ -O3 -o mnn_perf mnn_perf.cpp utils.cpp  -std=c++17 \
+#    -I$MNN_INC -I$OPENCV_INC -L$MNN_LIB -L$OPENCV_LIB \
+#    -lMNN_GL -lMNN -lopencv_imgproc -lopencv_imgcodecs -lopencv_core -lopencv_dnn
 
-export LD_LIBRARY_PATH=$OPENCV_LIB:$MNN_LIB
+g++ -O3 -o mnn_perf mnn_perf.cpp utils.cpp -std=c++17 \ 
+    -I$MNN_INC -L$MNN_LIB -I/usr/include/opencv4 -lMNN \
+    -lopencv_imgproc -lopencv_imgcodecs -lopencv_core -lopencv_dnn
+
+# export LD_LIBRARY_PATH=$OPENCV_LIB:$MNN_LIB
+export LD_LIBRARY_PATH=$MNN_LIB
 ```
 
 **panfrost opengl** seems cannot run!!
@@ -122,5 +127,23 @@ Can't run session because not resized
 > MNN OpenGL backend is no longer maintained, it is recommended to use opencl / vulkan. The reason for this error is that there is no OpenGL backend and no adaptation geometry calculation.
 > Seeing that the driver does not support it, I can only run mnn vulkan anymore
 
+
+## opencl backend in linux
+
+```bash
+$ apt search ocl-icd   
+Sorting... Done
+Full Text Search... Done
+ocl-icd-dev/jammy,now 2.2.14-3 arm64 [installed]
+  Development files to build an OpenCL ICD
+
+ocl-icd-libopencl1/jammy,now 2.2.14-3 arm64 [installed]
+  Generic OpenCL ICD Loader
+
+ocl-icd-opencl-dev/jammy,now 2.2.14-3 arm64 [installed]
+  OpenCL development files
+
+sudo apt-get install clinfo ocl-icd-libopencl1 ocl-icd-dev ocl-icd-opencl-dev libhwloc-dev
+```
 
 - [How to evaluate Alibaba Open Source's mobile deep learning inference framework MNN?] ](https:www.zhihu.com/question/323117048/answer/692155927)
