@@ -375,6 +375,20 @@ index b091237..737374e 100644
 ```
 
 然后像resnet这种陈旧经典的模型就可以正常运行了！并给出了正确结果！
+```bash
+$ ./mnn_perf --only-test=res --backend=g
+Creating MNN Interpreter: resnet50
+parsed /proc/cpuinfo Hardware = "Amlogic"
+The device support i8sdot:0, support fp16:0, support i8mm: 0
+gpu type : Mali-G52 
+gl version : OpenGL ES 3.2 v1.r16p0-01rel0-32c0b2f.a081bcdde22f85278903af76f9cc56e9 
+gpu type : Mali-G52 
+gl version : OpenGL ES 3.2 v1.r16p0-01rel0-32c0b2f.a081bcdde22f85278903af76f9cc56e9 
+Don't support type 128
+Don't support type 128
+(index: 985,  score: 8.000000), (index: 113,  score: -5.250000), (index: 307,  score: -5.468750), 
+[53 iters] min = 382.15ms max = 386.08ms median = 384.08ms mean = 383.91ms mean = 384.47ms
+```
 
 ## opencl backend in linux
 
