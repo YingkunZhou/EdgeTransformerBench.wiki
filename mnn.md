@@ -298,6 +298,48 @@ source/backend/tensorrt/execution/TRTRaster.hpp
 - [关于ConvertTensor的问题](https://github.com/alibaba/MNN/issues/1255)
 > 3、如果你们在 opencl 后端额外做了很多优化的话，可以把它的 Compile_Type 设成 Origin ，类似当前的 OpenGL 后端配置，这样不会进行几何计算的拆解
 
+这里还有两个细节需要注意：
+1. 最基础的CPU backend也没有支持OpType_Pooling3D，通过grep可以得知：
+```bash
+./tools/converter/source/tensorflow/Pooling3DTf.cpp:16:    return MNN::OpType_Pooling3D;
+./tools/converter/source/optimizer/postconvert/AddTensorFormatConverter.cpp:41:        case MNN::OpType_Pooling3D:
+./tools/converter/source/optimizer/onnxextra/OnnxPooling.cpp:56:        dstOp->type       = MNN::OpType_Pooling3D;
+./tools/converter/source/caffe/Pool.cpp:120:        return MNN::OpType_Pooling3D;
+./schema/current/MNN_generated.h:201:  OpType_Pooling3D = 112,
+./schema/current/MNN_generated.h:382:    OpType_Pooling3D,
+./source/geometry/GeometryPooling3D.cpp:146:    GeometryComputer::registerGeometryComputer(comp, {OpType_Pooling3D});
+./source/shape/ShapePool3D.cpp:88:REGISTER_SHAPE(Pool3DSizeComputer, OpType_Pooling3D);
+./source/shape/ShapeRegister.cpp:70:extern void ___Pool3DSizeComputer__OpType_Pooling3D__();
+./source/shape/ShapeRegister.cpp:180:___Pool3DSizeComputer__OpType_Pooling3D__();
+./test/op/Pool3DTest.cpp:29:    op->type       = OpType_Pooling3D;
+```
+2. 虽然opengl不支持Raster算子，但是可以回退到CPU backend进行执行，所以最后的结果按理来说没有问题，参见如下代码逻辑：
+```bash
+            if (nullptr == iter.execution) {
+                iter.execution.reset(mBackend->onCreate(iter.inputs, iter.outputs, iter.op));
+            }
+            if (nullptr == iter.execution) {
+                // Try Backup
+                iter.execution.reset(mBackupBackend->onCreate(iter.inputs, iter.outputs, iter.op));
+                if (nullptr == iter.execution) {
+                    MNN_ERROR("Create exection error : %d\n", iter.op->type());
+                    return NOT_SUPPORT;
+                }
+            }
+```
+
+但是比较迷的是resnet还是跑错了！
+```bash
+$ ./mnn_perf-test --only-test=res --backend=g      
+Creating MNN Interpreter: resnet50
+The device support i8sdot:1, support fp16:1, support i8mm: 0
+gpu type : Mali-G610 (Panfrost) 
+gl version : OpenGL ES 3.1 Mesa 23.0.0-devel 
+gpu type : Mali-G610 (Panfrost) 
+gl version : OpenGL ES 3.1 Mesa 23.0.0-devel 
+(index: 833,  score: 2.369141), (index: 921,  score: 1.832031), (index: 742,  score: 1.584961),
+```
+
 ## opengl backend in android
 
 can build and run, but emmmm......:
