@@ -12,25 +12,6 @@ git clone --depth=10 https:github.com/alibaba/MNN.git
 cd MNN
 git checkout d8266f9697650d4a90cccea337c2ae3ee070c373
 ./schema/generate.sh
-$ grep GLES -rIn . --exclude-dir=project
-./CMakeLists.txt:564:    list(APPEND MNN_EXTRA_DEPENDS GLESv3)
-./schema/default/MNN.fbs:428:    OPENGLES,
-./schema/current/MNN_generated.h:2548:  ForwardType_OPENGLES = 3,
-./schema/current/MNN_generated.h:2559:    ForwardType_OPENGLES,
-./schema/current/MNN_generated.h:2570:    "OPENGLES",
-./schema/current/MNN_generated.h:7949:    "OPENGLES",
-./source/backend/vulkan/vulkan/vulkan_core.h:6365:#define VK_EXT_DISCARD_RECTANGLES_SPEC_VERSION 1
-./source/backend/vulkan/vulkan/vulkan_core.h:6366:#define VK_EXT_DISCARD_RECTANGLES_EXTENSION_NAME "VK_EXT_discard_rectangles"
-./source/backend/opencl/core/runtime/OpenCLWrapper.cpp:33:        "libGLES_mali.so",
-./source/backend/opencl/core/runtime/OpenCLWrapper.cpp:41:        "/system/vendor/lib64/egl/libGLES_mali.so",
-./source/backend/opencl/core/runtime/OpenCLWrapper.cpp:42:        "/system/lib64/egl/libGLES_mali.so",
-./source/backend/opencl/core/runtime/OpenCLWrapper.cpp:47:        "/system/vendor/lib/egl/libGLES_mali.so", "/system/lib/egl/libGLES_mali.so",
-./source/backend/opengl/CMakeLists.txt:8:    target_link_libraries(MNN_GL MNN GLESv3 EGL)
-./source/backend/opengl/GLHead.hpp:21:#include <GLES2/gl2.h>
-./source/backend/opengl/GLHead.hpp:22:#include <GLES2/gl2ext.h>
-./source/backend/opengl/GLHead.hpp:23:#include <GLES3/gl31.h>
-./3rd_party/OpenCLHeaders/CL/cl_gl_ext.h:56: *  This allows us to avoid having to decide whether to include GL headers or GLES here.
-./3rd_party/OpenCLHeaders/CL/cl_platform.h:380:/* Mirror types to GL types. Mirror types allow us to avoid deciding which 87s to load based on whether we are using GL or GLES here. */
 ```
 
 ## opengl backend in linux
@@ -383,4 +364,28 @@ ocl-icd-opencl-dev/jammy,now 2.2.14-3 arm64 [installed]
 sudo apt-get install clinfo ocl-icd-libopencl1 ocl-icd-dev ocl-icd-opencl-dev libhwloc-dev
 ```
 
+# MISC
+
 - [How to evaluate Alibaba Open Source's mobile deep learning inference framework MNN?](https:www.zhihu.com/question/323117048/answer/692155927)
+
+```bash
+$ grep GLES -rIn . --exclude-dir=project
+./CMakeLists.txt:564:    list(APPEND MNN_EXTRA_DEPENDS GLESv3)
+./schema/default/MNN.fbs:428:    OPENGLES,
+./schema/current/MNN_generated.h:2548:  ForwardType_OPENGLES = 3,
+./schema/current/MNN_generated.h:2559:    ForwardType_OPENGLES,
+./schema/current/MNN_generated.h:2570:    "OPENGLES",
+./schema/current/MNN_generated.h:7949:    "OPENGLES",
+./source/backend/vulkan/vulkan/vulkan_core.h:6365:#define VK_EXT_DISCARD_RECTANGLES_SPEC_VERSION 1
+./source/backend/vulkan/vulkan/vulkan_core.h:6366:#define VK_EXT_DISCARD_RECTANGLES_EXTENSION_NAME "VK_EXT_discard_rectangles"
+./source/backend/opencl/core/runtime/OpenCLWrapper.cpp:33:        "libGLES_mali.so",
+./source/backend/opencl/core/runtime/OpenCLWrapper.cpp:41:        "/system/vendor/lib64/egl/libGLES_mali.so",
+./source/backend/opencl/core/runtime/OpenCLWrapper.cpp:42:        "/system/lib64/egl/libGLES_mali.so",
+./source/backend/opencl/core/runtime/OpenCLWrapper.cpp:47:        "/system/vendor/lib/egl/libGLES_mali.so", "/system/lib/egl/libGLES_mali.so",
+./source/backend/opengl/CMakeLists.txt:8:    target_link_libraries(MNN_GL MNN GLESv3 EGL)
+./source/backend/opengl/GLHead.hpp:21:#include <GLES2/gl2.h>
+./source/backend/opengl/GLHead.hpp:22:#include <GLES2/gl2ext.h>
+./source/backend/opengl/GLHead.hpp:23:#include <GLES3/gl31.h>
+./3rd_party/OpenCLHeaders/CL/cl_gl_ext.h:56: *  This allows us to avoid having to decide whether to include GL headers or GLES here.
+./3rd_party/OpenCLHeaders/CL/cl_platform.h:380:/* Mirror types to GL types. Mirror types allow us to avoid deciding which 87s to load based on whether we are using GL or GLES here. */
+```
