@@ -329,7 +329,14 @@ gl version : OpenGL ES 3.1 Mesa 23.0.0-devel
 
 ## opengl backend in android
 
-can build and run, but emmmm......:
+![image](https://github.com/YingkunZhou/EdgeTransformerPerf/assets/43129850/495a079d-5c88-4b93-bd5a-21bd5f73cc6f)
+
+emmmmm..... /system/lib64/libz.so有毛病。。。，用以下命令来使用termux的下面的库：
+```bash
+export LD_PRELOAD=/data/data/com.termux/files/usr/lib/libz.so
+```
+
+就可以继续运行下去了，but emmmm......:
 ```bash
 Creating MNN Interpreter: resnet50
 parsed /proc/cpuinfo Hardware = "Amlogic"
@@ -349,6 +356,25 @@ Can't run session because not resized
 > MNN OpenGL backend is no longer maintained, it is recommended to use opencl / vulkan. The reason for this error is that there is no OpenGL backend and no adaptation geometry calculation.
 > Seeing that the driver does not support it, I can only run mnn vulkan anymore
 
+经过了Linux上的debug journey之后，很快修复了问题
+```diff
+diff --git a/source/backend/opengl/GLBackend.cpp b/source/backend/opengl/GLBackend.cpp
+index b091237..737374e 100644
+--- a/source/backend/opengl/GLBackend.cpp
++++ b/source/backend/opengl/GLBackend.cpp
+@@ -469,6 +469,7 @@ int GLRuntime::onGetRuntimeStatus(RuntimeStatus statusEnum) const {
+ }
+ 
+ Runtime::CompilerType GLRuntime::onGetCompilerType() const {
++    return Compiler_Loop;
+     return Compiler_Origin;
+ }
+ 
+
+
+```
+
+然后像resnet这种陈旧经典的模型就可以正常运行了！
 
 ## opencl backend in linux
 
