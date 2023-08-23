@@ -2,7 +2,7 @@ support matrix
 
 | System            | CPU  | Vulkan  | OpenCL  | OpenGL |
 | :---------------- | :------ | :------ | :------ | :------- |
-| Edge2 Linux       |  ✅     |  -      | ✅      |  -   |
+| Edge2 Linux       |  ✅     |  -      | ❓     |  ❌   |
 
 
 - [推理框架Linux / macOS编译](https://www.yuque.com/mnn/cn/build_linux)
