@@ -295,6 +295,9 @@ source/backend/tensorrt/execution/TRTRaster.hpp
 
 这就很尴尬了，opengl没给Raster算子的实现！！！
 
+- [关于ConvertTensor的问题](https://github.com/alibaba/MNN/issues/1255)
+> 3、如果你们在 opencl 后端额外做了很多优化的话，可以把它的 Compile_Type 设成 Origin ，类似当前的 OpenGL 后端配置，这样不会进行几何计算的拆解
+
 ## opengl backend in android
 
 can build and run, but emmmm......:
