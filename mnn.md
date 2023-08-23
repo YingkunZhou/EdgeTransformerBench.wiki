@@ -127,7 +127,7 @@ terminate called after throwing an instance of 'std::logic_error'
 first reference to [glmark2-es-wayland](https://github.com/glmark2/glmark2)
 ```diff
 diff --git a/source/backend/opengl/GLContext.cpp b/source/backend/opengl/GLContext.cpp
-index 53be996..6b5c571 100644
+index 53be996..b09f227 100644
 --- a/source/backend/opengl/GLContext.cpp
 +++ b/source/backend/opengl/GLContext.cpp
 @@ -7,11 +7,24 @@
@@ -155,14 +155,16 @@ index 53be996..6b5c571 100644
              if (mDisplay == EGL_NO_DISPLAY) {
                  MNN_PRINT("eglGetDisplay error !!! \n");
                  mIsCreateError = true;
-@@ -20,8 +33,8 @@ namespace OpenGL {
+@@ -20,8 +33,12 @@ namespace OpenGL {
              int minorVersion;
              eglInitialize(mDisplay, &majorVersion, &minorVersion);
              EGLint numConfigs;
--            static const EGLint configAttribs[] = {EGL_SURFACE_TYPE,
--                                                EGL_PBUFFER_BIT,
-+            static const EGLint configAttribs[] = {//EGL_SURFACE_TYPE,
-+                                                //EGL_PBUFFER_BIT,
++#if 1
++            static const EGLint configAttribs[] = {
++#else
+             static const EGLint configAttribs[] = {EGL_SURFACE_TYPE,
+                                                 EGL_PBUFFER_BIT,
++#endif
                                                  EGL_RENDERABLE_TYPE,
                                                  EGL_OPENGL_ES2_BIT,
                                                  EGL_RED_SIZE,
