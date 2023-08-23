@@ -2,7 +2,7 @@ support matrix
 
 | System            | CPU  | Vulkan  | OpenCL  | OpenGL |
 | :---------------- | :------ | :------ | :------ | :------- |
-| [Edge2 Linux]       |  ✅     |  -      | ❓     |  ❌   |
+| Edge2 Linux       |  ✅     |  -      | ❓     |  ❌   |
 
 
 - [推理框架Linux / macOS编译](https://www.yuque.com/mnn/cn/build_linux)
@@ -12,6 +12,9 @@ git clone --depth=10 https:github.com/alibaba/MNN.git
 cd MNN
 git checkout d8266f9697650d4a90cccea337c2ae3ee070c373
 ./schema/generate.sh
+mkdir -p build && build
+# Edge2 Linux
+cmake -D CMAKE_BUILD_TYPE=Release -D MNN_OPENCL=ON -D MNN_OPENGL=ON  .. -D CMAKE_INSTALL_PREFIX=../install -D MNN_SEP_BUILD=OFF
 ```
 
 ## opengl backend in linux
