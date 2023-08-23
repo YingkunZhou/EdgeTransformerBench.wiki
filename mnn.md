@@ -2,7 +2,7 @@ support matrix
 
 | System            | CPU  | Vulkan  | OpenCL  | OpenGL |
 | :---------------- | :------ | :------ | :------ | :------- |
-| [Edge2 Linux](cmake -D CMAKE_BUILD_TYPE=Release -D MNN_OPENCL=ON -D MNN_OPENGL=ON  .. -D CMAKE_INSTALL_PREFIX=../install -D MNN_SEP_BUILD=OFF)       |  ✅     |  -      | ❓     |  ❌   |
+| [Edge2 Linux]       |  ✅     |  -      | ❓     |  ❌   |
 
 
 - [推理框架Linux / macOS编译](https://www.yuque.com/mnn/cn/build_linux)
