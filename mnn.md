@@ -340,6 +340,8 @@ gl version : OpenGL ES 3.1 Mesa 23.0.0-devel
 (index: 833,  score: 2.369141), (index: 921,  score: 1.832031), (index: 742,  score: 1.584961),
 ```
 
+而且调整推理的次数，结果还不一样。。。。
+
 ## opengl backend in android
 
 can build and run, but emmmm......:
