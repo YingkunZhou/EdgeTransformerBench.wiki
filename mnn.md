@@ -122,7 +122,178 @@ terminate called after throwing an instance of 'std::logic_error'
 [1]    174026 abort      ./mnn_perf --only-test res --backend g
 ```
 
-## opengl in android
+### opengl debug journey
+
+first reference to [glmark2-es-wayland](https://github.com/glmark2/glmark2)
+```diff
+diff --git a/source/backend/opengl/GLContext.cpp b/source/backend/opengl/GLContext.cpp
+index 53be996..6b5c571 100644
+--- a/source/backend/opengl/GLContext.cpp
++++ b/source/backend/opengl/GLContext.cpp
+@@ -7,11 +7,24 @@
+ //
+ 
+ #include "backend/opengl/GLContext.hpp"
++#include <wayland-client.h>
++#include <EGL/eglext.h>
+ namespace MNN {
+ namespace OpenGL {
+     GLContext::GLContext() {
+         if(!(eglGetCurrentContext() != EGL_NO_CONTEXT)){
++#if 1
++            wl_display *display = wl_display_connect(NULL);
++            assert(display);
++            wl_display_roundtrip(display);
++            mDisplay = eglGetPlatformDisplay(
++                EGL_PLATFORM_WAYLAND_KHR,
++                reinterpret_cast<void*>(display),
++                nullptr
++            );
++#else
+             mDisplay = eglGetDisplay(EGL_DEFAULT_DISPLAY);
++#endif
+             if (mDisplay == EGL_NO_DISPLAY) {
+                 MNN_PRINT("eglGetDisplay error !!! \n");
+                 mIsCreateError = true;
+@@ -20,8 +33,8 @@ namespace OpenGL {
+             int minorVersion;
+             eglInitialize(mDisplay, &majorVersion, &minorVersion);
+             EGLint numConfigs;
+-            static const EGLint configAttribs[] = {EGL_SURFACE_TYPE,
+-                                                EGL_PBUFFER_BIT,
++            static const EGLint configAttribs[] = {//EGL_SURFACE_TYPE,
++                                                //EGL_PBUFFER_BIT,
+                                                 EGL_RENDERABLE_TYPE,
+                                                 EGL_OPENGL_ES2_BIT,
+                                                 EGL_RED_SIZE,
+```
+
+```bash
+# CMakeLists.txt
+list(APPEND MNN_EXTRA_DEPENDS wayland-client)
+# source/backend/opengl/CMakeLists.txt
+target_link_libraries(MNN_GL MNN GLESv3 wayland-client EGL)
+```
+
+try to use wayland display, and then works
+
+```bash
+$ ./mnn_perf-test --only-test=res --backend=g
+Creating MNN Interpreter: resnet50
+The device support i8sdot:1, support fp16:1, support i8mm: 0
+gpu type : Mali-G610 (Panfrost) 
+gl version : OpenGL ES 3.1 Mesa 23.0.0-devel 
+gpu type : Mali-G610 (Panfrost) 
+gl version : OpenGL ES 3.1 Mesa 23.0.0-devel
+Don't support type 112, /global_pool/pool/GlobalAveragePool_output_0
+Don't support type [Pooling3D], /global_pool/pool/GlobalAveragePool_output_0
+Create exection error : 112
+Can't run session because not resized
+(index: 999,  score: 0.000000), (index: 998,  score: 0.000000), (index: 997,  score: 0.000000), 
+```
+
+这个Don't support type [Pooling3D]就很怪，因为opencl明明是支持的，opengl和opencl的后段又有什么区别呢
+打开打印语句
+
+```diff
+diff --git a/source/backend/opencl/core/OpenCLBackend.cpp b/source/backend/opencl/core/OpenCLBackend.cpp
+index 20942e0..7d285e1 100644
+--- a/source/backend/opencl/core/OpenCLBackend.cpp
++++ b/source/backend/opencl/core/OpenCLBackend.cpp
+@@ -405,9 +405,10 @@ Execution* OpenCLBackend::onCreate(const std::vector<Tensor*>& inputs, const std
+ #endif
+     auto creators = gCreator();
+     auto iter      = creators->find(std::make_pair(op->type(), mOpenCLRuntime->getGpuMemType()));
++    MNN_PRINT("Start OpenCLBackend::onCreate %d\n", op->type());
+ 
+     if (iter == creators->end()) {
+-        #if 0//close log
++        #if 1//close log
+         if (nullptr != op->name()) {
+             MNN_PRINT("Don't support type %s memObject:%d, %s\n", EnumNameOpType(op->type()), mOpenCLRuntime->getGpuMemType(), op->name()->c_str());
+         } else {
+diff --git a/source/backend/opengl/GLBackend.cpp b/source/backend/opengl/GLBackend.cpp
+index b091237..c421c70 100644
+--- a/source/backend/opengl/GLBackend.cpp
++++ b/source/backend/opengl/GLBackend.cpp
+@@ -290,6 +290,7 @@ void GLBackend::upload(GLuint textureId, const float *inputData, int width, int
+ 
+ Execution *GLBackend::onCreate(const std::vector<Tensor *> &inputs, const std::vector<Tensor *> &outputs,
+                                const MNN::Op *op) {
++    MNN_PRINT("Start OpenCLBackend::onCreate %d\n", op->type());
+     auto map  = gCreator();
+     auto iter = map->find(op->type());
+     if (iter == map->end()) {
+@@ -469,6 +470,7 @@ int GLRuntime::onGetRuntimeStatus(RuntimeStatus statusEnum) const {
+ }
+ 
+ Runtime::CompilerType GLRuntime::onGetCompilerType() const {
++    return Compiler_Loop;
+     return Compiler_Origin;
+ }
+
+```
+
+可以看出opencl在原本应该是112的地方使用了128，溯源后发现是应为CompilerType的问题，opencl使用了Compiler_Loop，而opengl使用了Compiler_Origin，把它替换掉，还是会跑出问题：
+
+```log
+Start OpenCLBackend::onCreate 128
+Don't support type 128
+Start OpenCLBackend::onCreate 12
+Start OpenCLBackend::onCreate 128
+Don't support type 128
+```
+
+```c++
+  OpType_Pooling3D = 112,
+  OpType_Convolution3D = 113,
+  OpType_MatrixBandPart = 114,
+  OpType_GatherND = 115,
+  OpType_DetectionPostProcess = 116,
+  OpType_UnravelIndex = 117,
+  OpType_ScatterNd = 118,
+  OpType_OneHot = 119,
+  OpType_BroadcastTo = 120,
+  OpType_Dilation2D = 121,
+  OpType_Interp3D = 122,
+  OpType_Raster = 128,
+```
+
+然后进过文件名的grep之后
+```bash
+$ find source | grep Raster         
+source/backend/cpu/CPURaster.hpp
+source/backend/cpu/CPURaster.cpp
+source/backend/vulkan/buffer/execution/VulkanRaster.cpp
+source/backend/vulkan/buffer/execution/VulkanRaster.hpp
+source/backend/vulkan/image/execution/VulkanRaster.cpp
+source/backend/vulkan/image/execution/VulkanRaster.hpp
+source/backend/cuda/execution/Raster.cuh
+source/backend/cuda/execution/RasterExecution.cpp
+source/backend/cuda/execution/RasterExecution.hpp
+source/backend/cuda/execution/Raster.cu
+source/backend/metal/MetalRaster.mm
+source/backend/metal/MetalRaster.hpp
+source/backend/opencl/execution/buffer/RasterBufExecution.cpp
+source/backend/opencl/execution/buffer/RasterBufExecution.hpp
+source/backend/opencl/execution/image/RasterExecution.cpp
+source/backend/opencl/execution/image/RasterExecution.hpp
+source/backend/nnapi/execution/NNAPIRaster.cpp
+source/backend/nnapi/execution/NNAPIRaster.hpp
+source/backend/coreml/execution/CoreMLRaster.cpp
+source/backend/coreml/execution/CoreMLRaster.hpp
+source/backend/coreml/backend/CoreMLRaster.metal
+source/backend/tensorrt/execution/TRTRaster.cpp
+source/backend/tensorrt/execution/plugin/Raster.cuh
+source/backend/tensorrt/execution/plugin/RasterPlugin.hpp
+source/backend/tensorrt/execution/plugin/RasterPlugin.cpp
+source/backend/tensorrt/execution/plugin/Raster.cu
+source/backend/tensorrt/execution/TRTRaster.hpp
+```
+
+这就很尴尬了，opengl没给Raster算子的实现！！！
+
+## opengl backend in android
 
 can build and run, but emmmm......:
 ```bash
@@ -163,4 +334,4 @@ ocl-icd-opencl-dev/jammy,now 2.2.14-3 arm64 [installed]
 sudo apt-get install clinfo ocl-icd-libopencl1 ocl-icd-dev ocl-icd-opencl-dev libhwloc-dev
 ```
 
-- [How to evaluate Alibaba Open Source's mobile deep learning inference framework MNN?] ](https:www.zhihu.com/question/323117048/answer/692155927)
+- [How to evaluate Alibaba Open Source's mobile deep learning inference framework MNN?](https:www.zhihu.com/question/323117048/answer/692155927)
