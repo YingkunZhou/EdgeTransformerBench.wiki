@@ -11,6 +11,7 @@ support matrix
 git clone --depth=10 https:github.com/alibaba/MNN.git
 cd MNN
 git checkout d8266f9697650d4a90cccea337c2ae3ee070c373
+# 可选，修改 MNN Schema 后需要）
 ./schema/generate.sh
 mkdir -p build && build
 # Edge2 Linux
