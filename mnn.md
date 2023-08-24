@@ -2,8 +2,10 @@ support matrix
 
 | System            | CPU  | Vulkan  | OpenCL  | OpenGL |
 | :---------------- | :------ | :------ | :------ | :------- |
-| Edge2 Linux       |  ✅     |  -      | ❓     |  ❌   |
+| Edge2 Linux       |  ✅     |  -      | ❓     |  ❓   |
 
+
+TODO:找到错误的算子，把它们回退到CPU上执行
 
 - [推理框架Linux / macOS编译](https://www.yuque.com/mnn/cn/build_linux)
 
