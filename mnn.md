@@ -438,6 +438,59 @@ Creating MNN Interpreter: mobilevit_small
 (index: 306,  score: 2.326172), (index: 114,  score: 1.714844), (index: 686,  score: 1.661133), 
 ```
 
+### vulkan debug journey
+
+```bash
+Creating MNN Interpreter: mobilevitv2_050
+parsed /proc/cpuinfo Hardware = "Amlogic"
+The device support i8sdot:0, support fp16:0, support i8mm: 0
+(index: 999,  score: nan), (index: 998,  score: nan), (index: 997,  score: nan), 
+[83 iters] min = 189.12ms max = 282.31ms median = 212.36ms mean = 241.25ms mean = 241.71ms
+Creating MNN Interpreter: mobilevitv2_075
+(index: 999,  score: nan), (index: 998,  score: nan), (index: 997,  score: nan), 
+[53 iters] min = 316.47ms max = 459.54ms median = 341.28ms mean = 379.34ms mean = 379.87ms
+Creating MNN Interpreter: mobilevitv2_100
+(index: 999,  score: nan), (index: 998,  score: nan), (index: 997,  score: nan), 
+[41 iters] min = 448.03ms max = 538.01ms median = 530.58ms mean = 493.86ms mean = 494.35ms
+Creating MNN Interpreter: mobilevitv2_125
+(index: 999,  score: nan), (index: 998,  score: nan), (index: 997,  score: nan), 
+[31 iters] min = 619.06ms max = 675.20ms median = 642.56ms mean = 644.71ms mean = 645.18ms
+Creating MNN Interpreter: mobilevitv2_150
+(index: 999,  score: nan), (index: 998,  score: nan), (index: 997,  score: nan), 
+[23 iters] min = 870.98ms max = 917.10ms median = 894.71ms mean = 900.56ms mean = 900.96ms
+Creating MNN Interpreter: mobilevitv2_175
+(index: 999,  score: nan), (index: 998,  score: nan), (index: 997,  score: nan), 
+[19 iters] min =1045.76ms max =1093.98ms median =1076.87ms mean =1068.98ms mean =1069.37ms
+Creating MNN Interpreter: mobilevitv2_200
+(index: 999,  score: nan), (index: 998,  score: nan), (index: 997,  score: nan), 
+[16 iters] min =1295.79ms max =1325.57ms median =1311.71ms mean =1310.76ms mean =1311.18ms
+```
+
+```bash
+Creating MNN Interpreter: mobilevitv2_050
+parsed /proc/cpuinfo Hardware = "Amlogic"
+The device support i8sdot:0, support fp16:0, support i8mm: 0
+(index: 985,  score: 8.414062), (index: 309,  score: 2.667969), (index: 89,  score: 2.441406), 
+[80 iters] min = 197.26ms max = 326.25ms median = 232.29ms mean = 248.95ms mean = 251.91ms
+Creating MNN Interpreter: mobilevitv2_075
+(index: 985,  score: 8.257812), (index: 309,  score: 2.695312), (index: 308,  score: 2.117188), 
+[52 iters] min = 307.32ms max = 478.62ms median = 354.22ms mean = 386.51ms mean = 389.69ms
+Creating MNN Interpreter: mobilevitv2_100
+(index: 985,  score: 8.226562), (index: 557,  score: 2.294922), (index: 309,  score: 2.080078), 
+[40 iters] min = 463.17ms max = 620.80ms median = 494.64ms mean = 507.21ms mean = 510.19ms
+Creating MNN Interpreter: mobilevitv2_125
+(index: 985,  score: 8.453125), (index: 309,  score: 2.093750), (index: 113,  score: 1.363281), 
+[32 iters] min = 610.36ms max = 662.88ms median = 640.52ms mean = 638.73ms mean = 641.87ms
+Creating MNN Interpreter: mobilevitv2_150
+(index: 985,  score: 8.703125), (index: 818,  score: 2.304688), (index: 308,  score: 2.257812), 
+[23 iters] min = 878.05ms max = 927.15ms median = 912.38ms mean = 903.90ms mean = 906.57ms
+Creating MNN Interpreter: mobilevitv2_175
+(index: 985,  score: 8.640625), (index: 494,  score: 1.972656), (index: 968,  score: 1.944336), 
+[19 iters] min =1068.06ms max =1137.21ms median =1077.66ms mean =1088.02ms mean =1090.42ms
+Creating MNN Interpreter: mobilevitv2_200
+(index: 985,  score: 8.664062), (index: 309,  score: 2.351562), (index: 308,  score: 2.244141), 
+[16 iters] min =1310.09ms max =1349.25ms median =1321.81ms mean =1330.04ms mean =1332.56ms
+```
 
 
 ## OpenGL (Vim3)
