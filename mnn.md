@@ -136,7 +136,7 @@ terminate called after throwing an instance of 'std::logic_error'
 [1]    174026 abort      ./mnn_perf --only-test res --backend g
 ```
 
-### opengl debug journey
+### OpenGL debug journey
 
 first reference to [glmark2-es-wayland](https://github.com/glmark2/glmark2)
 ```diff
@@ -412,6 +412,22 @@ sudo apt-get install clinfo ocl-icd-libopencl1 ocl-icd-dev ocl-icd-opencl-dev li
 ```
 
 # Android
+
+## Vulkan (Vim3)
+
+大部分的transformer based SOTA模型都是以下输出：
+```log
+(index: 999,  score: nan), (index: 998,  score: nan), (index: 997,  score: nan), 
+```
+
+只有如下是
+```log
+Creating MNN Interpreter: EMO_2M
+(index: 985,  score: 9.460938), (index: 309,  score: 3.371094), (index: 308,  score: 3.232422), 
+Creating MNN Interpreter: EMO_5M
+(index: 985,  score: 9.179688), (index: 883,  score: 2.812500), (index: 872,  score: 2.550781), 
+```
+
 
 ## OpenGL (Vim3)
 
