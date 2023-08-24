@@ -337,7 +337,7 @@ gl version : OpenGL ES 3.1 Mesa 23.0.0-devel
 
 而且调整推理的次数，结果还不一样。。。。
 
-切换到libmali-valhall-g610-g15p0-wayland.so就work了！但其实g15是g6，名字并不准确！
+切换到`libmali-valhall-g610-g15p0-wayland.so`就work了！但其实g15是g6，名字并不准确！
 ```bash
 # libmali.so.1 -> libmali-valhall-g610-g15p0-wayland.so
 $ ./mnn_perf --only-test=res --backend=g
@@ -352,7 +352,7 @@ gl version : OpenGL ES 3.2 v1.g6p0-01eac0.ba52c908d926792b8f5fe28f383a2b03
 [274 iters] min =  72.53ms max =  80.66ms median =  73.02ms mean =  73.04ms mean =  73.20ms
 ```
 
-另外需要注意的是切换到libmali-valhall-g610-g13p0-x11-wayland-gbm.so也是不行的
+另外需要注意的是切换到`libmali-valhall-g610-g13p0-x11-wayland-gbm.so`也是不行的
 ```bash
 # libmali.so.1 -> libmali-valhall-g610-g13p0-x11-wayland-gbm.so
 $ ./mnn_perf --only-test=res --backend=g
