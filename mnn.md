@@ -544,7 +544,7 @@ Creating MNN Interpreter: mobilevitv2_200
 接着在跟踪LeViT的时候发现有如下错误的情况
 ![image](https://github.com/YingkunZhou/EdgeTransformerPerf/assets/43129850/fae2799b-506b-4c0a-bf42-7f6cbea612bd)
 
-如上图，x.view(*x.shape[:2], -1)【右】的功能和x.flatten(2)【左】是一致的，但是明显x.view(*x.shape[:2], -1)生成的实际网络要简单很多
+如上图，`x.view(*x.shape[:2], -1)`【右】的功能和`x.flatten(2)`【左】是一致的，但是明显`x.view(*x.shape[:2], -1)`生成的实际网络要简单很多
 ```diff
 diff --git a/levit.py b/levit.py
 index 7fa515d..da418aa 100644
