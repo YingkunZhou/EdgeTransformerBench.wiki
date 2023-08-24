@@ -1,4 +1,4 @@
-support matrix
+# support matrix
 
 | System            | CPU  | Vulkan  | OpenCL  | OpenGL |
 | :---------------- | :------ | :------ | :------ | :------- |
@@ -7,7 +7,7 @@ support matrix
 
 TODO:找到错误的算子，把它们回退到CPU上执行
 
-- [推理框架Linux / macOS编译](https://www.yuque.com/mnn/cn/build_linux)
+# [推理框架Linux / macOS编译](https://www.yuque.com/mnn/cn/build_linux)
 
 ```bash
 git clone --depth=10 https:github.com/alibaba/MNN.git
@@ -43,7 +43,9 @@ export ANDROID_NDK=<prefix>/android-ndk-r22b
 mkdir build_64 && cd build_64 && ../build_64.sh
 ```
 
-## opengl backend in linux
+# Linux
+
+## OpenGL (Edge2)
 
 ```diff
 diff --git a/source/backend/opengl/GLHead.hpp b/source/backend/opengl/GLHead.hpp
@@ -390,7 +392,27 @@ mContext error !!!
 [1]    128017 segmentation fault  ./mnn_perf --only-test=res --backend=g
 ```
 
-## opengl backend in android
+## OpenCL (Edge2)
+
+```bash
+$ apt search ocl-icd   
+Sorting... Done
+Full Text Search... Done
+ocl-icd-dev/jammy,now 2.2.14-3 arm64 [installed]
+  Development files to build an OpenCL ICD
+
+ocl-icd-libopencl1/jammy,now 2.2.14-3 arm64 [installed]
+  Generic OpenCL ICD Loader
+
+ocl-icd-opencl-dev/jammy,now 2.2.14-3 arm64 [installed]
+  OpenCL development files
+
+sudo apt-get install clinfo ocl-icd-libopencl1 ocl-icd-dev ocl-icd-opencl-dev libhwloc-dev
+```
+
+# Android
+
+## OpenGL (Vim3)
 
 ![image](https://github.com/YingkunZhou/EdgeTransformerPerf/assets/43129850/495a079d-5c88-4b93-bd5a-21bd5f73cc6f)
 
@@ -452,25 +474,7 @@ Don't support type 128
 [53 iters] min = 382.15ms max = 386.08ms median = 384.08ms mean = 383.91ms mean = 384.47ms
 ```
 
-## opencl backend in linux
-
-```bash
-$ apt search ocl-icd   
-Sorting... Done
-Full Text Search... Done
-ocl-icd-dev/jammy,now 2.2.14-3 arm64 [installed]
-  Development files to build an OpenCL ICD
-
-ocl-icd-libopencl1/jammy,now 2.2.14-3 arm64 [installed]
-  Generic OpenCL ICD Loader
-
-ocl-icd-opencl-dev/jammy,now 2.2.14-3 arm64 [installed]
-  OpenCL development files
-
-sudo apt-get install clinfo ocl-icd-libopencl1 ocl-icd-dev ocl-icd-opencl-dev libhwloc-dev
-```
-
-## opencl backend in android
+## OpenCL (Vim3)
 
 ```bash
 pkg install clinfo opencl-vendor-driver
