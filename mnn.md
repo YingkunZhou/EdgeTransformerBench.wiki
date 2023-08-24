@@ -85,13 +85,13 @@ make install -j10
 #    -I$MNN_INC -I$OPENCV_INC -L$MNN_LIB -L$OPENCV_LIB \
 #    -lMNN_GL -lMNN -lopencv_imgproc -lopencv_imgcodecs -lopencv_core -lopencv_dnn
 
-g++ -O3 -o mnn_perf mnn_perf.cpp utils.cpp -std=c++17 \
-    -I$MNN_INC -L$MNN_LIB -I/usr/include/opencv4 -lMNN \
-    -lopencv_imgproc -lopencv_imgcodecs -lopencv_core -lopencv_dnn
+# for linux
+sudo apt install opencv
+# for android
+pkg install opencv
 
-g++ -g -DTEST -o mnn_perf-test mnn_perf.cpp utils.cpp -std=c++17 \
-    -I$MNN_INC -L$MNN_LIB -I/usr/include/opencv4 -lMNN \
-    -lopencv_imgproc -lopencv_imgcodecs -lopencv_core -lopencv_dnn
+g++ -O3 -o mnn_perf mnn_perf.cpp utils.cpp  -std=c++17 -I$MNN_INC -L$MNN_LIB -lMNN `pkg-config --cflags --libs opencv4`
+g++ -g -DTEST -o mnn_perf-test mnn_perf.cpp utils.cpp  -std=c++17 -I$MNN_INC -L$MNN_LIB -lMNN `pkg-config --cflags --libs opencv4`
 
 # export LD_LIBRARY_PATH=$OPENCV_LIB:$MNN_LIB
 export LD_LIBRARY_PATH=$MNN_LIB
@@ -445,6 +445,57 @@ ocl-icd-opencl-dev/jammy,now 2.2.14-3 arm64 [installed]
   OpenCL development files
 
 sudo apt-get install clinfo ocl-icd-libopencl1 ocl-icd-dev ocl-icd-opencl-dev libhwloc-dev
+```
+
+```log
+Creating MNN Interpreter: resnet50
+The device support i8sdot:1, support fp16:1, support i8mm: 0
+arm_release_ver: g13p0-01eac0, rk_so_ver: 3
+(index: 985,  score: 7.988281), (index: 113,  score: -5.160156), (index: 307,  score: -5.410156), 
+[440 iters] min =   1.34ms max =   2.69ms median =   1.84ms mean =   1.84ms mean =  45.48ms
+Creating MNN Interpreter: mobilenetv3_large_100
+(index: 985,  score: 9.687500), (index: 310,  score: 2.724609), (index: 308,  score: 2.384766), 
+[1198 iters] min =  14.69ms max =  15.45ms median =  14.94ms mean =  14.96ms mean =  16.70ms
+Creating MNN Interpreter: tf_efficientnetv2_b0
+(index: 985,  score: 9.703125), (index: 309,  score: 2.578125), (index: 310,  score: 2.404297), 
+[596 iters] min =  31.37ms max =  39.88ms median =  31.75ms mean =  31.94ms mean =  33.56ms
+Creating MNN Interpreter: tf_efficientnetv2_b1
+(index: 985,  score: 9.671875), (index: 309,  score: 2.289062), (index: 310,  score: 2.210938), 
+[397 iters] min =  47.88ms max =  59.14ms median =  48.61ms mean =  48.71ms mean =  50.43ms
+Creating MNN Interpreter: tf_efficientnetv2_b2
+(index: 985,  score: 10.054688), (index: 883,  score: 2.615234), (index: 309,  score: 2.158203), 
+[296 iters] min =  64.33ms max =  66.63ms median =  65.63ms mean =  65.61ms mean =  67.68ms
+Creating MNN Interpreter: tf_efficientnetv2_b3
+(index: 985,  score: 9.234375), (index: 955,  score: 2.845703), (index: 310,  score: 2.205078), 
+[194 iters] min =  89.87ms max = 102.16ms median = 100.75ms mean = 100.94ms mean = 103.50ms
+-------
+
+Creating MNN Interpreter: resnet50
+The device support i8sdot:1, support fp16:1, support i8mm: 0
+arm_release_ver of this libmali is 'g6p0-01eac0', rk_so_ver is '6'.
+(index: 985,  score: 7.988281), (index: 113,  score: -5.160156), (index: 307,  score: -5.410156), 
+[437 iters] min =   1.39ms max =   2.77ms median =   1.96ms mean =   1.95ms mean =  45.81ms
+Creating MNN Interpreter: mobilenetv3_large_100
+(index: 985,  score: 9.687500), (index: 310,  score: 2.724609), (index: 308,  score: 2.384766), 
+[1034 iters] min =  15.47ms max =  38.45ms median =  17.64ms mean =  17.70ms mean =  19.36ms
+Creating MNN Interpreter: tf_efficientnetv2_b0
+(index: 985,  score: 9.703125), (index: 309,  score: 2.578125), (index: 310,  score: 2.404297), 
+[565 iters] min =  32.85ms max =  35.53ms median =  33.59ms mean =  33.66ms mean =  35.40ms
+Creating MNN Interpreter: tf_efficientnetv2_b1
+(index: 985,  score: 9.671875), (index: 309,  score: 2.289062), (index: 310,  score: 2.210938), 
+[399 iters] min =  44.94ms max =  62.52ms median =  50.67ms mean =  48.44ms mean =  50.20ms
+Creating MNN Interpreter: tf_efficientnetv2_b2
+(index: 985,  score: 10.054688), (index: 883,  score: 2.615234), (index: 309,  score: 2.158203), 
+[315 iters] min =  59.29ms max =  67.59ms median =  60.98ms mean =  61.48ms mean =  63.55ms
+Creating MNN Interpreter: tf_efficientnetv2_b3
+(index: 985,  score: 9.234375), (index: 955,  score: 2.845703), (index: 310,  score: 2.205078), 
+[209 iters] min =  91.51ms max = 102.64ms median =  94.30ms mean =  93.60ms mean =  96.14ms
+```
+
+## opencl backend in android
+
+```bash
+pkg install clinfo opencl-vendor-driver
 ```
 
 # MISC
