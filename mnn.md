@@ -541,6 +541,57 @@ Creating MNN Interpreter: mobilevitv2_200
 [16 iters] min =1301.85ms max =1368.70ms median =1324.45ms mean =1322.81ms mean =1325.30ms
 ```
 
+接着在跟踪LeViT的时候发现有如下错误的情况
+
+用pytorch来描述是这样的：
+```python
+import torch
+import torch.nn as nn
+x = torch.randn(1*16*16*16)
+for i in range(4096): x[i] = i
+q,k,v = x.view(1,16,4,64).split([16,16,32], dim=3)
+print(q[0][-1][-1][-2], q[0][-1][-1][-1])
+> tensor(4046.) tensor(4047.)
+```
+
+如果用CPU后端能够得到正确的结果：
+```bash
+$ ./mnn_perf-test --only-test=debug            
+Creating MNN Interpreter: debug
+parsed /proc/cpuinfo Hardware = "Amlogic"
+The device support i8sdot:0, support fp16:0, support i8mm: 0
+[len: 1024] (0: 0) (1: 1) (-2:4046) (-1:4047)
+```
+
+但是用OpenCL和Vulkan后端就是错误的结果：
+```bash
+$ ./mnn_perf-test --only-test=debug --backend=o
+Creating MNN Interpreter: debug
+parsed /proc/cpuinfo Hardware = "Amlogic"
+The device support i8sdot:0, support fp16:0, support i8mm: 0
+[len: 1024] (0: 0) (1: 1) (-2:4046) (-1:4048)
+$ ./mnn_perf-test --only-test=debug --backend=v
+Creating MNN Interpreter: debug
+parsed /proc/cpuinfo Hardware = "Amlogic"
+The device support i8sdot:0, support fp16:0, support i8mm: 0
+[len: 1024] (0: 0) (1: 1) (-2:4046) (-1:4048)
+```
+
+OpenGL由于不能用GPU处理128算子，回退到了CPU执行，所以结果也是对的
+```bash
+$ ./mnn_perf-test --only-test=debug --backend=g
+Creating MNN Interpreter: debug
+parsed /proc/cpuinfo Hardware = "Amlogic"
+The device support i8sdot:0, support fp16:0, support i8mm: 0
+gpu type : Mali-G52 
+gl version : OpenGL ES 3.2 v1.r16p0-01rel0-32c0b2f.a081bcdde22f85278903af76f9cc56e9 
+gpu type : Mali-G52 
+gl version : OpenGL ES 3.2 v1.r16p0-01rel0-32c0b2f.a081bcdde22f85278903af76f9cc56e9 
+Don't support type 128
+Don't support type 128
+Don't support type 128
+[len: 1024] (0: 0) (1: 1) (-2:4046) (-1:4047)
+```
 
 ## OpenGL (Vim3)
 
