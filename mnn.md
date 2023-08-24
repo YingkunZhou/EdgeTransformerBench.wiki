@@ -315,7 +315,7 @@ source/backend/tensorrt/execution/TRTRaster.hpp
 
 但是比较迷的是resnet还是跑错了！
 ```bash
-
+# libmali.so.1 -> /usr/lib/aarch64-linux-gnu/libGL.so.1.7.0
 $ ./mnn_perf-test --only-test=res --backend=g      
 Creating MNN Interpreter: resnet50
 The device support i8sdot:1, support fp16:1, support i8mm: 0
@@ -339,7 +339,7 @@ gl version : OpenGL ES 3.1 Mesa 23.0.0-devel
 
 切换到libmali-valhall-g610-g15p0-wayland.so就work了！但其实g15是g6，名字并不准确！
 ```bash
-libmali.so.1 -> libmali-valhall-g610-g15p0-wayland.so
+# libmali.so.1 -> libmali-valhall-g610-g15p0-wayland.so
 $ ./mnn_perf --only-test=res --backend=g
 Creating MNN Interpreter: resnet50
 The device support i8sdot:1, support fp16:1, support i8mm: 0
@@ -350,6 +350,18 @@ gpu type : Mali-LODX
 gl version : OpenGL ES 3.2 v1.g6p0-01eac0.ba52c908d926792b8f5fe28f383a2b03 
 (index: 985,  score: 7.925781), (index: 113,  score: -5.296875), (index: 308,  score: -5.500000), 
 [274 iters] min =  72.53ms max =  80.66ms median =  73.02ms mean =  73.04ms mean =  73.20ms
+```
+
+另外需要注意的是切换到libmali-valhall-g610-g13p0-x11-wayland-gbm.so也是不行的
+```bash
+# libmali.so.1 -> libmali-valhall-g610-g13p0-x11-wayland-gbm.so
+$ ./mnn_perf --only-test=res --backend=g
+Creating MNN Interpreter: resnet50
+The device support i8sdot:1, support fp16:1, support i8mm: 0
+arm_release_ver: g13p0-01eac0, rk_so_ver: 3
+eglChooseConfig error !!! 
+mContext error !!! 
+[1]    128017 segmentation fault  ./mnn_perf --only-test=res --backend=g
 ```
 
 ## opengl backend in android
