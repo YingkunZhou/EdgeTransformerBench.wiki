@@ -466,7 +466,55 @@ Creating MNN Interpreter: mobilevitv2_200
 [16 iters] min =1295.79ms max =1325.57ms median =1311.71ms mean =1310.76ms mean =1311.18ms
 ```
 
+经过了一番艰苦卓绝的努力，终于定位到问题了
+
+```diff
+diff --git a/source/backend/vulkan/image/backend/VulkanBackend.cpp b/source/backend/vulkan/image/backend/VulkanBackend.cpp
+index 4587af7..33547b4 100644
+--- a/source/backend/vulkan/image/backend/VulkanBackend.cpp
++++ b/source/backend/vulkan/image/backend/VulkanBackend.cpp
+@@ -309,6 +309,8 @@ void VulkanBackend::onCopyBuffer(const Tensor* srcTensor, const Tensor* dstTenso
+             iter = mConverters.find(key);
+         }
+         mCmdBuffers.push_back(iter->second.second->get());
++        _finish();
++        mHostBuffer = nullptr;
+     } else if (dstTensor->host<void>() != nullptr) {
+         // gpu->host
+         auto size = VulkanTensor::getAlignSize(srcTensor) * sizeof(float);
+
+```
+
+然后mobilevitv2就跑通了，前后的性能对比如下，可以发现
+
 ```bash
+### before
+$ ./mnn_perf --only-test=mobilevitv --backend=v
+Creating MNN Interpreter: mobilevitv2_050
+parsed /proc/cpuinfo Hardware = "Amlogic"
+The device support i8sdot:0, support fp16:0, support i8mm: 0
+(index: 999,  score: nan), (index: 998,  score: nan), (index: 997,  score: nan), 
+[82 iters] min = 181.93ms max = 287.01ms median = 261.80ms mean = 244.07ms mean = 244.52ms
+Creating MNN Interpreter: mobilevitv2_075
+(index: 999,  score: nan), (index: 998,  score: nan), (index: 997,  score: nan), 
+[53 iters] min = 304.05ms max = 465.72ms median = 378.59ms mean = 382.60ms mean = 383.11ms
+Creating MNN Interpreter: mobilevitv2_100
+(index: 999,  score: nan), (index: 998,  score: nan), (index: 997,  score: nan), 
+[40 iters] min = 454.53ms max = 556.97ms median = 525.17ms mean = 500.00ms mean = 500.48ms
+Creating MNN Interpreter: mobilevitv2_125
+(index: 999,  score: nan), (index: 998,  score: nan), (index: 997,  score: nan), 
+[32 iters] min = 602.33ms max = 674.91ms median = 641.82ms mean = 640.74ms mean = 641.18ms
+Creating MNN Interpreter: mobilevitv2_150
+(index: 999,  score: nan), (index: 998,  score: nan), (index: 997,  score: nan), 
+[23 iters] min = 839.84ms max = 917.32ms median = 882.97ms mean = 883.69ms mean = 884.11ms
+Creating MNN Interpreter: mobilevitv2_175
+(index: 999,  score: nan), (index: 998,  score: nan), (index: 997,  score: nan), 
+[19 iters] min =1069.28ms max =1163.13ms median =1070.94ms mean =1089.48ms mean =1089.88ms
+Creating MNN Interpreter: mobilevitv2_200
+(index: 999,  score: nan), (index: 998,  score: nan), (index: 997,  score: nan), 
+[16 iters] min =1282.04ms max =1338.45ms median =1308.50ms mean =1309.95ms mean =1310.36ms
+-----------------------------------------------------------------------------------------------
+### after
 Creating MNN Interpreter: mobilevitv2_050
 parsed /proc/cpuinfo Hardware = "Amlogic"
 The device support i8sdot:0, support fp16:0, support i8mm: 0
