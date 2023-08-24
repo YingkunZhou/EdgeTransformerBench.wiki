@@ -285,6 +285,7 @@ Panfrost is a reverse-engineered driver effort for Mali Txxx (Midgard) and Gxx (
 
 ## Cortex-a73
 
+single thread @1.7GHz
 ```bash
 Creating MNN Interpreter: efficientformerv2_s0
 parsed /proc/cpuinfo Hardware = "Amlogic"
