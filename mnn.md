@@ -667,6 +667,41 @@ The device support i8sdot:0, support fp16:0, support i8mm: 0
 [len: 256] (0: 0) (1: 1) (-2:974) (-1:975)
 ```
 
+那就把128算子回退到CPU上执行，
+```diff
+diff --git a/source/backend/vulkan/image/backend/VulkanBackend.cpp b/source/backend/vulkan/image/backend/VulkanBackend.cpp
+index 33547b4..c38cbb2 100644
+--- a/source/backend/vulkan/image/backend/VulkanBackend.cpp
++++ b/source/backend/vulkan/image/backend/VulkanBackend.cpp
+@@ -164,7 +164,7 @@ Execution* VulkanBackend::onCreate(const std::vector<Tensor*>& inputs, const std
+     if (nullptr != op->name()) {
+         name = op->name()->str();
+     }
+-    if (iter == creator->end()) {
++    if (iter == creator->end() || op->type() == 128) {
+ #ifdef MNN_OP_SUPPORT_LOG
+         MNN_PRINT("Vulkan don't support %d, %s: %s\n", op->type(), EnumNameOpType(op->type()),
+                 name.c_str());
+
+```
+
+可以得到：
+```log
+$ ./mnn_perf-test --only-test=Le --backend=v
+Creating MNN Interpreter: LeViT_128S
+parsed /proc/cpuinfo Hardware = "Amlogic"
+The device support i8sdot:0, support fp16:0, support i8mm: 0
+(index: 999,  score: 6.109375), (index: 985,  score: 5.468750), (index: 716,  score: 5.066406), 
+Creating MNN Interpreter: LeViT_128
+(index: 985,  score: 7.898438), (index: 465,  score: 6.152344), (index: 968,  score: 5.843750), 
+Creating MNN Interpreter: LeViT_192
+(index: 985,  score: 8.898438), (index: 947,  score: 6.449219), (index: 992,  score: 5.289062), 
+Creating MNN Interpreter: LeViT_256
+(index: 879,  score: 8.710938), (index: 112,  score: 7.492188), (index: 999,  score: 6.875000), 
+```
+
+能给出具体数值了，但是结果还是不对
+
 ## OpenGL (Vim3)
 
 ![image](https://github.com/YingkunZhou/EdgeTransformerPerf/assets/43129850/495a079d-5c88-4b93-bd5a-21bd5f73cc6f)
