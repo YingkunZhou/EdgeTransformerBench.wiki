@@ -485,7 +485,7 @@ index 4587af7..33547b4 100644
 
 ```
 
-然后mobilevitv2就跑通了，前后的性能对比如下，可以发现
+然后mobilevitv2就跑通了，前后的性能对比如下，可以发现性能还是略有损失的。
 
 ```bash
 ### before
@@ -515,29 +515,30 @@ Creating MNN Interpreter: mobilevitv2_200
 [16 iters] min =1282.04ms max =1338.45ms median =1308.50ms mean =1309.95ms mean =1310.36ms
 -----------------------------------------------------------------------------------------------
 ### after
+$ ./mnn_perf --only-test=mobilevitv --backend=v
 Creating MNN Interpreter: mobilevitv2_050
 parsed /proc/cpuinfo Hardware = "Amlogic"
 The device support i8sdot:0, support fp16:0, support i8mm: 0
 (index: 985,  score: 8.414062), (index: 309,  score: 2.667969), (index: 89,  score: 2.441406), 
-[80 iters] min = 197.26ms max = 326.25ms median = 232.29ms mean = 248.95ms mean = 251.91ms
+[79 iters] min = 186.94ms max = 310.02ms median = 266.11ms mean = 250.80ms mean = 253.91ms
 Creating MNN Interpreter: mobilevitv2_075
 (index: 985,  score: 8.257812), (index: 309,  score: 2.695312), (index: 308,  score: 2.117188), 
-[52 iters] min = 307.32ms max = 478.62ms median = 354.22ms mean = 386.51ms mean = 389.69ms
+[52 iters] min = 306.09ms max = 468.13ms median = 380.91ms mean = 384.01ms mean = 386.83ms
 Creating MNN Interpreter: mobilevitv2_100
 (index: 985,  score: 8.226562), (index: 557,  score: 2.294922), (index: 309,  score: 2.080078), 
-[40 iters] min = 463.17ms max = 620.80ms median = 494.64ms mean = 507.21ms mean = 510.19ms
+[40 iters] min = 450.82ms max = 562.04ms median = 507.25ms mean = 500.48ms mean = 503.14ms
 Creating MNN Interpreter: mobilevitv2_125
 (index: 985,  score: 8.453125), (index: 309,  score: 2.093750), (index: 113,  score: 1.363281), 
-[32 iters] min = 610.36ms max = 662.88ms median = 640.52ms mean = 638.73ms mean = 641.87ms
+[31 iters] min = 619.29ms max = 674.50ms median = 664.89ms mean = 648.03ms mean = 650.65ms
 Creating MNN Interpreter: mobilevitv2_150
 (index: 985,  score: 8.703125), (index: 818,  score: 2.304688), (index: 308,  score: 2.257812), 
-[23 iters] min = 878.05ms max = 927.15ms median = 912.38ms mean = 903.90ms mean = 906.57ms
+[23 iters] min = 869.48ms max = 921.55ms median = 896.59ms mean = 897.98ms mean = 900.47ms
 Creating MNN Interpreter: mobilevitv2_175
 (index: 985,  score: 8.640625), (index: 494,  score: 1.972656), (index: 968,  score: 1.944336), 
-[19 iters] min =1068.06ms max =1137.21ms median =1077.66ms mean =1088.02ms mean =1090.42ms
+[19 iters] min =1071.82ms max =1135.92ms median =1135.92ms mean =1098.78ms mean =1101.16ms
 Creating MNN Interpreter: mobilevitv2_200
 (index: 985,  score: 8.664062), (index: 309,  score: 2.351562), (index: 308,  score: 2.244141), 
-[16 iters] min =1310.09ms max =1349.25ms median =1321.81ms mean =1330.04ms mean =1332.56ms
+[16 iters] min =1301.85ms max =1368.70ms median =1324.45ms mean =1322.81ms mean =1325.30ms
 ```
 
 
