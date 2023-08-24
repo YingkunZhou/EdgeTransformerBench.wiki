@@ -18,6 +18,29 @@ git checkout d8266f9697650d4a90cccea337c2ae3ee070c373
 mkdir -p build && build
 # Edge2 Linux
 cmake -D CMAKE_BUILD_TYPE=Release -D MNN_OPENCL=ON -D MNN_OPENGL=ON  .. -D CMAKE_INSTALL_PREFIX=../install -D MNN_SEP_BUILD=OFF
+# android
+## way 1: native build
+cmake -D CMAKE_BUILD_TYPE=Release -D MNN_USE_LOGCAT=false -D MNN_VULKAN=ON -D MNN_OPENCL=ON -D MNN_OPENGL=ON .. -D CMAKE_INSTALL_PREFIX=../install -DMNN_BUILD_FOR_ANDROID_COMMAND=true -DNATIVE_LIBRARY_OUTPUT=. -DNATIVE_INCLUDE_OUTPUT=.  -D MNN_SEP_BUILD=OFF
+## way 2: cross build
+cd project/android
+vim build_64.sh
+#######################################################
+#!/bin/bash
+cmake ../../../ \
+-DCMAKE_TOOLCHAIN_FILE=$ANDROID_NDK/build/cmake/android.toolchain.cmake \
+-DCMAKE_BUILD_TYPE=Release \
+-DANDROID_ABI="arm64-v8a" \
+-DMNN_USE_LOGCAT=false \
+-DANDROID_PLATFORM=android-24  \
+-DMNN_BUILD_FOR_ANDROID_COMMAND=true \
+-D MNN_OPENCL=ON -D MNN_VULKAN=ON -D MNN_OPENGL=ON \
+-D MNN_SEP_BUILD=OFF -D CMAKE_INSTALL_PREFIX=../install-mnn \
+-DNATIVE_LIBRARY_OUTPUT=. -DNATIVE_INCLUDE_OUTPUT=.
+
+make install -j32
+#######################################################
+export ANDROID_NDK=<prefix>/android-ndk-r22b
+mkdir build_64 && cd build_64 && ../build_64.sh
 ```
 
 ## opengl backend in linux
