@@ -55,16 +55,17 @@ git clone https:gitlab.freedesktop.org/panfrost/mesa.git --depth=1
 sudo apt install libx11-dev
 export CPLUS_INCLUDE_PATH=$PWD/mesa/include
 export LIBRARY_PATH=$HOME/work/opengl
-$ ll ~/work/opengl/                                       
-total 42M
+$ ll ~/work/opengl/
+total 84M
 lrwxrwxrwx 1 albert albert  11 Aug 22 12:06 libEGL.so -> libEGL.so.1
 lrwxrwxrwx 1 albert albert  15 Aug 22 11:43 libEGL.so.1 -> libEGL.so.1.1.0
-lrwxrwxrwx 1 albert albert  10 Aug 22 16:28 libEGL.so.1.1.0 -> libmali.so
+lrwxrwxrwx 1 albert albert  42 Aug 22 19:36 libEGL.so.1.1.0 -> /usr/lib/aarch64-linux-gnu/libEGL.so.1.1.0
 lrwxrwxrwx 1 albert albert  14 Aug 22 12:06 libGLESv3.so -> libGLESv3.so.3
 lrwxrwxrwx 1 albert albert  18 Aug 22 11:42 libGLESv3.so.3 -> libGLESv3.so.3.1.0
-lrwxrwxrwx 1 albert albert  10 Aug 22 16:31 libGLESv3.so.3.1.0 -> libmali.so
+lrwxrwxrwx 1 albert albert  12 Aug 22 19:36 libGLESv3.so.3.1.0 -> libmali.so.1
 lrwxrwxrwx 1 albert albert  12 Aug 22 11:40 libmali.so -> libmali.so.1
-lrwxrwxrwx 1 albert albert  37 Aug 22 16:38 libmali.so.1 -> libmali-valhall-g610-g15p0-wayland.so
+lrwxrwxrwx 1 albert albert  37 Aug 24 11:06 libmali.so.1 -> libmali-valhall-g610-g15p0-wayland.so
+-rw-r--r-- 1 albert albert 42M Aug 24 00:25 libmali-valhall-g610-g13p0-x11-wayland-gbm.so
 -rw-r--r-- 1 albert albert 42M Aug 22 11:38 libmali-valhall-g610-g15p0-wayland.so
 cmake -D CMAKE_BUILD_TYPE=Release -D MNN_OPENGL=ON .. -D CMAKE_INSTALL_PREFIX=.. /install-opengl -D MNN_SEP_BUILD=OFF
 make install -j10
