@@ -315,6 +315,7 @@ source/backend/tensorrt/execution/TRTRaster.hpp
 
 但是比较迷的是resnet还是跑错了！
 ```bash
+
 $ ./mnn_perf-test --only-test=res --backend=g      
 Creating MNN Interpreter: resnet50
 The device support i8sdot:1, support fp16:1, support i8mm: 0
@@ -323,9 +324,33 @@ gl version : OpenGL ES 3.1 Mesa 23.0.0-devel
 gpu type : Mali-G610 (Panfrost) 
 gl version : OpenGL ES 3.1 Mesa 23.0.0-devel 
 (index: 833,  score: 2.369141), (index: 921,  score: 1.832031), (index: 742,  score: 1.584961),
+$ ./mnn_perf --only-test=res --backend=g                                    
+Creating MNN Interpreter: resnet50
+The device support i8sdot:1, support fp16:1, support i8mm: 0
+gpu type : Mali-G610 (Panfrost) 
+gl version : OpenGL ES 3.1 Mesa 23.0.0-devel 
+gpu type : Mali-G610 (Panfrost) 
+gl version : OpenGL ES 3.1 Mesa 23.0.0-devel 
+(index: 673,  score: 797.500000), (index: 396,  score: 547.500000), (index: 366,  score: 367.500000), 
+[63 iters] min = 315.68ms max = 331.70ms median = 316.48ms mean = 318.44ms mean = 318.93ms
 ```
 
 而且调整推理的次数，结果还不一样。。。。
+
+切换到libmali-valhall-g610-g15p0-wayland.so就work了！但其实g15是g6，名字并不准确！
+```bash
+libmali.so.1 -> libmali-valhall-g610-g15p0-wayland.so
+$ ./mnn_perf --only-test=res --backend=g
+Creating MNN Interpreter: resnet50
+The device support i8sdot:1, support fp16:1, support i8mm: 0
+arm_release_ver of this libmali is 'g6p0-01eac0', rk_so_ver is '6'.
+gpu type : Mali-LODX 
+gl version : OpenGL ES 3.2 v1.g6p0-01eac0.ba52c908d926792b8f5fe28f383a2b03 
+gpu type : Mali-LODX 
+gl version : OpenGL ES 3.2 v1.g6p0-01eac0.ba52c908d926792b8f5fe28f383a2b03 
+(index: 985,  score: 7.925781), (index: 113,  score: -5.296875), (index: 308,  score: -5.500000), 
+[274 iters] min =  72.53ms max =  80.66ms median =  73.02ms mean =  73.04ms mean =  73.20ms
+```
 
 ## opengl backend in android
 
@@ -370,7 +395,6 @@ index b091237..737374e 100644
      return Compiler_Origin;
  }
  
-
 
 ```
 
