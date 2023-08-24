@@ -547,7 +547,7 @@ Creating MNN Interpreter: mobilevitv2_200
 如上图，`x.view(*x.shape[:2], -1)`【右】的功能和`x.flatten(2)`【左】是一致的，但是明显`x.view(*x.shape[:2], -1)`生成的实际网络要简单很多
 ```diff
 diff --git a/levit.py b/levit.py
-index 7fa515d..da418aa 100644
+index 7fa515d..4f6eb7f 100644
 --- a/levit.py
 +++ b/levit.py
 @@ -198,6 +198,7 @@ class Residual(torch.nn.Module):
@@ -563,23 +563,21 @@ index 7fa515d..da418aa 100644
      def forward(self, x):  # x (B,N,C)
          B, N, C = x.shape
 -        qkv = self.qkv(x)
--        q, k, v = qkv.view(B, N, self.num_heads, -
-+        # qkv = self.qkv(x)
-+        q, k, v = x.view(B, N, self.num_heads, -
++        qkv = x
+         q, k, v = qkv.view(B, N, self.num_heads, -
                             1).split([self.key_dim, self.key_dim, self.d], dim=3)
 +        return q
          q = q.permute(0, 2, 1, 3)
          k = k.permute(0, 2, 1, 3)
          v = v.permute(0, 2, 1, 3)
-@@ -464,9 +466,11 @@ class LeViT(torch.nn.Module):
+@@ -464,9 +466,10 @@ class LeViT(torch.nn.Module):
          return {x for x in self.state_dict().keys() if 'attention_biases' in x}
  
      def forward(self, x):
 -        x = self.patch_embed(x)
 -        x = x.flatten(2).transpose(1, 2)
 -        x = self.blocks(x)
-+        # x = self.patch_embed(x)
-+        # x = x.flatten(2)#.transpose(1, 2)
++        # x = x.flatten(2)
 +        x = x.view(*x.shape[:2], -1)
 +        x = self.blocks[0](x)
 +        return x
