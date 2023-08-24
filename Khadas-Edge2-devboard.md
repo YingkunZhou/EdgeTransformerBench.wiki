@@ -389,36 +389,63 @@ $ glmark2-es2-wayland
 $ apt search g610              
 Sorting... Done
 Full Text Search... Done
-libmali-g610-x11/jammy,now 1.0.5-2 arm64 [installed]
+libmali-g610-x11/jammy,now 1.0.5-2 arm64
   This is libmali g610 x11 blobs
 
 mali-g610-firmware/jammy,now 1.0.2 all [installed]
   <insert up to 60 chars description>
+$ sudo apt install libmali-g610-x11
 ```
 
 - performance
 
-```bash
+```log
+$ cat /etc/OpenCL/vendors/mali-arm64.icd
+/usr/lib/aarch64-linux-gnu/libmali-x11/libmali-valhall-g610-g13p0-x11-wayland-gbm.so
 Creating MNN Interpreter: resnet50
 The device support i8sdot:1, support fp16:1, support i8mm: 0
 arm_release_ver: g13p0-01eac0, rk_so_ver: 3
 (index: 985,  score: 7.988281), (index: 113,  score: -5.160156), (index: 307,  score: -5.410156), 
-[441 iters] min =   1.60ms max =   7.19ms median =   1.78ms mean =   1.83ms mean =  45.41ms
+[440 iters] min =   1.34ms max =   2.69ms median =   1.84ms mean =   1.84ms mean =  45.48ms
 Creating MNN Interpreter: mobilenetv3_large_100
 (index: 985,  score: 9.687500), (index: 310,  score: 2.724609), (index: 308,  score: 2.384766), 
-[1021 iters] min =  16.77ms max =  20.56ms median =  16.95ms mean =  17.87ms mean =  19.59ms
+[1198 iters] min =  14.69ms max =  15.45ms median =  14.94ms mean =  14.96ms mean =  16.70ms
 Creating MNN Interpreter: tf_efficientnetv2_b0
 (index: 985,  score: 9.703125), (index: 309,  score: 2.578125), (index: 310,  score: 2.404297), 
-[534 iters] min =  35.15ms max =  61.21ms median =  35.62ms mean =  35.86ms mean =  37.48ms
+[596 iters] min =  31.37ms max =  39.88ms median =  31.75ms mean =  31.94ms mean =  33.56ms
 Creating MNN Interpreter: tf_efficientnetv2_b1
 (index: 985,  score: 9.671875), (index: 309,  score: 2.289062), (index: 310,  score: 2.210938), 
-[393 iters] min =  48.29ms max =  52.21ms median =  49.01ms mean =  49.19ms mean =  50.91ms
+[397 iters] min =  47.88ms max =  59.14ms median =  48.61ms mean =  48.71ms mean =  50.43ms
 Creating MNN Interpreter: tf_efficientnetv2_b2
 (index: 985,  score: 10.054688), (index: 883,  score: 2.615234), (index: 309,  score: 2.158203), 
-[294 iters] min =  64.48ms max =  70.46ms median =  66.18ms mean =  66.01ms mean =  68.12ms
+[296 iters] min =  64.33ms max =  66.63ms median =  65.63ms mean =  65.61ms mean =  67.68ms
 Creating MNN Interpreter: tf_efficientnetv2_b3
 (index: 985,  score: 9.234375), (index: 955,  score: 2.845703), (index: 310,  score: 2.205078), 
-[193 iters] min = 100.24ms max = 103.27ms median = 102.26ms mean = 101.53ms mean = 104.08ms
+[194 iters] min =  89.87ms max = 102.16ms median = 100.75ms mean = 100.94ms mean = 103.50ms
+-------
+
+$ cat /etc/OpenCL/vendors/mali-arm64.icd
+/home/albert/work/opengl/libmali-valhall-g610-g15p0-wayland.so
+Creating MNN Interpreter: resnet50
+The device support i8sdot:1, support fp16:1, support i8mm: 0
+arm_release_ver of this libmali is 'g6p0-01eac0', rk_so_ver is '6'.
+(index: 985,  score: 7.988281), (index: 113,  score: -5.160156), (index: 307,  score: -5.410156), 
+[437 iters] min =   1.39ms max =   2.77ms median =   1.96ms mean =   1.95ms mean =  45.81ms
+Creating MNN Interpreter: mobilenetv3_large_100
+(index: 985,  score: 9.687500), (index: 310,  score: 2.724609), (index: 308,  score: 2.384766), 
+[1034 iters] min =  15.47ms max =  38.45ms median =  17.64ms mean =  17.70ms mean =  19.36ms
+Creating MNN Interpreter: tf_efficientnetv2_b0
+(index: 985,  score: 9.703125), (index: 309,  score: 2.578125), (index: 310,  score: 2.404297), 
+[565 iters] min =  32.85ms max =  35.53ms median =  33.59ms mean =  33.66ms mean =  35.40ms
+Creating MNN Interpreter: tf_efficientnetv2_b1
+(index: 985,  score: 9.671875), (index: 309,  score: 2.289062), (index: 310,  score: 2.210938), 
+[399 iters] min =  44.94ms max =  62.52ms median =  50.67ms mean =  48.44ms mean =  50.20ms
+Creating MNN Interpreter: tf_efficientnetv2_b2
+(index: 985,  score: 10.054688), (index: 883,  score: 2.615234), (index: 309,  score: 2.158203), 
+[315 iters] min =  59.29ms max =  67.59ms median =  60.98ms mean =  61.48ms mean =  63.55ms
+Creating MNN Interpreter: tf_efficientnetv2_b3
+(index: 985,  score: 9.234375), (index: 955,  score: 2.845703), (index: 310,  score: 2.205078), 
+[209 iters] min =  91.51ms max = 102.64ms median =  94.30ms mean =  93.60ms mean =  96.14ms
 ```
 
 ## khadas linux image version
