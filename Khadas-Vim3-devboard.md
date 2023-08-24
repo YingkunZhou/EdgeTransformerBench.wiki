@@ -323,7 +323,7 @@ Creating MNN Interpreter: edgenext_xx_small
 [200 iters] min =  97.44ms max = 106.35ms median =  99.19ms mean = 100.07ms mean = 100.30ms
 Creating MNN Interpreter: edgenext_x_small
 (index: 985,  score: 9.692823), (index: 309,  score: 4.415437), (index: 308,  score: 3.541663), 
-[84 iters] min = 235.51ms max = 246.32ms median = 238.48ms mean = 239.20ms mean = 239.42ms
+[98 iters] min = 200.59ms max = 214.70ms median = 200.95ms mean = 204.32ms mean = 204.58ms
 Creating MNN Interpreter: edgenext_small
 (index: 985,  score: 12.133101), (index: 309,  score: 4.457826), (index: 308,  score: 3.973911), 
 [42 iters] min = 477.80ms max = 490.18ms median = 478.43ms mean = 482.13ms mean = 482.35ms
