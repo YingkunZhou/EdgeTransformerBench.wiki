@@ -1,8 +1,9 @@
 # support matrix
 
-| System            | CPU  | Vulkan  | OpenCL  | OpenGL |
-| :---------------- | :------ | :------ | :------ | :------- |
-| Edge2 Linux       |  ✅     |  -      | ❓     |  ❓   |
+| System            | CPU   | Vulkan  | OpenCL  | OpenGL |
+| :---------------- | :---- | :------ | :------ | :----- |
+| Edge2 Linux       |  ✅   |  -      | ❓      |  ❓    |
+| Vim3 Android      |  ✅   |  ❓     | ❓      |  ❓    |
 
 
 TODO:找到错误的算子，把它们回退到CPU上执行
