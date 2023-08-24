@@ -597,6 +597,14 @@ print(q[0][-1][-1][-2], q[0][-1][-1][-1])
 > tensor(4046.) tensor(4047.)
 ```
 
+```bash
+# get model
+python convert.py --only-convert LeViT_128S --debug 16,16
+cd mnn; ./MNNConvert -f ONNX --modelFile ../onnx/debug.onnx --MNNModel debug.mnn --bizCode MNN
+# get debug exe
+g++ -g -DDEBUG -DDEBUG_C=4096 -o mnn_perf-debug mnn_perf.cpp utils.cpp  -std=c++17 -I$MNN_INC -L$MNN_LIB -lMNN `pkg-config --cflags --libs opencv4`
+```
+
 如果用CPU后端能够得到正确的结果：
 ```bash
 $ ./mnn_perf-test --only-test=debug            
@@ -634,6 +642,29 @@ Don't support type 128
 Don't support type 128
 Don't support type 128
 [len: 1024] (0: 0) (1: 1) (-2:4046) (-1:4047)
+```
+
+此外，并不是所有情况都是错误的，如果我们把输入规模见效到4*256，结果如下
+
+```bash
+python convert.py --only-convert LeViT_128S --debug 4,16
+cd mnn; ./MNNConvert -f ONNX --modelFile ../onnx/debug.onnx --MNNModel debug.mnn --bizCode MNN
+g++ -g -DDEBUG -DDEBUG_C=4096 -o mnn_perf-debug mnn_perf.cpp utils.cpp  -std=c++17 -I$MNN_INC -L$MNN_LIB -lMNN `pkg-config --cflags --libs opencv4`
+$ ./mnn_perf-test --only-test=debug            
+Creating MNN Interpreter: debug
+parsed /proc/cpuinfo Hardware = "Amlogic"
+The device support i8sdot:0, support fp16:0, support i8mm: 0
+[len: 256] (0: 0) (1: 1) (-2:974) (-1:975)
+$ ./mnn_perf-test --only-test=debug --backend=v
+Creating MNN Interpreter: debug
+parsed /proc/cpuinfo Hardware = "Amlogic"
+The device support i8sdot:0, support fp16:0, support i8mm: 0
+[len: 256] (0: 0) (1: 1) (-2:974) (-1:975)
+$ ./mnn_perf-test --only-test=debug --backend=o
+Creating MNN Interpreter: debug
+parsed /proc/cpuinfo Hardware = "Amlogic"
+The device support i8sdot:0, support fp16:0, support i8mm: 0
+[len: 256] (0: 0) (1: 1) (-2:974) (-1:975)
 ```
 
 ## OpenGL (Vim3)
