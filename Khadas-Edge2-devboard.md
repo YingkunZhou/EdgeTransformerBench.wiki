@@ -22,6 +22,7 @@ alias fanon="echo 30 | sudo tee /sys/class/fan/trigger_temp_low && echo 40 | sud
 
 ### Cortex-a76
 
+single thread @2GHz
 ```bash
 $ taskset -c 4 ./mnn_perf                
 Creating MNN Interpreter: efficientformerv2_s0
