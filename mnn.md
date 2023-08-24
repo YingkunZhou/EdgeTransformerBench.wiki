@@ -420,13 +420,24 @@ sudo apt-get install clinfo ocl-icd-libopencl1 ocl-icd-dev ocl-icd-opencl-dev li
 (index: 999,  score: nan), (index: 998,  score: nan), (index: 997,  score: nan), 
 ```
 
-只有如下是
+只有如下给出了正确结果
 ```log
 Creating MNN Interpreter: EMO_2M
 (index: 985,  score: 9.460938), (index: 309,  score: 3.371094), (index: 308,  score: 3.232422), 
 Creating MNN Interpreter: EMO_5M
 (index: 985,  score: 9.179688), (index: 883,  score: 2.812500), (index: 872,  score: 2.550781), 
 ```
+
+另外还有给出错误结果的
+```log
+Creating MNN Interpreter: mobilevit_xx_small
+(index: 378,  score: 6.980469), (index: 388,  score: 6.609375), (index: 387,  score: 6.449219), 
+Creating MNN Interpreter: mobilevit_x_small
+(index: 254,  score: 2.107422), (index: 245,  score: 0.705078), (index: 242,  score: 0.056641), 
+Creating MNN Interpreter: mobilevit_small
+(index: 306,  score: 2.326172), (index: 114,  score: 1.714844), (index: 686,  score: 1.661133), 
+```
+
 
 
 ## OpenGL (Vim3)
