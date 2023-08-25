@@ -3,7 +3,7 @@
 | System            | CPU   | Vulkan  | OpenCL  | OpenGL |
 | :---------------- | :---- | :------ | :------ | :----- |
 | Edge2 Linux       |  ✅   |  -      | ❓      |  ❓    |
-| Vim3 Android      |  ✅   |  ❓     | ❓      |  ❓    |
+| Vim3 Android      |  ✅   |  ❌gpu bug     | ❓      |  ❓    |
 
 
 TODO:找到错误的算子，把它们回退到CPU上执行
@@ -886,7 +886,76 @@ Creating MNN Interpreter: LeViT_256
 [23 iters] min = 728.85ms max = 957.64ms median = 793.62ms mean = 893.77ms mean = 895.65ms
 ```
 
-可以看到对性能的影响还是很大的
+可以看到对性能的影响还是很大的。
+
+但此时在Vim3上还有大片的网络模型输出结果是nan，为了该清楚这个问题，就要继续debug下去，利用efficientformerv2缩减，构造我们的测试网络，如下图
+
+<img width="1106" alt="image" src="https://github.com/YingkunZhou/EdgeTransformerPerf/assets/43129850/1c204dee-f457-48d3-b2ec-82d301c5c2d1">
+
+非常的简单
+```bash
+diff --git a/efficientformer_v2.py b/efficientformer_v2.py
+index 2ee5d2c..f2df920 100644
+--- a/efficientformer_v2.py
++++ b/efficientformer_v2.py
+@@ -377,14 +377,17 @@ class Mlp(nn.Module):
+                 nn.init.constant_(m.bias, 0)
+ 
+     def forward(self, x):
++        """
+         x = self.fc1(x)
+         x = self.norm1(x)
+         x = self.act(x)
++        """
+ 
+         if self.mid_conv:
+-            x_mid = self.mid(x)
+-            x_mid = self.mid_norm(x_mid)
++            #x_mid = self.mid(x)
++            x_mid = self.mid_norm(x)
+             x = self.act(x_mid)
++        return x
+         x = self.drop(x)
+ 
+         x = self.fc2(x)
+@@ -447,6 +450,7 @@ class FFN(nn.Module):
+                 layer_scale_init_value * torch.ones(dim).unsqueeze(-1).unsqueeze(-1), requires_grad=True)
+ 
+     def forward(self, x):
++        return self.mlp(x)
+         if self.use_layer_scale:
+             x = x + self.drop_path(self.layer_scale_2 * self.mlp(x))
+         else:
+@@ -621,7 +625,8 @@ class EfficientFormerV2(nn.Module):
+     def forward_tokens(self, x):
+         outs = []
+         for idx, block in enumerate(self.network):
+-            x = block(x)
++            x = block[0](x)
++            break
+             if self.fork_feat and idx in self.out_indices:
+                 norm_layer = getattr(self, f'norm{idx}')
+                 x_out = norm_layer(x)
+@@ -631,8 +636,9 @@ class EfficientFormerV2(nn.Module):
+         return x
+ 
+     def forward(self, x):
+-        x = self.patch_embed(x)
++        # x = self.patch_embed(x)
+         x = self.forward_tokens(x)
++        return x
+         if self.fork_feat:
+             # otuput features of four stages for dense prediction
+             return x
+```
+
+通过第一层batchnorm，可以得到结果`[len: 401408] (0: -72.4048) (1: -72.4048) (-2:3.8044) (-1:3.8044)`
+
+接着通过第二层gelu，问题就出现了，正确的结果应该是`[len: 401408] (0: -0) (1: -0) (-2:3.80078) (-1:3.80078)`；orin的cpu和vulkan后端以及Vim3的CPU都给出了相同的正确结果，但是唯独Vim3的vulkan给出了`[len: 401408] (0: nan) (1: nan) (-2:3.80469) (-1:3.80469)`的怪诞结果。
+
+为此我们有以下结论：
+1. 应该是Vim3 android Vulkan驱动的bug，因为不开源，所以我无能为力
+2. 这也解释了EMO系列为什么部分模型能运行正确但是另外的就是nan值，就是因为生成nan值的模型在batchnorm时产生了过大的负数！
 
 ## OpenGL (Vim3)
 
