@@ -893,7 +893,7 @@ Creating MNN Interpreter: LeViT_256
 <img width="1106" alt="image" src="https://github.com/YingkunZhou/EdgeTransformerPerf/assets/43129850/1c204dee-f457-48d3-b2ec-82d301c5c2d1">
 
 非常的简单
-```bash
+```diff
 diff --git a/efficientformer_v2.py b/efficientformer_v2.py
 index 2ee5d2c..f2df920 100644
 --- a/efficientformer_v2.py
@@ -947,6 +947,10 @@ index 2ee5d2c..f2df920 100644
          if self.fork_feat:
              # otuput features of four stages for dense prediction
              return x
+```
+
+```bash
+python convert.py --only-convert efficientformerv2_s0 --debug 128,56
 ```
 
 通过第一层batchnorm，可以得到结果`[len: 401408] (0: -72.4048) (1: -72.4048) (-2:3.8044) (-1:3.8044)`
