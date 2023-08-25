@@ -702,6 +702,70 @@ Creating MNN Interpreter: LeViT_256
 
 能给出具体数值了，但是结果还是不对
 
+所以接着调试，又出现了一个低级bug
+```diff
+diff --git a/levit.py b/levit.py
+index 7fa515d..1010191 100644
+--- a/levit.py
++++ b/levit.py
+@@ -198,6 +198,7 @@ class Residual(torch.nn.Module):
+         self.drop = drop
+ 
+     def forward(self, x):
++        return self.m(x)
+         if self.training and self.drop > 0:
+             return x + self.m(x) * torch.rand(x.size(0), 1, 1,
+                                               device=x.device).ge_(self.drop).div(1 - self.drop).detach()
+@@ -255,6 +256,7 @@ class Attention(torch.nn.Module):
+             self.ab = self.attention_biases[:, self.attention_bias_idxs]
+ 
+     def forward(self, x):  # x (B,N,C)
++        """
+         B, N, C = x.shape
+         qkv = self.qkv(x)
+         q, k, v = qkv.view(B, N, self.num_heads, -
+@@ -262,13 +264,17 @@ class Attention(torch.nn.Module):
+         q = q.permute(0, 2, 1, 3)
+         k = k.permute(0, 2, 1, 3)
+         v = v.permute(0, 2, 1, 3)
++        """
+ 
++        x = x + self.ab
++        return x
+         attn = (
+             (q @ k.transpose(-2, -1)) * self.scale
+             +
+             (self.attention_biases[:, self.attention_bias_idxs]
+              if self.training else self.ab)
+         )
++
+         attn = attn.softmax(dim=-1)
+         x = (attn @ v).transpose(1, 2).reshape(B, N, self.dh)
+         x = self.proj(x)
+@@ -464,9 +470,8 @@ class LeViT(torch.nn.Module):
+         return {x for x in self.state_dict().keys() if 'attention_biases' in x}
+ 
+     def forward(self, x):
+-        x = self.patch_embed(x)
+-        x = x.flatten(2).transpose(1, 2)
+-        x = self.blocks(x)
++        x = self.blocks[0](x)
++        return x
+         x = x.mean(1)
+         if self.distillation:
+             x = self.head(x), self.head_dist(x)
+```
+
+`python convert.py --only-convert LeViT_128S --debug 4,196`
+
+然后就能得到MNN网络模型了:
+<img width="735" alt="image" src="https://github.com/YingkunZhou/EdgeTransformerPerf/assets/43129850/326a8539-1209-48f6-b6c3-4d06d8919ba5">
+
+bug描述参见 https://github.com/alibaba/MNN/issues/2562
+
+目前的解决方案是将其back到CPU执行：
+
+
 ## OpenGL (Vim3)
 
 ![image](https://github.com/YingkunZhou/EdgeTransformerPerf/assets/43129850/495a079d-5c88-4b93-bd5a-21bd5f73cc6f)
