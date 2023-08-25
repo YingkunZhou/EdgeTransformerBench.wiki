@@ -17,6 +17,7 @@ conda install wayland-protocols --yes
 export PKG_CONFIG_PATH=$HOME/miniforge3/envs/py3.8/aarch64-conda-linux-gnu/sysroot/usr/lib64/pkgconfig
 conda install libxshmfence-devel-cos7-aarch64 --yes
 conda install libx11-devel-cos7-aarch64 --yes
+conda install libxcb-devel-cos7-aarch64 --yes
 conda install xorg-x11-proto-devel-cos7-aarch64 --yes
 vim ~/miniforge3/envs/py3.8/aarch64-conda-linux-gnu/sysroot/usr/lib64/pkgconfig/dri2proto.pc
 ```
