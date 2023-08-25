@@ -38,8 +38,8 @@ Cflags: -I${includedir}
 Libs: -L${libdir} -lXext
 ```
 
-
 ```bash
+conda install libxfixes-devel-cos7-aarch64 --yes
 conda install xorg-x11-proto-devel-cos7-aarch64 --yes
 vim ~/miniforge3/envs/py3.8/aarch64-conda-linux-gnu/sysroot/usr/lib64/pkgconfig/dri2proto.pc
 ```
@@ -58,6 +58,7 @@ Cflags: -I${includedir}
 ```bash
 conda install libxxf86vm-devel-cos7-aarch64 --yes
 conda install libxrandr-devel-cos7-aarch64 --yes
+conda install libxrender-devel-cos7-aarch64 --yes
 vim ~/miniforge3/envs/py3.8/aarch64-conda-linux-gnu/sysroot/usr/lib64/pkgconfig/randrproto.pc
 ```
 
