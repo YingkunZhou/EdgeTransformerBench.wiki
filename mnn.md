@@ -757,6 +757,10 @@ Creating MNN Interpreter: mobilevit_small
 - mobilevit
 - edgenext
 
+在Jetson orin上运行这三个模型目前以后的正确修改前后的性能对比:
+
+![image](https://github.com/YingkunZhou/EdgeTransformerPerf/assets/43129850/309af6dc-e486-4bae-815c-ca707276104f)
+
 
 所以接着调试，又出现了一个低级bug
 ```diff
