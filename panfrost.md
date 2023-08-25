@@ -20,6 +20,7 @@ conda install libx11-devel-cos7-aarch64 --yes
 conda install libxcb-devel-cos7-aarch64 --yes
 conda install libxau-devel-cos7-aarch64 --yes
 conda install libxext-cos7-aarch64 --yes
+vim ~/miniforge3/envs/py3.8/aarch64-conda-linux-gnu/sysroot/usr/lib64/pkgconfig/xext.pc
 ```
 
 ```pc
