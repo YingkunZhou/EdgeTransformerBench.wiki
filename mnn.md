@@ -3,8 +3,8 @@
 | System            | CPU   | Vulkan  | OpenCL  | OpenGL |
 | :---------------- | :---- | :------ | :------ | :----- |
 | Edge2 Linux       |  ✅   |  -      | ❓      |  ❓    |
-| Vim3 Android      |  ✅   |  ❌gpu bug     | ❓      |  ❓    |
-
+| Vim3 Android      |  ✅   |  ❌gpudriver bug!     | ❓      |  ❓    |
+| Orin Linux      |  ✅   |   ✅    |   ❌ don't support!    |  ❓    |
 
 TODO:找到错误的算子，把它们回退到CPU上执行
 
