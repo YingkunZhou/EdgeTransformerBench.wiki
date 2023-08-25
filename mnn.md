@@ -467,6 +467,49 @@ Creating MNN Interpreter: mobilevitv2_200
 ```
 
 经过了一番艰苦卓绝的努力，终于定位到问题了
+```diff
+diff --git a/efficientformer_v2.py b/efficientformer_v2.py
+index 2ee5d2c..eaf2d7c 100644
+--- a/efficientformer_v2.py
++++ b/efficientformer_v2.py
+@@ -377,6 +377,7 @@ class Mlp(nn.Module):
+                 nn.init.constant_(m.bias, 0)
+ 
+     def forward(self, x):
++        return x
+         x = self.fc1(x)
+         x = self.norm1(x)
+         x = self.act(x)
+@@ -447,6 +448,8 @@ class FFN(nn.Module):
+                 layer_scale_init_value * torch.ones(dim).unsqueeze(-1).unsqueeze(-1), requires_grad=True)
+ 
+     def forward(self, x):
++        x = self.layer_scale_2 * self.mlp(x)
++        return x
+         if self.use_layer_scale:
+             x = x + self.drop_path(self.layer_scale_2 * self.mlp(x))
+         else:
+@@ -621,7 +624,8 @@ class EfficientFormerV2(nn.Module):
+     def forward_tokens(self, x):
+         outs = []
+         for idx, block in enumerate(self.network):
+-            x = block(x)
++            x = block[0](x)
++            break
+             if self.fork_feat and idx in self.out_indices:
+                 norm_layer = getattr(self, f'norm{idx}')
+                 x_out = norm_layer(x)
+@@ -631,8 +635,8 @@ class EfficientFormerV2(nn.Module):
+         return x
+ 
+     def forward(self, x):
+-        x = self.patch_embed(x)
+         x = self.forward_tokens(x)
++        return x
+         if self.fork_feat:
+             # otuput features of four stages for dense prediction
+             return x
+```
 
 ```diff
 diff --git a/source/backend/vulkan/image/backend/VulkanBackend.cpp b/source/backend/vulkan/image/backend/VulkanBackend.cpp
