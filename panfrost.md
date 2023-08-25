@@ -20,6 +20,25 @@ conda install libx11-devel-cos7-aarch64 --yes
 conda install libxcb-devel-cos7-aarch64 --yes
 conda install libxau-devel-cos7-aarch64 --yes
 conda install libxext-cos7-aarch64 --yes
+```
+
+```pc
+prefix=/usr
+exec_prefix=${prefix}
+libdir=${exec_prefix}/lib
+includedir=${prefix}/include
+
+Name: Xext
+Description: Misc X Extension Library
+Version: 1.3.4
+Requires: xextproto
+Requires.private: x11
+Cflags: -I${includedir}
+Libs: -L${libdir} -lXext
+```
+
+
+```bash
 conda install xorg-x11-proto-devel-cos7-aarch64 --yes
 vim ~/miniforge3/envs/py3.8/aarch64-conda-linux-gnu/sysroot/usr/lib64/pkgconfig/dri2proto.pc
 ```
