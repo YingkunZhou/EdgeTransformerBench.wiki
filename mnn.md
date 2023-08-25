@@ -428,6 +428,8 @@ Creating MNN Interpreter: EMO_5M
 (index: 985,  score: 9.179688), (index: 883,  score: 2.812500), (index: 872,  score: 2.550781), 
 ```
 
+> 在Jetson Orin上是所有EMO模型都对的
+
 另外还有给出错误结果的
 ```log
 Creating MNN Interpreter: mobilevit_xx_small
@@ -439,32 +441,6 @@ Creating MNN Interpreter: mobilevit_small
 ```
 
 ### vulkan debug journey
-
-```bash
-Creating MNN Interpreter: mobilevitv2_050
-parsed /proc/cpuinfo Hardware = "Amlogic"
-The device support i8sdot:0, support fp16:0, support i8mm: 0
-(index: 999,  score: nan), (index: 998,  score: nan), (index: 997,  score: nan), 
-[83 iters] min = 189.12ms max = 282.31ms median = 212.36ms mean = 241.25ms mean = 241.71ms
-Creating MNN Interpreter: mobilevitv2_075
-(index: 999,  score: nan), (index: 998,  score: nan), (index: 997,  score: nan), 
-[53 iters] min = 316.47ms max = 459.54ms median = 341.28ms mean = 379.34ms mean = 379.87ms
-Creating MNN Interpreter: mobilevitv2_100
-(index: 999,  score: nan), (index: 998,  score: nan), (index: 997,  score: nan), 
-[41 iters] min = 448.03ms max = 538.01ms median = 530.58ms mean = 493.86ms mean = 494.35ms
-Creating MNN Interpreter: mobilevitv2_125
-(index: 999,  score: nan), (index: 998,  score: nan), (index: 997,  score: nan), 
-[31 iters] min = 619.06ms max = 675.20ms median = 642.56ms mean = 644.71ms mean = 645.18ms
-Creating MNN Interpreter: mobilevitv2_150
-(index: 999,  score: nan), (index: 998,  score: nan), (index: 997,  score: nan), 
-[23 iters] min = 870.98ms max = 917.10ms median = 894.71ms mean = 900.56ms mean = 900.96ms
-Creating MNN Interpreter: mobilevitv2_175
-(index: 999,  score: nan), (index: 998,  score: nan), (index: 997,  score: nan), 
-[19 iters] min =1045.76ms max =1093.98ms median =1076.87ms mean =1068.98ms mean =1069.37ms
-Creating MNN Interpreter: mobilevitv2_200
-(index: 999,  score: nan), (index: 998,  score: nan), (index: 997,  score: nan), 
-[16 iters] min =1295.79ms max =1325.57ms median =1311.71ms mean =1310.76ms mean =1311.18ms
-```
 
 经过了一番艰苦卓绝的努力，终于定位到问题了
 ```diff
@@ -775,6 +751,12 @@ Creating MNN Interpreter: mobilevit_small
 (index: 985,  score: 10.468750), (index: 309,  score: 3.750000), (index: 838,  score: 3.707031), 
 [31 iters] min = 584.63ms max = 750.87ms median = 750.87ms mean = 650.45ms mean = 652.12ms
 ```
+
+这一改动在Jetson orin上使得以下模型能够正常运行
+- SwiftFormer
+- mobilevit
+- edgenext
+
 
 所以接着调试，又出现了一个低级bug
 ```diff
