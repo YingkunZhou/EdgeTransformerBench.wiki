@@ -764,7 +764,69 @@ index 7fa515d..1010191 100644
 bug描述参见 https://github.com/alibaba/MNN/issues/2562
 
 目前的解决方案是将其back到CPU执行：
+```diff
+diff --git a/source/backend/vulkan/image/execution/VulkanBinary.cpp b/source/backend/vulkan/image/execution/VulkanBinary.cpp
+index b3f9eba..f68189e 100644
+--- a/source/backend/vulkan/image/execution/VulkanBinary.cpp
++++ b/source/backend/vulkan/image/execution/VulkanBinary.cpp
+@@ -170,6 +170,16 @@ public:
+     virtual VulkanBasicExecution* onCreate(const std::vector<Tensor*>& inputs, const std::vector<Tensor*>& outputs, const MNN::Op* op,
+                                 Backend* backend) const override {
+         auto input0 = inputs[0];
++        for (int i = 1; i < inputs.size(); ++i) {
++            auto input = inputs[i];
++           if (input0->dimensions()  + input->dimensions() == 7) return nullptr;
++           /*
++            if (input0->dimensions() != input->dimensions()) {
++                MNN_PRINT("dimensions : [%d, %d] \n", input0->dimensions(), input->dimensions());
++                MNN_PRINT("vulkan binary don't support broatcast !!! \n");
++            }
++           */
++        }
+         auto image = TensorUtils::getDescribe(input0)->dimensionFormat == MNN_DATA_FORMAT_NC4HW4;
+         auto shader = _getShaderName(op, image);
+         if (shader.empty()) {
 
+```
+
+这样一来，LeViT终于跑通了，前后到性能对比如下：
+```bash
+########### before
+$ ./mnn_perf --only-test Le --backend=v
+Creating MNN Interpreter: LeViT_128S
+parsed /proc/cpuinfo Hardware = "Amlogic"
+The device support i8sdot:0, support fp16:0, support i8mm: 0
+(index: 999,  score: nan), (index: 998,  score: nan), (index: 997,  score: nan), 
+[92 iters] min = 146.31ms max = 235.12ms median = 222.81ms mean = 214.94ms mean = 218.09ms
+Creating MNN Interpreter: LeViT_128
+(index: 999,  score: nan), (index: 998,  score: nan), (index: 997,  score: nan), 
+[66 iters] min = 184.64ms max = 338.27ms median = 328.94ms mean = 301.46ms mean = 304.59ms
+Creating MNN Interpreter: LeViT_192
+(index: 999,  score: nan), (index: 998,  score: nan), (index: 997,  score: nan), 
+[60 iters] min = 241.25ms max = 422.28ms median = 388.10ms mean = 333.36ms mean = 336.37ms
+Creating MNN Interpreter: LeViT_256
+(index: 999,  score: nan), (index: 998,  score: nan), (index: 997,  score: nan), 
+[50 iters] min = 280.61ms max = 540.58ms median = 420.44ms mean = 401.42ms mean = 404.50ms
+------------------------------------------------------------------------------------------
+########### after
+$ ./mnn_perf --only-test Le --backend=v
+Creating MNN Interpreter: LeViT_128S
+parsed /proc/cpuinfo Hardware = "Amlogic"
+The device support i8sdot:0, support fp16:0, support i8mm: 0
+(index: 985,  score: 11.703125), (index: 308,  score: 3.591797), (index: 309,  score: 3.382812), 
+[46 iters] min = 336.30ms max = 477.36ms median = 459.20ms mean = 437.99ms mean = 441.49ms
+Creating MNN Interpreter: LeViT_128
+(index: 985,  score: 11.343750), (index: 309,  score: 3.447266), (index: 113,  score: 3.291016), 
+[33 iters] min = 506.19ms max = 671.31ms median = 641.24ms mean = 613.40ms mean = 617.43ms
+Creating MNN Interpreter: LeViT_192
+(index: 985,  score: 11.781250), (index: 324,  score: 3.406250), (index: 326,  score: 3.328125), 
+[28 iters] min = 569.09ms max = 791.01ms median = 756.90ms mean = 733.99ms mean = 737.39ms
+Creating MNN Interpreter: LeViT_256
+(index: 985,  score: 11.195312), (index: 108,  score: 3.046875), (index: 309,  score: 2.949219), 
+[23 iters] min = 728.85ms max = 957.64ms median = 793.62ms mean = 893.77ms mean = 895.65ms
+```
+
+可以看到对性能的影响还是很大的
 
 ## OpenGL (Vim3)
 
