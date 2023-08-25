@@ -586,6 +586,8 @@ index 7fa515d..4f6eb7f 100644
              x = self.head(x), self.head_dist(x)
 ```
 
+问题的描述参见 https://github.com/alibaba/MNN/issues/2562
+
 用pytorch来描述是这样的：
 ```python
 import torch
@@ -700,7 +702,36 @@ Creating MNN Interpreter: LeViT_256
 (index: 879,  score: 8.710938), (index: 112,  score: 7.492188), (index: 999,  score: 6.875000), 
 ```
 
-能给出具体数值了，但是结果还是不对
+能给出具体数值了，但是结果还是不对；但是这里有一个意外之喜，那就是mobilevit能够跑对了，而且这么一改反而性能还提高了一点，神奇！
+```bash
+########## before
+$ ./mnn_perf --only-test mobilevit_ --backend=v
+Creating MNN Interpreter: mobilevit_xx_small
+parsed /proc/cpuinfo Hardware = "Amlogic"
+The device support i8sdot:0, support fp16:0, support i8mm: 0
+(index: 378,  score: 6.980469), (index: 388,  score: 6.609375), (index: 387,  score: 6.449219), 
+[37 iters] min = 423.82ms max = 618.31ms median = 468.95ms mean = 547.39ms mean = 551.33ms
+Creating MNN Interpreter: mobilevit_x_small
+(index: 254,  score: 2.107422), (index: 245,  score: 0.705078), (index: 242,  score: 0.056641), 
+[38 iters] min = 450.06ms max = 709.02ms median = 479.54ms mean = 526.55ms mean = 529.76ms
+Creating MNN Interpreter: mobilevit_small
+(index: 306,  score: 2.326172), (index: 114,  score: 1.714844), (index: 686,  score: 1.661133), 
+[30 iters] min = 574.93ms max = 877.98ms median = 626.55ms mean = 670.52ms mean = 673.68ms
+----------------------------------------------------------------------------------------------
+########## after
+$ ./mnn_perf --only-test mobilevit_ --backend=v 
+Creating MNN Interpreter: mobilevit_xx_small
+parsed /proc/cpuinfo Hardware = "Amlogic"
+The device support i8sdot:0, support fp16:0, support i8mm: 0
+(index: 985,  score: 12.460938), (index: 309,  score: 6.507812), (index: 308,  score: 6.222656), 
+[37 iters] min = 318.21ms max = 617.63ms median = 570.81ms mean = 542.69ms mean = 546.55ms
+Creating MNN Interpreter: mobilevit_x_small
+(index: 985,  score: 13.070312), (index: 89,  score: 6.812500), (index: 309,  score: 5.839844), 
+[40 iters] min = 377.96ms max = 665.04ms median = 597.75ms mean = 499.82ms mean = 501.56ms
+Creating MNN Interpreter: mobilevit_small
+(index: 985,  score: 10.468750), (index: 309,  score: 3.750000), (index: 838,  score: 3.707031), 
+[31 iters] min = 584.63ms max = 750.87ms median = 750.87ms mean = 650.45ms mean = 652.12ms
+```
 
 所以接着调试，又出现了一个低级bug
 ```diff
