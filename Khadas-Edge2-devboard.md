@@ -681,6 +681,8 @@ Creating MNN Interpreter: tf_efficientnetv2_b3
 
 ## Mali-G610
 
+@1GHz
+
 ### the slowest version (by myself modification)
 
 ```bash
