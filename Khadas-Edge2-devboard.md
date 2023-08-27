@@ -569,6 +569,13 @@ arm_release_ver of this libmali is 'g6p0-01eac0', rk_so_ver is '6'.
 =======================================================
 ```
 
+# Android
+
+## Cortex-A76
+
+single thread @2.35GHz
+
+
 
 # MISC
 
