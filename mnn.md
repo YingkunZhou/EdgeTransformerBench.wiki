@@ -965,6 +965,10 @@ python convert.py --only-convert efficientformerv2_s0 --debug 128,56
 
 ## OpenGL (Vim3)
 
+```bash
+pkg install mesa-dev
+```
+
 ![image](https://github.com/YingkunZhou/EdgeTransformerPerf/assets/43129850/495a079d-5c88-4b93-bd5a-21bd5f73cc6f)
 
 emmmmm..... /system/lib64/libz.so有毛病。。。，用以下命令来使用termux的下面的库：
@@ -1030,6 +1034,9 @@ Don't support type 128
 ```bash
 pkg install clinfo opencl-vendor-driver
 ```
+
+### opencl debug journey (edge2)
+
 
 # MISC
 
