@@ -21,6 +21,7 @@ mkdir -p build && build
 cmake -D CMAKE_BUILD_TYPE=Release -D MNN_VULKAN=ON -D MNN_OPENCL=ON -D MNN_OPENGL=ON  .. -D CMAKE_INSTALL_PREFIX=../install -D MNN_SEP_BUILD=OFF
 # android
 ## way 1: native build
+pkg install mesa-dev # for opengl
 cmake -D CMAKE_BUILD_TYPE=Release -D MNN_USE_LOGCAT=false -D MNN_VULKAN=ON -D MNN_OPENCL=ON -D MNN_OPENGL=ON .. -D CMAKE_INSTALL_PREFIX=../install -DMNN_BUILD_FOR_ANDROID_COMMAND=true -DNATIVE_LIBRARY_OUTPUT=. -DNATIVE_INCLUDE_OUTPUT=.  -D MNN_SEP_BUILD=OFF
 ## way 2: cross build
 cd project/android
