@@ -138,7 +138,7 @@ terminate called after throwing an instance of 'std::logic_error'
 [1]    174026 abort      ./mnn_perf --only-test res --backend g
 ```
 
-### OpenGL debug journey
+### OpenGL debug journey (edge2)
 
 first reference to [glmark2-es-wayland](https://github.com/glmark2/glmark2)
 ```diff
@@ -413,6 +413,94 @@ ocl-icd-opencl-dev/jammy,now 2.2.14-3 arm64 [installed]
 
 sudo apt-get install clinfo ocl-icd-libopencl1 ocl-icd-dev ocl-icd-opencl-dev libhwloc-dev
 ```
+
+### OpenCL debug journey (edge2)
+
+魔改Levit
+```diff
+diff --git a/levit.py b/levit.py
+index 7fa515d..6b9ebef 100644
+--- a/levit.py
++++ b/levit.py
+@@ -147,6 +147,7 @@ class Linear_BN(torch.nn.Sequential):
+ 
+     def forward(self, x):
+         l, bn = self._modules.values()
++        return bn(x)
+         x = l(x)
+         return bn(x.flatten(0, 1)).reshape_as(x)
+ 
+@@ -198,6 +199,7 @@ class Residual(torch.nn.Module):
+         self.drop = drop
+ 
+     def forward(self, x):
++        return self.m(x)
+         if self.training and self.drop > 0:
+             return x + self.m(x) * torch.rand(x.size(0), 1, 1,
+                                               device=x.device).ge_(self.drop).div(1 - self.drop).detach()
+@@ -255,8 +257,9 @@ class Attention(torch.nn.Module):
+             self.ab = self.attention_biases[:, self.attention_bias_idxs]
+ 
+     def forward(self, x):  # x (B,N,C)
+-        B, N, C = x.shape
++        # B, N, C = x.shape
+         qkv = self.qkv(x)
++        return qkv
+         q, k, v = qkv.view(B, N, self.num_heads, -
+                            1).split([self.key_dim, self.key_dim, self.d], dim=3)
+         q = q.permute(0, 2, 1, 3)
+@@ -464,9 +467,9 @@ class LeViT(torch.nn.Module):
+         return {x for x in self.state_dict().keys() if 'attention_biases' in x}
+ 
+     def forward(self, x):
+-        x = self.patch_embed(x)
+-        x = x.flatten(2).transpose(1, 2)
+-        x = self.blocks(x)
++        x = x.view(196, 256)
++        x = self.blocks[0](x)
++        return x
+         x = x.mean(1)
+         if self.distillation:
+             x = self.head(x), self.head_dist(x)
+```
+
+得到调试网络，结构其实非常简单：
+
+<img width="729" alt="image" src="https://github.com/YingkunZhou/EdgeTransformerPerf/assets/43129850/089d9bc3-502d-432c-91e8-3fdbce827190">
+
+`python convert.py --only-convert LeViT_128S --debug 196,16`
+
+作用于各个后端的输出：
+```bash
+$ ./mnn_perf-debug --only-test=debug --backend=g
+Creating MNN Interpreter: debug
+The device support i8sdot:1, support fp16:1, support i8mm: 0
+arm_release_ver of this libmali is 'g6p0-01eac0', rk_so_ver is '6'.
+gpu type : Mali-LODX 
+gl version : OpenGL ES 3.2 v1.g6p0-01eac0.ba52c908d926792b8f5fe28f383a2b03 
+gpu type : Mali-LODX 
+gl version : OpenGL ES 3.2 v1.g6p0-01eac0.ba52c908d926792b8f5fe28f383a2b03 
+Don't support type 128
+Don't support type 77, output
+[len: 50176] (0: 0.22279) (1: -1.49101) (-2:-1.48576) (-1:1.51551)
+$ ./mnn_perf-debug --only-test=debug            
+Creating MNN Interpreter: debug
+The device support i8sdot:1, support fp16:1, support i8mm: 0
+[len: 50176] (0: 0.22279) (1: -1.49101) (-2:-1.48576) (-1:1.51551)
+$ ./mnn_perf-debug --only-test=debug --backend=o
+Creating MNN Interpreter: debug
+The device support i8sdot:1, support fp16:1, support i8mm: 0
+arm_release_ver: g13p0-01eac0, rk_so_ver: 3
+[len: 50176] (0: nan) (1: 2.84766) (-2:-0.341064) (-1:-0.207031)
+$ ./mnn_perf-debug --only-test=debug --backend=o
+Creating MNN Interpreter: debug
+The device support i8sdot:1, support fp16:1, support i8mm: 0
+arm_release_ver of this libmali is 'g6p0-01eac0', rk_so_ver is '6'.
+[len: 50176] (0: nan) (1: 2.84766) (-2:-0.341064) (-1:-0.207031)
+```
+
+可以看到opencl后端(两个不同的GPU驱动都是)给出的结果是错误的，这在安卓上也是一样的效果，所以大概率不是驱动的问题
+
 
 # Android
 
@@ -1035,9 +1123,6 @@ Don't support type 128
 ```bash
 pkg install clinfo opencl-vendor-driver
 ```
-
-### opencl debug journey (edge2)
-
 
 # MISC
 
