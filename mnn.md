@@ -262,6 +262,7 @@ Start OpenCLBackend::onCreate 128
 Don't support type 128
 ```
 
+https://github.com/alibaba/MNN/blob/master/schema/current/MNN_generated.h
 ```c++
   OpType_Pooling3D = 112,
   OpType_Convolution3D = 113,
