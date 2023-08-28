@@ -330,6 +330,7 @@ source/backend/tensorrt/execution/TRTRaster.hpp
 ./source/shape/ShapeRegister.cpp:180:___Pool3DSizeComputer__OpType_Pooling3D__();
 ./test/op/Pool3DTest.cpp:29:    op->type       = OpType_Pooling3D;
 ```
+
 2. 虽然opengl不支持Raster算子，但是可以回退到CPU backend进行执行，所以最后的结果按理来说没有问题，参见如下代码逻辑：
 ```bash
             if (nullptr == iter.execution) {
@@ -528,6 +529,142 @@ index 20942e0..e513851 100644
 
 这三个模型的结果了，但是精度有问题，而且通过进一步调试Levit发现不能简单的通过将部分算子back forward到CPU上执行来补回精度，很奇怪。
 
+这里魔改efficientformer可以很好的说明这一点：
+- 一层
+```diff
+diff --git a/efficientformer_v2.py b/efficientformer_v2.py
+index 2ee5d2c..16a7169 100644
+--- a/efficientformer_v2.py
++++ b/efficientformer_v2.py
+@@ -379,18 +379,19 @@ class Mlp(nn.Module):
+     def forward(self, x):
+         x = self.fc1(x)
+         x = self.norm1(x)
++        return x
+         x = self.act(x)
+ 
+         if self.mid_conv:
+             x_mid = self.mid(x)
+             x_mid = self.mid_norm(x_mid)
+             x = self.act(x_mid)
+-        x = self.drop(x)
++        #x = self.drop(x)
+ 
+         x = self.fc2(x)
+         x = self.norm2(x)
+ 
+-        x = self.drop(x)
++        #x = self.drop(x)
+         return x
+ 
+ 
+@@ -447,6 +448,7 @@ class FFN(nn.Module):
+                 layer_scale_init_value * torch.ones(dim).unsqueeze(-1).unsqueeze(-1), requires_grad=True)
+ 
+     def forward(self, x):
++        return self.mlp(x)
+         if self.use_layer_scale:
+             x = x + self.drop_path(self.layer_scale_2 * self.mlp(x))
+         else:
+@@ -621,7 +623,8 @@ class EfficientFormerV2(nn.Module):
+     def forward_tokens(self, x):
+         outs = []
+         for idx, block in enumerate(self.network):
+-            x = block(x)
++            x = block[0](x)
++            return x
+             if self.fork_feat and idx in self.out_indices:
+                 norm_layer = getattr(self, f'norm{idx}')
+                 x_out = norm_layer(x)
+@@ -631,8 +634,9 @@ class EfficientFormerV2(nn.Module):
+         return x
+ 
+     def forward(self, x):
+-        x = self.patch_embed(x)
++        # x = self.patch_embed(x)
+         x = self.forward_tokens(x)
++        return x
+         if self.fork_feat:
+             # otuput features of four stages for dense prediction
+             return x
+```
+
+```bash
+python convert.py --only-convert efficientformerv2_s0 --debug 32,56
+```
+
+<img width="276" alt="image" src="https://github.com/YingkunZhou/EdgeTransformerPerf/assets/43129850/e47365b3-fa0d-4482-89e5-8bc82470b1b2">
+
+```bash
+$ ./mnn_perf-debug --only-test=debug            
+Creating MNN Interpreter: debug
+The device support i8sdot:1, support fp16:1, support i8mm: 0
+[len: 401408] (0: 0.545583) (1: 0.545583) (-2:-6.11306) (-1:-6.11306)
+$ ./mnn_perf-debug --only-test=debug --backend=o
+Creating MNN Interpreter: debug
+The device support i8sdot:1, support fp16:1, support i8mm: 0
+arm_release_ver: g13p0-01eac0, rk_so_ver: 3
+[len: 401408] (0: 0.544922) (1: 0.544922) (-2:-6.10156) (-1:-6.10156)
+```
+
+- 两层
+<img width="276" alt="image" src="https://github.com/YingkunZhou/EdgeTransformerPerf/assets/43129850/121b7fbc-8620-4024-b922-b2c4d37117dc">
+
+```python
+    def forward(self, x):
+        x = self.fc1(x)
+        x = self.norm1(x)
+        x = self.act(x)
+
+        if self.mid_conv:
+            x_mid = self.mid(x)
+            x_mid = self.mid_norm(x_mid)
+            return x_mid
+```
+
+```bash
+$ ./mnn_perf-debug --only-test=debug
+Creating MNN Interpreter: debug
+The device support i8sdot:1, support fp16:1, support i8mm: 0
+[len: 401408] (0: 9.74586) (1: 10.3657) (-2:3.49701) (-1:3.49701)
+$ ./mnn_perf-debug --only-test=debug --backend=o
+Creating MNN Interpreter: debug
+The device support i8sdot:1, support fp16:1, support i8mm: 0
+arm_release_ver: g13p0-01eac0, rk_so_ver: 3
+[len: 401408] (0: 9.72656) (1: 10.3438) (-2:3.49609) (-1:3.49609)
+```
+
+- 三层
+
+<img width="298" alt="image" src="https://github.com/YingkunZhou/EdgeTransformerPerf/assets/43129850/08377d64-be1f-49c6-83c5-2399eab74e08">
+
+```python
+    def forward(self, x):
+        x = self.fc1(x)
+        x = self.norm1(x)
+        x = self.act(x)
+
+        if self.mid_conv:
+            x_mid = self.mid(x)
+            x_mid = self.mid_norm(x_mid)
+            x = self.act(x_mid)
+        #x = self.drop(x)
+
+        x = self.fc2(x)
+        x = self.norm2(x)
+```
+
+```bash
+$ ./mnn_perf-debug --only-test=debug            
+Creating MNN Interpreter: debug
+The device support i8sdot:1, support fp16:1, support i8mm: 0
+[len: 100352] (0: 1.05672) (1: 1.14461) (-2:-0.517402) (-1:-1.34904)
+$ ./mnn_perf-debug --only-test=debug --backend=o
+Creating MNN Interpreter: debug
+The device support i8sdot:1, support fp16:1, support i8mm: 0
+arm_release_ver: g13p0-01eac0, rk_so_ver: 3
+[len: 100352] (0: 1.0459) (1: 1.13379) (-2:-0.522461) (-1:-1.35449)
+```
 
 # Android
 
