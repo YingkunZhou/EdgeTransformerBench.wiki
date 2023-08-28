@@ -4,7 +4,7 @@
 | :---------------- | :---- | :------ | :------ | :----- |
 | Edge2 Linux       |  ✅   |  ❌ don't support!    | ❓      |  ❓    |
 | Edge2 Android     |  ✅   |   ✅    | ❓      |  ❓    |
-| Vim3 Android      |  ✅   |  ❌ GPU driver bug!   | ❓      |  ❓    |
+| Vim3 Android      |  ✅   |  ❌ GPU driver bug!   | ❌ GPU driver bug! |  ❓    |
 | Orin Linux        |  ✅   |   ✅    |   ❌ don't support!    |  ❓    |
 
 TODO:找到错误的算子，把它们回退到CPU上执行
