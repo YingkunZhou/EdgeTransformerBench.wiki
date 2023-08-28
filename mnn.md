@@ -503,6 +503,23 @@ arm_release_ver of this libmali is 'g6p0-01eac0', rk_so_ver is '6'.
 
 目前的解决方案是将77算子back forward到CPU
 
+结合之前在vulkan后端发现的一个reshape的共性bug，有如下patch：
+```diff
+diff --git a/source/backend/opencl/core/OpenCLBackend.cpp b/source/backend/opencl/core/OpenCLBackend.cpp
+index 20942e0..e513851 100644
+--- a/source/backend/opencl/core/OpenCLBackend.cpp
++++ b/source/backend/opencl/core/OpenCLBackend.cpp
+@@ -406,7 +406,7 @@ Execution* OpenCLBackend::onCreate(const std::vector<Tensor*>& inputs, const std
+     auto creators = gCreator();
+     auto iter      = creators->find(std::make_pair(op->type(), mOpenCLRuntime->getGpuMemType()));
+ 
+-    if (iter == creators->end()) {
++    if (iter == creators->end() || op->type() == 128 || op->type() == 77) {
+         #if 0//close log
+         if (nullptr != op->name()) {
+             MNN_PRINT("Don't support type %s memObject:%d, %s\n", EnumNameOpType(op->type()), mOpenCLRuntime->getGpuMemType(), op->name()->c_str());
+```
+
 然后在Edge2的Linux上就能够跑出
 
 - Levit
