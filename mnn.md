@@ -588,6 +588,10 @@ index 2ee5d2c..eaf2d7c 100644
              return x
 ```
 
+```bash
+python convert.py --only-convert efficientformerv2_s0 --format onnx --debug 32,56
+```
+
 ```diff
 diff --git a/source/backend/vulkan/image/backend/VulkanBackend.cpp b/source/backend/vulkan/image/backend/VulkanBackend.cpp
 index 4587af7..33547b4 100644
