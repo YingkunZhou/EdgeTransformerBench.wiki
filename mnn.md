@@ -501,6 +501,16 @@ arm_release_ver of this libmali is 'g6p0-01eac0', rk_so_ver is '6'.
 
 可以看到opencl后端(两个不同的GPU驱动都是)给出的结果是错误的，这在安卓上也是一样的效果，所以大概率不是驱动的问题
 
+目前的解决方案是将77算子back forward到CPU
+
+然后在Edge2的Linux上就能够跑出
+
+- Levit
+- efficientfomerv2
+- Swiftformer
+
+这三个模型的结果了，但是精度有问题，而且通过进一步调试Levit发现不能简单的通过将部分算子back forward到CPU上执行来补回精度，很奇怪。
+
 
 # Android
 
