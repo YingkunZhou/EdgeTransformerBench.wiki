@@ -3,10 +3,10 @@
 | System            | CPU   | Vulkan  | OpenCL  | OpenGL |
 | :---------------- | :---- | :------ | :------ | :----- |
 | Edge2 Linux       |  ✅   |  ❌ don't support!    | ❓      |  ❓    |
-| Edge2 Android     |  ✅   |   ✅    | ❓      |  ❓    |
+| Edge2 Android     |  ✅   |   ✅  op  | ✅  op    |  ❓    |
 | Vim3 Android      |  ✅   |  ❌ GPU driver bug!   | ❌ GPU driver bug! |  ❓    |
-| Orin Linux        |  ✅   |   ✅    |   ❌ don't support!    |  ❓    |
-| Samsung S20+(Exynos 990 (7 nm+)) |  ✅   |   ✅    |  ✅    | ❓ |
+| Orin Linux        |  ✅   |   ✅  sync  |   ❌ don't support!    |  ❓    |
+| Samsung S20+(Exynos 990 (7 nm+)) |  ✅   |   ✅  op  |  ✅  op  | ❓ |
 
 TODO:找到错误的算子，把它们回退到CPU上执行
 
