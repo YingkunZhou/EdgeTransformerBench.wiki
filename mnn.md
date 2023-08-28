@@ -6,6 +6,7 @@
 | Edge2 Android     |  ✅   |   ✅    | ❓      |  ❓    |
 | Vim3 Android      |  ✅   |  ❌ GPU driver bug!   | ❌ GPU driver bug! |  ❓    |
 | Orin Linux        |  ✅   |   ✅    |   ❌ don't support!    |  ❓    |
+| Samsung S20+(Exynos 990 (7 nm+)) |  ✅   |   ✅    |  ✅    | ❓ |
 
 TODO:找到错误的算子，把它们回退到CPU上执行
 
