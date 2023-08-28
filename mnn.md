@@ -666,6 +666,48 @@ arm_release_ver: g13p0-01eac0, rk_so_ver: 3
 [len: 100352] (0: 1.0459) (1: 1.13379) (-2:-0.522461) (-1:-1.35449)
 ```
 
+可以看到误差就是一层一层之后累计的
+
+另外三个模型
+- EMO
+- edgenext
+- mobilevit
+
+都是因为mali的GPU opencl不支持MNN中layernorm的写法而报错：
+```log
+Program build log: <source>:53:55: error: scalar operand type has greater rank than the type of the vector element. ('half4' (vector of 4 'half' values) and 'float')
+        FLOAT4 value = (FLOAT4)1.0f / sqrt(square_sum + epsilon);
+                                           ~~~~~~~~~~ ^ ~~~~~~~
+
+<source>:115:55: error: scalar operand type has greater rank than the type of the vector element. ('half4' (vector of 4 'half' values) and 'float')
+        FLOAT4 value = (FLOAT4)1.0f / sqrt(square_sum + epsilon);
+                                           ~~~~~~~~~~ ^ ~~~~~~~
+
+<source>:204:55: error: scalar operand type has greater rank than the type of the vector element. ('half4' (vector of 4 'half' values) and 'float')
+        FLOAT4 value = (FLOAT4)1.0f / sqrt(square_sum + epsilon);
+                                           ~~~~~~~~~~ ^ ~~~~~~~
+
+error: Compiler frontend failed (error code 63)
+```
+
+为此将603算子旁路到CPU进行执行，修改如下：
+```diff
+diff --git a/source/backend/opencl/core/OpenCLBackend.cpp b/source/backend/opencl/core/OpenCLBackend.cpp
+index 20942e0..98a8e62 100644
+--- a/source/backend/opencl/core/OpenCLBackend.cpp
++++ b/source/backend/opencl/core/OpenCLBackend.cpp
+@@ -406,7 +406,7 @@ Execution* OpenCLBackend::onCreate(const std::vector<Tensor*>& inputs, const std
+     auto creators = gCreator();
+     auto iter      = creators->find(std::make_pair(op->type(), mOpenCLRuntime->getGpuMemType()));
+ 
+-    if (iter == creators->end()) {
++    if (iter == creators->end() || op->type() == 128 || op->type() == 77 || op->type() == 603) {
+         #if 0//close log
+         if (nullptr != op->name()) {
+             MNN_PRINT("Don't support type %s memObject:%d, %s\n", EnumNameOpType(op->type()), mOpenCLRuntime->getGpuMemType(), op->name()->c_str());
+```
+
+
 # Android
 
 ## Vulkan (Vim3)
