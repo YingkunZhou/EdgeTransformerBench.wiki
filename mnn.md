@@ -3,9 +3,9 @@
 | System            | CPU   | Vulkan  | OpenCL  | OpenGL |
 | :---------------- | :---- | :------ | :------ | :----- |
 | Edge2 Linux       |  ✅   |  ❌ don't support!    | ❓      |  ❓    |
-| Edge2 Android     |  ✅   |   ✅  op  | ✅  op    |  ❓    |
-| Vim3 Android      |  ✅   |  ❌ GPU driver bug!   | ❌ GPU driver bug! |  ❓    |
 | Orin Linux        |  ✅   |   ✅  sync  |   ❌ don't support!    |  ❓    |
+| Vim3 Android      |  ✅   |  ❌ GPU driver bug!   | ❌ GPU driver bug! |  ❓    |
+| Edge2 Android     |  ✅   |   ✅  op  | ✅  op    |  ❓    |
 | Samsung S20+(Exynos 990 (7 nm+)) |  ✅   |   ✅  op  |  ✅  op  | ❓ |
 
 TODO:找到错误的算子，把它们回退到CPU上执行
@@ -1329,11 +1329,37 @@ Don't support type 128
 [53 iters] min = 382.15ms max = 386.08ms median = 384.08ms mean = 383.91ms mean = 384.47ms
 ```
 
-## OpenCL (Vim3)
+## OpenCL (Edge2 & Exynos 990)
 
 ```bash
 pkg install clinfo opencl-vendor-driver
 ```
+
+### OpenCL (Edge2) debug journey
+
+- mobilevit
+> 无需修改，即可运行正确，但需要把打印信息去除，在性能测试的时候`softmax not support dimensions == 3 `
+
+- efficientformerv2，精度无法弥补
+- SwiftFormer
+- EMO
+
+现象：
+```bash
+Map error scalePtrCL == nullptr 
+Map error biasPtrCL == nullptr 
+(index: 999,  score: nan), (index: 998,  score: nan), (index: 997,  score: nan),
+```
+> 需要将77算子bypass到CPU执行才能跑对！
+
+- mobilevitv2
+
+现象：`(index: 999,  score: nan), (index: 998,  score: nan), (index: 997,  score: nan), `
+> 需要将603算子bypass到CPU执行才能跑对！
+
+- LeViT 存在较大精度误差
+- edgenext 存在较大精度误差
+
 
 # MISC
 
