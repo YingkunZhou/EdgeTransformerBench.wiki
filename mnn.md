@@ -1337,12 +1337,11 @@ pkg install clinfo opencl-vendor-driver
 
 ### OpenCL (Edge2) debug journey
 
-- mobilevit
-> 无需修改，即可运行正确，但需要把打印信息去除，在性能测试的时候`softmax not support dimensions == 3 `
+- mobilevit ✅
+> 无需修改，即可运行正确，`softmax not support dimensions == 3`
 
-- efficientformerv2，精度无法弥补
-- SwiftFormer
-- EMO
+- SwiftFormer ✅
+- EMO ✅
 
 现象：
 ```bash
@@ -1352,14 +1351,14 @@ Map error biasPtrCL == nullptr
 ```
 > 需要将77算子bypass到CPU执行才能跑对！
 
-- mobilevitv2
+- mobilevitv2 ✅
 
 现象：`(index: 999,  score: nan), (index: 998,  score: nan), (index: 997,  score: nan), `
 > 需要将603算子bypass到CPU执行才能跑对！
 
-- LeViT 存在较大精度误差
-- edgenext 存在较大精度误差
-
+- edgenext 存在较大精度误差，通过简单的bypass手段不能解决精度误差大的问题，在测试集上会掉4个点 ❓
+- efficientformerv2，77算子CPU | 精度无法弥补，而且精度惨不忍睹！(0.4760, 0.6780, 0.7370) ❓❓
+- LeViT 77算子CPU | 存在巨大的精度误差，验证集的准确率不到10% ... ...❓❓❓
 
 # MISC
 
