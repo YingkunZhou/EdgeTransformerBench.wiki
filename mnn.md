@@ -4,6 +4,7 @@
 | :---------------- | :---- | :------ | :------ | :----- |
 | Edge2 Linux       |  ✅   |  ❌ don't support!    | ❓      |  ❓    |
 | Orin Linux        |  ✅   |   ✅  sync  |   ❌ don't support!    |  ❓    |
+| Vim3 Linux        |  ✅   |  ❌   | ❌ GPU driver bug! |  ❓    |
 | Vim3 Android      |  ✅   |  ❌ GPU driver bug!   | ❌ GPU driver bug! |  ❓    |
 | Edge2 Android     |  ✅   |   ✅  op  | ✅  op    |  ❓    |
 | Samsung S20+(Exynos 990 (7 nm+)) |  ✅   |   ✅  op  |  ✅  op  | ❓ |
