@@ -2,12 +2,12 @@
 
 | System            | CPU   | Vulkan  | OpenCL  | OpenGL |
 | :---------------- | :---- | :------ | :------ | :----- |
-| Edge2 Linux       |  ✅   |  ❌ don't support!    | ✅  op       |  ❓    |
-| Orin Linux        |  ✅   |   ✅ op+broadcast  |   ❌ don't support!    |  ❓    |
+| Edge2 Linux       |  ✅   |  ❌ don't support!    | ✅  77+603       |  ❓    |
+| Orin Linux        |  ✅   |   ✅ (128+)broadcast  |   ❌ don't support!    |  ❓    |
 | Vim3 Linux        |  ✅   |  ❌   | ❌ GPU driver bug! |  ❓    |
 | Vim3 Android      |  ✅   |  ❌ GPU driver bug!   | ❌ GPU driver bug! |  ❓    |
-| Edge2 Android     |  ✅   |   ✅  op+broadcast  | ✅  op    |  ❓    |
-| Samsung S20+(Exynos 990 (7 nm+)) |  ✅   |   ✅  op+broadcast  |  ✅  op  | ❓ |
+| Edge2 Android     |  ✅   |   ✅  (128+)broadcast  | ✅  77+603    |  ❓    |
+| Samsung S20+(Exynos 990 (7 nm+)) |  ✅   |   ✅  (128+)broadcast  |  ✅  77+603  | ❓ |
 
 TODO:找到错误的算子，把它们回退到CPU上执行
 
