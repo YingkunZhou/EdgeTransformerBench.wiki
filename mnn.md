@@ -709,6 +709,10 @@ index 20942e0..98a8e62 100644
              MNN_PRINT("Don't support type %s memObject:%d, %s\n", EnumNameOpType(op->type()), mOpenCLRuntime->getGpuMemType(), op->name()->c_str());
 ```
 
+### 把仓库更新到最新之后，一切都变得好了起来！！！
+
+和android下的mali GPU现象一致，除了LeViT_192，目前手头有点两个闭源GPU驱动g15/6和g13表现的不一样
+> g15/6给出全0; g13会卡死！
 
 # Android
 
