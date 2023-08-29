@@ -2,7 +2,7 @@
 
 | System            | CPU   | Vulkan  | OpenCL  | OpenGL |
 | :---------------- | :---- | :------ | :------ | :----- |
-| Edge2 Linux       |  ✅   |  ❌ don't support!    | ❓      |  ❓    |
+| Edge2 Linux       |  ✅   |  ❌ don't support!    | ✅  op       |  ❓    |
 | Orin Linux        |  ✅   |   ✅  sync  |   ❌ don't support!    |  ❓    |
 | Vim3 Linux        |  ✅   |  ❌   | ❌ GPU driver bug! |  ❓    |
 | Vim3 Android      |  ✅   |  ❌ GPU driver bug!   | ❌ GPU driver bug! |  ❓    |
