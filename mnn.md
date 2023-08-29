@@ -3,11 +3,11 @@
 | System            | CPU   | Vulkan  | OpenCL  | OpenGL |
 | :---------------- | :---- | :------ | :------ | :----- |
 | Edge2 Linux       |  ✅   |  ❌ don't support!    | ✅  op       |  ❓    |
-| Orin Linux        |  ✅   |   ✅  sync  |   ❌ don't support!    |  ❓    |
+| Orin Linux        |  ✅   |   ✅ op+broadcast  |   ❌ don't support!    |  ❓    |
 | Vim3 Linux        |  ✅   |  ❌   | ❌ GPU driver bug! |  ❓    |
 | Vim3 Android      |  ✅   |  ❌ GPU driver bug!   | ❌ GPU driver bug! |  ❓    |
-| Edge2 Android     |  ✅   |   ✅  op  | ✅  op    |  ❓    |
-| Samsung S20+(Exynos 990 (7 nm+)) |  ✅   |   ✅  op  |  ✅  op  | ❓ |
+| Edge2 Android     |  ✅   |   ✅  op+broadcast  | ✅  op    |  ❓    |
+| Samsung S20+(Exynos 990 (7 nm+)) |  ✅   |   ✅  op+broadcast  |  ✅  op  | ❓ |
 
 TODO:找到错误的算子，把它们回退到CPU上执行
 
@@ -711,8 +711,8 @@ index 20942e0..98a8e62 100644
 
 ### 把仓库更新到最新之后，一切都变得好了起来！！！
 
-和android下的mali GPU现象一致，除了LeViT_192，目前手头有点两个闭源GPU驱动g15/6和g13表现的不一样
-> g15/6给出全0; g13会卡死！
+和android下的mali GPU现象一致，除了LeViT(_192)，目前手头有点两个闭源GPU驱动g15/6和g13表现的不一样
+> 感觉g13会好一些
 
 # Android
 
@@ -1272,6 +1272,8 @@ python convert.py --only-convert efficientformerv2_s0 --debug 128,56
 
 - efficientformerv2明显的精度误差
 - LeViT巨大的精度误差，不能用！
+
+需要用到之前的两个patch，来修正精度！
 
 ## OpenGL (Vim3)
 
