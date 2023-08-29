@@ -1268,6 +1268,11 @@ python convert.py --only-convert efficientformerv2_s0 --debug 128,56
 1. 应该是Vim3 android Vulkan驱动的bug，因为不开源，所以我无能为力
 2. 这也解释了EMO系列为什么部分模型能运行正确但是另外的就是nan值，就是因为生成nan值的模型在batchnorm时产生了过大的负数！
 
+### 把仓库更新到最新之后，一切都变得好了起来！！！
+
+- efficientformerv2明显的精度误差
+- LeViT巨大的精度误差，不能用！
+
 ## OpenGL (Vim3)
 
 ```bash
