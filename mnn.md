@@ -8,6 +8,7 @@
 | Vim3 Android      |  ✅   |  ❌ GPU driver bug!   | ❌ GPU driver bug! |  ❓    |
 | Edge2 Android     |  ✅   |   ✅  (128+)broadcast  | ✅  77+603    |  ❓    |
 | Samsung S20+(Exynos 990 (7 nm+)) |  ✅   |   ✅  (128+)broadcast  |  ✅  77+603  | ❓ |
+| Xiaomi MIX 2S(Exynos 990 (7 nm+)) |  ✅   |   ✅  (128+)broadcast  |  ✅  603?  | ❓ |
 
 TODO:找到错误的算子，把它们回退到CPU上执行
 
