@@ -12,3 +12,11 @@ ip a
 pkg search <name>
 pkg install <name>
 ```
+
+# Utils
+
+- [how to get root permission](https://github.com/topjohnwu/Magisk/releases)
+- [how to use sudo in termux](https://gist.github.com/SleepTheGod/42db91caca5ef88f18f2149eeef5e29b)
+  * first `git clone` and then `pkg install tsu`
+- [how to manage CPU and GPU performance and schedule](https://github.com/SmartPack/SmartPack-Kernel-Manager/releases)
+- [Caffeine - Keep Screen On](https://apkcombo.com/caffeine-keep-screen-on/moe.zhs.caffeine/)
