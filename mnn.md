@@ -8,16 +8,17 @@
 | Vim3 Android      |  ✅   |  ❌ GPU driver bug!   | ❌ GPU driver bug! |  ❓    |
 | Edge2 Android     |  ✅   |   ✅  (128+)broadcast  | ✅  77+603    |  ❓    |
 | Samsung S20+(Exynos 990 (7 nm+)) |  ✅   |   ✅  (128+)broadcast  |  ✅  77+603  | ❓ |
-| Xiaomi MIX 2S(Exynos 990 (7 nm+)) |  ✅   |   ✅  (128+)broadcast  |  ✅  603?  | ❓ |
+| Xiaomi MIX 2S(SDM845 (10 nm)) |  ✅   |   ✅  (128+)broadcast  |  ✅  603?  | ❓ |
 
 TODO:找到错误的算子，把它们回退到CPU上执行
 
 # [推理框架Linux / macOS编译](https://www.yuque.com/mnn/cn/build_linux)
 
 ```bash
-git clone --depth=10 https:github.com/alibaba/MNN.git
+git clone --depth=10 https://github.com/alibaba/MNN.git
 cd MNN
-git checkout d8266f9697650d4a90cccea337c2ae3ee070c373
+# git checkout d8266f9697650d4a90cccea337c2ae3ee070c373
+# the latest commit id is c442ff39ec9a6a99c28bddd465d8074a7b5c1cca --> tag: 2.6.3
 # 可选，修改 MNN Schema 后需要）
 ./schema/generate.sh
 mkdir -p build && build
