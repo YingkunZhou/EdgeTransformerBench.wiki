@@ -2,8 +2,8 @@
 
 | System            | CPU   | Vulkan  | OpenCL  | OpenGL |
 | :---------------- | :---- | :------ | :------ | :----- |
-| Edge2 Linux       |  ✅   |  ❌ don't support!    | ✅  77+603       |  ❓    |
-| Orin Linux        |  ✅   |   ✅ (128+)broadcast  |   ❌ don't support!    |  ❓    |
+| Edge2 Linux       |  ✅   |  ❌ don't support!    | ✅  77+[603](https://github.com/alibaba/MNN/issues/2574)       |  ❓    |
+| Orin Linux        |  ✅   |   ✅ ([128](https://github.com/alibaba/MNN/issues/2562)+)[broadcast](https://github.com/alibaba/MNN/issues/2560)  |   ❌ don't support!    |  ❓    |
 | Vim3 Linux        |  ✅   |  ❌   | ❌ GPU driver bug! |  ❓    |
 | Vim3 Android      |  ✅   |  ❌ GPU driver bug!   | ❌ GPU driver bug! |  ❓    |
 | Edge2 Android     |  ✅   |   ✅  (128+)broadcast  | ✅  77+603    |  ❓    |
