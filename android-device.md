@@ -22,7 +22,7 @@ pkg install <name>
   - https://wiki.lineageos.org/adb_fastboot_guide
   - https://download.lineageos.org/devices/dipper/builds
 - [how to get root permission](https://github.com/topjohnwu/Magisk/releases)
-  - [小米手机安装 Magisk 获取 Root 权限指南](https://www.bilibili.com/read/cv22771058/
+  - [小米手机安装 Magisk 获取 Root 权限指南](https://www.bilibili.com/read/cv22771058/)
 - [how to use sudo in termux](https://gist.github.com/SleepTheGod/42db91caca5ef88f18f2149eeef5e29b)
   * first `git clone` and then `pkg install tsu`
 - [how to manage CPU and GPU performance and schedule](https://github.com/SmartPack/SmartPack-Kernel-Manager/releases)
