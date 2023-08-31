@@ -2,7 +2,7 @@
 
 | System            | CPU   | Vulkan  | OpenCL  | OpenGL |
 | :---------------- | :---- | :------ | :------ | :----- |
-| Raspberry Pi 4B   |  ✅   | [-](https://qengineering.eu/install-vulkan-on-raspberry-pi.html) | ❌ don't support! | - |
+| Raspberry Pi 4B   |  ✅   | ❌[mesa](https://qengineering.eu/install-vulkan-on-raspberry-pi.html) | ❌ don't support! | - |
 | Edge2 Linux       |  ✅   |  ❌ don't support!    | ✅  77+[603](https://github.com/alibaba/MNN/issues/2574)       |  ❓    |
 | Orin Linux        |  ✅   |   ✅ ([128](https://github.com/alibaba/MNN/issues/2562)+)[broadcast](https://github.com/alibaba/MNN/issues/2560)  |   ❌ don't support!    |  ❓    |
 | Vim3 Linux        |  ✅   |  ❌ [panfrost](https://zhuanlan.zhihu.com/p/480270449)  | ❌ GPU driver bug! |  ❓    |
@@ -1577,3 +1577,130 @@ $ grep GLES -rIn . --exclude-dir=project
 ./3rd_party/OpenCLHeaders/CL/cl_gl_ext.h:56: *  This allows us to avoid having to decide whether to include GL headers or GLES here.
 ./3rd_party/OpenCLHeaders/CL/cl_platform.h:380:/* Mirror types to GL types. Mirror types allow us to avoid deciding which 87s to load based on whether we are using GL or GLES here. */
 ```
+
+### raspberry pi 4b & khadas vim3的 Linux vulkan失败调试之路
+
+故事起源于https://qengineering.eu/install-vulkan-on-raspberry-pi.html 这片博文，里面堂而皇之的写了MNN的Vulkan性能数据，但是到我这里就不能跑了啊，尝试了3种解决方案，但效果么都是殊途同归的错误：
+
+- patch 1
+
+```diff
+diff --git a/source/backend/vulkan/component/VulkanDevice.cpp b/source/backend/vulkan/component/VulkanDevice.cpp
+index fc144af..8abb6ac 100644
+--- a/source/backend/vulkan/component/VulkanDevice.cpp
++++ b/source/backend/vulkan/component/VulkanDevice.cpp
+@@ -64,7 +64,7 @@ VulkanDevice::VulkanDevice(std::shared_ptr<VulkanInstance> instance, const std::
+     VkPhysicalDeviceFeatures mDeviceFeature;
+     ::memset(&mDeviceFeature, 0, sizeof(mDeviceFeature));
+     mDeviceFeature.shaderStorageImageWriteWithoutFormat = VK_TRUE;
+-    //vkGetPhysicalDeviceFeatures(mPhysicalDevice, &mDeviceFeature);
++    vkGetPhysicalDeviceFeatures(mPhysicalDevice, &mDeviceFeature);
+ 
+     VkDeviceCreateInfo deviceCreateInfo{
+         /* .sType                   = */ VK_STRUCTURE_TYPE_DEVICE_CREATE_INFO,
+```
+
+```bash
+$ ./mnn_perf-test --only-test v3 --backend=v
+Creating MNN Interpreter: mobilenetv3_large_100
+The device support i8sdot:0, support fp16:0, support i8mm: 0
+(index: 792,  score: 1.056641), (index: 620,  score: 1.003906), (index: 892,  score: 0.818359), 
+$ ./mnn_perf-test --only-test res --backend=v
+Creating MNN Interpreter: resnet50
+The device support i8sdot:0, support fp16:0, support i8mm: 0
+(index: 999,  score: 0.000000), (index: 998,  score: 0.000000), (index: 997,  score: 0.000000), 
+```
+
+- patch 2
+
+```diff
+diff --git a/source/backend/vulkan/component/VulkanDevice.cpp b/source/backend/vulkan/component/VulkanDevice.cpp
+index fc144af..2ba4b6e 100644
+--- a/source/backend/vulkan/component/VulkanDevice.cpp
++++ b/source/backend/vulkan/component/VulkanDevice.cpp
+@@ -8,6 +8,16 @@
+ 
+ #include "backend/vulkan/component/VulkanDevice.hpp"
+ #include <string.h>
++#define VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_8BIT_STORAGE_FEATURES_KHR (VkStructureType)1000177000
++typedef struct VkPhysicalDevice8BitStorageFeaturesKHR
++{
++    VkStructureType sType;
++    void* pNext;
++    VkBool32 storageBuffer8BitAccess;
++    VkBool32 uniformAndStorageBuffer8BitAccess;
++    VkBool32 storagePushConstant8;
++} VkPhysicalDevice8BitStorageFeaturesKHR;
++
+ //#define MNN_VULKAN_PRINT_EXT
+ namespace MNN {
+ VulkanDevice::VulkanDevice(std::shared_ptr<VulkanInstance> instance, const std::vector<const char*>& device_extensions)
+@@ -66,6 +76,46 @@ VulkanDevice::VulkanDevice(std::shared_ptr<VulkanInstance> instance, const std::
+     mDeviceFeature.shaderStorageImageWriteWithoutFormat = VK_TRUE;
+     //vkGetPhysicalDeviceFeatures(mPhysicalDevice, &mDeviceFeature);
+ 
++    std::vector<const char*> enabledExtensions = {
++        "VK_KHR_8bit_storage",
++        "VK_KHR_16bit_storage",
++        "VK_KHR_bind_memory2",
++        "VK_KHR_buffer_device_address",
++        "VK_KHR_create_renderpass2",
++        "VK_KHR_dedicated_allocation",
++        "VK_KHR_descriptor_update_template",
++        "VK_KHR_external_memory",
++        "VK_KHR_get_memory_requirements2",
++        "VK_KHR_maintenance1",
++        "VK_KHR_maintenance2",
++        "VK_KHR_maintenance3",
++        "VK_KHR_multiview",
++        "VK_KHR_shader_float_controls",
++        "VK_KHR_storage_buffer_storage_class",
++        "VK_KHR_swapchain",
++        "VK_EXT_memory_budget"
++    };
++
++    void* enabledExtensionFeatures = 0;
++    // enable int8 storage
++    VkPhysicalDevice8BitStorageFeaturesKHR enabled8BitStorageFeatures;
++    enabled8BitStorageFeatures.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_8BIT_STORAGE_FEATURES_KHR;
++    enabled8BitStorageFeatures.pNext = enabledExtensionFeatures;
++    enabled8BitStorageFeatures.storageBuffer8BitAccess = 1;
++    enabled8BitStorageFeatures.uniformAndStorageBuffer8BitAccess = VK_FALSE;
++    enabled8BitStorageFeatures.storagePushConstant8 = VK_FALSE;
++    enabledExtensionFeatures = &enabled8BitStorageFeatures;
++
++    // enable fp16/int16 storage
++    VkPhysicalDevice16BitStorageFeaturesKHR enabled16BitStorageFeatures;
++    enabled16BitStorageFeatures.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_16BIT_STORAGE_FEATURES_KHR;
++    enabled16BitStorageFeatures.pNext = enabledExtensionFeatures;
++    enabled16BitStorageFeatures.storageBuffer16BitAccess = 1;
++    enabled16BitStorageFeatures.uniformAndStorageBuffer16BitAccess = VK_FALSE;
++    enabled16BitStorageFeatures.storagePushConstant16 = VK_FALSE;
++    enabled16BitStorageFeatures.storageInputOutput16 = VK_FALSE;
++    enabledExtensionFeatures = &enabled16BitStorageFeatures;
++
+     VkDeviceCreateInfo deviceCreateInfo{
+         /* .sType                   = */ VK_STRUCTURE_TYPE_DEVICE_CREATE_INFO,
+         /* .pNext                   = */ nullptr,
+@@ -78,6 +128,12 @@ VulkanDevice::VulkanDevice(std::shared_ptr<VulkanInstance> instance, const std::
+         /* .ppEnabledExtensionNames = */ device_extensions.data(),
+         /* .pEnabledFeatures        = */ &mDeviceFeature,
+     };
++
++    deviceCreateInfo.pNext = enabledExtensionFeatures;
++    deviceCreateInfo.enabledExtensionCount = enabledExtensions.size();
++    deviceCreateInfo.ppEnabledExtensionNames = enabledExtensions.data();
++    deviceCreateInfo.pEnabledFeatures = 0; // VkPhysicalDeviceFeatures pointer
++
+     CALL_VK(vkCreateDevice(mPhysicalDevice, &deviceCreateInfo, nullptr, &mDevice));
+     vkGetPhysicalDeviceProperties(mPhysicalDevice, &mDeviceProty);
+     vkGetPhysicalDeviceMemoryProperties(mPhysicalDevice, &mMemoryProty);
+```
+
+照着ncnn的运行trace添加的，但是结果还是一模一样的错误。。。。
+
+- [patch 3](https://github.com/YingkunZhou/EdgeTransformerPerf/releases/download/v0.0/mnn-vulkan-patch.diff)
+
+照着ncnn的源码添加的，但是结果还是一模一样的错误。。。。
+
+khadas vim3的开源panfrost vulkan错的更离谱。。。
