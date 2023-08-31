@@ -105,6 +105,12 @@ cmake -D MNN_BUILD_CONVERTER=ON
 
 # Linux
 
+## Vulkan
+
+```bash
+sudo apt install libvulkan-dev # to install /usr/lib/aarch64-linux-gnu/libvulkan.so which mnn needed!
+```
+
 ## OpenGL (Edge2)
 
 ```diff
