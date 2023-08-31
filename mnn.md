@@ -2,6 +2,7 @@
 
 | System            | CPU   | Vulkan  | OpenCL  | OpenGL |
 | :---------------- | :---- | :------ | :------ | :----- |
+| Raspberry Pi 4B   |  ✅   | [-](https://qengineering.eu/install-vulkan-on-raspberry-pi.html) | ❌ don't support! | - |
 | Edge2 Linux       |  ✅   |  ❌ don't support!    | ✅  77+[603](https://github.com/alibaba/MNN/issues/2574)       |  ❓    |
 | Orin Linux        |  ✅   |   ✅ ([128](https://github.com/alibaba/MNN/issues/2562)+)[broadcast](https://github.com/alibaba/MNN/issues/2560)  |   ❌ don't support!    |  ❓    |
 | Vim3 Linux        |  ✅   |  ❌   | ❌ GPU driver bug! |  ❓    |
