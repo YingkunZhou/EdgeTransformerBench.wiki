@@ -1580,7 +1580,13 @@ $ grep GLES -rIn . --exclude-dir=project
 
 ### raspberry pi 4b & khadas vim3的 Linux vulkan失败调试之路
 
-故事起源于https://qengineering.eu/install-vulkan-on-raspberry-pi.html 这片博文，里面堂而皇之的写了MNN的Vulkan性能数据，但是到我这里就不能跑了啊，尝试了3种解决方案，但效果么都是殊途同归的错误：
+故事起源于https://qengineering.eu/install-vulkan-on-raspberry-pi.html 这片博文，里面堂而皇之的写了MNN的Vulkan性能数据，但是到我这里就不能跑了啊，
+```log
+Error for /home/albert/work/mnn-orin/source/backend/vulkan/component/VulkanDevice.cpp, 81
+mnn_perf-test: /home/albert/work/mnn-orin/source/backend/vulkan/component/VulkanDevice.cpp:81: MNN::VulkanDevice::VulkanDevice(std::shared_ptr<VulkanInstance>, const std::vector<const char *> &): Assertion `res' failed.
+```
+
+尝试了3种解决方案，但效果么都是殊途同归的错误：
 
 - patch 1
 
