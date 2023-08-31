@@ -12,6 +12,40 @@
 
 TODO:找到错误的算子，把它们回退到CPU上执行
 
+目前为了使MNN在各个设备上能够跑通Vulkan和OpenCL后端（是的，他们仍有bug），主要的修改patch如下，不同的测试设备和不同的网络模型需要做不同的调整修改：
+```diff
+diff --git a/source/backend/opencl/core/OpenCLBackend.cpp b/source/backend/opencl/core/OpenCLBackend.cpp
+index d8b3775..c9d4617 100644
+--- a/source/backend/opencl/core/OpenCLBackend.cpp
++++ b/source/backend/opencl/core/OpenCLBackend.cpp
+@@ -428,7 +428,7 @@ Execution* OpenCLBackend::onCreate(const std::vector<Tensor*>& inputs, const std
+     auto creators = gCreator();
+     auto iter      = creators->find(std::make_pair(op->type(), mOpenCLRuntime->getGpuMemType()));
+ 
+-    if (iter == creators->end()) {
++    if (iter == creators->end() || op->type() == 77) {
+         mOpenCLRuntime->setDevideOpRecord();
+         #if 0//close log
+         if (nullptr != op->name()) {
+diff --git a/source/backend/vulkan/image/execution/VulkanBinary.cpp b/source/backend/vulkan/image/execution/VulkanBinary.cpp
+index b3f9eba..655b067 100644
+--- a/source/backend/vulkan/image/execution/VulkanBinary.cpp
++++ b/source/backend/vulkan/image/execution/VulkanBinary.cpp
+@@ -170,6 +170,10 @@ public:
+     virtual VulkanBasicExecution* onCreate(const std::vector<Tensor*>& inputs, const std::vector<Tensor*>& outputs, const MNN::Op* op,
+                                 Backend* backend) const override {
+         auto input0 = inputs[0];
++        for (int i = 1; i < inputs.size(); ++i) {
++            auto input = inputs[i];
++            if (input0->dimensions()  + input->dimensions() == 7) return nullptr;
++        }
+         auto image = TensorUtils::getDescribe(input0)->dimensionFormat == MNN_DATA_FORMAT_NC4HW4;
+         auto shader = _getShaderName(op, image);
+         if (shader.empty()) {
+
+```
+
+
 # [推理框架Linux / macOS编译](https://www.yuque.com/mnn/cn/build_linux)
 
 ```bash
