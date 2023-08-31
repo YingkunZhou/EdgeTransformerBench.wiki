@@ -87,6 +87,13 @@ export ANDROID_NDK=<prefix>/android-ndk-r22b
 mkdir build_64 && cd build_64 && ../build_64.sh
 ```
 
+> 注：最新的MNN需要用clang才能编译成功
+```bash
+export CC=clang
+export CXX=clang++
+## set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -stdlib=libc++")
+```
+
 # Linux
 
 ## OpenGL (Edge2)
