@@ -95,6 +95,14 @@ export CXX=clang++
 ## set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -stdlib=libc++")
 ```
 
+## 模型转换
+
+```bash
+cmake -D MNN_BUILD_CONVERTER=ON
+
+./MNNConvert -f ONNX --modelFile ../onnx/debug.onnx --MNNModel debug.mnn --bizCode MNN
+```
+
 # Linux
 
 ## OpenGL (Edge2)
