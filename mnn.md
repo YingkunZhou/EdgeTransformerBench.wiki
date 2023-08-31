@@ -1389,6 +1389,122 @@ pkg install clinfo opencl-vendor-driver
 
 ### OpenCL (SDM845) debug journey
 
+只有mobilevitv2这么一个错的离谱！原因在603算子? 具体的分析参见 https://github.com/alibaba/MNN/issues/2574
+
+得到debug模型的方式是魔改mobilevit_v2.py文件：
+```diff
+diff --git a/mobilevit_v2.py b/mobilevit_v2.py
+index d82ff06..de1addd 100644
+--- a/mobilevit_v2.py
++++ b/mobilevit_v2.py
+@@ -133,6 +133,7 @@ class LinearAttnFFN(nn.Module):
+         )
+ 
+     def forward(self, x: Tensor) -> Tensor:
++        return self.pre_norm_attn[0](x)
+         # self-attention
+         x = x + self.pre_norm_attn(x)
+         # Feed forward network
+@@ -344,7 +345,7 @@ class MobileViTBlockv2(nn.Module):
+         return x
+ 
+     def forward(self, x: Tensor) -> Tensor:
+-        x = self.resize_input_if_needed(x)
++        # x = self.resize_input_if_needed(x)
+ 
+         fm = self.local_rep(x)
+ 
+@@ -355,7 +356,9 @@ class MobileViTBlockv2(nn.Module):
+             patches, output_size = self.unfolding_pytorch(fm)
+ 
+         # learn global representations on all patches
+-        patches = self.global_rep(patches)
++        ## [1, 128, 4, 16]
++        patches = self.global_rep[0](patches)
++        return patches
+ 
+         # [B x Patch x Patches x C] --> [B x C x Patches x Patch]
+         if self.coreml:
+@@ -507,13 +510,16 @@ class MobileViTv2(nn.Module):
+             pass
+ 
+     def forward(self, x: Tensor) -> Tensor:
++        """
+         x = self.conv_1(x)
+         x = self.layer_1(x)
+         x = self.layer_2(x)
+ 
+         x = self.layer_3(x)
+         x = self.layer_4(x)
+-        x = self.layer_5(x)
++        """
++        x = self.layer_5[1](x)
++        return x
+         x = self.classifier(x)
+         return x
+ 
+```
+
+```bash
+python convert.py --only-convert mobilevitv2_050 --debug 256,8
+```
+
+感觉是603算子的问题，如果将603旁路到CPU执行，性能的前后对比为
+```bash
+###### before
+$ LD_LIBRARY_PATH=/vendor/lib64:$MNN_LIB ./mnn_perf --backend=o --only-test=mobilevitv 
+Creating MNN Interpreter: mobilevitv2_050
+parsed /proc/cpuinfo Hardware = "Qualcomm Technologies, Inc SDM845"
+The device support i8sdot:0, support fp16:1, support i8mm: 0
+(index: 999,  score: nan), (index: 998,  score: nan), (index: 997,  score: nan), 
+[212 iters] min =  86.45ms max = 107.87ms median =  92.85ms mean =  93.87ms mean =  94.73ms
+Creating MNN Interpreter: mobilevitv2_075
+(index: 999,  score: nan), (index: 998,  score: nan), (index: 997,  score: nan), 
+[156 iters] min = 120.88ms max = 137.40ms median = 130.35ms mean = 127.31ms mean = 128.30ms
+Creating MNN Interpreter: mobilevitv2_100
+(index: 999,  score: nan), (index: 998,  score: nan), (index: 997,  score: nan), 
+[109 iters] min = 175.54ms max = 194.17ms median = 183.11ms mean = 182.26ms mean = 183.65ms
+Creating MNN Interpreter: mobilevitv2_125
+(index: 985,  score: 8.460938), (index: 309,  score: 2.080078), (index: 113,  score: 1.415039), 
+[76 iters] min = 258.05ms max = 274.18ms median = 268.46ms mean = 264.31ms mean = 265.22ms
+Creating MNN Interpreter: mobilevitv2_150
+(index: 985,  score: 8.968750), (index: 308,  score: 2.263672), (index: 301,  score: 2.218750), 
+[61 iters] min = 323.63ms max = 341.79ms median = 327.66ms mean = 329.72ms mean = 331.22ms
+Creating MNN Interpreter: mobilevitv2_175
+(index: 985,  score: 8.890625), (index: 494,  score: 2.076172), (index: 309,  score: 1.885742), 
+[51 iters] min = 389.33ms max = 404.03ms median = 397.05ms mean = 396.92ms mean = 398.61ms
+Creating MNN Interpreter: mobilevitv2_200
+(index: 985,  score: 8.570312), (index: 309,  score: 2.208984), (index: 308,  score: 2.171875), 
+[43 iters] min = 462.33ms max = 479.63ms median = 476.62ms mean = 472.68ms mean = 474.33ms
+-----------------------------------------------------------------------------------------------
+########### after
+$ LD_LIBRARY_PATH=/vendor/lib64:$MNN_LIB ./mnn_perf --backend=o --only-test=mobilevitv
+Creating MNN Interpreter: mobilevitv2_050
+parsed /proc/cpuinfo Hardware = "Qualcomm Technologies, Inc SDM845"
+The device support i8sdot:0, support fp16:1, support i8mm: 0
+(index: 985,  score: 8.429688), (index: 309,  score: 2.652344), (index: 89,  score: 2.478516), 
+[200 iters] min =  92.66ms max = 113.57ms median =  97.50ms mean =  99.32ms mean = 100.39ms
+Creating MNN Interpreter: mobilevitv2_075
+(index: 985,  score: 8.281250), (index: 309,  score: 2.701172), (index: 308,  score: 2.132812), 
+[148 iters] min = 127.37ms max = 146.59ms median = 135.61ms mean = 134.09ms mean = 135.20ms
+Creating MNN Interpreter: mobilevitv2_100
+(index: 985,  score: 8.242188), (index: 557,  score: 2.316406), (index: 309,  score: 2.091797), 
+[106 iters] min = 181.88ms max = 201.91ms median = 183.70ms mean = 187.88ms mean = 189.08ms
+Creating MNN Interpreter: mobilevitv2_125
+(index: 985,  score: 8.460938), (index: 309,  score: 2.080078), (index: 113,  score: 1.415039), 
+[76 iters] min = 257.35ms max = 276.97ms median = 259.67ms mean = 264.50ms mean = 265.42ms
+Creating MNN Interpreter: mobilevitv2_150
+(index: 985,  score: 8.968750), (index: 308,  score: 2.263672), (index: 301,  score: 2.218750), 
+[61 iters] min = 318.29ms max = 334.91ms median = 324.95ms mean = 327.61ms mean = 329.07ms
+Creating MNN Interpreter: mobilevitv2_175
+(index: 985,  score: 8.890625), (index: 494,  score: 2.076172), (index: 309,  score: 1.885742), 
+[51 iters] min = 387.83ms max = 405.32ms median = 394.27ms mean = 397.02ms mean = 398.54ms
+Creating MNN Interpreter: mobilevitv2_200
+(index: 985,  score: 8.570312), (index: 309,  score: 2.208984), (index: 308,  score: 2.171875), 
+[43 iters] min = 464.43ms max = 484.69ms median = 475.38ms mean = 474.47ms mean = 476.11ms
+
+```
+
 ### OpenCL (Edge2 & Exynos 990) debug journey
 
 - mobilevit ✅
