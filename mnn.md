@@ -127,6 +127,7 @@ pkg install opencv
 
 g++ -O3 -o mnn_perf mnn_perf.cpp utils.cpp  -std=c++17 -I$MNN_INC -L$MNN_LIB -lMNN `pkg-config --cflags --libs opencv4`
 g++ -g -DTEST -o mnn_perf-test mnn_perf.cpp utils.cpp  -std=c++17 -I$MNN_INC -L$MNN_LIB -lMNN `pkg-config --cflags --libs opencv4`
+g++ -g -DDEBUG -o mnn_perf-debug mnn_perf.cpp utils.cpp  -std=c++17 -I$MNN_INC -L$MNN_LIB -lMNN `pkg-config --cflags --libs opencv4`
 
 # export LD_LIBRARY_PATH=$OPENCV_LIB:$MNN_LIB
 export LD_LIBRARY_PATH=$MNN_LIB
