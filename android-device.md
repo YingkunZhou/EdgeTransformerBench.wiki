@@ -13,6 +13,82 @@ pkg search <name>
 pkg install <name>
 ```
 
+# devices
+
+## [Exynos 990](https://en.wikipedia.org/wiki/Exynos)
+
+![image](https://github.com/YingkunZhou/EdgeTransformerPerf/assets/43129850/be4d7e58-8224-4c06-b7f6-0174feca2dd1)
+![image](https://github.com/YingkunZhou/EdgeTransformerPerf/assets/43129850/ba03b363-f5cc-4fe3-9425-85b085c287d0)
+
+- [The Samsung Galaxy S20+, S20 Ultra Exynos & Snapdragon Review: Megalomania Devices](https://www.anandtech.com/show/15603/the-samsung-galaxy-s20-s20-ultra-exynos-snapdragon-review-megalomania-devices)
+![image](https://github.com/YingkunZhou/EdgeTransformerPerf/assets/43129850/771e8ae3-be6c-45c5-aa5c-506851d961da)
+
+- [how to watch frequently and utilization](https://stackoverflow.com/questions/49117372/how-to-determine-android-gpu-clock)
+```c
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <unistd.h>
+
+int main(int argc, char *argv[])
+{
+    FILE* ptr;
+    signed char ch;
+    int end = atoi(argv[1]);
+
+    while(end) {
+        // Opening file in reading mode
+        ptr = fopen("/sys/devices/platform/18500000.mali/clock", "r");
+        // Printing what is written in file
+        // character by character using loop.
+        while (1) {
+            ch = fgetc(ptr);
+            // Checking if character is not EOF.
+            // If it is EOF stop reading.
+            if (ch == '\n') break;
+            printf("%c", ch);
+        }
+        // Closing the file
+        fclose(ptr);
+        printf("KHz @ ");
+
+        ptr = fopen("/sys/devices/platform/18500000.mali/utilization", "r");
+        // Printing what is written in file
+        // character by character using loop.
+        while (1) {
+            ch = fgetc(ptr);
+            // Checking if character is not EOF.
+            // If it is EOF stop reading.
+            if (ch == '\n') break;
+            printf("%c", ch);
+        }
+        printf("%%\n");
+        // Closing the file
+        fclose(ptr);
+
+        usleep(200*1000);
+        end--;
+    }
+    return 0;
+}
+```
+
+- [how to change and frozen gpu frequency](https://forum.odroid.com/viewtopic.php?t=7346)
+```bash
+sudo cat /sys/devices/platform/18500000.mali/dvfs
+sudo cat /sys/devices/platform/18500000.mali/dvfs_governor
+sudo cat /sys/devices/platform/18500000.mali/dvfs_table
+> 800000 702000 572000 455000 377000 260000 156000
+su
+echo 800000 > /sys/devices/platform/18500000.mali/dvfs_max_lock
+echo 800000 > /sys/devices/platform/18500000.mali/dvfs_min_lock
+exit
+# back to default dynamic freq
+echo -1 > /sys/devices/platform/18500000.mali/dvfs_min_lock
+echo -1 > /sys/devices/platform/18500000.mali/dvfs_max_lock
+```
+
+
 # Utils
 
 - how to flash the latest android (take Xiaomi Mi 8 as an example)
