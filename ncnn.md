@@ -2,14 +2,24 @@
 # for linux
 sudo apt install libvulkan-dev
 # for android
-pkg install vulkan-tools vulkan-headers
+# pkg install vulkan-tools vulkan-headers
 
 git clone --depth=50 https://github.com/Tencent/ncnn.git
 cd ncnn
 # 14b000d2b739bd0f169a9ccfeb042da06fa0a84a
 git submodule update --init
 mkdir build && cd build
+# build for linux
 cmake -D NCNN_SHARED_LIB=ON -D NCNN_VULKAN=ON .. -D CMAKE_BUILD_TYPE=Release -D CMAKE_INSTALL_PREFIX=../install-vulkan -D NCNN_BUILD_BENCHMARK=OFF
+------------------------
+# build for android
+# https://github.com/Tencent/ncnn/wiki/how-to-build#build-for-android
+export ANDROID_NDK=$PWD/android-ndk-r22b
+cmake -DCMAKE_TOOLCHAIN_FILE="$ANDROID_NDK/build/cmake/android.toolchain.cmake" \
+    -DANDROID_ABI="arm64-v8a" \
+    -DANDROID_PLATFORM=android-24 -DNCNN_VULKAN=ON ..
+
+make install -j32
 
 #export OPENCV_LIB=$HOME/miniforge3/envs/py3.8/lib
 #export OPENCV_INC=$HOME/miniforge3/envs/py3.8/include/opencv4
