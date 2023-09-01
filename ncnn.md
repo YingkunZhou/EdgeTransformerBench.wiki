@@ -18,9 +18,9 @@ export NCNN_INC=$HOME/work/ncnn/install-vulkan/include/ncnn
 #    -lncnn -lopencv_imgproc -lopencv_imgcodecs -lopencv_core -lopencv_dnn
 
 sudo apt -y install libopencv-dev
-g++ -O3 -o ncnn_perf ncnn_perf.cpp utils.cpp  -std=c++17 -I$NCNN_INC -L$ncnn -lMNN `pkg-config --cflags --libs opencv4`
-g++ -O3 -DTEST -o ncnn_perf ncnn_perf.cpp utils.cpp  -std=c++17 -I$NCNN_INC -L$ncnn -lMNN `pkg-config --cflags --libs opencv4`
-g++ -g -DDEBUG -o ncnn_perf ncnn_perf.cpp utils.cpp  -std=c++17 -I$NCNN_INC -L$ncnn -lMNN `pkg-config --cflags --libs opencv4`
+g++ -O3 -o ncnn_perf ncnn_perf.cpp utils.cpp  -std=c++17 -I$NCNN_INC -L$NCNN_LIB -lncnn `pkg-config --cflags --libs opencv4`
+g++ -O3 -DTEST -o ncnn_perf ncnn_perf.cpp utils.cpp  -std=c++17 -I$NCNN_INC -L$NCNN_LIB -lncnn `pkg-config --cflags --libs opencv4`
+g++ -g -DDEBUG -o ncnn_perf ncnn_perf.cpp utils.cpp  -std=c++17 -I$NCNN_INC -L$NCNN_LIB -lncnn `pkg-config --cflags --libs opencv4`
 
 
 export LD_LIBRARY_PATH=$OPENCV_LIB:$NCNN_LIB
