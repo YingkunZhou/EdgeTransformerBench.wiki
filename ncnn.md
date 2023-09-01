@@ -50,7 +50,7 @@ make -j32
 
 ncnn对新型的SOTA CV模型支持甚少！
 - efficientformerv2 ✅
-- SwiftFormer
+- SwiftFormer ❌
 ```log
 ############# pass_ncnn
 unsupported normalize for 2-rank tensor with axis 1
@@ -62,7 +62,7 @@ unsupported normalize for 2-rank tensor with axis 1
 unsupported normalize for 2-rank tensor with axis 1
 unsupported normalize for 2-rank tensor with axis 1
 ```
-- EMO
+- EMO ❌
 ```log
 ############# pass_ncnn
 fallback batch axis 233 for operand 58
@@ -237,7 +237,7 @@ permute 5-rank tensor is not supported yet!
 ignore Slice unbind_7 param dim=0
 ignore Slice unbind_8 param dim=0
 ```
-- edgenext
+- edgenext ❌
 ```log
 ############# pass_ncnn
 force batch axis 233 for operand 2
@@ -340,7 +340,7 @@ reshape tensor with batch index 1 is not supported yet!
 reshape tensor with batch index 1 is not supported yet!
 ```
 - mobilevitv2 ✅
-- mobilevit
+- mobilevit ❌
 ```log
 fallback batch axis 233 for operand pnnx_expr_345_mul(41,2.500000e-01)
 fallback batch axis 233 for operand pnnx_expr_331_add(38,74)
@@ -370,8 +370,11 @@ fallback batch axis 233 for operand pnnx_expr_45_mul(425,2.041242e-01)
 fallback batch axis 233 for operand pnnx_expr_31_add(pnnx_expr_52_add(pnnx_expr_54_add(pnnx_expr_75_add(pnnx_expr_77_add(338,374),379),416),421),458)
 fallback batch axis 233 for operand pnnx_expr_29_add(pnnx_expr_31_add(pnnx_expr_52_add(pnnx_expr_54_add(pnnx_expr_75_add(pnnx_expr_77_add(338,374),379),416),421),458),463)
 insert_reshape_global_pooling_forward torch.flatten_69 478
+-------
+Creating ncnn net: mobilevit_xx_small
+(index: 999,  score: -nan), (index: 998,  score: -nan), (index: 997,  score: -nan),
 ```
-- LeViT
+- LeViT ❌
 修改前：
 ```log
 ############# pass_ncnn
