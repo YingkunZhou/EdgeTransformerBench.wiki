@@ -40,7 +40,7 @@ make -j32
 
 有两种转换方式：
 - pytorch --pnnx-> ncnn: 目前主推的转化方式，pytorch原装进口
-- pytorch -> onnx -> ncnn:
+- pytorch -> onnx -> ncnn: pnnx转换的子集，所以没有存在意义了
 
 ---
 
@@ -372,3 +372,139 @@ fallback batch axis 233 for operand pnnx_expr_29_add(pnnx_expr_31_add(pnnx_expr_
 insert_reshape_global_pooling_forward torch.flatten_69 478
 ```
 - LeViT
+修改前：
+```log
+############# pass_ncnn
+slice with step 2 is not supported
+slice with step 2 is not supported
+ignore torch.flatten torch.flatten_46 param end_dim=1
+ignore torch.flatten torch.flatten_46 param start_dim=0
+ignore torch.flatten torch.flatten_47 param end_dim=1
+ignore torch.flatten torch.flatten_47 param start_dim=0
+ignore torch.flatten torch.flatten_48 param end_dim=1
+ignore torch.flatten torch.flatten_48 param start_dim=0
+ignore torch.flatten torch.flatten_49 param end_dim=1
+ignore torch.flatten torch.flatten_49 param start_dim=0
+ignore torch.flatten torch.flatten_50 param end_dim=1
+ignore torch.flatten torch.flatten_50 param start_dim=0
+ignore torch.flatten torch.flatten_51 param end_dim=1
+ignore torch.flatten torch.flatten_51 param start_dim=0
+ignore torch.flatten torch.flatten_52 param end_dim=1
+ignore torch.flatten torch.flatten_52 param start_dim=0
+ignore torch.flatten torch.flatten_53 param end_dim=1
+ignore torch.flatten torch.flatten_53 param start_dim=0
+ignore torch.flatten torch.flatten_54 param end_dim=1
+ignore torch.flatten torch.flatten_54 param start_dim=0
+ignore torch.flatten torch.flatten_55 param end_dim=1
+ignore torch.flatten torch.flatten_55 param start_dim=0
+ignore torch.flatten torch.flatten_56 param end_dim=1
+ignore torch.flatten torch.flatten_56 param start_dim=0
+ignore torch.flatten torch.flatten_57 param end_dim=1
+ignore torch.flatten torch.flatten_57 param start_dim=0
+ignore torch.flatten torch.flatten_58 param end_dim=1
+ignore torch.flatten torch.flatten_58 param start_dim=0
+ignore torch.flatten torch.flatten_59 param end_dim=1
+ignore torch.flatten torch.flatten_59 param start_dim=0
+ignore torch.flatten torch.flatten_60 param end_dim=1
+ignore torch.flatten torch.flatten_60 param start_dim=0
+ignore torch.flatten torch.flatten_61 param end_dim=1
+ignore torch.flatten torch.flatten_61 param start_dim=0
+ignore torch.flatten torch.flatten_62 param end_dim=1
+ignore torch.flatten torch.flatten_62 param start_dim=0
+ignore torch.flatten torch.flatten_63 param end_dim=1
+ignore torch.flatten torch.flatten_63 param start_dim=0
+ignore torch.flatten torch.flatten_64 param end_dim=1
+ignore torch.flatten torch.flatten_64 param start_dim=0
+ignore torch.flatten torch.flatten_65 param end_dim=1
+ignore torch.flatten torch.flatten_65 param start_dim=0
+ignore torch.flatten torch.flatten_66 param end_dim=1
+ignore torch.flatten torch.flatten_66 param start_dim=0
+ignore torch.flatten torch.flatten_67 param end_dim=1
+ignore torch.flatten torch.flatten_67 param start_dim=0
+ignore torch.flatten torch.flatten_68 param end_dim=1
+ignore torch.flatten torch.flatten_68 param start_dim=0
+ignore torch.flatten torch.flatten_69 param end_dim=1
+ignore torch.flatten torch.flatten_69 param start_dim=0
+ignore torch.flatten torch.flatten_70 param end_dim=1
+ignore torch.flatten torch.flatten_70 param start_dim=0
+ignore torch.flatten torch.flatten_71 param end_dim=1
+ignore torch.flatten torch.flatten_71 param start_dim=0
+ignore torch.flatten torch.flatten_72 param end_dim=1
+ignore torch.flatten torch.flatten_72 param start_dim=0
+ignore torch.flatten torch.flatten_73 param end_dim=1
+ignore torch.flatten torch.flatten_73 param start_dim=0
+ignore torch.flatten torch.flatten_74 param end_dim=1
+ignore torch.flatten torch.flatten_74 param start_dim=0
+ignore torch.flatten torch.flatten_75 param end_dim=1
+ignore torch.flatten torch.flatten_75 param start_dim=0
+ignore torch.flatten torch.flatten_76 param end_dim=1
+ignore torch.flatten torch.flatten_76 param start_dim=0
+ignore torch.flatten torch.flatten_77 param end_dim=1
+ignore torch.flatten torch.flatten_77 param start_dim=0
+ignore torch.flatten torch.flatten_78 param end_dim=1
+ignore torch.flatten torch.flatten_78 param start_dim=0
+ignore torch.flatten torch.flatten_79 param end_dim=1
+ignore torch.flatten torch.flatten_79 param start_dim=0
+ignore torch.flatten torch.flatten_80 param end_dim=1
+ignore torch.flatten torch.flatten_80 param start_dim=0
+ignore torch.flatten torch.flatten_81 param end_dim=1
+ignore torch.flatten torch.flatten_81 param start_dim=0
+ignore torch.flatten torch.flatten_82 param end_dim=1
+ignore torch.flatten torch.flatten_82 param start_dim=0
+ignore torch.flatten torch.flatten_83 param end_dim=1
+ignore torch.flatten torch.flatten_83 param start_dim=0
+ignore torch.flatten torch.flatten_84 param end_dim=1
+ignore torch.flatten torch.flatten_84 param start_dim=0
+ignore torch.flatten torch.flatten_85 param end_dim=1
+ignore torch.flatten torch.flatten_85 param start_dim=0
+ignore torch.flatten torch.flatten_86 param end_dim=1
+ignore torch.flatten torch.flatten_86 param start_dim=0
+ignore torch.flatten torch.flatten_87 param end_dim=1
+ignore torch.flatten torch.flatten_87 param start_dim=0
+ignore torch.flatten torch.flatten_88 param end_dim=1
+ignore torch.flatten torch.flatten_88 param start_dim=0
+ignore torch.flatten torch.flatten_89 param end_dim=1
+ignore torch.flatten torch.flatten_89 param start_dim=0
+ignore torch.flatten torch.flatten_90 param end_dim=1
+ignore torch.flatten torch.flatten_90 param start_dim=0
+ignore torch.flatten torch.flatten_91 param end_dim=1
+ignore torch.flatten torch.flatten_91 param start_dim=0
+
+----
+Creating ncnn net: LeViT_128S
+layer torch.flatten not exists or registered
+[2]    1169843 segmentation fault (core dumped)  ./ncnn_perf-test --only-test LeViT_128S
+```
+
+将torch.flatten用另一种写法替换掉
+```diff
+diff --git a/levit.py b/levit.py
+index 7fa515d..eb6a451 100644
+--- a/levit.py
++++ b/levit.py
+@@ -148,6 +148,7 @@ class Linear_BN(torch.nn.Sequential):
+     def forward(self, x):
+         l, bn = self._modules.values()
+         x = l(x)
++        return bn(x.view(-1, *x.shape[2:])).view(*x.shape)
+         return bn(x.flatten(0, 1)).reshape_as(x)
+ 
+ 
+@@ -465,7 +466,8 @@ class LeViT(torch.nn.Module):
+ 
+     def forward(self, x):
+         x = self.patch_embed(x)
+-        x = x.flatten(2).transpose(1, 2)
++        # x = x.flatten(2).transpose(1, 2)
++        x = x.view(*x.shape[:2], -1).transpose(1, 2)
+         x = self.blocks(x)
+         x = x.mean(1)
+         if self.distillation:
+```
+
+修改后
+```log
+############# pass_ncnn
+slice with step 2 is not supported
+slice with step 2 is not supported
+```
