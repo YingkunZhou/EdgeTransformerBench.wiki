@@ -9,7 +9,7 @@ cd ncnn
 # 14b000d2b739bd0f169a9ccfeb042da06fa0a84a
 git submodule update --init
 mkdir build && cd build
-cmake -D NCNN_SHARED_LIB=ON -D NCNN_VULKAN=ON .. -D CMAKE_BUILD_TYPE=Release -D CMAKE_INSTALL_PREFIX=../install-vulkan
+cmake -D NCNN_SHARED_LIB=ON -D NCNN_VULKAN=ON .. -D CMAKE_BUILD_TYPE=Release -D CMAKE_INSTALL_PREFIX=../install-vulkan -D NCNN_BUILD_BENCHMARK=OFF
 
 #export OPENCV_LIB=$HOME/miniforge3/envs/py3.8/lib
 #export OPENCV_INC=$HOME/miniforge3/envs/py3.8/include/opencv4
@@ -42,8 +42,8 @@ make -j32
 ```
 
 有两种转换方式：
-- pytorch --pnnx-> ncnn: 目前主推的转化方式，pytorch原装进口
-- pytorch -> onnx -> ncnn: pnnx转换的子集，所以没有存在意义了
+- pytorch --pnnx-> ncnn: 目前主推的转化方式，pytorch原装进口 ✅
+- pytorch -> onnx -> ncnn: pnnx转换的子集，所以没有存在意义了 ❌
 
 ---
 
