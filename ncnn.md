@@ -1,5 +1,8 @@
 ```bash
-sudo apt install libvulkan-dev 
+# for linux
+sudo apt install libvulkan-dev
+# for android
+pkg install vulkan-tools vulkan-headers
 
 git clone --depth=50 https://github.com/Tencent/ncnn.git
 cd ncnn
