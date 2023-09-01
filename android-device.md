@@ -17,6 +17,11 @@ pkg install <name>
 
 ## [Exynos 990](https://en.wikipedia.org/wiki/Exynos)
 
+- SmartPack-Kernel-Manager CPU common config
+  - 2 big cores(7, 8): [2002MHz, 2730MHz]:performance
+  - 2 middle cores(5, 6): [2002MHz, 2504MHz]: performance
+  - 4 little cores(1~4): [442, 2002MHz]: Performance
+
 ![image](https://github.com/YingkunZhou/EdgeTransformerPerf/assets/43129850/be4d7e58-8224-4c06-b7f6-0174feca2dd1)
 ![image](https://github.com/YingkunZhou/EdgeTransformerPerf/assets/43129850/ba03b363-f5cc-4fe3-9425-85b085c287d0)
 
