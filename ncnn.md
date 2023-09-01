@@ -41,6 +41,8 @@ g++ -g -DDEBUG -o ncnn_perf-debug ncnn_perf.cpp utils.cpp  -std=c++17 -I$NCNN_IN
 export LD_LIBRARY_PATH=$NCNN_LIB
 
 ./ncnn_perf [--only-test xxx] [--backend=?]
+# or
+LD_LIBRARY_PATH=$NCNN_LIB ./ncnn_perf [--only-test xxx] [--backend=?]
 ```
 
 ## 编译模型转化工具
