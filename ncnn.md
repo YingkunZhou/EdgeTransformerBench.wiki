@@ -46,7 +46,7 @@ make -j32
 
 整个框架是递归调用的！
 
-
+ncnn肉眼可见的会改变模型精度！
 
 ncnn对新型的SOTA CV模型支持甚少！
 - efficientformerv2 ✅
