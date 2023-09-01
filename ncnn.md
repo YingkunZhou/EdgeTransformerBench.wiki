@@ -38,4 +38,337 @@ cmake ..
 make -j32
 ```
 
+有两种转换方式：
+- pytorch --pnnx-> ncnn: 目前主推的转化方式，pytorch原装进口
+- pytorch -> onnx -> ncnn:
+
+---
+
 整个框架是递归调用的！
+
+
+
+ncnn对新型的SOTA CV模型支持甚少！
+- efficientformerv2 ✅
+- SwiftFormer
+```log
+############# pass_ncnn
+unsupported normalize for 2-rank tensor with axis 1
+unsupported normalize for 2-rank tensor with axis 1
+unsupported normalize for 2-rank tensor with axis 1
+unsupported normalize for 2-rank tensor with axis 1
+unsupported normalize for 2-rank tensor with axis 1
+unsupported normalize for 2-rank tensor with axis 1
+unsupported normalize for 2-rank tensor with axis 1
+unsupported normalize for 2-rank tensor with axis 1
+```
+- EMO
+```log
+############# pass_ncnn
+fallback batch axis 233 for operand 58
+fallback batch axis 233 for operand 59
+fallback batch axis 233 for operand 60
+fallback batch axis 233 for operand 61
+fallback batch axis 233 for operand 62
+fallback batch axis 233 for operand 63
+fallback batch axis 233 for operand 64
+fallback batch axis 233 for operand 65
+fallback batch axis 233 for operand 67
+fallback batch axis 233 for operand 68
+fallback batch axis 233 for operand 69
+fallback batch axis 233 for operand 70
+fallback batch axis 233 for operand 71
+fallback batch axis 233 for operand 72
+fallback batch axis 233 for operand 73
+fallback batch axis 233 for operand 74
+fallback batch axis 233 for operand 98
+fallback batch axis 233 for operand 99
+fallback batch axis 233 for operand 100
+fallback batch axis 233 for operand 101
+fallback batch axis 233 for operand 102
+fallback batch axis 233 for operand 103
+fallback batch axis 233 for operand 104
+fallback batch axis 233 for operand 105
+fallback batch axis 233 for operand 107
+fallback batch axis 233 for operand 108
+fallback batch axis 233 for operand 109
+fallback batch axis 233 for operand 110
+fallback batch axis 233 for operand 111
+fallback batch axis 233 for operand 112
+fallback batch axis 233 for operand 113
+fallback batch axis 233 for operand 114
+fallback batch axis 233 for operand 138
+fallback batch axis 233 for operand 139
+fallback batch axis 233 for operand 140
+fallback batch axis 233 for operand 141
+fallback batch axis 233 for operand 142
+fallback batch axis 233 for operand 143
+fallback batch axis 233 for operand 144
+fallback batch axis 233 for operand 145
+fallback batch axis 233 for operand 147
+fallback batch axis 233 for operand 148
+fallback batch axis 233 for operand 149
+fallback batch axis 233 for operand 150
+fallback batch axis 233 for operand 151
+fallback batch axis 233 for operand 152
+fallback batch axis 233 for operand 153
+fallback batch axis 233 for operand 154
+fallback batch axis 233 for operand 178
+fallback batch axis 233 for operand 179
+fallback batch axis 233 for operand 180
+fallback batch axis 233 for operand 181
+fallback batch axis 233 for operand 182
+fallback batch axis 233 for operand 183
+fallback batch axis 233 for operand 184
+fallback batch axis 233 for operand 185
+fallback batch axis 233 for operand 187
+fallback batch axis 233 for operand 188
+fallback batch axis 233 for operand 189
+fallback batch axis 233 for operand 190
+fallback batch axis 233 for operand 191
+fallback batch axis 233 for operand 192
+fallback batch axis 233 for operand 193
+fallback batch axis 233 for operand 194
+fallback batch axis 233 for operand 218
+fallback batch axis 233 for operand 219
+fallback batch axis 233 for operand 220
+fallback batch axis 233 for operand 221
+fallback batch axis 233 for operand 222
+fallback batch axis 233 for operand 223
+fallback batch axis 233 for operand 224
+fallback batch axis 233 for operand 225
+fallback batch axis 233 for operand 227
+fallback batch axis 233 for operand 228
+fallback batch axis 233 for operand 229
+fallback batch axis 233 for operand 230
+fallback batch axis 233 for operand 231
+fallback batch axis 233 for operand 232
+fallback batch axis 233 for operand 233
+fallback batch axis 233 for operand 234
+fallback batch axis 233 for operand 258
+fallback batch axis 233 for operand 259
+fallback batch axis 233 for operand 260
+fallback batch axis 233 for operand 261
+fallback batch axis 233 for operand 262
+fallback batch axis 233 for operand 263
+fallback batch axis 233 for operand 264
+fallback batch axis 233 for operand 265
+fallback batch axis 233 for operand 267
+fallback batch axis 233 for operand 268
+fallback batch axis 233 for operand 269
+fallback batch axis 233 for operand 270
+fallback batch axis 233 for operand 271
+fallback batch axis 233 for operand 272
+fallback batch axis 233 for operand 273
+fallback batch axis 233 for operand 274
+fallback batch axis 233 for operand 298
+fallback batch axis 233 for operand 299
+fallback batch axis 233 for operand 300
+fallback batch axis 233 for operand 301
+fallback batch axis 233 for operand 302
+fallback batch axis 233 for operand 303
+fallback batch axis 233 for operand 304
+fallback batch axis 233 for operand 305
+fallback batch axis 233 for operand 307
+fallback batch axis 233 for operand 308
+fallback batch axis 233 for operand 309
+fallback batch axis 233 for operand 310
+fallback batch axis 233 for operand 311
+fallback batch axis 233 for operand 312
+fallback batch axis 233 for operand 313
+fallback batch axis 233 for operand 314
+fallback batch axis 233 for operand pnnx_expr_2751_mul(65,2.236068e-01)
+fallback batch axis 233 for operand pnnx_expr_2442_mul(105,2.236068e-01)
+fallback batch axis 233 for operand pnnx_expr_2133_mul(145,2.236068e-01)
+fallback batch axis 233 for operand pnnx_expr_1824_mul(185,2.236068e-01)
+fallback batch axis 233 for operand pnnx_expr_1515_mul(225,2.236068e-01)
+fallback batch axis 233 for operand pnnx_expr_1206_mul(265,2.236068e-01)
+fallback batch axis 233 for operand pnnx_expr_897_mul(305,2.236068e-01)
+unbind along batch axis 0 is not supported
+unbind along batch axis 0 is not supported
+reshape to 6-rank tensor is not supported yet!
+reshape to 6-rank tensor is not supported yet!
+reshape to 6-rank tensor is not supported yet!
+reshape to 6-rank tensor is not supported yet!
+reshape to 6-rank tensor is not supported yet!
+reshape to 6-rank tensor is not supported yet!
+reshape to 6-rank tensor is not supported yet!
+permute 5-rank tensor is not supported yet!
+permute 5-rank tensor is not supported yet!
+permute 5-rank tensor is not supported yet!
+permute 5-rank tensor is not supported yet!
+permute 5-rank tensor is not supported yet!
+permute 5-rank tensor is not supported yet!
+permute 5-rank tensor is not supported yet!
+permute 5-rank tensor is not supported yet!
+permute 5-rank tensor is not supported yet!
+permute 6-rank tensor is not supported yet!
+permute 5-rank tensor is not supported yet!
+permute 5-rank tensor is not supported yet!
+permute 5-rank tensor is not supported yet!
+permute 5-rank tensor is not supported yet!
+permute 6-rank tensor is not supported yet!
+permute 5-rank tensor is not supported yet!
+permute 5-rank tensor is not supported yet!
+permute 5-rank tensor is not supported yet!
+permute 5-rank tensor is not supported yet!
+permute 6-rank tensor is not supported yet!
+permute 5-rank tensor is not supported yet!
+permute 5-rank tensor is not supported yet!
+permute 5-rank tensor is not supported yet!
+permute 5-rank tensor is not supported yet!
+permute 6-rank tensor is not supported yet!
+permute 5-rank tensor is not supported yet!
+permute 5-rank tensor is not supported yet!
+permute 5-rank tensor is not supported yet!
+permute 5-rank tensor is not supported yet!
+permute 6-rank tensor is not supported yet!
+permute 5-rank tensor is not supported yet!
+permute 5-rank tensor is not supported yet!
+permute 5-rank tensor is not supported yet!
+permute 5-rank tensor is not supported yet!
+permute 6-rank tensor is not supported yet!
+permute 5-rank tensor is not supported yet!
+permute 5-rank tensor is not supported yet!
+permute 5-rank tensor is not supported yet!
+permute 5-rank tensor is not supported yet!
+permute 6-rank tensor is not supported yet!
+permute 5-rank tensor is not supported yet!
+ignore Slice unbind_7 param dim=0
+ignore Slice unbind_8 param dim=0
+```
+- edgenext
+```log
+############# pass_ncnn
+force batch axis 233 for operand 2
+force batch axis 233 for operand 15
+force batch axis 233 for operand 29
+force batch axis 233 for operand 39
+force batch axis 233 for operand 40
+force batch axis 233 for operand 83
+force batch axis 233 for operand 93
+force batch axis 233 for operand 103
+force batch axis 233 for operand 113
+force batch axis 233 for operand 123
+force batch axis 233 for operand 133
+force batch axis 233 for operand 134
+force batch axis 233 for operand 179
+force batch axis 233 for operand 189
+force batch axis 233 for operand 190
+binaryop broadcast across batch axis 233 and 0 is not supported
+binaryop broadcast across batch axis 233 and 0 is not supported
+binaryop broadcast across batch axis 233 and 0 is not supported
+binaryop broadcast across batch axis 233 and 0 is not supported
+binaryop broadcast across batch axis 233 and 0 is not supported
+binaryop broadcast across batch axis 233 and 0 is not supported
+binaryop broadcast across batch axis 233 and 0 is not supported
+binaryop broadcast across batch axis 233 and 0 is not supported
+binaryop broadcast across batch axis 233 and 0 is not supported
+binaryop broadcast across batch axis 233 and 0 is not supported
+binaryop broadcast across batch axis 233 and 0 is not supported
+binaryop broadcast across batch axis 233 and 0 is not supported
+binaryop broadcast across batch axis 233 and 0 is not supported
+binaryop broadcast across batch axis 233 and 0 is not supported
+binaryop broadcast across batch axis 233 and 0 is not supported
+binaryop broadcast across batch axis 233 and 0 is not supported
+binaryop broadcast across batch axis 233 and 0 is not supported
+binaryop broadcast across batch axis 233 and 0 is not supported
+binaryop broadcast across batch axis 233 and 0 is not supported
+binaryop broadcast across batch axis 233 and 0 is not supported
+binaryop broadcast across batch axis 233 and 0 is not supported
+binaryop broadcast across batch axis 233 and 0 is not supported
+binaryop broadcast across batch axis 233 and 0 is not supported
+binaryop broadcast across batch axis 233 and 0 is not supported
+binaryop broadcast across batch axis 233 and 0 is not supported
+binaryop broadcast across batch axis 233 and 0 is not supported
+binaryop broadcast across batch axis 233 and 0 is not supported
+binaryop broadcast across batch axis 233 and 0 is not supported
+binaryop broadcast across batch axis 233 and 0 is not supported
+binaryop broadcast across batch axis 233 and 0 is not supported
+binaryop broadcast across batch axis 233 and 0 is not supported
+binaryop broadcast across batch axis 233 and 0 is not supported
+binaryop broadcast across batch axis 233 and 0 is not supported
+binaryop broadcast across batch axis 233 and 0 is not supported
+binaryop broadcast across batch axis 233 and 0 is not supported
+binaryop broadcast across batch axis 233 and 0 is not supported
+binaryop broadcast across batch axis 233 and 0 is not supported
+binaryop broadcast across batch axis 233 and 0 is not supported
+binaryop broadcast across batch axis 233 and 0 is not supported
+binaryop broadcast across batch axis 233 and 0 is not supported
+binaryop broadcast across batch axis 233 and 0 is not supported
+insert_reshape_linear 4
+insert_reshape_linear 4
+insert_reshape_linear 4
+insert_reshape_linear 4
+insert_reshape_linear 4
+insert_reshape_linear 4
+insert_reshape_linear 4
+insert_reshape_linear 4
+insert_reshape_linear 4
+insert_reshape_linear 4
+insert_reshape_linear 4
+insert_reshape_linear 4
+insert_reshape_linear 4
+insert_reshape_linear 4
+insert_reshape_linear 4
+insert_reshape_linear 4
+insert_reshape_linear 4
+insert_reshape_linear 4
+insert_reshape_linear 4
+insert_reshape_linear 4
+insert_reshape_linear 4
+insert_reshape_linear 4
+insert_reshape_linear 4
+insert_reshape_linear 4
+unsupported normalize for 3-rank tensor with axis 2
+unsupported normalize for 3-rank tensor with axis 2
+unsupported normalize for 3-rank tensor with axis 2
+unsupported normalize for 3-rank tensor with axis 2
+unsupported normalize for 3-rank tensor with axis 2
+unsupported normalize for 3-rank tensor with axis 2
+reshape tensor with batch index 1 is not supported yet!
+reshape tensor with batch index 1 is not supported yet!
+reshape tensor with batch index 1 is not supported yet!
+reshape tensor with batch index 1 is not supported yet!
+reshape tensor with batch index 1 is not supported yet!
+reshape tensor with batch index 1 is not supported yet!
+reshape tensor with batch index 1 is not supported yet!
+reshape tensor with batch index 1 is not supported yet!
+reshape tensor with batch index 1 is not supported yet!
+reshape tensor with batch index 1 is not supported yet!
+reshape tensor with batch index 1 is not supported yet!
+reshape tensor with batch index 1 is not supported yet!
+```
+- mobilevitv2 ✅
+- mobilevit
+```log
+fallback batch axis 233 for operand pnnx_expr_345_mul(41,2.500000e-01)
+fallback batch axis 233 for operand pnnx_expr_331_add(38,74)
+fallback batch axis 233 for operand pnnx_expr_329_add(pnnx_expr_331_add(38,74),79)
+fallback batch axis 233 for operand pnnx_expr_322_mul(83,2.500000e-01)
+fallback batch axis 233 for operand pnnx_expr_308_add(pnnx_expr_329_add(pnnx_expr_331_add(38,74),79),116)
+fallback batch axis 233 for operand pnnx_expr_306_add(pnnx_expr_308_add(pnnx_expr_329_add(pnnx_expr_331_add(38,74),79),116),121)
+fallback batch axis 233 for operand pnnx_expr_241_mul(149,2.236068e-01)
+fallback batch axis 233 for operand pnnx_expr_227_add(146,182)
+fallback batch axis 233 for operand pnnx_expr_225_add(pnnx_expr_227_add(146,182),187)
+fallback batch axis 233 for operand pnnx_expr_218_mul(191,2.236068e-01)
+fallback batch axis 233 for operand pnnx_expr_204_add(pnnx_expr_225_add(pnnx_expr_227_add(146,182),187),224)
+fallback batch axis 233 for operand pnnx_expr_202_add(pnnx_expr_204_add(pnnx_expr_225_add(pnnx_expr_227_add(146,182),187),224),229)
+fallback batch axis 233 for operand pnnx_expr_195_mul(233,2.236068e-01)
+fallback batch axis 233 for operand pnnx_expr_181_add(pnnx_expr_202_add(pnnx_expr_204_add(pnnx_expr_225_add(pnnx_expr_227_add(146,182),187),224),229),266)
+fallback batch axis 233 for operand pnnx_expr_179_add(pnnx_expr_181_add(pnnx_expr_202_add(pnnx_expr_204_add(pnnx_expr_225_add(pnnx_expr_227_add(146,182),187),224),229),266),271)
+fallback batch axis 233 for operand pnnx_expr_172_mul(275,2.236068e-01)
+fallback batch axis 233 for operand pnnx_expr_158_add(pnnx_expr_179_add(pnnx_expr_181_add(pnnx_expr_202_add(pnnx_expr_204_add(pnnx_expr_225_add(pnnx_expr_227_add(146,182),187),224),229),266),271),308)
+fallback batch axis 233 for operand pnnx_expr_156_add(pnnx_expr_158_add(pnnx_expr_179_add(pnnx_expr_181_add(pnnx_expr_202_add(pnnx_expr_204_add(pnnx_expr_225_add(pnnx_expr_227_add(146,182),187),224),229),266),271),308),313)
+fallback batch axis 233 for operand pnnx_expr_91_mul(341,2.041242e-01)
+fallback batch axis 233 for operand pnnx_expr_77_add(338,374)
+fallback batch axis 233 for operand pnnx_expr_75_add(pnnx_expr_77_add(338,374),379)
+fallback batch axis 233 for operand pnnx_expr_68_mul(383,2.041242e-01)
+fallback batch axis 233 for operand pnnx_expr_54_add(pnnx_expr_75_add(pnnx_expr_77_add(338,374),379),416)
+fallback batch axis 233 for operand pnnx_expr_52_add(pnnx_expr_54_add(pnnx_expr_75_add(pnnx_expr_77_add(338,374),379),416),421)
+fallback batch axis 233 for operand pnnx_expr_45_mul(425,2.041242e-01)
+fallback batch axis 233 for operand pnnx_expr_31_add(pnnx_expr_52_add(pnnx_expr_54_add(pnnx_expr_75_add(pnnx_expr_77_add(338,374),379),416),421),458)
+fallback batch axis 233 for operand pnnx_expr_29_add(pnnx_expr_31_add(pnnx_expr_52_add(pnnx_expr_54_add(pnnx_expr_75_add(pnnx_expr_77_add(338,374),379),416),421),458),463)
+insert_reshape_global_pooling_forward torch.flatten_69 478
+```
+- LeViT
