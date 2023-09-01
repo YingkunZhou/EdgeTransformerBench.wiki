@@ -13,11 +13,12 @@ mkdir build && cd build
 cmake -D NCNN_SHARED_LIB=ON -D NCNN_VULKAN=ON .. -D CMAKE_BUILD_TYPE=Release -D CMAKE_INSTALL_PREFIX=../install-vulkan -D NCNN_BUILD_BENCHMARK=OFF
 ------------------------
 # build for android
-# https://github.com/Tencent/ncnn/wiki/how-to-build#build-for-android
+# https:github.com/Tencent/ncnn/wiki/how-to-build#build-for-android
 export ANDROID_NDK=$PWD/android-ndk-r22b
 cmake -DCMAKE_TOOLCHAIN_FILE="$ANDROID_NDK/build/cmake/android.toolchain.cmake" \
     -DANDROID_ABI="arm64-v8a" \
-    -DANDROID_PLATFORM=android-24 -DNCNN_VULKAN=ON .. -D CMAKE_INSTALL_PREFIX=../install-vulkan
+    -DANDROID_PLATFORM=android-24 -DNCNN_VULKAN=ON .. \
+    -D CMAKE_INSTALL_PREFIX=.. /install-vulkan -D NCNN_SHARED_LIB=ON 
 
 make install -j32
 
@@ -496,7 +497,7 @@ layer torch.flatten not exists or registered
 将torch.flatten用另一种写法替换掉
 ```diff
 diff --git a/levit.py b/levit.py
-index 7fa515d..eb6a451 100644
+index 7fa515d.. eb6a451 100644
 --- a/levit.py
 +++ b/levit.py
 @@ -148,6 +148,7 @@ class Linear_BN(torch.nn.Sequential):
@@ -505,10 +506,10 @@ index 7fa515d..eb6a451 100644
          x = l(x)
 +        return bn(x.view(-1, *x.shape[2:])).view(*x.shape)
          return bn(x.flatten(0, 1)).reshape_as(x)
- 
- 
+
+
 @@ -465,7 +466,8 @@ class LeViT(torch.nn.Module):
- 
+
      def forward(self, x):
          x = self.patch_embed(x)
 -        x = x.flatten(2).transpose(1, 2)
