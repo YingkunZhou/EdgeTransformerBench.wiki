@@ -17,7 +17,7 @@ cmake -D NCNN_SHARED_LIB=ON -D NCNN_VULKAN=ON .. -D CMAKE_BUILD_TYPE=Release -D 
 export ANDROID_NDK=$PWD/android-ndk-r22b
 cmake -DCMAKE_TOOLCHAIN_FILE="$ANDROID_NDK/build/cmake/android.toolchain.cmake" \
     -DANDROID_ABI="arm64-v8a" \
-    -DANDROID_PLATFORM=android-24 -DNCNN_VULKAN=ON ..
+    -DANDROID_PLATFORM=android-24 -DNCNN_VULKAN=ON .. -D CMAKE_INSTALL_PREFIX=../install-vulkan
 
 make install -j32
 
