@@ -1,5 +1,14 @@
 
 
+```bash
+# use conda gcc
+export CC=$HOME/miniforge3/bin/gcc
+export CXX=$HOME/miniforge3/bin/g++
+./lite/tools/build_linux.sh \                                                                                    
+ --arch=armv8 \
+ --with_extra=ON \
+ --toolchain=gcc
+```
 
 # how to convert model
 
