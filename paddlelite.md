@@ -3,5 +3,17 @@
 
 # how to convert model
 
+use a x86-64 machine to convert the model, in order to avoid building paddlepaddle...
 - [x2paddle](https://pypi.org/project/x2paddle/#description): `pip install x2paddle`
 - [paddlepaddle](https://pypi.org/project/paddlepaddle/#description): `pip install paddlepaddle`
+- paddleite
+```bash
+conda install patchelf
+git clone --depth=1 https://github.com/PaddlePaddle/Paddle-Lite.git
+# conda gcc/g++ 12.3.0 doesn't work!
+export CC=/usr/bin/gcc
+export CXX=/usr/bin/g++ 
+export CXXFLAGS="-Wno-error=array-bounds -Wno-error=pessimizing-move"
+cd Paddle-Lite
+./lite/tools/build_linux.sh --arch=x86 --with_python=ON
+```
