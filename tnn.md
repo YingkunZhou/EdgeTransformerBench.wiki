@@ -112,3 +112,33 @@ cd lib; ln -s libTNN.so.0.3.0.0 libTNN.so.0; ln -s libTNN.so.0 libTNN.so; cd -
 cd ../tools/onnx2tnn/onnx-converter
 ln -s ../../../build/tools/onnx2tnn/onnx-converter/onnx2tnn.cpython-38-aarch64-linux-gnu.so .
 ```
+
+## Android
+
+```bash
+/data/data/com.termux/files/usr/bin/python /data/data/com.termux/files/home/work/TNN/source/tnn/device/opencl/cl/opencl_codegen.py /data/data/com.termux/files/home/work/TNN/source/tnn/device/opencl/cl
+# Generate OpenCL Source done !!!
+```
+
+```bash
+mkdir build && build
+cmake -D CMAKE_BUILD_TYPE=Release \
+-D CMAKE_C_COMPILER=gcc \
+-D CMAKE_CXX_COMPILER=g++ \
+-D TNN_ARM_ENABLE=ON \
+-D TNN_TEST_ENABLE=ON \
+-D TNN_CPU_ENABLE=ON \
+-D TNN_RK_NPU_ENABLE=OFF \
+-D TNN_OPENMP_ENABLE=ON \
+-D TNN_OPENCL_ENABLE=ON \
+-D CMAKE_SYSTEM_PROCESSOR=aarch64 \
+-D TNN_BUILD_SHARED=ON .. -D CMAKE_INSTALL_PREFIX=../install
+make install -j8
+cd ../install
+cp -r ../include/tnn include
+cp ../build/dynamic_range_quantization bin
+cp ../build/model_check bin
+cp ../build/libTNN.so.0.3.0.0 lib
+cd lib; ln -s libTNN.so.0.3.0.0 libTNN.so.0; ln -s libTNN.so.0 libTNN.so; cd -
+```
+
