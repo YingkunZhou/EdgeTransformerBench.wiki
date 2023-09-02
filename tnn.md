@@ -102,6 +102,12 @@ cmake -D CMAKE_BUILD_TYPE=Release \
 -D CMAKE_INSTALL_PREFIX=../install ..
 export LIBRARY_PATH=$HOME/miniforge3/envs/py3.8/lib
 make install -j32
+cd ../install
+cp -r ../include/tnn include
+cp ../build/dynamic_range_quantization bin
+cp ../build/model_check bin
+cp ../build/libTNN.so.0.3.0.0 lib
+cd lib; ln -s libTNN.so.0.3.0.0 libTNN.so.0; ln -s libTNN.so.0 libTNN.so; cd -
 # reference to tools/onnx2tnn/onnx-converter/build.sh
 cd ../tools/onnx2tnn/onnx-converter
 ln -s ../../../build/tools/onnx2tnn/onnx-converter/onnx2tnn.cpython-38-aarch64-linux-gnu.so .
