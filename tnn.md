@@ -100,4 +100,6 @@ cmake -D CMAKE_BUILD_TYPE=Release \
 -D TNN_MODEL_CHECK_ENABLE=ON \
 -D TNN_DYNAMIC_RANGE_QUANTIZATION_ENABLE=ON \
 -D CMAKE_INSTALL_PREFIX=../install ..
+export LIBRARY_PATH=$HOME/miniforge3/envs/py3.8/lib
+make install -j32
 ```
