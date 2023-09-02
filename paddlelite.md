@@ -24,7 +24,7 @@ export CC=/usr/bin/gcc
 export CXX=/usr/bin/g++ 
 export CXXFLAGS="-Wno-error=array-bounds -Wno-error=pessimizing-move"
 cd Paddle-Lite
-./lite/tools/build_linux.sh --arch=x86 --with_python=ON
+./lite/tools/build_linux.sh --arch=x86 --with_python=ON --with_extra=ON
 # cd build*
 # make publish_inference
 ```
