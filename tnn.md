@@ -7,14 +7,82 @@ git clone --depth=1 https://github.com/Tencent/TNN.git
 
 # [how to build](https://qengineering.eu/install-tnn-on-raspberry-pi-4.html)
 
+## Linux
+
+environment:
+- miniforge conda
+- conda create -n py3.8 python=3.8 pip
+- conda activate py3.8
+- conda install gxx==12.3.0
+
 modify the CMakeLists.txt first
 ```diff
-
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index e50f270..5738f5d 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -220,7 +220,7 @@ if(UNIX)
+     endif()
+ endif()
+ 
+-set(CMAKE_CXX_STANDARD 11)
++set(CMAKE_CXX_STANDARD 17)
+ set(CMAKE_POSITION_INDEPENDENT_CODE ON)
+ 
+ if(TNN_METAL_ENABLE OR TNN_APPLE_NPU_ENABLE)
+diff --git a/tools/converter/CMakeLists.txt b/tools/converter/CMakeLists.txt
+index 928525f..39c0d8a 100644
+--- a/tools/converter/CMakeLists.txt
++++ b/tools/converter/CMakeLists.txt
+@@ -20,6 +20,8 @@ if(TNN_BUILD_SHARED)
+             TNN
+             gflags
+             flatbuffers
++            absl_log_internal_check_op
++            absl_log_internal_message
+             ${Protobuf_LIBRARIES}
+             )
+ elseif(SYSTEM.iOS OR SYSTEM.Darwin)
+diff --git a/tools/converter/source/onnx/onnx_proxy_graph.h b/tools/converter/source/onnx/onnx_proxy_graph.h
+index 36a92bd..9f647db 100644
+--- a/tools/converter/source/onnx/onnx_proxy_graph.h
++++ b/tools/converter/source/onnx/onnx_proxy_graph.h
+@@ -16,6 +16,7 @@
+ #define TNN_TOOLS_CONVERTER_SOURCE_ONNX_ONNX_PROXY_GRAPH_H_
+ #include <memory>
+ #include <set>
++#include <map>
+ 
+ #include "onnx.pb.h"
+ 
+diff --git a/tools/onnx2tnn/onnx-converter/CMakeLists.txt b/tools/onnx2tnn/onnx-converter/CMakeLists.txt
+index d905120..b8455dc 100755
+--- a/tools/onnx2tnn/onnx-converter/CMakeLists.txt
++++ b/tools/onnx2tnn/onnx-converter/CMakeLists.txt
+@@ -41,8 +41,8 @@ add_definitions(-DDEBUG)
+ set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -Wno-deprecated-declarations -Wno-ignored-attributes")
+ set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wno-deprecated-declarations -Wno-ignored-attributes")
+ 
+-set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -g -std=c++11")
+-set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -g -std=c++11")
++set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -g")
++set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -g")
+ SET(CMAKE_SHARED_LIBRARY_LINK_CXX_FLAGS "${CMAKE_SHARED_LIBRARY_LINK_CXX_FLAGS} -rdynamic")
+ 
+ add_library(onnx2tnn MODULE
+@@ -50,7 +50,7 @@ add_library(onnx2tnn MODULE
+                              ${ONNX2TNN_SRC}
+                              ${ONNX_PROTO_SRC}
+                              ${ONNX_PROTO_HEAD})
+-set_target_properties(onnx2tnn PROPERTIES CXX_STANDARD 11)
++set_target_properties(onnx2tnn PROPERTIES CXX_STANDARD 17)
+ if (MAC_ACCE)
+     target_link_libraries(onnx2tnn PRIVATE ${MAC_ACCE})
+ endif()
 ```
 
-for linux:
-
 ```bash
+mkdir build && build
 cmake -D CMAKE_BUILD_TYPE=Release \
 -D CMAKE_SYSTEM_NAME=Linux \
 -D CMAKE_C_COMPILER=gcc \
@@ -26,5 +94,10 @@ cmake -D CMAKE_BUILD_TYPE=Release \
 -D TNN_OPENMP_ENABLE=ON \
 -D TNN_OPENCL_ENABLE=OFF \
 -D CMAKE_SYSTEM_PROCESSOR=aarch64 \
--D TNN_BUILD_SHARED=ON .. -D TNN_CONVERTER_ENABLE=ON
+-D TNN_BUILD_SHARED=ON \
+-D TNN_CONVERTER_ENABLE=ON \
+-D TNN_ONNX2TNN_ENABLE=ON \
+-D TNN_MODEL_CHECK_ENABLE=ON \
+-D TNN_DYNAMIC_RANGE_QUANTIZATION_ENABLE=ON \
+-D CMAKE_INSTALL_PREFIX=../install ..
 ```
