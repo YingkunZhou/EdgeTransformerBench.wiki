@@ -388,8 +388,10 @@ fallback batch axis 233 for operand pnnx_expr_31_add(pnnx_expr_52_add(pnnx_expr_
 fallback batch axis 233 for operand pnnx_expr_29_add(pnnx_expr_31_add(pnnx_expr_52_add(pnnx_expr_54_add(pnnx_expr_75_add(pnnx_expr_77_add(338,374),379),416),421),458),463)
 insert_reshape_global_pooling_forward torch.flatten_69 478
 -------
-Creating ncnn net: mobilevit_xx_small
+Creating ncnn net: mobilevit_xx_small # on jetson orin Linux
 (index: 999,  score: -nan), (index: 998,  score: -nan), (index: 997,  score: -nan),
+Creating ncnn net: mobilevit_xx_small # on Exynos 990 Android
+(index: 579,  score: 9.695312), (index: 264,  score: 9.234375), (index: 937,  score: 8.140625), 
 ```
 - LeViT ❌
 修改前：
