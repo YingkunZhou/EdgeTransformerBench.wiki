@@ -15,7 +15,7 @@ export CXX=$HOME/miniforge3/bin/g++
 use a x86-64 machine to convert the model, in order to avoid building paddlepaddle...
 - [x2paddle](https://pypi.org/project/x2paddle/#description): `pip install x2paddle`
 - [paddlepaddle](https://pypi.org/project/paddlepaddle/#description): `pip install paddlepaddle`
-- paddleite
+- paddlelite
 ```bash
 conda install patchelf
 git clone --depth=1 https://github.com/PaddlePaddle/Paddle-Lite.git
