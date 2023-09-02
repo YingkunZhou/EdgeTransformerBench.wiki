@@ -30,3 +30,6 @@ cd Paddle-Lite
 # cd build*
 # make publish_inference
 ```
+
+or:
+`pip install paddlelite --force-reinstall`
