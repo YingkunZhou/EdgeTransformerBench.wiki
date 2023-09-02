@@ -41,4 +41,4 @@ cd Paddle-Lite
 or:
 `pip install paddlelite --force-reinstall`
 is easiest but will report warning:
-`arning: the version of opt that transformed this model is not consistent with current Paddle-Lite version.`
+`warning: the version of opt that transformed this model is not consistent with current Paddle-Lite version.`
