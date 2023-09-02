@@ -140,3 +140,12 @@ cp ../build/libTNN.so.0.3.0.0 lib
 cd lib; ln -s libTNN.so.0.3.0.0 libTNN.so.0; ln -s libTNN.so.0 libTNN.so; cd -
 ```
 
+# build & run testsuite tool
+
+```bash
+export TNN_INC=$HOME/work/TNN/install/include
+export TNN_LIB=$HOME/work/TNN/install/lib
+g++ -O3 -o tnn_perf tnn_perf.cpp utils.cpp  -std=c++17 -I$TNN_INC -L$TNN_LIB -lTNN `pkg-config --cflags --libs opencv4`
+g++ -O3 -DTEST -o tnn_perf-test tnn_perf.cpp utils.cpp  -std=c++17 -I$TNN_INC -L$TNN_LIB -lTNN `pkg-config --cflags --libs opencv4`
+LD_LIBRARY_PATH=$TNN_LIB ./tnn_perf-test
+```
