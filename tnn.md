@@ -102,6 +102,7 @@ cmake -D CMAKE_BUILD_TYPE=Release \
 -D CMAKE_INSTALL_PREFIX=../install ..
 export LIBRARY_PATH=$HOME/miniforge3/envs/py3.8/lib
 make install -j32
+# reference to tools/onnx2tnn/onnx-converter/build.sh
 cd ../tools/onnx2tnn/onnx-converter
 ln -s ../../../build/tools/onnx2tnn/onnx-converter/onnx2tnn.cpython-38-aarch64-linux-gnu.so .
 ```
