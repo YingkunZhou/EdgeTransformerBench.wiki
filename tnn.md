@@ -135,9 +135,7 @@ cmake -D CMAKE_BUILD_TYPE=Release \
 -D TNN_BUILD_SHARED=ON .. -D CMAKE_INSTALL_PREFIX=../install
 make install -j8
 cd ../install
-cp -r ../include/tnn include
-cp ../build/dynamic_range_quantization bin
-cp ../build/model_check bin
+cp -r ../include .
 cp ../build/libTNN.so.0.3.0.0 lib
 cd lib; ln -s libTNN.so.0.3.0.0 libTNN.so.0; ln -s libTNN.so.0 libTNN.so; cd -
 ```
