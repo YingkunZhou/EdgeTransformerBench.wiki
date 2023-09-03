@@ -25,7 +25,7 @@ use a x86-64 machine to convert the model, in order to avoid building paddlepadd
 - [x2paddle](https://pypi.org/project/x2paddle/#description): `pip install x2paddle`
 - [paddlepaddle](https://pypi.org/project/paddlepaddle/#description): `pip install paddlepaddle`
   - https://github.com/PaddlePaddle/X2Paddle
-- paddlelite
+- paddlelite (attention: 必须和运行的库的版本一致！，不然edgenext模型跑不过)
 ```bash
 conda install patchelf
 git clone --depth=1 https://github.com/PaddlePaddle/Paddle-Lite.git
@@ -41,10 +41,6 @@ cd Paddle-Lite
 # make publish_inference
 ```
 
-or:
-`pip install paddlelite --force-reinstall`
-is easiest but will report warning:
-`warning: the version of opt that transformed this model is not consistent with current Paddle-Lite version.`
 
 ### pytorch -> pdlite ❌
 
