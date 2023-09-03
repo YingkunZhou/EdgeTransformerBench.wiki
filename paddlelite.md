@@ -17,11 +17,14 @@ g++ -O3 -o pdlite_perf pdlite_perf.cpp utils.cpp  -std=c++17 -I$PDLITE_INC  -L$P
 LD_LIBRARY_PATH=$PDLITE_LIB ./pdlite_perf --only-test=efficientformerv2_s0 #2>/dev/null
 ```
 
-# how to convert model
+## [how to convert model](https://www.paddlepaddle.org.cn/documentation/docs/zh/develop/guides/model_convert/convert_with_x2paddle_cn.html)
+
+### pytorch -> onnx -> pdlite ❓
 
 use a x86-64 machine to convert the model, in order to avoid building paddlepaddle...
 - [x2paddle](https://pypi.org/project/x2paddle/#description): `pip install x2paddle`
 - [paddlepaddle](https://pypi.org/project/paddlepaddle/#description): `pip install paddlepaddle`
+  - https://github.com/PaddlePaddle/X2Paddle
 - paddlelite
 ```bash
 conda install patchelf
@@ -42,3 +45,6 @@ or:
 `pip install paddlelite --force-reinstall`
 is easiest but will report warning:
 `warning: the version of opt that transformed this model is not consistent with current Paddle-Lite version.`
+
+### pytorch -> pdlite ❌
+
