@@ -19,6 +19,34 @@ LD_LIBRARY_PATH=$PDLITE_LIB ./pdlite_perf --only-test=efficientformerv2_s0 #2>/d
 
 ## [how to convert model](https://www.paddlepaddle.org.cn/documentation/docs/zh/develop/guides/model_convert/convert_with_x2paddle_cn.html)
 
+- efficientformerv2 ✅
+- SwiftFormer ❌runtime error!
+```log
+[F  9/ 4  0: 3:25. 51 ...e-Lite/lite/kernels/host/cast_compute.cc:164 Run] other has not been implemented transform with dtype3 X, dtype0 Out
+```
+- EMO ❌conversion error!
+```log
+Exception: The padding value is wrong!
+Exception: convert failed node:_stage3_1_Pad_output_0, op_type is Pad
+```
+- edgenext ✅
+- mobilevitv2 ❌conversion error!
+```log
+[F  9/ 3  1:42:33.691 ...rk/work/Paddle-Lite/lite/core/op_lite.cc:176 AttachOutput] Check failed: is_dispensable || is_have_output:
+FatalError: `Process abort signal` is detected by the operating system.
+  [TimeInfo: *** Aborted at 1693676553 (unix time) try "date -d @1693676553" if you are using GNU date ***]
+  [SignalInfo: *** SIGABRT (@0x3e800001a20) received by PID 6688 (TID 0x7fd501eaf740) from PID 6688 ***]
+```
+- mobilevit ❌runtime error!
+```log
+[F  9/ 4  0:23:55.496 ...p/Paddle-Lite/lite/operators/slice_op.cc:47 InferShapeImpl] Check failed: (param_.axes[i] < in_dims.size()): -1!<3 The index of dimension in axes must be less than the size of input shape.
+```
+- LeViT ❌conversion error!
+```log
+========= 1 OPs are not supported yet ===========
+========== HardSwish ============
+```
+
 ### pytorch -> onnx -> pdlite ❓
 
 use a x86-64 machine to convert the model, in order to avoid building paddlepaddle...
