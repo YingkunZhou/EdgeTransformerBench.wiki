@@ -1,4 +1,11 @@
+# paddlelite repo
 
+```bash
+git clone --depth=1 https://github.com/PaddlePaddle/Paddle-Lite.git
+# e241420f813bd91f5164f0d9ee0bc44166c0a172
+```
+
+# [how to build](https://qengineering.eu/install-paddle-lite-on-raspberry-pi-4.html)
 
 ```bash
 # use conda gcc
