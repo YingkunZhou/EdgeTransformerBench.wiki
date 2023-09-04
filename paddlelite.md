@@ -31,7 +31,14 @@ LD_LIBRARY_PATH=$PDLITE_LIB ./pdlite_perf --only-test=efficientformerv2_s0 #2>/d
 
 ## [cross build for android](https://www.paddlepaddle.org.cn/lite/v2.12/source_compile/linux_x86_compile_android.html)
 
-https://www.paddlepaddle.org.cn/lite/v2.12/demo_guides/opencl.html
+- https://www.paddlepaddle.org.cn/lite/v2.12/demo_guides/opencl.html
+- 详见[ ./lite/demo/cxx/mobile_light/mobilenetv1_light_api.cc ](https://github.com/PaddlePaddle/Paddle-Lite/blob/release/v2.12/lite/demo/cxx/mobile_light/mobilenetv1_light_api.cc)。
+
+- 部署时需考虑不支持 OpenCL 的情况，可预先使用 API bool ::IsOpenCLBackendValid() 判断，对于不支持的情况加载 CPU 模型
+- 对性能不满足需求的场景，可以考虑使用调优 API config.set_opencl_tune(CL_TUNE_NORMAL)，首次会有一定的初始化耗时
+- 对精度要求较高的场景，可以考虑通过 API config.set_opencl_precision(CL_PRECISION_FP32) 强制使用 FP32 精度
+- 对首次加载耗时慢的问题，可以考虑使用 API config.set_opencl_binary_path_name(bin_path, bin_name)，提高首次推理时
+
 ```bash
 ./lite/tools/build_android.sh --with_extra=ON --with_opencl=ON --toolchain=clang
 ```
