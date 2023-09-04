@@ -1,5 +1,10 @@
 # paddlelite repo
 
+TODO:
+- try to use arm82
+- int8 量化？fp16?
+- openmp vs thread pool
+
 ```bash
 git clone --depth=1 https://github.com/PaddlePaddle/Paddle-Lite.git
 # e241420f813bd91f5164f0d9ee0bc44166c0a172
