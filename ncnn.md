@@ -9,10 +9,10 @@ cd ncnn
 # 14b000d2b739bd0f169a9ccfeb042da06fa0a84a
 git submodule update --init
 mkdir build && cd build
-# build for linux
+# build for linux or android
 cmake -D NCNN_SHARED_LIB=ON -D NCNN_VULKAN=ON .. -D CMAKE_BUILD_TYPE=Release -D CMAKE_INSTALL_PREFIX=../install-vulkan -D NCNN_BUILD_BENCHMARK=OFF
 ------------------------
-# build for android
+# cross build for android
 # https:github.com/Tencent/ncnn/wiki/how-to-build#build-for-android
 export ANDROID_NDK=$PWD/android-ndk-r22b
 cmake -DCMAKE_TOOLCHAIN_FILE="$ANDROID_NDK/build/cmake/android.toolchain.cmake" \
