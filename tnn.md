@@ -95,11 +95,14 @@ cmake -D CMAKE_BUILD_TYPE=Release \
 -D TNN_OPENCL_ENABLE=ON \
 -D CMAKE_SYSTEM_PROCESSOR=aarch64 \
 -D TNN_BUILD_SHARED=ON \
+-D CMAKE_INSTALL_PREFIX=../install .. \
+
+# in order to build convertor
 -D TNN_CONVERTER_ENABLE=ON \
 -D TNN_ONNX2TNN_ENABLE=ON \
 -D TNN_MODEL_CHECK_ENABLE=ON \
 -D TNN_DYNAMIC_RANGE_QUANTIZATION_ENABLE=ON \
--D CMAKE_INSTALL_PREFIX=../install ..
+
 export LIBRARY_PATH=$HOME/miniforge3/envs/py3.8/lib
 make install -j32
 cd ../install
