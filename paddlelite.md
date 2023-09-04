@@ -41,11 +41,9 @@ FatalError: `Process abort signal` is detected by the operating system.
 ```log
 [F  9/ 4  0:23:55.496 ...p/Paddle-Lite/lite/operators/slice_op.cc:47 InferShapeImpl] Check failed: (param_.axes[i] < in_dims.size()): -1!<3 The index of dimension in axes must be less than the size of input shape.
 ```
-- LeViT ❌conversion error!
-```log
-========= 1 OPs are not supported yet ===========
-========== HardSwish ============
-```
+- LeViT ✅
+
+by adding HardSwish in x2paddle
 
 ### pytorch -> onnx -> pdlite ❓
 
