@@ -25,7 +25,8 @@ LD_LIBRARY_PATH=$PDLITE_LIB ./pdlite_perf --only-test=efficientformerv2_s0 #2>/d
 [F  9/ 4  0: 3:25. 51 ...e-Lite/lite/kernels/host/cast_compute.cc:164 Run] other has not been implemented transform with dtype3 X, dtype0 Out
 ```
 - EMO ❌conversion error!
-```log
+```bash
+# the same as tf_efficientnetv2
 Exception: The padding value is wrong!
 Exception: convert failed node:_stage3_1_Pad_output_0, op_type is Pad
 ```
