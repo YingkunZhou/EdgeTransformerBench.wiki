@@ -152,4 +152,12 @@ LD_LIBRARY_PATH=$TNN_LIB ./tnn_perf-test
 
 - efficientformerv2 
   - cpu ✅
-  - opencl ❌
+  - opencl ❌ runtime error
+- SwiftFormer ❌ runtime error
+- EMO ❌ conversion error
+- edgenext ❌ runtime error
+- mobilevitv2 ❌ runtime error
+- mobilevit ❌ runtime error
+- LeViT
+  - cpu ✅
+  - opencl ❌ runtime error
