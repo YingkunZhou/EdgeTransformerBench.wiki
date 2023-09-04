@@ -29,6 +29,12 @@ g++ -O3 -o pdlite_perf pdlite_perf.cpp utils.cpp  -std=c++17 -I$PDLITE_INC  -L$P
 LD_LIBRARY_PATH=$PDLITE_LIB ./pdlite_perf --only-test=efficientformerv2_s0 #2>/dev/null
 ```
 
+## [cross build for android](https://www.paddlepaddle.org.cn/lite/v2.12/source_compile/linux_x86_compile_android.html)
+
+```bash
+./lite/tools/build_android.sh --with_extra=ON --with_opencl=ON --toolchain=clang
+```
+
 ## [how to convert model](https://www.paddlepaddle.org.cn/documentation/docs/zh/develop/guides/model_convert/convert_with_x2paddle_cn.html)
 
 - efficientformerv2 ✅
