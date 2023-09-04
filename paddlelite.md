@@ -31,6 +31,7 @@ LD_LIBRARY_PATH=$PDLITE_LIB ./pdlite_perf --only-test=efficientformerv2_s0 #2>/d
 
 ## [cross build for android](https://www.paddlepaddle.org.cn/lite/v2.12/source_compile/linux_x86_compile_android.html)
 
+https://www.paddlepaddle.org.cn/lite/v2.12/demo_guides/opencl.html
 ```bash
 ./lite/tools/build_android.sh --with_extra=ON --with_opencl=ON --toolchain=clang
 ```
