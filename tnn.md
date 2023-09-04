@@ -149,3 +149,7 @@ g++ -O3 -o tnn_perf tnn_perf.cpp utils.cpp  -std=c++17 -I$TNN_INC -L$TNN_LIB -lT
 g++ -O3 -DTEST -o tnn_perf-test tnn_perf.cpp utils.cpp  -std=c++17 -I$TNN_INC -L$TNN_LIB -lTNN `pkg-config --cflags --libs opencv4`
 LD_LIBRARY_PATH=$TNN_LIB ./tnn_perf-test
 ```
+
+- efficientformerv2 
+  - cpu ✅
+  - opencl ❌
