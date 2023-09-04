@@ -3,7 +3,7 @@
 TODO:
 - try to use arm82
 - int8 量化？fp16?
-- openmp vs thread pool
+- openmp ✅ vs thread pool ❌
 
 ```bash
 git clone --depth=1 https://github.com/PaddlePaddle/Paddle-Lite.git
