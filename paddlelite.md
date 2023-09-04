@@ -64,6 +64,7 @@ Exception: The padding value is wrong!
 Exception: convert failed node:_stage3_1_Pad_output_0, op_type is Pad
 ```
 - edgenext ✅
+  - opencl ❌runtime error! `segmentation fault`
 - mobilevitv2 ❌conversion error!
 ```log
 [F  9/ 3  1:42:33.691 ...rk/work/Paddle-Lite/lite/core/op_lite.cc:176 AttachOutput] Check failed: is_dispensable || is_have_output:
@@ -78,6 +79,7 @@ FatalError: `Process abort signal` is detected by the operating system.
 - LeViT ✅
   - use fuse option
   - by adding HardSwish in x2paddle
+  - opencl ❌精度完全算错！
 ```python
 #/home/albert/miniforge3/envs/py3.8/lib/python3.8/site-packages/x2paddle/op_mapper/onnx2paddle/opset_legacy.py:179
             'HardSwish': ['paddle.nn.Hardswish'],
