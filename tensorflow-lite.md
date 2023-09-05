@@ -13,6 +13,24 @@ bazel build --verbose_failures -c opt --config=monolithic tensorflow/lite/delega
 ## cross build for android
 
 ```bash
+### prepare android sdk
+# https://mirrors.cloud.tencent.com/AndroidSDK/
+wget https://mirrors.cloud.tencent.com/AndroidSDK/commandlinetools-linux-8512546_latest.zip
+unzip commandlinetools-linux-6858069_latest.zip
+mkdir android-sdk && cd android-sdk
+mkdir cmdline-tools
+mv ../cmdline-tools/ cmdline-tools/latest
+# https://developer.android.com/tools/sdkmanager
+./cmdline-tools/latest/bin/sdkmanager "platform-tools" "platforms;android-33" "build-tools;34.0.0" 
+
+### prepare andoid ndk
+wget https://dl.google.com/android/repository/android-ndk-r22b-linux-x86_64.zip
+unzip android-ndk-r22b-linux-x86_64.zip
+wget https://dl.google.com/android/repository/android-ndk-r21e-linux-x86_64.zip
+unzip android-ndk-r21e-linux-x86_64.zip
+
 bazel build --verbose_failures -c opt --config=android_arm64 --cpu=arm64-v8a //tensorflow/lite:tensorflowlite # --jobs 4
 bazel build --verbose_failures -c opt --config=android_arm64 --cpu=arm64-v8a --config=monolithic tensorflow/lite/delegates/flex:tensorflowlite_flex # --jobs 4
 ```
+
+- reference: https://blog.seeso.io/building-tensorflow-lite-c-in-android-1c8de1639e1d
