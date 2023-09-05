@@ -65,3 +65,31 @@ bazel build --verbose_failures -c opt --config=android_arm64 --cpu=arm64-v8a --c
 ```
 
 - reference: https://blog.seeso.io/building-tensorflow-lite-c-in-android-1c8de1639e1d
+
+# how to use
+
+```bash
+# without xnnpack
+Creating tflite runtime interpreter: resnet50
+INFO: Initialized TensorFlow Lite runtime.
+(index: 985,  score: 7.986878), (index: 113,  score: -5.246380), (index: 310,  score: -5.445833), 
+min =   320.72ms        max =   322.12ms        mean =  321.10ms        median =        321.04ms
+Creating tflite runtime interpreter: mobilenetv3_large_100
+INFO: Initialized TensorFlow Lite runtime.
+(index: 985,  score: 9.726583), (index: 310,  score: 2.717167), (index: 308,  score: 2.388680), 
+min =   46.04ms max =   47.13ms mean =  46.23ms median =        46.19ms
+
+# with xnnpack
+Creating tflite runtime interpreter: resnet50
+INFO: Initialized TensorFlow Lite runtime.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+VERBOSE: Replacing 125 out of 127 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 5 partitions for the whole graph.
+(index: 985,  score: 7.986875), (index: 113,  score: -5.246378), (index: 310,  score: -5.445824), 
+min =   274.13ms        max =   275.33ms        mean =  274.61ms        median =        274.57ms
+Creating tflite runtime interpreter: mobilenetv3_large_100
+INFO: Initialized TensorFlow Lite runtime.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+VERBOSE: Replacing 295 out of 304 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 19 partitions for the whole graph.
+(index: 985,  score: 9.726580), (index: 310,  score: 2.717167), (index: 308,  score: 2.388680), 
+min =   28.27ms max =   30.86ms mean =  28.47ms median =        28.42ms
+```
