@@ -66,7 +66,11 @@ cd bazel-bin
 tar cf tensorflow-lite.tar tensorflow/lite
 ```
 
-- reference: https://blog.seeso.io/building-tensorflow-lite-c-in-android-1c8de1639e1d
+reference:
+- https://blog.seeso.io/building-tensorflow-lite-c-in-android-1c8de1639e1d
+- https://www.tensorflow.org/lite/guide/ops_select?hl=zh-cn#cc
+- https://www.tensorflow.org/lite/guide/build_arm?hl=zh-cn
+
 
 # how to use
 
@@ -104,3 +108,5 @@ VERBOSE: Replacing 295 out of 304 node(s) with delegate (TfLiteXNNPackDelegate) 
 (index: 985,  score: 9.726580), (index: 310,  score: 2.717167), (index: 308,  score: 2.388680), 
 min =   28.27ms max =   30.86ms mean =  28.47ms median =        28.42ms
 ```
+
+# [how to enable gpu](https://www.tensorflow.org/lite/performance/gpu_advanced?hl=zh-cn)
