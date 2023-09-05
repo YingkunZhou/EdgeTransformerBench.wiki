@@ -10,13 +10,30 @@ git clone https://github.com/tensorflow/tensorflow.git --depth=1
 cd tensorflow
 ./configure
 # use clang to build
+#You have Clang 16.0.6 installed.
+#Please specify optimization flags to use during compilation when bazel option "--config=opt" is specified [Default is -Wno-sign-compare]: -O3
+
 bazel build --verbose_failures -c opt //tensorflow/lite:tensorflowlite # --jobs 4
 bazel build --verbose_failures -c opt --config=monolithic tensorflow/lite/delegates/flex:tensorflowlite_flex # --jobs 4
+
+# prepare include directory
+tar cf tensorflow-lite.tar tensorflow/lite
+cd ../include
+tar xf ../tensorflow-lite.tar
+find . ! \( -name '*.h' \) -type f -exec rm -f {} +
+cd -
+git clone https://github.com/google/flatbuffers.git --depth=1
+cp -r flatbuffers/include/flatbuffers include
 ```
 
 ## [cross build for android](https://www.tensorflow.org/lite/android/lite_build?hl=zh-cn#%E4%B8%8D%E4%BD%BF%E7%94%A8_docker_%E8%AE%BE%E7%BD%AE%E6%9E%84%E5%BB%BA%E7%8E%AF%E5%A2%83)
 
 ```bash
+### prepare basic env
+conda create -n py3.9 python=3.9 pip ipython
+conda activate py3.9
+conda install gxx=12.3.0 clang clangxx bazel cmake pkg-config
+
 ### prepare android sdk
 # https://mirrors.cloud.tencent.com/AndroidSDK/
 wget https://mirrors.cloud.tencent.com/AndroidSDK/commandlinetools-linux-8512546_latest.zip
@@ -30,8 +47,15 @@ mv ../cmdline-tools/ cmdline-tools/latest
 ### prepare andoid ndk
 wget https://dl.google.com/android/repository/android-ndk-r22b-linux-x86_64.zip
 unzip android-ndk-r22b-linux-x86_64.zip
+# WARNING: The NDK version in /home/albert/work/work/android-ndk-r22b is 22, which is not supported by Bazel (officially supported versions: [19, 20, 21]). Please use another version. Compiling Android targets may result in confusing errors.
 wget https://dl.google.com/android/repository/android-ndk-r21e-linux-x86_64.zip
 unzip android-ndk-r21e-linux-x86_64.zip
+# clang: error: the clang compiler does not support '-march=armv8.2-a+i8mm'
+
+solution:
+cd android-ndk-r21e
+mv toolchains toolchains.bak
+ln -s ../android-ndk-r22b/toolchains .
 
 bazel build --verbose_failures -c opt --config=android_arm64 --cpu=arm64-v8a //tensorflow/lite:tensorflowlite # --jobs 4
 bazel build --verbose_failures -c opt --config=android_arm64 --cpu=arm64-v8a --config=monolithic tensorflow/lite/delegates/flex:tensorflowlite_flex # --jobs 4
