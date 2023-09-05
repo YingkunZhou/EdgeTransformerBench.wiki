@@ -11,7 +11,7 @@ bazel build --verbose_failures -c opt //tensorflow/lite:tensorflowlite # --jobs 
 bazel build --verbose_failures -c opt --config=monolithic tensorflow/lite/delegates/flex:tensorflowlite_flex # --jobs 4
 ```
 
-## cross build for android
+## [cross build for android](https://www.tensorflow.org/lite/android/lite_build?hl=zh-cn#%E4%B8%8D%E4%BD%BF%E7%94%A8_docker_%E8%AE%BE%E7%BD%AE%E6%9E%84%E5%BB%BA%E7%8E%AF%E5%A2%83)
 
 ```bash
 ### prepare android sdk
