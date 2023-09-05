@@ -57,6 +57,7 @@ cd android-ndk-r21e
 mv toolchains toolchains.bak
 ln -s ../android-ndk-r22b/toolchains .
 
+# tflite_with_xnnpack default is false
 bazel build --verbose_failures -c opt --config=android_arm64 --cpu=arm64-v8a //tensorflow/lite:tensorflowlite # --jobs 4
 bazel build --verbose_failures -c opt --config=android_arm64 --cpu=arm64-v8a --config=monolithic tensorflow/lite/delegates/flex:tensorflowlite_flex # --jobs 4
 ```
