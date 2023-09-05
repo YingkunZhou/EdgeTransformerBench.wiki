@@ -58,6 +58,8 @@ mv toolchains toolchains.bak
 ln -s ../android-ndk-r22b/toolchains .
 
 # tflite_with_xnnpack default is true
+# can use following command to disable xnnpack
+# bazel build -c opt --config=android_arm64 --cpu=arm64-v8a --define tflite_with_xnnpack=true //tensorflow/lite:tensorflowlite
 bazel build --verbose_failures -c opt --config=android_arm64 --cpu=arm64-v8a //tensorflow/lite:tensorflowlite # --jobs 4
 bazel build --verbose_failures -c opt --config=android_arm64 --cpu=arm64-v8a --config=monolithic tensorflow/lite/delegates/flex:tensorflowlite_flex # --jobs 4
 ```
