@@ -4,6 +4,8 @@
 
 ## utils
 
+`dd if=/dev/zero of=/dev/mmcblk0 conv=fsync,notrunc bs=512 count=8`
+
 - [Max out the Edge2 performance (Optional)](https://forum.khadas.com/t/guide-best-option-for-armbian-afterburner-image-by-monkablyat/19261)
 
 ```bash
