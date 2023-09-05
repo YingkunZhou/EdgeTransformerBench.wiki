@@ -62,11 +62,15 @@ ln -s ../android-ndk-r22b/toolchains .
 # bazel build -c opt --config=android_arm64 --cpu=arm64-v8a --define tflite_with_xnnpack=true //tensorflow/lite:tensorflowlite
 bazel build --verbose_failures -c opt --config=android_arm64 --cpu=arm64-v8a //tensorflow/lite:tensorflowlite # --jobs 4
 bazel build --verbose_failures -c opt --config=android_arm64 --cpu=arm64-v8a --config=monolithic tensorflow/lite/delegates/flex:tensorflowlite_flex # --jobs 4
+cd bazel-bin
+tar cf tensorflow-lite.tar tensorflow/lite
 ```
 
 - reference: https://blog.seeso.io/building-tensorflow-lite-c-in-android-1c8de1639e1d
 
 # how to use
+
+https://blog.tensorflow.org/2020/07/accelerating-tensorflow-lite-xnnpack-integration.html
 
 ```bash
 # without xnnpack
