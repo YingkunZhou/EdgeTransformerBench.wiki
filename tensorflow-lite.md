@@ -47,7 +47,7 @@ mv ../cmdline-tools/ cmdline-tools/latest
 ### prepare andoid ndk
 wget https://dl.google.com/android/repository/android-ndk-r22b-linux-x86_64.zip
 unzip android-ndk-r22b-linux-x86_64.zip
-# WARNING: The NDK version in /home/albert/work/work/android-ndk-r22b is 22, which is not supported by Bazel (officially supported versions: [19, 20, 21]). Please use another version. Compiling Android targets may result in confusing errors.
+# WARNING: The NDK version in android-ndk-r22b is 22, which is not supported by Bazel (officially supported versions: [19, 20, 21]). Please use another version. Compiling Android targets may result in confusing errors.
 wget https://dl.google.com/android/repository/android-ndk-r21e-linux-x86_64.zip
 unzip android-ndk-r21e-linux-x86_64.zip
 # clang: error: the clang compiler does not support '-march=armv8.2-a+i8mm'
