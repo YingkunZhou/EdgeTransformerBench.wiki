@@ -4,6 +4,8 @@
 
 ## utils
 
+`dd if=/dev/zero of=/dev/mmcblk1 conv=fsync,notrunc bs=512 count=8`
+
 - [activate the Cooling Fan in VIM3](https://forum.khadas.com/t/activating-the-cooling-fan-in-vim3-running-libreelec/5097?page=2)
 
 use oowow, enter shell:
