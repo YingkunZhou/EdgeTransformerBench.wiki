@@ -2,6 +2,9 @@
 # how to build
 
 ```bash
+# use base env is enough
+conda install gxx=12.3.0 clang clangxx bazel cmake pkg-config
+
 git clone https://github.com/tensorflow/tensorflow.git --depth=1
 # fef54a90b1c2aacd6ec8625be86ff45a51a290a0
 cd tensorflow
