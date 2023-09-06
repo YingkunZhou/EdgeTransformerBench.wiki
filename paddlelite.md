@@ -52,6 +52,30 @@ LD_LIBRARY_PATH=$PDLITE_LIB ./pdlite_perf --only-test=efficientformerv2_s0 #2>/d
 
 ## [how to convert model](https://www.paddlepaddle.org.cn/documentation/docs/zh/develop/guides/model_convert/convert_with_x2paddle_cn.html)
 
+- pytorch -> onnx -> pdlite ❓
+
+use a x86-64 machine to convert the model, in order to avoid building paddlepaddle...
+- [x2paddle](https://pypi.org/project/x2paddle/#description): `pip install x2paddle`
+- [paddlepaddle](https://pypi.org/project/paddlepaddle/#description): `pip install paddlepaddle`
+  - https://github.com/PaddlePaddle/X2Paddle
+- paddlelite (attention: 必须和运行的库的版本一致！，不然edgenext模型跑不过)
+```bash
+conda install patchelf
+git clone --depth=1 https://github.com/PaddlePaddle/Paddle-Lite.git
+# conda gcc/g++ 12.3.0 doesn't work!
+export CC=/usr/bin/gcc
+export CXX=/usr/bin/g++ 
+export CXXFLAGS="-Wno-error=array-bounds -Wno-error=pessimizing-move"
+# $HOME/miniforge3/envs/py3.8/lib/python3.8/site-packages/setuptools/_vendor/packaging/version.py:196
+# version = '0.0+e241420'
+cd Paddle-Lite
+./lite/tools/build_linux.sh --arch=x86 --with_python=ON --with_extra=ON
+# cd build*
+# make publish_inference
+```
+
+- pytorch -> pdlite ❌
+
 - efficientformerv2 ✅
 - SwiftFormer ❌runtime error!
 ```log
@@ -84,29 +108,4 @@ FatalError: `Process abort signal` is detected by the operating system.
 #/home/albert/miniforge3/envs/py3.8/lib/python3.8/site-packages/x2paddle/op_mapper/onnx2paddle/opset_legacy.py:179
             'HardSwish': ['paddle.nn.Hardswish'],
 ```
-
-### pytorch -> onnx -> pdlite ❓
-
-use a x86-64 machine to convert the model, in order to avoid building paddlepaddle...
-- [x2paddle](https://pypi.org/project/x2paddle/#description): `pip install x2paddle`
-- [paddlepaddle](https://pypi.org/project/paddlepaddle/#description): `pip install paddlepaddle`
-  - https://github.com/PaddlePaddle/X2Paddle
-- paddlelite (attention: 必须和运行的库的版本一致！，不然edgenext模型跑不过)
-```bash
-conda install patchelf
-git clone --depth=1 https://github.com/PaddlePaddle/Paddle-Lite.git
-# conda gcc/g++ 12.3.0 doesn't work!
-export CC=/usr/bin/gcc
-export CXX=/usr/bin/g++ 
-export CXXFLAGS="-Wno-error=array-bounds -Wno-error=pessimizing-move"
-# $HOME/miniforge3/envs/py3.8/lib/python3.8/site-packages/setuptools/_vendor/packaging/version.py:196
-# version = '0.0+e241420'
-cd Paddle-Lite
-./lite/tools/build_linux.sh --arch=x86 --with_python=ON --with_extra=ON
-# cd build*
-# make publish_inference
-```
-
-
-### pytorch -> pdlite ❌
 
