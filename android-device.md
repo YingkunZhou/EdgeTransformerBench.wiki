@@ -93,6 +93,11 @@ echo -1 > /sys/devices/platform/18500000.mali/dvfs_min_lock
 echo -1 > /sys/devices/platform/18500000.mali/dvfs_max_lock
 ```
 
+## [SDM 845]
+
+[How to enable OpenCl?](https://github.com/termux/termux-packages/issues/16852)
+
+export LD_LIBRARY_PATH=/vendor/lib64
 
 # Utils
 
