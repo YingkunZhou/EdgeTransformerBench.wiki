@@ -57,7 +57,7 @@ LD_LIBRARY_PATH=$PDLITE_LIB ./pdlite_perf --only-test=efficientformerv2_s0 #2>/d
 ```log
 [F  9/ 4  0: 3:25. 51 ...e-Lite/lite/kernels/host/cast_compute.cc:164 Run] other has not been implemented transform with dtype3 X, dtype0 Out
 ```
-- EMO ❌conversion error!
+- EMO ❌conversion error! (tf_efficientnetv2 is the same)
 ```bash
 # the same as tf_efficientnetv2
 Exception: The padding value is wrong!
