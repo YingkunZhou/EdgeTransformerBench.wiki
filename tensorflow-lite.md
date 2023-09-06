@@ -61,8 +61,8 @@ ln -s ../android-ndk-r22b/toolchains .
 # tflite_with_xnnpack default is true
 # can use following command to disable xnnpack
 # bazel build -c opt --config=android_arm64 --cpu=arm64-v8a --define tflite_with_xnnpack=true //tensorflow/lite:tensorflowlite
-bazel build --verbose_failures -c opt --config=android_arm64 --cpu=arm64-v8a //tensorflow/lite:tensorflowlite # --jobs 4
-bazel build --verbose_failures -c opt --config=android_arm64 --cpu=arm64-v8a --config=monolithic tensorflow/lite/delegates/flex:tensorflowlite_flex # --jobs 4
+bazel build --verbose_failures -c opt --config=android_arm64 //tensorflow/lite:tensorflowlite # --jobs 4
+bazel build --verbose_failures -c opt --config=android_arm64 --config=monolithic tensorflow/lite/delegates/flex:tensorflowlite_flex # --jobs 4
 cd bazel-bin
 tar cf tensorflow-lite.tar tensorflow/lite
 ```
@@ -190,8 +190,8 @@ min =   28.27ms max =   30.86ms mean =  28.47ms median =        28.42ms
 TFLite GPU for Android C/C++ 使用 [Bazel](https:bazel.io/) 构建系统。 例如，可以使用以下命令构建委托：
 
 ```bash
-bazel build -c opt --config android_arm64 tensorflow/lite/delegates/gpu:delegate                           # for static library
-bazel build -c opt --config android_arm64 tensorflow/lite/delegates/gpu:libtensorflowlite_gpu_delegate.so  # for dynamic library
+bazel build -c opt --config=android_arm64 tensorflow/lite/delegates/gpu:delegate                           # for static library
+bazel build -c opt --config=android_arm64 tensorflow/lite/delegates/gpu:libtensorflowlite_gpu_delegate.so  # for dynamic library
 ```
 
 <img width="878" alt="image" src="https://github.com/YingkunZhou/EdgeTransformerPerf/assets/43129850/e49e13c1-2571-4bed-8dd0-c849ba714a88">
@@ -208,3 +208,9 @@ bazel build -c opt --config android_arm64 tensorflow/lite/delegates/gpu:libtenso
 > 注：虽然从 API 级别 27 (Android Oreo MR1) 开始就支持 NNAPI，但是，在 API 级别 28 (Android Pie) 及以后的版本上，对运算的支持大有改善。因此，对于大多数情形，我们建议开发者为 Android Pie 或更高的版本使用 NNAPI 委托。
 
 为此，我们统一使用API == 30
+
+```bash
+bazel build -c opt --config=android_arm64 //tensorflow/lite/nnapi:nnapi_util
+bazel build -c opt --config=android_arm64 //tensorflow/lite/nnapi:nnapi_implementation
+bazel build -c opt --config=android_arm64 //tensorflow/lite/delegates/nnapi:nnapi_delegate_no_nnapi_implementation
+```
