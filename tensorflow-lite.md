@@ -287,4 +287,6 @@ output_details = interpreter.get_output_details()[0]
 output_details['dtype']
 ```
 
-在小米8的骁龙845和三星Exynos990上是可以看到nnapi的卓越性能的！但在khadas edge2上nnapi会全部在CPU上执行！
+- 在小米8的骁龙845和三星Exynos990上是可以看到nnapi的卓越性能的！但在khadas edge2上nnapi会全部在CPU上执行！
+- 另外小米8用nnapi，resnet50模型推理结果严重错误❌！
+- 另外从resnet50的CPU结果可以看到，其结果的严重偏差
