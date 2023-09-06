@@ -224,3 +224,65 @@ bazel build -c opt --config=android_arm64 //tensorflow/lite/nnapi:nnapi_util
 
 > You must use static library for implementation(libnnapi_delegate_no_nnapi_implementation.a ), and shared library for the others(libnnapi_implementation.so , libnnapi_util.so ).
 
+- [使用支持的模型和运算](https://www.tensorflow.org/lite/android/delegates/nnapi?hl=zh-cn#%E4%BD%BF%E7%94%A8%E6%94%AF%E6%8C%81%E7%9A%84%E6%A8%A1%E5%9E%8B%E5%92%8C%E8%BF%90%E7%AE%97)
+
+
+> 如果 NNAPI 委托不支持模型中的某些运算或参数组合，则框架只会在加速器上运行受支持的计算图部分。剩下的计算图将在 CPU 上运行，这会产生执行拆分。由于 CPU/加速器同步的开销很大，因此，这会导致性能比完全在 CPU 上执行整个网络时更低。
+
+> 当模型仅使用[支持的运算](https://developer.android.com/ndk/guides/neuralnetworks?hl=zh-cn#model)时，NNAPI 表现最佳。已知下面的模型与 NNAPI 兼容：
+
+于是乎下载一个官方支持的[MobileNet v1 (224x224) 图像分类（浮点模型下载）](https://ai.googleblog.com/2017/06/mobilenets-open-source-models-for.html) [（量化模型下载）](http://download.tensorflow.org/models/mobilenet_v1_2018_08_02/mobilenet_v1_1.0_224_quant.tgz?hl=zh-cn)
+（专为基于移动设备和嵌入式设备视觉应用设计的图像分类模型）
+
+```bash
+wget http://download.tensorflow.org/models/mobilenet_v1_2018_08_02/mobilenet_v1_1.0_224_quant.tgz
+```
+
+需要注意还需要按照一下子方式修改tflite_perf.cpp文件，才能够正常运行：
+```diff
+diff --git a/tflite_perf.cpp b/tflite_perf.cpp
+index 8b0bb8a..36698e3 100644
+--- a/tflite_perf.cpp
++++ b/tflite_perf.cpp
+@@ -77,8 +77,13 @@ void benchmark(
+     std::unique_ptr<Interpreter> &interpreter)
+ {
+     // Measure latency
++#if 0
+     float *input_tensor = interpreter->typed_input_tensor<float>(0);
+     load_image("daisy.jpg", input_tensor, args.model, args.input_size, args.batch_size);
++#else
++    uint8_t *input_tensor = interpreter->typed_input_tensor<uint8_t>(0);
++    for (int i = 0; i < 3*224*224; i++) input_tensor[i] = 1;
++#endif
+ 
+     struct timespec start, end;
+     clock_gettime(CLOCK_REALTIME, &end);
+@@ -92,8 +97,13 @@ void benchmark(
+     }
+ #endif
+ 
++#if 0
+     float *output_tensor = interpreter->typed_output_tensor<float>(0);
+     print_topk(output_tensor, 3);
++#else
++    uint8_t *output_tensor = interpreter->typed_output_tensor<uint8_t>(0);
++    std::cout << "yes:" << output_tensor[0] << std::endl;
++#endif
+ #if defined(TEST)
+     return;
+ #endif
+```
+
+`pip install tensorflowlite_runtime`能够查看模型输入输出的详细信息
+
+```python
+import tflite_runtime.interpreter as tflite
+interpreter = tflite.Interpreter(model_path='v3-large_224_1.0_uint8/v3-large_224_1.0_uint8.tflite')
+interpreter.allocate_tensors()
+input_details = interpreter.get_input_details()[0]
+input_details['dtype']
+input_details["quantization"]
+output_details = interpreter.get_output_details()[0]
+output_details['dtype']
+```
