@@ -213,4 +213,9 @@ bazel build -c opt --config=android_arm64 tensorflow/lite/delegates/gpu:libtenso
 bazel build -c opt --config=android_arm64 //tensorflow/lite/nnapi:nnapi_util
 bazel build -c opt --config=android_arm64 //tensorflow/lite/nnapi:nnapi_implementation
 bazel build -c opt --config=android_arm64 //tensorflow/lite/delegates/nnapi:nnapi_delegate_no_nnapi_implementation
+---
+# or
+bazel build -c opt --config=android_arm64 //tensorflow/lite/delegates/nnapi:nnapi_delegate
+bazel build -c opt --config=android_arm64 //tensorflow/lite/nnapi:nnapi_implementation
+bazel build -c opt --config=android_arm64 //tensorflow/lite/nnapi:nnapi_util
 ```
