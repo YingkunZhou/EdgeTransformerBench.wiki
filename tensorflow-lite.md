@@ -74,6 +74,8 @@ reference:
 
 ## how to convert model
 
+pytorch --> onnx --> tf --> tflite
+
 find a x86-64 machine
 - `pip install tensorflow`
 - `pip install git+https://github.com/onnx/onnx-tensorflow.git`
