@@ -84,7 +84,9 @@ find a x86-64 machine
 
 - efficientformerv2 ✅
 - SwiftFormer
-  - onnx opset-version 12 ✅
+  - onnx opset-version 12 
+    - cpu ✅
+    - gpu ❌
   - onnx opset-version > 12 ❌
 - EMO ❌conversion error | runtime error
 - edgenext
@@ -178,7 +180,7 @@ min =   28.27ms max =   30.86ms mean =  28.47ms median =        28.42ms
 - [GPU 上的 TensorFlow Lite](https://www.tensorflow.org/lite/performance/gpu_advanced?hl=zh-cn)
   - [Android (C/C++)](https://www.tensorflow.org/lite/performance/gpu_advanced?hl=zh-cn#android_cc)
 
-TFLite GPU for Android C/C++ 使用 [Bazel](https://bazel.io/) 构建系统。例如，可以使用以下命令构建委托：
+TFLite GPU for Android C/C++ 使用 [Bazel](https:bazel.io/) 构建系统。 例如，可以使用以下命令构建委托：
 
 ```bash
 bazel build -c opt --config android_arm64 tensorflow/lite/delegates/gpu:delegate                           # for static library
