@@ -181,6 +181,8 @@ VERBOSE: Replacing 295 out of 304 node(s) with delegate (TfLiteXNNPackDelegate) 
 min =   28.27ms max =   30.86ms mean =  28.47ms median =        28.42ms
 ```
 
+有件非常诡异的事情，这个我之前在苹果上转换的模型无法复现，重新转换的模型resnet50速度奇快！
+
 # [how to enable gpu](https://www.tensorflow.org/lite/performance/gpu_advanced?hl=zh-cn)
 
 - [TensorFlow Lite 委托](https://www.tensorflow.org/lite/performance/delegates?hl=zh-cn)
