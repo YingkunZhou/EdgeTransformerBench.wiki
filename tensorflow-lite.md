@@ -116,4 +116,43 @@ VERBOSE: Replacing 295 out of 304 node(s) with delegate (TfLiteXNNPackDelegate) 
 min =   28.27ms max =   30.86ms mean =  28.47ms median =        28.42ms
 ```
 
+- EMO ❌
+
+conversion stage
+
+```log
+    File "~/miniforge3/envs/py3.9/lib/python3.9/site-packages/onnx_tf/backend_tf_module.py", line 99, in __call__  *
+        output_ops = self.backend._onnx_node_to_tensorflow_op(onnx_node,
+    File "~/miniforge3/envs/py3.9/lib/python3.9/site-packages/onnx_tf/backend.py", line 347, in _onnx_node_to_tensorflow_op  *
+        return handler.handle(node, tensor_dict=tensor_dict, strict=strict)
+    File "~/miniforge3/envs/py3.9/lib/python3.9/site-packages/onnx_tf/handlers/handler.py", line 59, in handle  *
+        return ver_handle(node, **kwargs)
+    File "~/miniforge3/envs/py3.9/lib/python3.9/site-packages/onnx_tf/handlers/backend/pad.py", line 95, in version_13  *
+        return cls._common(node, **kwargs)
+    File "~/miniforge3/envs/py3.9/lib/python3.9/site-packages/onnx_tf/handlers/backend/pad.py", line 73, in _common  *
+        constant_values = tensor_dict[node.inputs[2]] if len(
+
+    KeyError: ''
+```
+
+```python
+      constant_values = tensor_dict[node.inputs[2]] if len(
+          node.inputs) == 3 else 0
+      # node.inputs[2] == ''
+```
+
+runtime stage
+
+```log
+Creating tflite runtime interpreter: EMO_1M
+INFO: Created TensorFlow Lite delegate for select TF ops.
+INFO: TfLiteFlexDelegate delegate: 100 nodes delegated out of 5709 nodes with 74 partitions.
+
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+ERROR: tensorflow/lite/kernels/reshape.cc:92 num_input_elements != num_output_elements (0 != 8)
+ERROR: Node number 0 (RESHAPE) failed to prepare.
+ERROR: Node number 720 (IF) failed to prepare.
+[1]    3647892 segmentation fault (core dumped)
+```
+
 # [how to enable gpu](https://www.tensorflow.org/lite/performance/gpu_advanced?hl=zh-cn)
