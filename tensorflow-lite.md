@@ -80,46 +80,9 @@ find a x86-64 machine
 - `onnx-tf convert -i "onnx/mobilevitv2_050.onnx" -o "tflite/mobilevitv2_050.pb"`
 - `cd tflite; python ../tf-tflite.py --only-convert=mobilevitv2_050`
 
-# how to use
-
-https://blog.tensorflow.org/2020/07/accelerating-tensorflow-lite-xnnpack-integration.html
-
-```bash
-
-export TFLITE_LIB=$HOME/work/tensorflow/lib
-export TFLITE_INC=$HOME/work/tensorflow/include
-g++ -O3 -o tflite_perf tflite_perf.cpp utils.cpp  -std=c++17 -I$TF_INC -L$TF_LIB -ltensorflowlite -ltensorflowlite_flex `pkg-config --cflags --libs opencv4`
-export LD_PRELOAD=$TFLITE_LIB/libtensorflowlite_flex.so
-LD_LIBRARY_PATH=$TF_LIB ./tflite_perf --only-test=eff #2>/dev/null
-
-# without xnnpack
-Creating tflite runtime interpreter: resnet50
-INFO: Initialized TensorFlow Lite runtime.
-(index: 985,  score: 7.986878), (index: 113,  score: -5.246380), (index: 310,  score: -5.445833), 
-min =   320.72ms        max =   322.12ms        mean =  321.10ms        median =        321.04ms
-Creating tflite runtime interpreter: mobilenetv3_large_100
-INFO: Initialized TensorFlow Lite runtime.
-(index: 985,  score: 9.726583), (index: 310,  score: 2.717167), (index: 308,  score: 2.388680), 
-min =   46.04ms max =   47.13ms mean =  46.23ms median =        46.19ms
-
-# with xnnpack
-Creating tflite runtime interpreter: resnet50
-INFO: Initialized TensorFlow Lite runtime.
-INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
-VERBOSE: Replacing 125 out of 127 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 5 partitions for the whole graph.
-(index: 985,  score: 7.986875), (index: 113,  score: -5.246378), (index: 310,  score: -5.445824), 
-min =   274.13ms        max =   275.33ms        mean =  274.61ms        median =        274.57ms
-Creating tflite runtime interpreter: mobilenetv3_large_100
-INFO: Initialized TensorFlow Lite runtime.
-INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
-VERBOSE: Replacing 295 out of 304 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 19 partitions for the whole graph.
-(index: 985,  score: 9.726580), (index: 310,  score: 2.717167), (index: 308,  score: 2.388680), 
-min =   28.27ms max =   30.86ms mean =  28.47ms median =        28.42ms
-```
-
 - SwiftFormer
-  - opset-version 15 ✅
-  - opset-version 14 ❌
+  - onnx opset-version 15 ✅
+  - onnx opset-version 14 ❌
 - EMO ❌conversion error | runtime error
 
 conversion stage
@@ -159,6 +122,43 @@ ERROR: tensorflow/lite/kernels/reshape.cc:92 num_input_elements != num_output_el
 ERROR: Node number 0 (RESHAPE) failed to prepare.
 ERROR: Node number 720 (IF) failed to prepare.
 [1]    3647892 segmentation fault (core dumped)
+```
+
+# how to use
+
+https://blog.tensorflow.org/2020/07/accelerating-tensorflow-lite-xnnpack-integration.html
+
+```bash
+
+export TFLITE_LIB=$HOME/work/tensorflow/lib
+export TFLITE_INC=$HOME/work/tensorflow/include
+g++ -O3 -o tflite_perf tflite_perf.cpp utils.cpp  -std=c++17 -I$TF_INC -L$TF_LIB -ltensorflowlite -ltensorflowlite_flex `pkg-config --cflags --libs opencv4`
+export LD_PRELOAD=$TFLITE_LIB/libtensorflowlite_flex.so
+LD_LIBRARY_PATH=$TF_LIB ./tflite_perf --only-test=eff #2>/dev/null
+
+# without xnnpack
+Creating tflite runtime interpreter: resnet50
+INFO: Initialized TensorFlow Lite runtime.
+(index: 985,  score: 7.986878), (index: 113,  score: -5.246380), (index: 310,  score: -5.445833), 
+min =   320.72ms        max =   322.12ms        mean =  321.10ms        median =        321.04ms
+Creating tflite runtime interpreter: mobilenetv3_large_100
+INFO: Initialized TensorFlow Lite runtime.
+(index: 985,  score: 9.726583), (index: 310,  score: 2.717167), (index: 308,  score: 2.388680), 
+min =   46.04ms max =   47.13ms mean =  46.23ms median =        46.19ms
+
+# with xnnpack
+Creating tflite runtime interpreter: resnet50
+INFO: Initialized TensorFlow Lite runtime.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+VERBOSE: Replacing 125 out of 127 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 5 partitions for the whole graph.
+(index: 985,  score: 7.986875), (index: 113,  score: -5.246378), (index: 310,  score: -5.445824), 
+min =   274.13ms        max =   275.33ms        mean =  274.61ms        median =        274.57ms
+Creating tflite runtime interpreter: mobilenetv3_large_100
+INFO: Initialized TensorFlow Lite runtime.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+VERBOSE: Replacing 295 out of 304 node(s) with delegate (TfLiteXNNPackDelegate) node, yielding 19 partitions for the whole graph.
+(index: 985,  score: 9.726580), (index: 310,  score: 2.717167), (index: 308,  score: 2.388680), 
+min =   28.27ms max =   30.86ms mean =  28.47ms median =        28.42ms
 ```
 
 # [how to enable gpu](https://www.tensorflow.org/lite/performance/gpu_advanced?hl=zh-cn)
