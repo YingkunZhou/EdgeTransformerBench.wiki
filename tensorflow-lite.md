@@ -82,10 +82,19 @@ find a x86-64 machine
 - `onnx-tf convert -i "onnx/mobilevitv2_050.onnx" -o "tflite/mobilevitv2_050.pb"`
 - `cd tflite; python ../tf-tflite.py --only-convert=mobilevitv2_050`
 
+- efficientformerv2 ✅
 - SwiftFormer
-  - onnx opset-version 15 ✅
-  - onnx opset-version 14 ❌
+  - onnx opset-version 12 ✅
+  - onnx opset-version > 12 ❌
 - EMO ❌conversion error | runtime error
+- edgenext
+  - cpu ✅
+  - gpu ❌
+- mobilevitv2 ✅
+- mobilevit
+  - cpu ✅
+  - gpu ❌
+- LeViT ✅
 
 conversion stage
 
