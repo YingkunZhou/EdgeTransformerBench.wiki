@@ -287,4 +287,4 @@ output_details = interpreter.get_output_details()[0]
 output_details['dtype']
 ```
 
-在小米8的骁龙845上是可以看到nnapi的卓越性能的！
+在小米8的骁龙845和三星Exynos990上是可以看到nnapi的卓越性能的！但在khadas edge2上nnapi会全部在CPU上执行！
