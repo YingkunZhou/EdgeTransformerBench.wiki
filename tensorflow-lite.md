@@ -141,6 +141,8 @@ conversion stage
       # node.inputs[2] == ''
 ```
 
+![image](https://github.com/YingkunZhou/EdgeTransformerPerf/assets/43129850/4faa1cbe-6527-48a7-b24b-bae6d1e6ca27)
+
 runtime stage
 
 ```log
