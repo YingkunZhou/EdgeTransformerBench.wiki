@@ -99,6 +99,11 @@ find a x86-64 machine
   - cpu ✅
   - gpu ❌
 - LeViT ✅
+- tf_efficientnetv2
+  - onnx opset-version 12
+    - cpu ✅
+    - gpu ❌
+  - onnx opset-version > 12 ❌
 
 conversion stage
 
