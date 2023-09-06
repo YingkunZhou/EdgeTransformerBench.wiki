@@ -209,6 +209,8 @@ bazel build -c opt --config=android_arm64 tensorflow/lite/delegates/gpu:libtenso
 
 为此，我们统一使用API == 30
 
+referenced by: https://blog.seeso.io/building-tensorflow-lite-c-in-android-1c8de1639e1d
+
 ```bash
 bazel build -c opt --config=android_arm64 //tensorflow/lite/nnapi:nnapi_util
 bazel build -c opt --config=android_arm64 //tensorflow/lite/nnapi:nnapi_implementation
@@ -219,3 +221,6 @@ bazel build -c opt --config=android_arm64 //tensorflow/lite/delegates/nnapi:nnap
 bazel build -c opt --config=android_arm64 //tensorflow/lite/nnapi:nnapi_implementation
 bazel build -c opt --config=android_arm64 //tensorflow/lite/nnapi:nnapi_util
 ```
+
+> You must use static library for implementation(libnnapi_delegate_no_nnapi_implementation.a ), and shared library for the others(libnnapi_implementation.so , libnnapi_util.so ).
+
