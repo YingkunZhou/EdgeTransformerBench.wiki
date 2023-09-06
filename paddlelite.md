@@ -52,7 +52,7 @@ LD_LIBRARY_PATH=$PDLITE_LIB ./pdlite_perf --only-test=efficientformerv2_s0 #2>/d
 
 ## [how to convert model](https://www.paddlepaddle.org.cn/documentation/docs/zh/develop/guides/model_convert/convert_with_x2paddle_cn.html)
 
-- pytorch -> onnx -> pdlite ❓
+### pytorch -> onnx -> pdlite ❓
 
 use a x86-64 machine to convert the model, in order to avoid building paddlepaddle...
 - [x2paddle](https://pypi.org/project/x2paddle/#description): `pip install x2paddle`
@@ -74,7 +74,7 @@ cd Paddle-Lite
 # make publish_inference
 ```
 
-- pytorch -> pdlite ❌
+### pytorch -> pdlite ❌
 
 ----
 
