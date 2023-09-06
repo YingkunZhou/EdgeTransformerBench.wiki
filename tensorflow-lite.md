@@ -202,3 +202,9 @@ bazel build -c opt --config android_arm64 tensorflow/lite/delegates/gpu:libtenso
 - 使用[量化感知训练](https://www.tensorflow.org/lite/models/convert/quantization?hl=zh-cn)训练的模型
 - [训练后动态范围量化](https://www.tensorflow.org/lite/performance/post_training_quant?hl=zh-cn)
 - [训练后全整数量化](https://www.tensorflow.org/lite/performance/post_training_integer_quant?hl=zh-cn)
+
+# [TensorFlow Lite NNAPI 委托](https://www.tensorflow.org/lite/android/delegates/nnapi?hl=zh-cn)
+
+> 注：虽然从 API 级别 27 (Android Oreo MR1) 开始就支持 NNAPI，但是，在 API 级别 28 (Android Pie) 及以后的版本上，对运算的支持大有改善。因此，对于大多数情形，我们建议开发者为 Android Pie 或更高的版本使用 NNAPI 委托。
+
+为此，我们统一使用API == 30
