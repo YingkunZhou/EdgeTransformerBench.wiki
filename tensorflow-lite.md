@@ -57,6 +57,7 @@ cd android-ndk-r21e
 mv toolchains toolchains.bak
 ln -s ../android-ndk-r22b/toolchains .
 
+# export LD_LIBRARY_PATH=$HOME/miniforge3/envs/py3.9/lib
 # tflite_with_xnnpack default is true
 # can use following command to disable xnnpack
 # bazel build -c opt --config=android_arm64 --cpu=arm64-v8a --define tflite_with_xnnpack=true //tensorflow/lite:tensorflowlite
@@ -116,7 +117,10 @@ VERBOSE: Replacing 295 out of 304 node(s) with delegate (TfLiteXNNPackDelegate) 
 min =   28.27ms max =   30.86ms mean =  28.47ms median =        28.42ms
 ```
 
-- EMO ❌
+- SwiftFormer
+  - opset-version 15 ✅
+  - opset-version 14 ❌
+- EMO ❌conversion error | runtime error
 
 conversion stage
 
@@ -158,3 +162,14 @@ ERROR: Node number 720 (IF) failed to prepare.
 ```
 
 # [how to enable gpu](https://www.tensorflow.org/lite/performance/gpu_advanced?hl=zh-cn)
+
+- [TensorFlow Lite 委托](https://www.tensorflow.org/lite/performance/delegates?hl=zh-cn)
+- [GPU 上的 TensorFlow Lite](https://www.tensorflow.org/lite/performance/gpu_advanced?hl=zh-cn)
+  - [Android (C/C++)](https://www.tensorflow.org/lite/performance/gpu_advanced?hl=zh-cn#android_cc)
+
+TFLite GPU for Android C/C++ 使用 [Bazel](https://bazel.io/) 构建系统。例如，可以使用以下命令构建委托：
+
+```bash
+bazel build -c opt --config android_arm64 tensorflow/lite/delegates/gpu:delegate                           # for static library
+bazel build -c opt --config android_arm64 tensorflow/lite/delegates/gpu:libtensorflowlite_gpu_delegate.so  # for dynamic library
+```
