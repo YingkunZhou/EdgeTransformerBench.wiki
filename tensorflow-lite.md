@@ -193,3 +193,5 @@ TFLite GPU for Android C/C++ 使用 [Bazel](https:bazel.io/) 构建系统。 例
 bazel build -c opt --config android_arm64 tensorflow/lite/delegates/gpu:delegate                           # for static library
 bazel build -c opt --config android_arm64 tensorflow/lite/delegates/gpu:libtensorflowlite_gpu_delegate.so  # for dynamic library
 ```
+
+<img width="878" alt="image" src="https://github.com/YingkunZhou/EdgeTransformerPerf/assets/43129850/e49e13c1-2571-4bed-8dd0-c849ba714a88">
