@@ -195,3 +195,10 @@ bazel build -c opt --config android_arm64 tensorflow/lite/delegates/gpu:libtenso
 ```
 
 <img width="878" alt="image" src="https://github.com/YingkunZhou/EdgeTransformerPerf/assets/43129850/e49e13c1-2571-4bed-8dd0-c849ba714a88">
+
+在 GPU 上运行量化模型
+本部分将说明 GPU 委托如何加速 8 位量化模型。这包括所有量化方式，包括：
+
+- 使用[量化感知训练](https://www.tensorflow.org/lite/models/convert/quantization?hl=zh-cn)训练的模型
+- [训练后动态范围量化](https://www.tensorflow.org/lite/performance/post_training_quant?hl=zh-cn)
+- [训练后全整数量化](https://www.tensorflow.org/lite/performance/post_training_integer_quant?hl=zh-cn)
