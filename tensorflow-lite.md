@@ -286,3 +286,5 @@ input_details["quantization"]
 output_details = interpreter.get_output_details()[0]
 output_details['dtype']
 ```
+
+在小米8的骁龙845上是可以看到nnapi的卓越性能的！
