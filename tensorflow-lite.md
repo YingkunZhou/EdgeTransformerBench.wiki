@@ -28,6 +28,8 @@ cp -r flatbuffers/include/flatbuffers include
 
 ## [cross build for android](https://www.tensorflow.org/lite/android/lite_build?hl=zh-cn#%E4%B8%8D%E4%BD%BF%E7%94%A8_docker_%E8%AE%BE%E7%BD%AE%E6%9E%84%E5%BB%BA%E7%8E%AF%E5%A2%83)
 
+use a x86 machine
+
 ```bash
 ### prepare basic env
 conda create -n py3.9 python=3.9 pip ipython
