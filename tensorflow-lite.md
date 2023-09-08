@@ -302,3 +302,78 @@ output_details['dtype']
 - 在小米8的骁龙845和三星Exynos990上是可以看到nnapi的卓越性能的！但在khadas edge2上nnapi会全部在CPU上执行！
 - 另外小米8用nnapi，resnet50模型推理结果严重错误❌！
 - 另外从resnet50的CPU结果可以看到，其结果的严重偏差
+
+# tensorflow lite with armnn
+
+- [Delegate build guide introduction](https://review.mlplatform.org/plugins/gitiles/ml/armnn/+/3b38eedb3cc8f1c95a9ce62ddfbe926708666e72/delegate/BuildGuideNative.md)
+- [实现自定义委托](https://www.tensorflow.org/lite/performance/implementing_delegate?hl=zh-cn)
+
+
+```bash
+conda install bazel (==6.3.0)
+cd $BASEDIR
+git clone https://github.com/tensorflow/tensorflow.git --depth=1
+cd tensorflow/
+vim BUILD
+```
+
+```json
+cc_binary(
+     name = "libtensorflow_lite_all.so",
+     linkshared = 1,
+     deps = [
+         "//tensorflow/lite:framework",
+         "//tensorflow/lite/kernels:builtin_ops",
+     ],
+)
+```
+
+```bash
+./configure
+# choose clang, and use -O3 option
+bazel build --config=opt --config=monolithic --strip=always libtensorflow_lite_all.so
+cd $BASEDIR
+git clone https://github.com/google/flatbuffers --depth=1
+mkdir build && cd build
+cmake .. -D CMAKE_INSTALL_PREFIX=../install
+make install -j32
+cd $BASEDIR
+git clone https://review.mlplatform.org/ml/ComputeLibrary --depth=1
+cd ComputeLibrary/
+# git checkout <tag_name> # e.g. v20.11
+# The machine used for this guide only has a Neon CPU which is why I only have "neon=1" but if 
+# your machine has an arm Gpu you can enable that by adding `opencl=1 embed_kernels=1 to the command below
+scons arch=arm64-v8a neon=1 extra_cxx_flags="-fPIC" benchmark_tests=0 validation_tests=0 -j 32
+cd $BASEDIR
+git clone "https://review.mlplatform.org/ml/armnn" --depth=1
+cd armnn
+# git checkout <branch_name> # e.g. branches/armnn_20_11
+mkdir build && cd build
+# if you've got an arm Gpu add `-DARMCOMPUTECL=1` to the command below
+cmake .. -DARMCOMPUTE_ROOT=$BASEDIR/ComputeLibrary \
+         -DARMCOMPUTENEON=1 \
+         -DBUILD_UNIT_TESTS=0 \
+         -DBUILD_ARMNN_TFLITE_DELEGATE=1 \
+         -DTENSORFLOW_ROOT=$BASEDIR/tensorflow \
+         -DTFLITE_LIB_ROOT=$BASEDIR/tensorflow/bazel-bin \
+         -DFLATBUFFERS_ROOT=$BASEDIR/flatbuffers/install -D CMAKE_CXX_FLAGS=-Wno-error=missing-field-initializers
+make -j32
+mkdir $BASEDIR/benchmarking
+cd $BASEDIR/benchmarking
+# Get the benchmarking binary.
+wget https://storage.googleapis.com/tensorflow-nightly-public/prod/tensorflow/release/lite/tools/nightly/latest/linux_aarch64_benchmark_model -O benchmark_model
+# Make it executable.
+chmod +x benchmark_model
+# and a sample model from model zoo.
+wget https://github.com/ARM-software/ML-zoo/blob/master/models/image_classification/mobilenet_v2_1.0_224/tflite_uint8/mobilenet_v2_1.0_224_quantized_1_default_1.tflite?raw=true -O mobilenet_v2_1.0_224_quantized_1_default_1.tflite
+cd $BASEDIR/benchmarking
+LD_LIBRARY_PATH=../armnn/build ./benchmark_model --graph=mobilenet_v2_1.0_224_quantized_1_default_1.tflite --external_delegate_path="../armnn/build/delegate/libarmnnDelegate.so" --external_delegate_options="backends:CpuAcc;logging-severity:info"
+```
+
+## how to build tensorflow lite benchmark_model
+
+-[TFLite Model Benchmark Tool with C++ Binary](https://github.com/tensorflow/tensorflow/tree/master/tensorflow/lite/tools/benchmark#tflite-model-benchmark-tool-with-c-binary)
+
+```bash
+bazel build -c opt tensorflow/lite/tools/benchmark:benchmark_model
+```
