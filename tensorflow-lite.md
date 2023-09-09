@@ -165,7 +165,7 @@ export TFLITE_LIB=$HOME/work/tensorflow/lib
 export TFLITE_INC=$HOME/work/tensorflow/include
 g++ -O3 -o tflite_perf tflite_perf.cpp utils.cpp  -std=c++17 -I$TF_INC -L$TF_LIB -ltensorflowlite -ltensorflowlite_flex `pkg-config --cflags --libs opencv4`
 export LD_PRELOAD=$TFLITE_LIB/libtensorflowlite_flex.so
-LD_LIBRARY_PATH=$TF_LIB ./tflite_perf --only-test=eff #2>/dev/null
+LD_LIBRARY_PATH=$TFLITE_LIB ./tflite_perf --only-test=eff #2>/dev/null
 
 # without xnnpack
 Creating tflite runtime interpreter: resnet50
