@@ -75,6 +75,7 @@ reference:
 - https://blog.seeso.io/building-tensorflow-lite-c-in-android-1c8de1639e1d
 - https://www.tensorflow.org/lite/guide/ops_select?hl=zh-cn#cc
 - https://www.tensorflow.org/lite/guide/build_arm?hl=zh-cn
+- [Accelerating TensorFlow Lite with XNNPACK Integration](https://blog.tensorflow.org/2020/07/accelerating-tensorflow-lite-xnnpack-integration.html)
 
 ## how to convert model
 
