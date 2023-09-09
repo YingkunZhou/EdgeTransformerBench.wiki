@@ -76,6 +76,7 @@ reference:
 - https://www.tensorflow.org/lite/guide/ops_select?hl=zh-cn#cc
 - https://www.tensorflow.org/lite/guide/build_arm?hl=zh-cn
 - [Accelerating TensorFlow Lite with XNNPACK Integration](https://blog.tensorflow.org/2020/07/accelerating-tensorflow-lite-xnnpack-integration.html)
+- [Profiling XNNPACK with TFLite](https://blog.tensorflow.org/2022/06/Profiling-XNNPACK-with-TFLite.html)
 
 ## how to convert model
 
