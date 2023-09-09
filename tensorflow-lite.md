@@ -387,3 +387,33 @@ LD_LIBRARY_PATH=../armnn/build ./benchmark_model --graph=mobilenet_v2_1.0_224_qu
 bazel build -c opt tensorflow/lite/tools/benchmark:benchmark_model
 bazel build -c opt --config=monolithic tensorflow/lite/tools/benchmark:benchmark_model_plus_flex --jobs 8
 ```
+
+- [how to integrate armnn into c++ file](https://github.com/search?q=ModifyGraphWithDelegate%28theArmnnDelegate.get%28%29%29%3B&type=code)
+
+这里和benchmark_model_plus_flex的结果对比起来是有差异的，以及一些跑不过的情况（在jetson orin的CPU上）
+- efficientformerv2 s0❌
+- SwiftFormer XS❌
+- edgenext xx_small❌
+但是这里有一个玄学问题！！！：
+```bash
+$ LD_LIBRARY_PATH=$TFLITE_LIB ./tflite-perf-test --only-test=xt_small --backend=a   
+Creating tflite runtime interpreter: edgenext_small
+... ...
+ERROR: Operator FULLY_CONNECTED [9] is not supported by armnn_delegate.
+terminate called after throwing an instance of 'armnn::Exception'
+  what():  TfLiteArmnnDelegate: Exception (TfLiteArmnnDelegate: Network could not be loaded: An error occurred when preparing the network workloads:  DepthwiseConvolution2dQueueDescriptor: input & weight must have identical data types.) caught from LoadNetwork.
+[1]    1042127 abort (core dumped)  LD_LIBRARY_PATH=$TFLITE_LIB ./tflite-perf-test --only-test=t_small --backend=
+
+$ LD_LIBRARY_PATH=$TFLITE_LIB ./tflite-perf-test --only-test=xt_small --backend=a
+Creating tflite runtime interpreter: edgenext_small
+... ...
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+(index: 985,  score: 12.120749), (index: 309,  score: 4.450458), (index: 308,  score: 3.965272), 
+```
+- mobilevitv2 050❌
+- mobilevit small❌
+- tf_efficientnetv2 ❌
+
+这种诡异的情况还出现在了强行指定xnn的后端情况上：
+- edgenext xx_small❌
+- tf_efficientnetv2 ❌
