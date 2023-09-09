@@ -420,8 +420,141 @@ INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
 ```
 - mobilevitv2 050❌
 - mobilevit small❌
-- tf_efficientnetv2 ❌
+- tf_efficientnetv2❌
 
 这种诡异的情况还出现在了强行指定xnn的后端情况上：
 - edgenext xx_small❌
-- tf_efficientnetv2 ❌
+- tf_efficientnetv2❌
+
+用python运行
+
+```diff
+diff --git a/samples/ImageClassification/run_classifier.py b/samples/ImageClassification/run_classifier.py
+index 4ce8b8b84..1e2a86344 100644
+--- a/samples/ImageClassification/run_classifier.py
++++ b/samples/ImageClassification/run_classifier.py
+@@ -51,28 +51,64 @@ def check_args(args: argparse.Namespace):
+ 
+     return None
+ 
+-
+-def load_image(image_path: Path, model_input_dims: Union[tuple, list], grayscale: bool):
+-    """load an image and put into correct format for the tensorflow lite model
+-
+-    args:
+-      - image_path: pathlib.Path
+-      - model_input_dims: tuple (or array-like). (height,width)
+-
+-    returns:
+-      - image: np.array
+-    """
+-    height, width = model_input_dims
+-    # load and resize image
+-    image = Image.open(image_path).resize((width, height))
+-    # convert to greyscale if expected
+-    if grayscale:
+-        image = image.convert("LA")
+-
+-    image = np.expand_dims(image, axis=0)
+-
+-    return image
+-
++import torch
++from torchvision import transforms
++from timm.data.constants import IMAGENET_DEFAULT_MEAN, IMAGENET_DEFAULT_STD
++
++def pil_loader_RGB(path: str) -> Image.Image:
++    with open(path, "rb") as f:
++        img = Image.open(f)
++        return img.convert("RGB")
++
++# For mobilevit, images are expected to be in BGR pixel order, not RGB.
++# https://www.adamsmith.haus/python/answers/how-to-rotate-image-colors-from-rgb-to-bgr-in-python
++def pil_loader_BGR(path: str) -> Image.Image:
++    with open(path, "rb") as f:
++        img = Image.open(f)
++        R, G, B = img.convert("RGB").split()
++        return Image.merge("RGB", (B, G, R))
++
++def get_transform(args):
++    is_resnet50  = "resnet50" in args.model
++    is_edgenext  = "edgenext" in args.model
++    is_mobilevit = "mobilevit" in args.model
++    is_efficientnetv2_b3 = "efficientnetv2_b3" in args.model
++
++    t = []
++
++    if is_resnet50 or args.usi_eval: # for EdgeNeXt
++        crop_pct = 0.95
++        size = int(args.input_size / crop_pct)
++    elif is_edgenext:
++        crop_pct = 224 / 256
++        size = int(args.input_size / crop_pct)
++    else:
++        size = args.input_size + 32
++
++    t.append(
++        # to maintain same ratio w.r.t. 224 images
++        transforms.Resize(size, interpolation=transforms.InterpolationMode.BICUBIC),
++    )
++    t.append(transforms.CenterCrop(args.input_size))
++    t.append(transforms.ToTensor())
++    if is_mobilevit:
++        pass
++    elif is_efficientnetv2_b3:
++        t.append(transforms.Normalize([0.5,0.5,0.5], [0.5,0.5,0.5]))
++    else:
++        t.append(transforms.Normalize(IMAGENET_DEFAULT_MEAN, IMAGENET_DEFAULT_STD))
++
++    return transforms.Compose(t)
++
++def load_image(args):
++    data_transform = get_transform(args)
++    image = pil_loader_BGR('daisy.jpg') if "mobilevit_" in args.model \
++        else pil_loader_RGB('daisy.jpg')
++
++    # [N, C, H, W]
++    image = data_transform(image)
++    # expand batch dimension
++    return torch.unsqueeze(image, dim=0)
+ 
+ def load_delegate(delegate_path: Path, backends: list):
+     """load the armnn delegate.
+@@ -106,7 +142,7 @@ def load_tf_model(model_path: Path, armnn_delegate: tflite.Delegate):
+       - interpreter: tflite.Interpreter
+     """
+     interpreter = tflite.Interpreter(
+-        model_path=model_path.as_posix(), experimental_delegates=[armnn_delegate]
++        model_path=model_path, experimental_delegates=[armnn_delegate]
+     )
+     interpreter.allocate_tensors()
+ 
+@@ -186,13 +222,16 @@ def main(args):
+     # load in the armnn delegate
+     armnn_delegate = load_delegate(args.delegate_path, args.preferred_backends)
+     # load tflite model
+-    interpreter = load_tf_model(args.model_file, armnn_delegate)
++    args.model = 'tf_efficientnetv2_b0'
++    interpreter = load_tf_model('tflite/'+args.model+'.tflite', armnn_delegate)
+     # get input shape for image resizing
+     input_shape = interpreter.get_input_details()[0]["shape"]
+     height, width = input_shape[1], input_shape[2]
+     input_shape = (height, width)
+     # load input image
+-    input_image = load_image(args.input_image, input_shape, False)
++    args.input_size = 224
++    args.usi_eval = False
++    input_image = load_image(args)
+     # get label mapping
+     labelmapping = create_mapping(args.label_file)
+     output_tensor = run_inference(interpreter, input_image)
+```
+
+```bash
+python3 run_classifier.py \
+--input_image cat.png \
+--model_file tflite/resnet50.tflite \
+--label_file labelmappings.txt \
+--delegate_path libarmnnDelegate.so \
+--preferred_backends CpuAcc CpuRef
+```
