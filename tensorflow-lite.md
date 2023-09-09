@@ -379,6 +379,14 @@ cd $BASEDIR/benchmarking
 LD_LIBRARY_PATH=../armnn/build ./benchmark_model --graph=mobilenet_v2_1.0_224_quantized_1_default_1.tflite --external_delegate_path="../armnn/build/delegate/libarmnnDelegate.so" --external_delegate_options="backends:CpuAcc;logging-severity:info"
 ```
 
+这个`external_delegate_path`还挺有意思的，不需要编译时链接，运行时链接，牛逼
+<img width="640" alt="image" src="https://github.com/YingkunZhou/EdgeTransformerPerf/assets/43129850/a3c3aef3-b894-4a0b-92b7-dd23a10f0786">
+
+
+这里不得不说，tensorflow lite支持的硬件后端以及不同的推理后端还是挺多的
+<img width="717" alt="image" src="https://github.com/YingkunZhou/EdgeTransformerPerf/assets/43129850/79f55bfe-9dd9-4da3-8e0f-773d9145a08d">
+
+
 ## how to build tensorflow lite benchmark_model
 
 - [TFLite Model Benchmark Tool with C++ Binary](https://github.com/tensorflow/tensorflow/tree/master/tensorflow/lite/tools/benchmark#tflite-model-benchmark-tool-with-c-binary)
