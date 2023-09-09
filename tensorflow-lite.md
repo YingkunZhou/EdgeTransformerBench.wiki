@@ -374,7 +374,7 @@ LD_LIBRARY_PATH=../armnn/build ./benchmark_model --graph=mobilenet_v2_1.0_224_qu
 
 ## how to build tensorflow lite benchmark_model
 
--[TFLite Model Benchmark Tool with C++ Binary](https://github.com/tensorflow/tensorflow/tree/master/tensorflow/lite/tools/benchmark#tflite-model-benchmark-tool-with-c-binary)
+- [TFLite Model Benchmark Tool with C++ Binary](https://github.com/tensorflow/tensorflow/tree/master/tensorflow/lite/tools/benchmark#tflite-model-benchmark-tool-with-c-binary)
 
 ```bash
 bazel build -c opt tensorflow/lite/tools/benchmark:benchmark_model
