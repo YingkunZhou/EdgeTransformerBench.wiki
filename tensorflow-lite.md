@@ -26,6 +26,8 @@ git clone https://github.com/google/flatbuffers.git --depth=1
 cp -r flatbuffers/include/flatbuffers include
 ```
 
+> 注意include（tensorflow, flatbuffers, armnn）和lib要是一致的，不能狗尾续貂
+
 ## [cross build for android](https://www.tensorflow.org/lite/android/lite_build?hl=zh-cn#%E4%B8%8D%E4%BD%BF%E7%94%A8_docker_%E8%AE%BE%E7%BD%AE%E6%9E%84%E5%BB%BA%E7%8E%AF%E5%A2%83)
 
 use a x86 machine
