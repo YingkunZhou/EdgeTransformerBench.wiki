@@ -378,4 +378,5 @@ LD_LIBRARY_PATH=../armnn/build ./benchmark_model --graph=mobilenet_v2_1.0_224_qu
 
 ```bash
 bazel build -c opt tensorflow/lite/tools/benchmark:benchmark_model
+bazel build -c opt --config=monolithic tensorflow/lite/tools/benchmark:benchmark_model_plus_flex --jobs 8
 ```
