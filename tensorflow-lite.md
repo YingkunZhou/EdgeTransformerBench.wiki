@@ -401,7 +401,7 @@ bazel build -c opt --config=monolithic tensorflow/lite/tools/benchmark:benchmark
 这里和benchmark_model_plus_flex的结果对比起来是有差异的，以及一些跑不过的情况（在jetson orin的CPU上）
 - efficientformerv2 s0❌
 - SwiftFormer XS❌
-- edgenext xx_small❌
+- edgenext xx_small❓
 但是这里有一个玄学问题！！！：
 ```bash
 $ LD_LIBRARY_PATH=$TFLITE_LIB ./tflite-perf-test --only-test=xt_small --backend=a   
