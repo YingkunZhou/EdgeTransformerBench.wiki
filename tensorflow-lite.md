@@ -26,6 +26,11 @@ git clone https://github.com/google/flatbuffers.git --depth=1
 cp -r flatbuffers/include/flatbuffers include
 ```
 
+- [XNNPACK backend for TensorFlow Lite](https://github.com/tensorflow/tensorflow/blob/master/tensorflow/lite/delegates/xnnpack/README.md)
+> Note that in this case `Interpreter::SetNumThreads` invocation does not take effect on number of threads used by XNNPACK engine. In order to specify number of threads available for XNNPACK engine you should manually pass the value when constructing the interpreter. The snippet below illustrates this assuming you are using `InterpreterBuilder` to construct the interpreter:
+
+> XNNPACK engine used by TensorFlow Lite interpreter uses a single thread for inference by default.
+
 > 注意include（tensorflow, flatbuffers, armnn）和lib要是一致的，不能狗尾续貂
 
 ## [cross build for android](https://www.tensorflow.org/lite/android/lite_build?hl=zh-cn#%E4%B8%8D%E4%BD%BF%E7%94%A8_docker_%E8%AE%BE%E7%BD%AE%E6%9E%84%E5%BB%BA%E7%8E%AF%E5%A2%83)
