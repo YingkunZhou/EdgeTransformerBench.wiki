@@ -13,8 +13,8 @@ cd tensorflow
 #You have Clang 16.0.6 installed.
 #Please specify optimization flags to use during compilation when bazel option "--config=opt" is specified [Default is -Wno-sign-compare]: -O3
 
-bazel build --verbose_failures -c opt //tensorflow/lite:tensorflowlite # --jobs 4
-bazel build --verbose_failures -c opt --config=monolithic tensorflow/lite/delegates/flex:tensorflowlite_flex # --jobs 4
+bazel build --verbose_failures -c opt //tensorflow/lite:tensorflowlite --define tflite_with_xnnpack=true # --jobs 4
+bazel build --verbose_failures -c opt --config=monolithic tensorflow/lite/delegates/flex:tensorflowlite_flex --define tflite_with_xnnpack=true # --jobs 4
 
 # prepare include directory
 tar cf tensorflow-lite.tar tensorflow/lite
@@ -65,8 +65,8 @@ ln -s ../android-ndk-r22b/toolchains .
 # tflite_with_xnnpack default is true
 # can use following command to disable xnnpack
 # bazel build -c opt --config=android_arm64 --cpu=arm64-v8a --define tflite_with_xnnpack=true //tensorflow/lite:tensorflowlite
-bazel build --verbose_failures -c opt --config=android_arm64 //tensorflow/lite:tensorflowlite # --jobs 4
-bazel build --verbose_failures -c opt --config=android_arm64 --config=monolithic tensorflow/lite/delegates/flex:tensorflowlite_flex # --jobs 4
+bazel build --verbose_failures -c opt --config=android_arm64 //tensorflow/lite:tensorflowlite --define tflite_with_xnnpack=true # --jobs 4
+bazel build --verbose_failures -c opt --config=android_arm64 --config=monolithic tensorflow/lite/delegates/flex:tensorflowlite_flex --define tflite_with_xnnpack=true # --jobs 4
 cd bazel-bin
 tar cf tensorflow-lite.tar tensorflow/lite
 ```
