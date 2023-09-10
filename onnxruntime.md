@@ -9,12 +9,69 @@ git submodule update --init --recursive
 
 # [Build ONNX Runtime for inferencing](https://onnxruntime.ai/docs/build/inferencing.html)
 
+need to modify some cmake link config
+```diff
+diff --git a/cmake/onnxruntime.cmake b/cmake/onnxruntime.cmake
+index 59ebf8e..8c3dcd8 100644
+--- a/cmake/onnxruntime.cmake
++++ b/cmake/onnxruntime.cmake
+@@ -240,6 +240,7 @@ endif()
+ target_link_libraries(onnxruntime PRIVATE
+     ${onnxruntime_INTERNAL_LIBRARIES}
+     ${onnxruntime_EXTERNAL_LIBRARIES}
++    -liconv
+ )
+ 
+ set_property(TARGET onnxruntime APPEND_STRING PROPERTY LINK_FLAGS ${ONNXRUNTIME_SO_LINK_FLAG} ${onnxruntime_DELAYLOAD_FLAGS})
+diff --git a/cmake/onnxruntime_unittests.cmake b/cmake/onnxruntime_unittests.cmake
+index ec83eb2..9ed6ba6 100644
+--- a/cmake/onnxruntime_unittests.cmake
++++ b/cmake/onnxruntime_unittests.cmake
+@@ -829,6 +829,7 @@ AddTest(
+   LIBS
+     onnx_test_runner_common ${onnxruntime_test_providers_libs} ${onnxruntime_test_common_libs}
+     onnx_test_data_proto
++    -liconv
+   DEPENDS ${all_dependencies}
+   TEST_ARGS ${test_all_args}
+ )
+@@ -1050,7 +1051,7 @@ if (CMAKE_SYSTEM_NAME STREQUAL "Emscripten")
+   endif()
+ endif()
+ 
+-target_link_libraries(onnx_test_runner PRIVATE onnx_test_runner_common ${GETOPT_LIB_WIDE} ${onnx_test_libs} nlohmann_json::nlohmann_json)
++target_link_libraries(onnx_test_runner PRIVATE onnx_test_runner_common ${GETOPT_LIB_WIDE} ${onnx_test_libs} nlohmann_json::nlohmann_json -liconv)
+ target_include_directories(onnx_test_runner PRIVATE ${ONNXRUNTIME_ROOT})
+ if (onnxruntime_USE_ROCM)
+   target_include_directories(onnx_test_runner PRIVATE ${CMAKE_CURRENT_BINARY_DIR}/amdgpu/onnxruntime ${CMAKE_CURRENT_BINARY_DIR}/amdgpu/orttraining)
+@@ -1210,7 +1211,7 @@ if (NOT onnxruntime_ENABLE_TRAINING_TORCH_INTEROP)
+     if (CMAKE_SYSTEM_NAME STREQUAL "Android")
+       list(APPEND onnxruntime_perf_test_libs ${android_shared_libs})
+     endif()
+-    target_link_libraries(onnxruntime_perf_test PRIVATE ${onnxruntime_perf_test_libs} Threads::Threads)
++    target_link_libraries(onnxruntime_perf_test PRIVATE ${onnxruntime_perf_test_libs} Threads::Threads -liconv)
+     if(WIN32)
+       target_link_libraries(onnxruntime_perf_test PRIVATE debug dbghelp advapi32)
+     endif()
+```
+
 well, I prefer to use clang to build
 
 ```bash
 export CC=clang
 export CXX=clang++
 export CPLUS_INCLUDE_PATH=$HOME/miniforge3/include # for zlib.h header file
+export LIBRARY_PATH=$HOME/miniforge3/lib # for libiconv.so
 # simple build for cpu without python
 ./build.sh --config RelWithDebInfo --build_shared_lib --parallel --compile_no_warning_as_error --skip_submodule_sync --skip_tests
 ```
+
+## [cross build for android](https://onnxruntime.ai/docs/build/android.html)
+
+```bash
+./build.sh --android --android_sdk_path ../android-sdk --android_ndk_path $ANDROID_NDK --android_abi arm64-v8a --android_api 27 --use_nnapi  --config RelWithDebInfo --build_shared_lib --parallel --compile_no_warning_as_error --skip_submodule_sync --skip_tests
+```
+
+### [with nnapi](https://onnxruntime.ai/docs/build/eps.html#nnapi)
+
+- [Build a custom ONNX Runtime package](https://onnxruntime.ai/docs/build/custom.html)
