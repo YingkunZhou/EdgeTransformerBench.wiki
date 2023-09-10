@@ -75,3 +75,4 @@ export LIBRARY_PATH=$HOME/miniforge3/lib # for libiconv.so
 ### [with nnapi](https://onnxruntime.ai/docs/build/eps.html#nnapi)
 
 - [Build a custom ONNX Runtime package](https://onnxruntime.ai/docs/build/custom.html)
+- [NNAPI Execution Provider](https://onnxruntime.ai/docs/execution-providers/NNAPI-ExecutionProvider)
