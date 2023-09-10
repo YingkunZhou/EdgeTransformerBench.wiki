@@ -1,3 +1,11 @@
+# how to get onnxruntime
+
+```bash
+git clone https://github.com/microsoft/onnxruntime.git --depth=1
+cd onnxruntime
+git submodule update --init --recursive
+```
+
 
 # [Build ONNX Runtime for inferencing](https://onnxruntime.ai/docs/build/inferencing.html)
 
