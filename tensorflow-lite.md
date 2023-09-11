@@ -37,6 +37,8 @@ cp -r flatbuffers/include/flatbuffers include
 
 use a x86 machine
 
+> 为此，我们统一使用API == 30
+
 ```bash
 ### prepare basic env
 conda create -n py3.9 python=3.9 pip ipython
