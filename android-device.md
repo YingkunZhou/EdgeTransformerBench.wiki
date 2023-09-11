@@ -99,6 +99,10 @@ echo -1 > /sys/devices/platform/18500000.mali/dvfs_max_lock
 
 export LD_LIBRARY_PATH=/vendor/lib64
 
+can use SmartPack-Kernel-Manager set gpu frequency and watch gpu utilization
+
+![image](https://github.com/YingkunZhou/EdgeTransformerPerf/assets/43129850/2b70d7b6-1370-4904-82b9-e5184aa3bae6)
+
 # Utils
 
 - how to flash the latest android (take Xiaomi Mi 8 as an example)
