@@ -95,6 +95,10 @@ echo -1 > /sys/devices/platform/18500000.mali/dvfs_max_lock
 
 ## [snapdragon 845](https://www.anandtech.com/show/12420/snapdragon-845-performance-preview)
 
+<img width="662" alt="image" src="https://github.com/YingkunZhou/EdgeTransformerPerf/assets/43129850/a1bc5cde-216a-4854-9e56-0fd8ef3656c7">
+
+![image](https://github.com/YingkunZhou/EdgeTransformerPerf/assets/43129850/e86d842d-8a84-419d-ae3c-93b2aaccce6e)
+
 [How to enable OpenCl?](https://github.com/termux/termux-packages/issues/16852)
 
 `export LD_LIBRARY_PATH=/vendor/lib64`
