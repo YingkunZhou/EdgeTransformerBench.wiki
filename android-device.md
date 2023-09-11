@@ -121,3 +121,4 @@ can use SmartPack-Kernel-Manager set gpu frequency and watch gpu utilization
   * first `git clone` and then `pkg install tsu`
 - [how to manage CPU and GPU performance and schedule](https://github.com/SmartPack/SmartPack-Kernel-Manager/releases)
 - [Caffeine - Keep Screen On](https://apkcombo.com/caffeine-keep-screen-on/moe.zhs.caffeine/)
+- [【刷机】全网首发 一加Ace 2 Pro ROOT教程](https://bbs.oneplus.com/thread/1398671999986827270)
