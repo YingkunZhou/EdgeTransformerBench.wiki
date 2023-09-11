@@ -69,7 +69,7 @@ export LIBRARY_PATH=$HOME/miniforge3/lib # for libiconv.so
 ## [cross build for android](https://onnxruntime.ai/docs/build/android.html)
 
 ```bash
-./build.sh --android --android_sdk_path ../android-sdk --android_ndk_path $ANDROID_NDK --android_abi arm64-v8a --android_api 27 --use_nnapi  --config RelWithDebInfo --build_shared_lib --parallel --compile_no_warning_as_error --skip_submodule_sync --skip_tests
+./build.sh --android --android_sdk_path ../android-sdk --android_ndk_path $ANDROID_NDK --android_abi arm64-v8a --android_api 30 --use_nnapi  --config RelWithDebInfo --build_shared_lib --parallel --compile_no_warning_as_error --skip_submodule_sync --skip_tests
 ```
 
 ### [with nnapi](https://onnxruntime.ai/docs/build/eps.html#nnapi)
