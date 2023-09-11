@@ -93,15 +93,15 @@ echo -1 > /sys/devices/platform/18500000.mali/dvfs_min_lock
 echo -1 > /sys/devices/platform/18500000.mali/dvfs_max_lock
 ```
 
-## [SDM 845]
+## [snapdragon 845](https://www.anandtech.com/show/12420/snapdragon-845-performance-preview)
 
 [How to enable OpenCl?](https://github.com/termux/termux-packages/issues/16852)
 
-export LD_LIBRARY_PATH=/vendor/lib64
+`export LD_LIBRARY_PATH=/vendor/lib64`
 
 can use SmartPack-Kernel-Manager set gpu frequency and watch gpu utilization
 
-![image](https://github.com/YingkunZhou/EdgeTransformerPerf/assets/43129850/2b70d7b6-1370-4904-82b9-e5184aa3bae6)
+<img src="https://github.com/YingkunZhou/EdgeTransformerPerf/assets/43129850/2b70d7b6-1370-4904-82b9-e5184aa3bae6.png" width="200" height="300">
 
 # Utils
 
