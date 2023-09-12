@@ -612,6 +612,6 @@ python3 run_classifier.py \
 --input_image cat.png \
 --model_file tflite/resnet50.tflite \
 --label_file labelmappings.txt \
---delegate_path $PWD/libarmnnDelegate.so \ # 制定自己本地的libarmnnDelegate.so库
+--delegate_path $PWD/libarmnnDelegate.so \ # 指定自己本地的libarmnnDelegate.so库
 --preferred_backends CpuAcc CpuRef
 ```
