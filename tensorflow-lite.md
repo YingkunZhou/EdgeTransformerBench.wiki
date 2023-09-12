@@ -438,7 +438,7 @@ INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
 
 
 
-- 用python运行一个demo
+## 用python运行一个armnn的demo
 
 [Image Classification with the Arm NN Tensorflow Lite Delegate](https://review.mlplatform.org/plugins/gitiles/ml/armnn/+/3b38eedb3cc8f1c95a9ce62ddfbe926708666e72/samples/ImageClassification/README.md)
 
