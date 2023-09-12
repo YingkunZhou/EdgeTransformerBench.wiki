@@ -82,3 +82,14 @@ export LIBRARY_PATH=$HOME/miniforge3/lib # for libiconv.so
 - [how to build](https://onnxruntime.ai/docs/build/eps.html#qnn)
 Qualcomm AI Engine Direct SDK (Qualcomm Neural Network SDK) [Linux/Android/Windows](https://qpm.qualcomm.com/#/main/tools/details/qualcomm_ai_engine_direct)
 - [QNN Execution Provider](https://onnxruntime.ai/docs/execution-providers/QNN-ExecutionProvider.html)
+
+<img width="371" alt="image" src="https://github.com/YingkunZhou/EdgeTransformerPerf/assets/43129850/dff41251-4892-42f3-b706-2b4ea53d58ee">
+
+```bash
+qpm-cli --login zhouyingkun15@mails.ucas.ac.cn
+# https://developer.qualcomm.com/forum/qdn-forums/software/hexagon-dsp-sdk/toolsinstallation/70818
+qpm-cli --license-activate qualcomm_ai_engine_direct
+qpm-cli --extract qualcomm_ai_engine_direct
+export ANDROID_NDK=$HOME/work/android-ndk-r22b
+./build.sh --build_shared_lib --skip_submodule_sync --android --config Release --use_qnn --qnn_home /opt/qcom --android_sdk_path ../android-sdk --android_ndk_path $ANDROID_NDK --android_abi arm64-v8a --android_api 30 --cmake_generator Ninja --build_dir build/Android
+```
