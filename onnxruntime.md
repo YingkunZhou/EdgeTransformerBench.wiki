@@ -98,3 +98,19 @@ qpm-cli --extract qualcomm_ai_engine_direct
 export ANDROID_NDK=$HOME/work/android-ndk-r22b
 ./build.sh --build_shared_lib --skip_submodule_sync --android --config Release --use_qnn --qnn_home /opt/qcom --android_sdk_path ../android-sdk --android_ndk_path $ANDROID_NDK --android_abi arm64-v8a --android_api 30 --cmake_generator Ninja --build_dir build/Android
 ```
+
+> 需要 `/opt/qcom/aistack/qnn/2.14.2.230905/lib/aarch64-android/libQnnHtp.so` 和 `/opt/qcom/aistack/qnn/2.14.2.230905/lib/aarch64-android/libQnnCpu.so`
+
+compile command
+
+```bash
+g++ -O3 -o onnxruntime-perf-qnn onnxruntime_perf.cpp -I/data/data/com.termux/files/home/work/onnxruntime-qnn/include  -L/data/data/com.termux/files/home/work/onnxruntime-qnn/lib utils.cpp  -std=c++17 `pkg-config --cflags --libs opencv4` -lonnxruntime -DQNN -DNNAPI
+```
+
+execute command demo
+
+```bash
+LD_LIBRARY_PATH=$HOME/work/onnxruntime-qnn/lib ./onnxruntime-perf-qnn --only-test=res --backend=q # run on qnn
+LD_LIBRARY_PATH=$HOME/work/onnxruntime-qnn/lib ./onnxruntime-perf-qnn --only-test=res # run on cpu
+LD_LIBRARY_PATH=$HOME/work/onnxruntime-qnn/lib ./onnxruntime-perf-qnn --only-test=res --backend=n # run on nnapi
+```
