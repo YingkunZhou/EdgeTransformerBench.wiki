@@ -107,6 +107,18 @@ can use SmartPack-Kernel-Manager set gpu frequency and watch gpu utilization
 
 <img src="https://github.com/YingkunZhou/EdgeTransformerPerf/assets/43129850/2b70d7b6-1370-4904-82b9-e5184aa3bae6.png" width="200" height="300">
 
+`sudo ls /sys/devices/platform/soc/5000000.qcom,kgsl-3d0/kgsl/kgsl-3d0`
+
+## [snapdragon 8gen2]()
+
+```bash
+sudo ls /sys/devices/platform/soc/3d00000.qcom,kgsl-3d0/kgsl/kgsl-3d0/
+sudo ls /sys/devices/platform/soc/3d00000.qcom,kgsl-3d0/devfreq/3d00000.qcom,kgsl-3d0/
+sudo cat /sys/devices/platform/soc/3d00000.qcom,kgsl-3d0/devfreq/3d00000.qcom,kgsl-3d0/name
+sudo ls /sys/class/kgsl/kgsl-3d0/
+sudo cat /sys/class/kgsl/kgsl-3d0/gpu_busy_percentage
+```
+
 # Utils
 
 - how to flash the latest android (take Xiaomi Mi 8 as an example)
