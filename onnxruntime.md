@@ -118,3 +118,5 @@ LD_LIBRARY_PATH=$HOME/work/onnxruntime-qnn/lib ./onnxruntime-perf-qnn --only-tes
 另外在xiaomi MI8中，无论是qnn还是cpu，都会报非法指令错误：
 ` 0x0000007f7725f310  MLAS_PLATFORM::MLAS_PLATFORM()+20 mrs      x12, id_aa64isar0_el1`
 `Thread 1 "onnxruntime-per" received signal SIGILL, Illegal instruction.`
+
+不知道为什么在8gen2上，采用qnn后端，无论是`libQnnCpu.so`还是`libQnnHtp.so`都是死用CPU，一点都没有用GPU和NPU的打算？！
