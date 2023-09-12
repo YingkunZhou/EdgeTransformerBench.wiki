@@ -80,5 +80,5 @@ export LIBRARY_PATH=$HOME/miniforge3/lib # for libiconv.so
 ### [with qnn]()
 
 - [how to build](https://onnxruntime.ai/docs/build/eps.html#qnn)
-Qualcomm AI Engine Direct SDK (Qualcomm Neural Network SDK) [Linux/Android/Windows](https://qpm.qualcomm.com/main/tools/details/qualcomm_ai_engine_direct)
+Qualcomm AI Engine Direct SDK (Qualcomm Neural Network SDK) [Linux/Android/Windows](https://qpm.qualcomm.com/#/main/tools/details/qualcomm_ai_engine_direct)
 - [QNN Execution Provider](https://onnxruntime.ai/docs/execution-providers/QNN-ExecutionProvider.html)
