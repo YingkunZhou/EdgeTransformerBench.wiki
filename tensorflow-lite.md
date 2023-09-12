@@ -398,6 +398,14 @@ bazel build -c opt tensorflow/lite/tools/benchmark:benchmark_model
 bazel build -c opt --config=monolithic tensorflow/lite/tools/benchmark:benchmark_model_plus_flex --jobs 8
 ```
 
+- [how to use benchmark_model](https://review.mlplatform.org/plugins/gitiles/ml/armnn/+/3b38eedb3cc8f1c95a9ce62ddfbe926708666e72/delegate/BuildGuideNative.md#test-the-arm-nn-delegate-using-the-tflite-model-benchmark-tool)
+
+```bash
+LD_LIBRARY_PATH=../armnn/build ./benchmark_model_plus_flex --graph=tflite/resnet50.tflite
+LD_LIBRARY_PATH=../armnn/build ./benchmark_model_plus_flex --graph=tflite/edgenext_small.tflite --use_xnnpack=false
+LD_LIBRARY_PATH=../armnn/build ./benchmark_model_plus_flex --graph=tflite/resnet50.tflite --external_delegate_path="../armnn/build/delegate/libarmnnDelegate.so" --external_delegate_options="backends:CpuAcc"
+```
+
 - [how to integrate armnn into c++ file](https://github.com/search?q=ModifyGraphWithDelegate%28theArmnnDelegate.get%28%29%29%3B&type=code)
 
 这里和benchmark_model_plus_flex的结果对比起来是有差异的，以及一些跑不过的情况（在jetson orin的CPU上）
