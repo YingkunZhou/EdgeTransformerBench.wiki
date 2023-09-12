@@ -86,6 +86,8 @@ export LIBRARY_PATH=$HOME/miniforge3/lib # for libiconv.so
 Qualcomm AI Engine Direct SDK (Qualcomm Neural Network SDK) [Linux/Android/Windows](https://qpm.qualcomm.com/#/main/tools/details/qualcomm_ai_engine_direct)
 - [QNN Execution Provider](https://onnxruntime.ai/docs/execution-providers/QNN-ExecutionProvider.html)
 
+<img width="1319" alt="image" src="https://github.com/YingkunZhou/EdgeTransformerPerf/assets/43129850/5ca1f7cf-20fe-4515-af48-44592315b6d4">
+
 <img width="371" alt="image" src="https://github.com/YingkunZhou/EdgeTransformerPerf/assets/43129850/dff41251-4892-42f3-b706-2b4ea53d58ee">
 
 ```bash
