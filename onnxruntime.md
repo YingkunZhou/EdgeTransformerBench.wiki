@@ -64,6 +64,7 @@ export CPLUS_INCLUDE_PATH=$HOME/miniforge3/include # for zlib.h header file
 export LIBRARY_PATH=$HOME/miniforge3/lib # for libiconv.so
 # simple build for cpu without python
 ./build.sh --config RelWithDebInfo --build_shared_lib --parallel --compile_no_warning_as_error --skip_submodule_sync --skip_tests
+# DESTDIR=../install make install -j32 # to get include dir
 ```
 
 ## [cross build for android](https://onnxruntime.ai/docs/build/android.html)
