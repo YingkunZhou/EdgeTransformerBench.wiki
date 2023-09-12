@@ -436,14 +436,38 @@ INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
 - edgenext xx_small❌
 - tf_efficientnetv2❌
 
-用python运行
+
+
+- 用python运行一个demo
+
+[Image Classification with the Arm NN Tensorflow Lite Delegate](https://review.mlplatform.org/plugins/gitiles/ml/armnn/+/3b38eedb3cc8f1c95a9ce62ddfbe926708666e72/samples/ImageClassification/README.md)
 
 ```diff
 diff --git a/samples/ImageClassification/run_classifier.py b/samples/ImageClassification/run_classifier.py
-index 4ce8b8b84..1e2a86344 100644
+index 4ce8b8b84..b7a5cb635 100644
 --- a/samples/ImageClassification/run_classifier.py
 +++ b/samples/ImageClassification/run_classifier.py
-@@ -51,28 +51,64 @@ def check_args(args: argparse.Namespace):
+@@ -24,19 +24,6 @@ def check_args(args: argparse.Namespace):
+       - FileNotFoundError: if passed files do not exist.
+       - IOError: if files are of incorrect format.
+     """
+-    input_image_p = args.input_image
+-    if not input_image_p.suffix in (".png", ".jpg", ".jpeg"):
+-        raise IOError(
+-            "--input_image option should point to an image file of the "
+-            "format .jpg, .jpeg, .png"
+-        )
+-    if not input_image_p.exists():
+-        raise FileNotFoundError("Cannot find ", input_image_p.name)
+-    model_p = args.model_file
+-    if not model_p.suffix == ".tflite":
+-        raise IOError("--model_file should point to a tflite file.")
+-    if not model_p.exists():
+-        raise FileNotFoundError("Cannot find ", model_p.name)
+     label_mapping_p = args.label_file
+     if not label_mapping_p.suffix == ".txt":
+         raise IOError("--label_file expects a .txt file.")
+@@ -51,28 +38,64 @@ def check_args(args: argparse.Namespace):
  
      return None
  
@@ -530,7 +554,16 @@ index 4ce8b8b84..1e2a86344 100644
  
  def load_delegate(delegate_path: Path, backends: list):
      """load the armnn delegate.
-@@ -106,7 +142,7 @@ def load_tf_model(model_path: Path, armnn_delegate: tflite.Delegate):
+@@ -95,7 +118,7 @@ def load_delegate(delegate_path: Path, backends: list):
+     return armnn_delegate
+ 
+ 
+-def load_tf_model(model_path: Path, armnn_delegate: tflite.Delegate):
++def load_tf_model(model_path, armnn_delegate: tflite.Delegate):
+     """load a tflite model for use with the armnn delegate.
+ 
+     args:
+@@ -106,7 +129,7 @@ def load_tf_model(model_path: Path, armnn_delegate: tflite.Delegate):
        - interpreter: tflite.Interpreter
      """
      interpreter = tflite.Interpreter(
@@ -539,12 +572,11 @@ index 4ce8b8b84..1e2a86344 100644
      )
      interpreter.allocate_tensors()
  
-@@ -186,13 +222,16 @@ def main(args):
+@@ -186,13 +209,15 @@ def main(args):
      # load in the armnn delegate
      armnn_delegate = load_delegate(args.delegate_path, args.preferred_backends)
      # load tflite model
 -    interpreter = load_tf_model(args.model_file, armnn_delegate)
-+    args.model = 'tf_efficientnetv2_b0'
 +    interpreter = load_tf_model('tflite/'+args.model+'.tflite', armnn_delegate)
      # get input shape for image resizing
      input_shape = interpreter.get_input_details()[0]["shape"]
@@ -558,6 +590,21 @@ index 4ce8b8b84..1e2a86344 100644
      # get label mapping
      labelmapping = create_mapping(args.label_file)
      output_tensor = run_inference(interpreter, input_image)
+@@ -208,12 +233,9 @@ if __name__ == "__main__":
+         formatter_class=argparse.ArgumentDefaultsHelpFormatter
+     )
+     parser.add_argument(
+-        "--input_image", help="File path of image file", type=Path, required=True
+-    )
+-    parser.add_argument(
+-        "--model_file",
++        "--model",
+         help="File path of the model tflite file",
+-        type=Path,
++        type=str,
+         required=True,
+     )
+     parser.add_argument(
 ```
 
 ```bash
