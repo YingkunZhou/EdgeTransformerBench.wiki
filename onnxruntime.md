@@ -114,3 +114,7 @@ LD_LIBRARY_PATH=$HOME/work/onnxruntime-qnn/lib ./onnxruntime-perf-qnn --only-tes
 LD_LIBRARY_PATH=$HOME/work/onnxruntime-qnn/lib ./onnxruntime-perf-qnn --only-test=res # run on cpu
 LD_LIBRARY_PATH=$HOME/work/onnxruntime-qnn/lib ./onnxruntime-perf-qnn --only-test=res --backend=n # run on nnapi
 ```
+
+另外在xiaomi MI8中，无论是qnn还是cpu，都会报非法指令错误：
+` 0x0000007f7725f310  MLAS_PLATFORM::MLAS_PLATFORM()+20 mrs      x12, id_aa64isar0_el1`
+`Thread 1 "onnxruntime-per" received signal SIGILL, Illegal instruction.`
