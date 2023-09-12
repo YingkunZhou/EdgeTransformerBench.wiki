@@ -77,6 +77,8 @@ export LIBRARY_PATH=$HOME/miniforge3/lib # for libiconv.so
 - [Build a custom ONNX Runtime package](https://onnxruntime.ai/docs/build/custom.html)
 - [NNAPI Execution Provider](https://onnxruntime.ai/docs/execution-providers/NNAPI-ExecutionProvider)
 
+> 注意：这里需要将`include/onnxruntime/core/providers/nnapi/nnapi_provider_factory.h`复制到目标的onnuxruntime include目录下
+
 ### [with qnn]()
 
 - [how to build](https://onnxruntime.ai/docs/build/eps.html#qnn)
