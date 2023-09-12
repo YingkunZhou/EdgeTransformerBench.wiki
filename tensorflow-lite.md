@@ -608,10 +608,8 @@ index 4ce8b8b84..b7a5cb635 100644
 ```
 
 ```bash
-python3 run_classifier.py \
---input_image cat.png \
---model_file tflite/resnet50.tflite \
---label_file labelmappings.txt \
+ppython3 run_classifier.py \
+--model resnet50 --label_file labelmappings.txt \
 --delegate_path $PWD/libarmnnDelegate.so \ # 指定自己本地的libarmnnDelegate.so库
 --preferred_backends CpuAcc CpuRef
 ```
