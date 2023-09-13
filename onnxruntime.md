@@ -82,6 +82,7 @@ export LIBRARY_PATH=$HOME/miniforge3/lib # for libiconv.so
 
 ### [with qnn]()
 
+- [Qualcomm AI Engine Direct SDK（1） 下载](https://zhuanlan.zhihu.com/p/641013796)
 - [how to build](https://onnxruntime.ai/docs/build/eps.html#qnn)
 Qualcomm AI Engine Direct SDK (Qualcomm Neural Network SDK) [Linux/Android/Windows](https://qpm.qualcomm.com/#/main/tools/details/qualcomm_ai_engine_direct)
 - [QNN Execution Provider](https://onnxruntime.ai/docs/execution-providers/QNN-ExecutionProvider.html)
@@ -101,13 +102,13 @@ export ANDROID_NDK=$HOME/work/android-ndk-r22b
 
 > 需要 `/opt/qcom/aistack/qnn/2.14.2.230905/lib/aarch64-android/libQnnHtp.so` 和 `/opt/qcom/aistack/qnn/2.14.2.230905/lib/aarch64-android/libQnnCpu.so`
 
-compile command
+- compile command
 
 ```bash
 g++ -O3 -o onnxruntime-perf-qnn onnxruntime_perf.cpp -I/data/data/com.termux/files/home/work/onnxruntime-qnn/include  -L/data/data/com.termux/files/home/work/onnxruntime-qnn/lib utils.cpp  -std=c++17 `pkg-config --cflags --libs opencv4` -lonnxruntime -DQNN -DNNAPI
 ```
 
-execute command demo
+- execute command demo
 
 ```bash
 LD_LIBRARY_PATH=$HOME/work/onnxruntime-qnn/lib ./onnxruntime-perf-qnn --only-test=res --backend=q # run on qnn
