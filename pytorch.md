@@ -29,8 +29,6 @@ python3 prepare_model.py
 ```
 
 ```python
-#!/usr/bin/env python
-
 import sys
 import os
 import torch
@@ -42,16 +40,12 @@ from pathlib import Path
 
 # This script supports 3 modes of quantization:
 # - "none": Fully floating-point model.
-# - "core": Quantize the core of the model, but wrap it a
-#    quantizer/dequantizer pair, so the interface uses floating point.
-# - "full": Quantize the model, and use quantized tensors
-#   for input and output.
+# - "core": Quantize the core of the model, but wrap it a quantizer/dequantizer pair, so the interface uses floating point.
+# - "full": Quantize the model, and use quantized tensors for input and output.
 #
-# "none" maintains maximum accuracy
-# "core" sacrifices some accuracy for performance,
-# but maintains the same interface.
-# "full" maximized performance (with the same accuracy as "core"),
-# but requires the application to use quantized tensors.
+# - "none" maintains maximum accuracy
+# - "core" sacrifices some accuracy for performance, but maintains the same interface.
+# - "full" maximized performance (with the same accuracy as "core"), but requires the application to use quantized tensors.
 #
 # There is a fourth option, not supported by this script,
 # where we include the quant/dequant steps as NNAPI operators.
@@ -123,8 +117,8 @@ def make_mobilenetv2_nnapi(quantize_mode):
         nnapi_model, [(torch.utils.bundled_inputs.bundle_large_tensor(input_tensor),)])
 
     # Save both models.
-    model.save("mobilenetv2-quant_{}-cpu.pt".format(quantize_mode))
-    nnapi_model.save("mobilenetv2-quant_{}-nnapi.pt".format(quantize_mode))
+    model._save_for_lite_interpreter("mobilenetv2-quant_{}-cpu.ptl".format(quantize_mode), _use_flatbuffer=True)
+    nnapi_model._save_for_lite_interpreter("mobilenetv2-quant_{}-nnapi.ptl".format(quantize_mode), _use_flatbuffer=True)
 
 if __name__ == "__main__":
     for quantize_mode in ["none", "core", "full"]:
