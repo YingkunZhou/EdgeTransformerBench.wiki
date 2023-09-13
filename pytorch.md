@@ -1,13 +1,17 @@
-- [Deep Learning on your phone: PyTorch Lite Interpreter for mobile platforms](https://towardsdatascience.com/deep-learning-on-your-phone-pytorch-lite-interpreter-for-mobile-platforms-ae73d0b17eaa)
-- [TORCH.UTILS.MOBILE_OPTIMIZER](https://pytorch.org/docs/stable/mobile_optimizer.html)
-> This API is in beta and may change in the near future.
-
-## [START LOCALLY](https://pytorch.org/get-started/locally/)
+# [START LOCALLY](https://pytorch.org/get-started/locally/)
 
 ```bash
 # conda create -n py3.8 python=3.8 pip ipython
 pip3 install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cpu
 ```
+
+## reference
+
+- **[PYTORCH MOBILE PERFORMANCE RECIPES](https://pytorch.org/tutorials/recipes/mobile_perf.html#benchmarking)**
+- [PYTORCH VULKAN BACKEND USER WORKFLOW](https://pytorch.org/tutorials/prototype/vulkan_workflow.html)
+- [Deep Learning on your phone: PyTorch Lite Interpreter for mobile platforms](https://towardsdatascience.com/deep-learning-on-your-phone-pytorch-lite-interpreter-for-mobile-platforms-ae73d0b17eaa)
+- [TORCH.UTILS.MOBILE_OPTIMIZER](https://pytorch.org/docs/stable/mobile_optimizer.html)
+> This API is in beta and may change in the near future.
 
 ## [Improve PyTorch App Performance with Android NNAPI Support](https://community.arm.com/arm-community-blogs/b/ai-and-ml-blog/posts/improve-pytorch-app-performance-with-android-nnapi-support-386430784)
 
@@ -145,6 +149,21 @@ use android termux
 ./speed_benchmark_torch --model=ptl/mobilenetv2-quant_core-cpu.ptl --pthreadpool_size=1 --warmup=10 --iter=200 --use_bundled_input=0
 # or
 ./speed_benchmark_torch --model=ptl/mobilenetv2-quant_core-cpu.ptl --pthreadpool_size=1 --warmup=10 --iter=200 --input_dims="1,3,224,224" --input_type="float"
+```
+
+但是这两个哪个是对的呢？结果相差很大啊
+```bash
+$ ./speed_benchmark_torch --model=ptl/mobilenetv2-quant_none-cpu.ptl --pthreadpool_size=1 --warmup=10 --iter=200 --input_dims="1,3,224,224" --input_type="float"
+Starting benchmark.
+Running warmup runs.
+Main runs.
+Main run finished. Microseconds per iter: 83254.1. Iters per second: 12.0114
+
+$ ./speed_benchmark_torch --model=ptl/mobilenetv2-quant_none-cpu.ptl --pthreadpool_size=1 --warmup=10 --iter=200 --use_bundled_input=0                          
+Starting benchmark.
+Running warmup runs.
+Main runs.
+Main run finished. Microseconds per iter: 33761.5. Iters per second: 29.6195
 ```
 
 # misc
