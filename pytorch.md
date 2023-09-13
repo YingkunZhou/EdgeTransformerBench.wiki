@@ -132,6 +132,16 @@ ANDROID_NDK=$ANDROID_NDK ANDROID_NATIVE_API_LEVEL=29 BUILD_PYTORCH_MOBILE=1 \
 ANDROID_ABI=arm64-v8a ./scripts/build_android.sh -DBUILD_BINARY=ON
 ```
 
+- Code 5. Run benchmarking program on a mobile device
+
+use android termux
+
+```bash
+./speed_benchmark_torch --model=ptl/mobilenetv2-quant_core-cpu.ptl --pthreadpool_size=1 --warmup=10 --iter=200 --use_bundled_input=0
+# or
+./speed_benchmark_torch --model=ptl/mobilenetv2-quant_core-cpu.ptl --pthreadpool_size=1 --warmup=10 --iter=200 --input_dims="1,3,224,224" --input_type="float"
+```
+
 # misc
 
 - [PYTORCH VULKAN BACKEND USER WORKFLOW](https://pytorch.org/tutorials/prototype/vulkan_workflow.html)
