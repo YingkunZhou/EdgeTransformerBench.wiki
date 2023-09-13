@@ -11,7 +11,7 @@ pip3 install torch torchvision torchaudio --index-url https://download.pytorch.o
 
 - [Improve PyTorch App Performance with Android NNAPI Support](https://community.arm.com/arm-community-blogs/b/ai-and-ml-blog/posts/improve-pytorch-app-performance-with-android-nnapi-support-386430784)
 
-跳过Code 1. Install procedure of PyTorch and torchvision这一步，但还是要下pytorch源码
+- Code 1. Install procedure of PyTorch and torchvision 跳过这一步，但仍要下pytorch源码
 
 ```bash
 git clone https://github.com/pytorch/pytorch
@@ -137,3 +137,8 @@ if __name__ == "__main__":
 ANDROID_NDK=$ANDROID_NDK ANDROID_NATIVE_API_LEVEL=29 BUILD_PYTORCH_MOBILE=1 \
 ANDROID_ABI=arm64-v8a ./scripts/build_android.sh -DBUILD_BINARY=ON
 ```
+
+# misc
+
+- [PYTORCH VULKAN BACKEND USER WORKFLOW](https://pytorch.org/tutorials/prototype/vulkan_workflow.html)
+- [pytorch 2.0](https://pytorch.org/get-started/pytorch-2.0/)
