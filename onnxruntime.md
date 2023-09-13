@@ -82,6 +82,7 @@ export LIBRARY_PATH=$HOME/miniforge3/lib # for libiconv.so
 
 ### [with qnn]()
 
+- [Qualcomm® Innovators Development Kit - QIDK](https://github.com/quic/qidk)
 - [Qualcomm AI Engine Direct SDK（1） 下载](https://zhuanlan.zhihu.com/p/641013796)
 - [how to build](https://onnxruntime.ai/docs/build/eps.html#qnn)
 Qualcomm AI Engine Direct SDK (Qualcomm Neural Network SDK) [Linux/Android/Windows](https://qpm.qualcomm.com/#/main/tools/details/qualcomm_ai_engine_direct)
@@ -121,3 +122,11 @@ LD_LIBRARY_PATH=$HOME/work/onnxruntime-qnn/lib ./onnxruntime-perf-qnn --only-tes
 `Thread 1 "onnxruntime-per" received signal SIGILL, Illegal instruction.`
 
 不知道为什么在8gen2上，采用qnn后端，无论是`libQnnCpu.so`还是`libQnnHtp.so`都是死用CPU，一点都没有用GPU和NPU的打算？！
+
+### misc
+
+- [What are Qualcomm QNN HTP/DSP Delegates?](https://ai-benchmark.net/index.php?threads/what-are-qualcomm-qnn-htp-dsp-delegates.44/)
+
+> How do I enable the QNN delegate in Tensorflow Lite? Googling "tensorflow lite QNN delegate" yields nothing.
+
+> QNN is a new delegate developed by Qualcomm, it is targeted at the TFLite Hexagon replacement. There obviously exists some connection between the QNN and SNPE, but we cannot say much more than that now.
