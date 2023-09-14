@@ -197,6 +197,22 @@ index edd789d..b8c7b56 100644
 
 
 ## 运行情况统计：
+```bash
+./speed_benchmark_torch --model=ptl/mobilenetv2-quant_none-nnapi.ptl --pthreadpool_size=1 --warmup=10 --iter=200 --input_dims="1,3,224,224" --input_type="float"
+# khadas edge2
+## 100%的CPU利用率
+Main run finished. Microseconds per iter: 108929. Iters per second: 9.18031
+# xiaomi mi8 snapdragon 845
+## run on hexagon gpu 58%
+Main run finished. Microseconds per iter: 14310.9. Iters per second: 69.8769
+# 8gen2
+## run on cpu
+Main run finished. Microseconds per iter: 49963.1. Iters per second: 20.0148
+# sanxing
+## run on gpu
+Main run finished. Microseconds per iter: 18037.9. Iters per second: 55.4387
+```
+
 
 ```bash
 ./speed_benchmark_torch --model=ptl/mobilenetv2-quant_core-nnapi.ptl --pthreadpool_size=1 --warmup=10 --iter=200  --input_dims="1,3,224,224" --input_type="float"
@@ -204,9 +220,14 @@ index edd789d..b8c7b56 100644
 ## 170%的CPU利用率
 Main run finished. Microseconds per iter: 370434. Iters per second: 2.69953
 # xiaomi mi8 snapdragon 845
-## 
+## run on hexagon dsp
 Main run finished. Microseconds per iter: 9050.75. Iters per second: 110.488
-
+# 8gen2
+## run on hexagon???
+Main run finished. Microseconds per iter: 293571. Iters per second: 3.40633
+# sanxing
+## run on gpu
+Main run finished. Microseconds per iter: 13118.4. Iters per second: 76.2289
 ```
 
 # misc
