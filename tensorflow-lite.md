@@ -398,7 +398,9 @@ LD_LIBRARY_PATH=../armnn/build ./benchmark_model --graph=mobilenet_v2_1.0_224_qu
 
 ## how to build tensorflow lite benchmark_model
 
-这里有预先编译好的benchmark_model可以直接拿来用！ [Performance measurement](https://www.tensorflow.org/lite/performance/measurement#native_benchmark_binary)
+- 这里有预先编译好的benchmark_model可以直接拿来用！ [Performance measurement](https://www.tensorflow.org/lite/performance/measurement#native_benchmark_binary)
+- 这个链接也有：[下载 Nightly 预构建的 TFLite 工具二进制文件的链接](https://www.tensorflow.org/lite/performance/implementing_delegate?hl=zh-cn#%E4%B8%8B%E8%BD%BD_nightly_%E9%A2%84%E6%9E%84%E5%BB%BA%E7%9A%84_tflite_%E5%B7%A5%E5%85%B7%E4%BA%8C%E8%BF%9B%E5%88%B6%E6%96%87%E4%BB%B6%E7%9A%84%E9%93%BE%E6%8E%A5)
+
 
 - [TFLite Model Benchmark Tool with C++ Binary](https://github.com/tensorflow/tensorflow/tree/master/tensorflow/lite/tools/benchmark#tflite-model-benchmark-tool-with-c-binary)
 
@@ -451,6 +453,8 @@ INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
 [Image Classification with the Arm NN Tensorflow Lite Delegate](https://review.mlplatform.org/plugins/gitiles/ml/armnn/+/3b38eedb3cc8f1c95a9ce62ddfbe926708666e72/samples/ImageClassification/README.md)
 
 步骤参考上面👆链接
+
+为了方便起见，这里就是用了预先编译好的库：https://github.com/ARM-software/armnn/releases/tag/v23.08
 
 ```diff
 diff --git a/samples/ImageClassification/run_classifier.py b/samples/ImageClassification/run_classifier.py
