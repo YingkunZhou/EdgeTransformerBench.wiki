@@ -111,8 +111,7 @@ find a x86-64 machine
     - gpu ❌
   - onnx opset-version > 12 ❌
 - EMO ❌conversion error | runtime error
-conversion stage
-
+  - conversion stage
 ```log
     File "~/miniforge3/envs/py3.9/lib/python3.9/site-packages/onnx_tf/backend_tf_module.py", line 99, in __call__  *
         output_ops = self.backend._onnx_node_to_tensorflow_op(onnx_node,
@@ -136,8 +135,7 @@ conversion stage
 
 ![image](https://github.com/YingkunZhou/EdgeTransformerPerf/assets/43129850/4faa1cbe-6527-48a7-b24b-bae6d1e6ca27)
 
-runtime stage
-
+  - runtime stage
 ```log
 Creating tflite runtime interpreter: EMO_1M
 INFO: Created TensorFlow Lite delegate for select TF ops.
