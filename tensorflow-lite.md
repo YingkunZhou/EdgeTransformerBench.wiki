@@ -111,20 +111,6 @@ find a x86-64 machine
     - gpu ❌
   - onnx opset-version > 12 ❌
 - EMO ❌conversion error | runtime error
-- edgenext
-  - cpu ✅
-  - gpu ❌
-- mobilevitv2 ✅
-- mobilevit
-  - cpu ✅
-  - gpu ❌
-- LeViT ✅
-- tf_efficientnetv2
-  - onnx opset-version 12
-    - cpu ✅
-    - gpu ❌
-  - onnx opset-version > 12 ❌
-
 conversion stage
 
 ```log
@@ -163,6 +149,20 @@ ERROR: Node number 0 (RESHAPE) failed to prepare.
 ERROR: Node number 720 (IF) failed to prepare.
 [1]    3647892 segmentation fault (core dumped)
 ```
+
+- edgenext
+  - cpu ✅
+  - gpu ❌
+- mobilevitv2 ✅
+- mobilevit
+  - cpu ✅
+  - gpu ❌
+- LeViT ✅
+- tf_efficientnetv2
+  - onnx opset-version 12
+    - cpu ✅
+    - gpu ❌
+  - onnx opset-version > 12 ❌
 
 # how to use
 
