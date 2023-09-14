@@ -87,6 +87,8 @@ reference:
 
 ## how to convert model
 
+> note: 参考脚本 `onnx-tflite.sh`
+
 > attention! 为了防止各种其他python版本导致的诡异情况，这里我们统一使用python 3.9环境来转换模型
 
 ```bash
