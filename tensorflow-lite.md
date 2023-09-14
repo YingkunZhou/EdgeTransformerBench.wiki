@@ -398,6 +398,8 @@ LD_LIBRARY_PATH=../armnn/build ./benchmark_model --graph=mobilenet_v2_1.0_224_qu
 
 ## how to build tensorflow lite benchmark_model
 
+这里有预先编译好的benchmark_model可以直接拿来用！ [Performance measurement](https://www.tensorflow.org/lite/performance/measurement#native_benchmark_binary)
+
 - [TFLite Model Benchmark Tool with C++ Binary](https://github.com/tensorflow/tensorflow/tree/master/tensorflow/lite/tools/benchmark#tflite-model-benchmark-tool-with-c-binary)
 
 ```bash
@@ -444,10 +446,11 @@ INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
 - tf_efficientnetv2❌
 
 
-
 ## 用python运行一个armnn的demo
 
 [Image Classification with the Arm NN Tensorflow Lite Delegate](https://review.mlplatform.org/plugins/gitiles/ml/armnn/+/3b38eedb3cc8f1c95a9ce62ddfbe926708666e72/samples/ImageClassification/README.md)
+
+步骤参考上面👆链接
 
 ```diff
 diff --git a/samples/ImageClassification/run_classifier.py b/samples/ImageClassification/run_classifier.py
