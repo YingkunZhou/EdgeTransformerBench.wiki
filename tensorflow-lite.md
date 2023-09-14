@@ -399,6 +399,20 @@ LD_LIBRARY_PATH=../armnn/build ./benchmark_model --graph=mobilenet_v2_1.0_224_qu
 ## how to build tensorflow lite benchmark_model
 
 - 这里有预先编译好的benchmark_model可以直接拿来用！ [Performance measurement](https://www.tensorflow.org/lite/performance/measurement#native_benchmark_binary)
+
+You can specify more optional parameters for running the benchmark.
+
+- num_threads: int (default=1)
+  The number of threads to use for running TFLite interpreter.
+- use_gpu: bool (default=false)
+  Use [GPU delegate](https://www.tensorflow.org/lite/performance/gpu).
+- use_nnapi: bool (default=false)
+  Use [NNAPI delegate](https://www.tensorflow.org/lite/performance/nnapi).
+- use_xnnpack: bool (default=false)
+  Use [XNNPACK delegate](https://github.com/tensorflow/tensorflow/tree/master/tensorflow/lite/delegates/xnnpack).
+- use_hexagon: bool (default=false)
+  Use [Hexagon delegate](https://www.tensorflow.org/lite/performance/hexagon_delegate).
+
 - 这个链接也有：[下载 Nightly 预构建的 TFLite 工具二进制文件的链接](https://www.tensorflow.org/lite/performance/implementing_delegate?hl=zh-cn#%E4%B8%8B%E8%BD%BD_nightly_%E9%A2%84%E6%9E%84%E5%BB%BA%E7%9A%84_tflite_%E5%B7%A5%E5%85%B7%E4%BA%8C%E8%BF%9B%E5%88%B6%E6%96%87%E4%BB%B6%E7%9A%84%E9%93%BE%E6%8E%A5)
 
 
