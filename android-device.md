@@ -131,6 +131,24 @@ sudo ls /sys/class/kgsl/kgsl-3d0/
 sudo cat /sys/class/kgsl/kgsl-3d0/gpu_busy_percentage
 ```
 
+# performance first glance
+
+- tensorflow lite integrated benchmark tool
+
+```bash
+wget https://storage.googleapis.com/tensorflow-nightly-public/prod/tensorflow/release/lite/tools/nightly/latest/android_aarch64_benchmark_model
+wget https://storage.googleapis.com/tensorflow-nightly-public/prod/tensorflow/release/lite/tools/nightly/latest/android_aarch64_benchmark_model_plus_flex
+wget https://github.com/ARM-software/ML-zoo/blob/master/models/image_classification/mobilenet_v2_1.0_224/tflite_uint8/mobilenet_v2_1.0_224_quantized_1_default_1.tflite\?raw\=true -O mobilenet_v2_1.0_224_quantized_1_default_1.tflite
+# for arm mali gpu
+cp /vendor/lib64/egl/libGLES_mali.so libOpenCL.so
+LD_LIBRARY_PATH=$PWD ./android_aarch64_benchmark_model --graph=mobilenet_v2_1.0_224_quantized_1_default_1.tflite --num_runs=200 --use_gpu=true
+# for qualcomm adreno gpu
+LD_LIBRARY_PATH=/vendor/lib64 ./android_aarch64_benchmark_model --graph=mobilenet_v2_1.0_224_quantized_1_default_1.tflite --num_runs=200 --use_gpu=true
+```
+
+- pytorch mobile integrated benchmark tool
+
+
 # Utils
 
 - how to flash the latest android (take Xiaomi Mi 8 as an example)
