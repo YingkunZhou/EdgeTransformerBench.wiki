@@ -167,13 +167,13 @@ Main runs.
 Main run finished. Microseconds per iter: 33761.5. Iters per second: 29.6195
 ```
 
-鉴于运行nnpai模型时，报出一下错误：
+鉴于运行nnpai模型时，报出以下错误：
 ```bash
 terminating with uncaught exception of type c10::Error: The implementation of class __torch__.torch.classes._nnapi.Compilation cannot be found.
 Exception raised from resolveType at ~/pytorch/torch/csrc/jit/mobile/flatbuffer_loader.cpp:196 (most recent call first):
 ```
 
-对cmake文件作出一下修改：
+参考[[About build_android.sh, LITE and NNAPI](https://discuss.pytorch.org/t/about-build-android-sh-lite-and-nnapi/133581)](https://discuss.pytorch.org/t/about-build-android-sh-lite-and-nnapi/133581/8)，对cmake文件作出一下修改：
 ```diff
 diff --git a/aten/src/ATen/CMakeLists.txt b/aten/src/ATen/CMakeLists.txt
 index edd789d..b8c7b56 100644
