@@ -87,6 +87,13 @@ reference:
 
 ## how to convert model
 
+> attention! 为了防止各种其他python版本导致的诡异情况，这里我们统一使用python 3.9环境来转换模型
+
+```bash
+conda create -n py3.9 python=3.9 pip ipython
+conda activate py3.9
+```
+
 pytorch --> onnx --> tf --> tflite
 
 find a x86-64 machine
