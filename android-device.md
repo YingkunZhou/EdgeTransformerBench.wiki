@@ -150,6 +150,7 @@ LD_LIBRARY_PATH=/vendor/lib64 ./android_aarch64_benchmark_model --graph=mobilene
 
 - pytorch mobile integrated benchmark tool
 
+参见 https://github.com/YingkunZhou/EdgeTransformerPerf/wiki/pytorch
 
 # Utils
 
