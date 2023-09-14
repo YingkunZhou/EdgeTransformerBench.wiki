@@ -192,6 +192,23 @@ index edd789d..b8c7b56 100644
 
 > attention! 需要执行 `rm build_android -rf` 再重新编译，不可直接重新编译
 
+另外还有关于type的问题：
+<img width="935" alt="image" src="https://github.com/YingkunZhou/EdgeTransformerPerf/assets/43129850/dd36627d-0232-4d50-8e53-788ef707b230">
+
+
+## 运行情况统计：
+
+```bash
+./speed_benchmark_torch --model=ptl/mobilenetv2-quant_core-nnapi.ptl --pthreadpool_size=1 --warmup=10 --iter=200  --input_dims="1,3,224,224" --input_type="float"
+# khadas edge2
+## 170%的CPU利用率
+Main run finished. Microseconds per iter: 370434. Iters per second: 2.69953
+# xiaomi mi8 snapdragon 845
+## 
+Main run finished. Microseconds per iter: 9050.75. Iters per second: 110.488
+
+```
+
 # misc
 
 - [PYTORCH VULKAN BACKEND USER WORKFLOW](https://pytorch.org/tutorials/prototype/vulkan_workflow.html)
