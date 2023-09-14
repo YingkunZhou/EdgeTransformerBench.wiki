@@ -109,6 +109,12 @@ can use SmartPack-Kernel-Manager set gpu frequency and watch gpu utilization
 
 `sudo ls /sys/devices/platform/soc/5000000.qcom,kgsl-3d0/kgsl/kgsl-3d0`
 
+[Snapdragon 800 series](https://en.wikipedia.org/wiki/Qualcomm_Hexagon#Versions)
+<img width="1131" alt="image" src="https://github.com/YingkunZhou/EdgeTransformerPerf/assets/43129850/e56e9c3d-1392-4c79-9ef3-a75fb356d87f">
+<img width="968" alt="image" src="https://github.com/YingkunZhou/EdgeTransformerPerf/assets/43129850/f55a09b4-6a78-4ed3-9e7c-e8f0c4827260">
+<img width="970" alt="image" src="https://github.com/YingkunZhou/EdgeTransformerPerf/assets/43129850/ec0c3fd1-d5c0-4c8b-8962-b02dbeea530a">
+
+
 ## [snapdragon 8gen2]()
 
 - [Android GPU 负载如何计算？](https://www.zhihu.com/question/37662098/answer/1474163875)
