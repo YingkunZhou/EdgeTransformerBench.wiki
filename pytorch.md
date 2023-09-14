@@ -133,9 +133,9 @@ if __name__ == "__main__":
 - Code 4.Build benchmarking program (enable nnapi, disable vulkan)
 
 ```bash
-ANDROID_NDK=$ANDROID_NDK ANDROID_NATIVE_API_LEVEL=29 BUILD_PYTORCH_MOBILE=1 \
-USE_NNAPI=ON USE_VULKAN=OFF BUILD_LITE_INTERPRETER=1 ANDROID_ABI=arm64-v8a \
-./scripts/build_android.sh -DBUILD_BINARY=ON
+export ANDROID_NDK=<xxxx>
+ANDROID_NDK=$ANDROID_NDK ANDROID_NATIVE_API_LEVEL=30 BUILD_PYTORCH_MOBILE=1 \
+ANDROID_ABI=arm64-v8a ./scripts/build_android.sh -DBUILD_BINARY=ON
 ```
 
 - Code 5. Run benchmarking program on a mobile device
@@ -166,6 +166,31 @@ Running warmup runs.
 Main runs.
 Main run finished. Microseconds per iter: 33761.5. Iters per second: 29.6195
 ```
+
+鉴于运行nnpai模型时，报出一下错误：
+```bash
+terminating with uncaught exception of type c10::Error: The implementation of class __torch__.torch.classes._nnapi.Compilation cannot be found.
+Exception raised from resolveType at ~/pytorch/torch/csrc/jit/mobile/flatbuffer_loader.cpp:196 (most recent call first):
+```
+
+对cmake文件作出一下修改：
+```diff
+diff --git a/aten/src/ATen/CMakeLists.txt b/aten/src/ATen/CMakeLists.txt
+index edd789d..b8c7b56 100644
+--- a/aten/src/ATen/CMakeLists.txt
++++ b/aten/src/ATen/CMakeLists.txt
+@@ -191,7 +191,7 @@ add_subdirectory(quantized)
+ add_subdirectory(nnapi)
+ 
+ if(BUILD_LITE_INTERPRETER)
+-  set(all_cpu_cpp ${generated_sources} ${core_generated_sources} ${cpu_kernel_cpp})
++  set(all_cpu_cpp ${generated_sources} ${core_generated_sources} ${ATen_NNAPI_SRCS} ${cpu_kernel_cpp})
+   append_filelist("jit_core_sources" all_cpu_cpp)
+   append_filelist("aten_cpu_source_non_codegen_list" all_cpu_cpp)
+   append_filelist("aten_native_source_non_codegen_list" all_cpu_cpp)
+```
+
+> attention! 需要执行 `rm build_android -rf` 再重新编译，不可直接重新编译
 
 # misc
 
