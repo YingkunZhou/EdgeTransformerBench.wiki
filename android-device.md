@@ -111,6 +111,8 @@ can use SmartPack-Kernel-Manager set gpu frequency and watch gpu utilization
 
 ## [snapdragon 8gen2]()
 
+- [Android GPU 负载如何计算？](https://www.zhihu.com/question/37662098/answer/1474163875)
+
 ```bash
 sudo ls /sys/devices/platform/soc/3d00000.qcom,kgsl-3d0/kgsl/kgsl-3d0/
 sudo ls /sys/devices/platform/soc/3d00000.qcom,kgsl-3d0/devfreq/3d00000.qcom,kgsl-3d0/
