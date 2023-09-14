@@ -130,10 +130,12 @@ if __name__ == "__main__":
         make_mobilenetv2_nnapi(quantize_mode)
 ```
 
-- Code 4.Build benchmarking program
+- Code 4.Build benchmarking program (enable nnapi, disable vulkan)
 
 ```bash
-ANDROID_NDK=$ANDROID_NDK ANDROID_NATIVE_API_LEVEL=29 BUILD_PYTORCH_MOBILE=1 USE_NNAPI=ON USE_VULKAN=OFF BUILD_LITE_INTERPRETER=1 ANDROID_ABI=arm64-v8a ./scripts/build_android.sh -DBUILD_BINARY=ON
+ANDROID_NDK=$ANDROID_NDK ANDROID_NATIVE_API_LEVEL=29 BUILD_PYTORCH_MOBILE=1 \
+USE_NNAPI=ON USE_VULKAN=OFF BUILD_LITE_INTERPRETER=1 ANDROID_ABI=arm64-v8a \
+./scripts/build_android.sh -DBUILD_BINARY=ON
 ```
 
 - Code 5. Run benchmarking program on a mobile device
