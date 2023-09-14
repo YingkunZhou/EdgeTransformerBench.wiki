@@ -116,6 +116,9 @@ can use SmartPack-Kernel-Manager set gpu frequency and watch gpu utilization
 
 - 目前已知pytorch的 speed_benchmark_torch nnapi后端能够使用hexagon dsp来运行mobilenetv2的uint8量化版本
 
+> Finally, I would like to share the insights we gained by running these models on various mobile devices. The following table summarizes which hardware is selected when the models are executed on the mobile devices we experimented with (8 in total). This shows that the GPU is used in all mobile devices to accelerate the models with Float32. On the other hand, the hardware used depends on the mobile device for the models with Int8. Strictly speaking, the hardware is selected for each operation, but all operations can be executed on the listed hardware for MobileNetV2.
+![image](https://github.com/YingkunZhou/EdgeTransformerPerf/assets/43129850/324f5993-1aa2-4c57-965b-dc1884e634bd)
+
 ## [snapdragon 8gen2]()
 
 - [Android GPU 负载如何计算？](https://www.zhihu.com/question/37662098/answer/1474163875)
