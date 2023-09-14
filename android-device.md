@@ -114,6 +114,7 @@ can use SmartPack-Kernel-Manager set gpu frequency and watch gpu utilization
 <img width="968" alt="image" src="https://github.com/YingkunZhou/EdgeTransformerPerf/assets/43129850/f55a09b4-6a78-4ed3-9e7c-e8f0c4827260">
 <img width="970" alt="image" src="https://github.com/YingkunZhou/EdgeTransformerPerf/assets/43129850/ec0c3fd1-d5c0-4c8b-8962-b02dbeea530a">
 
+- 目前已知pytorch的 speed_benchmark_torch nnapi后端能够使用hexagon dsp来运行mobilenetv2的uint8量化版本
 
 ## [snapdragon 8gen2]()
 
