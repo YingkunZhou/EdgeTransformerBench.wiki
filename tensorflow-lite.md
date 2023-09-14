@@ -100,7 +100,7 @@ find a x86-64 machine
 - `pip install tensorflow`
 - `pip install git+https://github.com/onnx/onnx-tensorflow.git`
 - `onnx-tf convert -i onnx/mobilevitv2_050.onnx -o tflite/mobilevitv2_050.pb`
-- `python tf-tflite.py --only-convert=mobilevitv2_050`
+- `python .tf-tflite.py --only-convert=mobilevitv2_050`
 
 ----
 
