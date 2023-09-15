@@ -134,14 +134,65 @@ FatalError: `Process abort signal` is detected by the operating system.
 ```python
 import torch
 from x2paddle.convert import pytorch2paddle
-pytorch2paddle(module=torch.jit.load('.onnx/edgenext_xx_small.onnx'),
+pytorch2paddle(module=torch.jit.load('.pt/efficientformerv2_s0.pt'),
                save_dir="./pd_model",
                jit_type="trace",
-               input_examples=[torch.randn(1,3,224,224)])
+               input_examples=[torch.randn(1,3,224,224)],
                enable_code_optim=False,
                convert_to_lite=True,
                lite_valid_places="arm",
                lite_model_type="naive_buffer")
 ```
 
+- efficientformerv2 ✅
+- SwiftFormer ❌ convert error!
+```log
+========= 1 OPs are not supported yet ===========
+========== aten::linalg_vector_norm ============
+```
+- EMO ❌convert error!
+```log
+========= 1 OPs are not supported yet ===========
+========== aten::pad ============
+```
+- edgenext ❌ convert error!
+```bash
+========= 1 OPs are not supported yet ===========
+========== aten::linalg_vector_norm ============
+```
+- mobilevitv2 ❌ convert error!
+```bash
+Error: This model is not supported, because 1 ops are not supported on 'arm'. These unsupported ops are: 'expand_as_v2'.
 
+
+--------------------------------------
+C++ Traceback (most recent call last):
+--------------------------------------
+0   paddle::lite_api::OptBase::Run()
+1   paddle::lite_api::OptBase::CheckIfModelSupported(bool)
+
+----------------------
+Error Message Summary:
+----------------------
+FatalError: `Process abort signal` is detected by the operating system.
+  [TimeInfo: *** Aborted at 1694800212 (unix time) try "date -d @1694800212" if you are using GNU date ***]
+  [SignalInfo: *** SIGABRT (@0x3e80000504d) received by PID 20557 (TID 0x7fc797012740) from PID 20557 ***]
+
+[1]    20557 abort (core dumped)  ipython
+```
+- mobilevit ❌ convert error!
+```bash
+  [Hint: Expected capacity == in_size, but received capacity:65536 != in_size:50176.] (at /paddle/paddle/fluid/operators/reshape_op.cc:234)
+  [operator < reshape2 > error]
+```
+- LeViT ❌ convert error!
+```bash
+========= 1 OPs are not supported yet ===========
+========== aten::reshape_as ============
+```
+- tf_efficientnetv2 ❌ convert error!
+```bash
+========= 2 OPs are not supported yet ===========
+========== aten::ceil ============
+========== aten::pad ============
+```
