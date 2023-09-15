@@ -84,10 +84,6 @@ find . | grep "\.whl"
 pip install xxxxx.whl
 ```
 
-### pytorch -> pdlite ❌
-
-----
-
 - efficientformerv2 ✅
 - SwiftFormer ❌runtime error!
   - --opset-version >= 9
@@ -129,4 +125,23 @@ FatalError: `Process abort signal` is detected by the operating system.
 #/home/albert/miniforge3/envs/py3.8/lib/python3.8/site-packages/x2paddle/op_mapper/onnx2paddle/opset_legacy.py:179
             'HardSwish': ['paddle.nn.Hardswish'],
 ```
+
+
+### pytorch -> pdlite❓
+
+- [1.3.2 使用 Python API 迁移](https://www.paddlepaddle.org.cn/documentation/docs/zh/guides/model_convert/convert_with_x2paddle_cn.html#python-api)
+
+```python
+import torch
+from x2paddle.convert import pytorch2paddle
+pytorch2paddle(module=torch.jit.load('.onnx/edgenext_xx_small.onnx'),
+               save_dir="./pd_model",
+               jit_type="trace",
+               input_examples=[torch.randn(1,3,224,224)])
+               enable_code_optim=False,
+               convert_to_lite=True,
+               lite_valid_places="arm",
+               lite_model_type="naive_buffer")
+```
+
 
