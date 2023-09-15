@@ -73,6 +73,8 @@ cd Paddle-Lite
 ./lite/tools/build_linux.sh --arch=x86 --with_python=ON --with_extra=ON
 # cd build*
 # make publish_inference
+find . | grep "\.whl"
+pip install xxxxx.whl
 ```
 
 ### pytorch -> pdlite ❌
