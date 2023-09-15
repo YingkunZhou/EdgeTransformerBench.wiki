@@ -69,6 +69,7 @@ export CXXFLAGS="-Wno-error=array-bounds -Wno-error=pessimizing-move"
 # $HOME/miniforge3/envs/py3.8/lib/python3.8/site-packages/setuptools/_vendor/packaging/version.py:196
 # version = '0.0+e241420'
 cd Paddle-Lite
+# 编译中断之后切记不要使用这个命令，cd 到build目录直接mark执行
 ./lite/tools/build_linux.sh --arch=x86 --with_python=ON --with_extra=ON
 # cd build*
 # make publish_inference
