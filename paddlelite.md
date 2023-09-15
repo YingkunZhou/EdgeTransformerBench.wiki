@@ -196,3 +196,8 @@ FatalError: `Process abort signal` is detected by the operating system.
 ========== aten::ceil ============
 ========== aten::pad ============
 ```
+
+# MISC
+
+- [X2Paddle支持OP列表](https://github.com/PaddlePaddle/X2Paddle/blob/develop/docs/inference_model_convertor/op_list.md)
+> 目前X2Paddle支持90+ TensorFlow OP，30+ Caffe OP，90+ ONNX OP，130+ PyTorch OP，覆盖了大部分CV分类模型常用的操作。我们在如下列表中给出了目前X2Paddle支持的全部OP。
