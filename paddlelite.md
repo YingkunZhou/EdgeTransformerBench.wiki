@@ -83,6 +83,7 @@ pip install xxxxx.whl
 
 - efficientformerv2 ✅
 - SwiftFormer ❌runtime error!
+  - --opset-version >= 9
 ```log
 [F  9/ 4  0: 3:25. 51 ...e-Lite/lite/kernels/host/cast_compute.cc:164 Run] other has not been implemented transform with dtype3 X, dtype0 Out
 ```
