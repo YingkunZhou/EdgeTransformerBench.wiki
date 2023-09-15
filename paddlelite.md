@@ -60,6 +60,7 @@ use a x86-64 machine to convert the model, in order to avoid building paddlepadd
   - https://github.com/PaddlePaddle/X2Paddle
 - paddlelite (attention: 必须和运行的库的版本一致！，不然edgenext模型跑不过)
 ```bash
+# here we use conda python 3.8
 conda install patchelf
 git clone --depth=1 https://github.com/PaddlePaddle/Paddle-Lite.git
 # conda gcc/g++ 12.3.0 doesn't work!
