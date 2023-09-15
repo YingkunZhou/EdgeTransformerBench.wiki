@@ -2,13 +2,12 @@ TODO:
 - try to use arm82
 - int8 量化？fp16?
 - openmp(default) ✅ vs thread pool ❌
-- 这些个打印信息还挺有意思
+- 这些个打印信息还挺有意思，怎么把SVE2用起来，还是他能够自动识别？！
 ```log
 [I  9/16  0:22: 8.872 ...ork/Paddle-Lite/lite/core/device_info.cc:1351 Setup] Total memory: 31322864KB
 [I  9/16  0:22: 8.872 ...ork/Paddle-Lite/lite/core/device_info.cc:1352 Setup] SVE2 support: 0
 [I  9/16  0:22: 8.872 ...ork/Paddle-Lite/lite/core/device_info.cc:1353 Setup] SVE2 f32mm support: 0
 [I  9/16  0:22: 8.872 ...ork/Paddle-Lite/lite/core/device_info.cc:1354 Setup] SVE2 i8mm support: 0
-(index: 985,  score: 11.709342), (index: 308,  score: 3.568015), (index: 309,  score: 3.375860), 
 ```
 
 # [paddlelite repo](https://github.com/PaddlePaddle/Paddle-Lite)
