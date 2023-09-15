@@ -137,7 +137,9 @@ sudo cat /sys/class/kgsl/kgsl-3d0/gpu_busy_percentage
 
 ```bash
 wget https://storage.googleapis.com/tensorflow-nightly-public/prod/tensorflow/release/lite/tools/nightly/latest/android_aarch64_benchmark_model
+chmod +x android_aarch64_benchmark_model
 wget https://storage.googleapis.com/tensorflow-nightly-public/prod/tensorflow/release/lite/tools/nightly/latest/android_aarch64_benchmark_model_plus_flex
+chmod +x android_aarch64_benchmark_model_plus_flex
 wget https://github.com/ARM-software/ML-zoo/blob/master/models/image_classification/mobilenet_v2_1.0_224/tflite_uint8/mobilenet_v2_1.0_224_quantized_1_default_1.tflite\?raw\=true -O mobilenet_v2_1.0_224_quantized_1_default_1.tflite
 # for arm mali gpu
 cp /vendor/lib64/egl/libGLES_mali.so libOpenCL.so
