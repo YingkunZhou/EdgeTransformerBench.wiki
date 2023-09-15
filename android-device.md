@@ -93,7 +93,7 @@ echo -1 > /sys/devices/platform/18500000.mali/dvfs_min_lock
 echo -1 > /sys/devices/platform/18500000.mali/dvfs_max_lock
 ```
 
-## [snapdragon 845](https://www.anandtech.com/show/12420/snapdragon-845-performance-preview)
+## [Snapdragon 845](https://www.anandtech.com/show/12420/snapdragon-845-performance-preview)
 
 <img width="662" alt="image" src="https://github.com/YingkunZhou/EdgeTransformerPerf/assets/43129850/a1bc5cde-216a-4854-9e56-0fd8ef3656c7">
 
@@ -119,7 +119,7 @@ can use SmartPack-Kernel-Manager set gpu frequency and watch gpu utilization
 > Finally, I would like to share the insights we gained by running these models on various mobile devices. The following table summarizes which hardware is selected when the models are executed on the mobile devices we experimented with (8 in total). This shows that the GPU is used in all mobile devices to accelerate the models with Float32. On the other hand, the hardware used depends on the mobile device for the models with Int8. Strictly speaking, the hardware is selected for each operation, but all operations can be executed on the listed hardware for MobileNetV2.
 ![image](https://github.com/YingkunZhou/EdgeTransformerPerf/assets/43129850/324f5993-1aa2-4c57-965b-dc1884e634bd)
 
-## [snapdragon 8gen2]()
+## [Snapdragon 8gen2](https://www.androidauthority.com/snapdragon-8-gen-2-explained-3231826/)
 
 - [Android GPU 负载如何计算？](https://www.zhihu.com/question/37662098/answer/1474163875)
 
@@ -130,6 +130,10 @@ sudo cat /sys/devices/platform/soc/3d00000.qcom,kgsl-3d0/devfreq/3d00000.qcom,kg
 sudo ls /sys/class/kgsl/kgsl-3d0/
 sudo cat /sys/class/kgsl/kgsl-3d0/gpu_busy_percentage
 ```
+
+## [Snapdragon 888](https://www.anandtech.com/show/16463/snapdragon-888-vs-exynos-2100-galaxy-s21-ultra)
+
+<img width="674" alt="image" src="https://github.com/YingkunZhou/EdgeTransformerPerf/assets/43129850/0f424d43-5c27-43c8-9b52-59c215997b80">
 
 # performance first glance
 
