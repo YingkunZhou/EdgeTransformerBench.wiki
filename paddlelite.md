@@ -102,7 +102,9 @@ FatalError: `Process abort signal` is detected by the operating system.
   [TimeInfo: *** Aborted at 1693676553 (unix time) try "date -d @1693676553" if you are using GNU date ***]
   [SignalInfo: *** SIGABRT (@0x3e800001a20) received by PID 6688 (TID 0x7fd501eaf740) from PID 6688 ***]
 ```
-- mobilevit ❌runtime error!
+- mobilevit
+  - --opset-version == 9 ✅
+  - --opset-version > 9 ❌runtime error!
 ```log
 [F  9/ 4  0:23:55.496 ...p/Paddle-Lite/lite/operators/slice_op.cc:47 InferShapeImpl] Check failed: (param_.axes[i] < in_dims.size()): -1!<3 The index of dimension in axes must be less than the size of input shape.
 ```
