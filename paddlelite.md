@@ -100,6 +100,11 @@ pip install xxxxx.whl
 Exception: The padding value is wrong!
 Exception: convert failed node:_stage3_1_Pad_output_0, op_type is Pad
 ```
+
+其中pytorch --> onnx的过程中，有一段信息明显的报错：
+```log
+torch.onnx.errors.SymbolicValueError: Unsupported: ONNX export of Pad in opset 9. The sizes of the padding must be constant. Please try opset version 11
+```
 - edgenext ✅
   - opencl ❌runtime error! `segmentation fault`
 - mobilevitv2 ❌conversion error!
