@@ -102,6 +102,7 @@ FatalError: `Process abort signal` is detected by the operating system.
   [TimeInfo: *** Aborted at 1693676553 (unix time) try "date -d @1693676553" if you are using GNU date ***]
   [SignalInfo: *** SIGABRT (@0x3e800001a20) received by PID 6688 (TID 0x7fd501eaf740) from PID 6688 ***]
 ```
+通过将`--opset-version == 8` 发现貌似是因为不支持[nn.GroupNorm](https://pytorch.org/docs/stable/generated/torch.nn.GroupNorm.html)所致🤷
 - mobilevit
   - --opset-version == 9 ✅
   - --opset-version > 9 ❌runtime error!
