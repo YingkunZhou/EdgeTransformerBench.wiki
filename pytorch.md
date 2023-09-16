@@ -135,7 +135,7 @@ if __name__ == "__main__":
 ```bash
 export ANDROID_NDK=<xxxx>
 ANDROID_NDK=$ANDROID_NDK ANDROID_NATIVE_API_LEVEL=30 BUILD_PYTORCH_MOBILE=1 \
-ANDROID_ABI=arm64-v8a ./scripts/build_android.sh -DBUILD_BINARY=ON
+ANDROID_ABI=arm64-v8a ./scripts/build_android.sh -DBUILD_BINARY=ON -DBUILD_SHARED_LIBS=ON
 ```
 
 - Code 5. Run benchmarking program on a mobile device
