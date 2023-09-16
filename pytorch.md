@@ -235,3 +235,4 @@ Main run finished. Microseconds per iter: 13118.4. Iters per second: 76.2289
 
 - [PYTORCH VULKAN BACKEND USER WORKFLOW](https://pytorch.org/tutorials/prototype/vulkan_workflow.html)
 - [pytorch 2.0](https://pytorch.org/get-started/pytorch-2.0/)
+- [Deep Learning on your phone: PyTorch C++ API for use on Mobile Platforms](https://www.kdnuggets.com/2021/11/deep-learning-mobile-phone-pytorch-c-api.html)
