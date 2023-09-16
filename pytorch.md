@@ -1,3 +1,7 @@
+TODO:
+
+- -DUSE_NNAPI=ON -DBUILD_LITE_INTERPRETER=ON ?
+
 # [START LOCALLY](https://pytorch.org/get-started/locally/)
 
 ```bash
