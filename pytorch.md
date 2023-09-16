@@ -175,7 +175,7 @@ if __name__ == "__main__":
         make_mobilenetv2_nnapi(quantize_mode)
 ```
 
-- Code 4.Build benchmarking program (enable nnapi, disable vulkan)
+- Code 4.Build benchmarking program
 
 ```bash
 export ANDROID_NDK=<xxxx>
