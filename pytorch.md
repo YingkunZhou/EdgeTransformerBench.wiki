@@ -52,7 +52,7 @@ int main(int argc, const char* argv[]) {
   // Disable graph optimizer to ensure list of unused ops are not changed for
   // custom mobile build.
   torch::jit::GraphOptimizerEnabledGuard no_optimizer_guard(false);
-  auto module = torch::jit::_load_for_mobile(argv[1]);
+  auto module = torch::jit::load(argv[1]);
 #endif
   std::cout << "ok\n";
 }
