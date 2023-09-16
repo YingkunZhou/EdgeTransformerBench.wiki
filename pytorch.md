@@ -1,6 +1,7 @@
 TODO:
 
 - -DUSE_NNAPI=ON -DBUILD_LITE_INTERPRETER=ON ?
+- https://pytorch.org/cppdocs/
 
 # [START LOCALLY](https://pytorch.org/get-started/locally/)
 
@@ -16,6 +17,46 @@ pip3 install torch torchvision torchaudio --index-url https://download.pytorch.o
 - [Deep Learning on your phone: PyTorch Lite Interpreter for mobile platforms](https://towardsdatascience.com/deep-learning-on-your-phone-pytorch-lite-interpreter-for-mobile-platforms-ae73d0b17eaa)
 - [TORCH.UTILS.MOBILE_OPTIMIZER](https://pytorch.org/docs/stable/mobile_optimizer.html)
 > This API is in beta and may change in the near future.
+
+### pytorch mobile c++ quick demo
+
+[reference](https://pytorch.org/tutorials/recipes/mobile_perf.html#ios-benchmarking-setup)
+
+```python
+import torch
+import torchvision
+from torch.utils.mobile_optimizer import optimize_for_mobile
+
+model = torchvision.models.mobilenet_v2(pretrained=True)
+model.eval()
+example = torch.rand(1, 3, 224, 224)
+traced_script_module = torch.jit.trace(model, example)
+torchscript_model_optimized = optimize_for_mobile(traced_script_module)
+torchscript_model_optimized._save_for_lite_interpreter("model.pt", _use_flatbuffer=True)
+```
+
+[reference](https://pytorch.org/tutorials/advanced/cpp_export.html)
+```cpp
+// demo.cpp
+#include <torch/csrc/jit/mobile/import.h>
+#include <torch/script.h>
+#include <iostream>
+
+int main(int argc, const char* argv[]) {
+  auto module = torch::jit::_load_for_mobile(argv[1]);
+  std::cout << "ok\n";
+}
+```
+
+[reference](https://www.kdnuggets.com/2021/11/deep-learning-mobile-phone-pytorch-c-api.html)
+```bash
+g++ demo.cpp \
+  -I$PWD/pytorch/include \
+  -L$PWD/pytorch/lib \
+  -lc10 -ltorch_cpu -ltorch
+
+LD_LIBRARY_PATH=$PWD/pytorch/lib ./a.out model.ptl
+```
 
 ## [Improve PyTorch App Performance with Android NNAPI Support](https://community.arm.com/arm-community-blogs/b/ai-and-ml-blog/posts/improve-pytorch-app-performance-with-android-nnapi-support-386430784)
 
