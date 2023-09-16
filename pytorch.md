@@ -38,6 +38,7 @@ torchscript_model_optimized._save_for_lite_interpreter("model.pt", _use_flatbuff
 [reference](https://pytorch.org/tutorials/advanced/cpp_export.html)
 - test/mobile/custom_build/predictor.cpp
 - binaries/speed_benchmark_torch.cc
+- https://github.com/ljk53/pytorch-android-cpp-demo/blob/master/predictor.cpp
 
 ```cpp
 // demo.cpp
