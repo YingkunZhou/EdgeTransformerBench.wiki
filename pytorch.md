@@ -21,7 +21,7 @@ pip3 install torch torchvision torchaudio --index-url https://download.pytorch.o
 ### pytorch mobile c++ quick demo
 
 [reference](https://pytorch.org/tutorials/recipes/mobile_perf.html#ios-benchmarking-setup)
-
+- https://pytorch.org/mobile/android/
 ```python
 import torch
 import torchvision
