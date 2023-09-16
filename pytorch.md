@@ -1,6 +1,6 @@
 TODO:
 
-- -DUSE_NNAPI=ON -DBUILD_LITE_INTERPRETER=ON ?
+- -DBUILD_LITE_INTERPRETER=ON ?
 - https://pytorch.org/cppdocs/
 
 # [START LOCALLY](https://pytorch.org/get-started/locally/)
@@ -221,19 +221,18 @@ Exception raised from resolveType at ~/pytorch/torch/csrc/jit/mobile/flatbuffer_
 
 参考[About build_android.sh, LITE and NNAPI](https://discuss.pytorch.org/t/about-build-android-sh-lite-and-nnapi/133581/8)，对cmake文件作出一下修改：
 ```diff
-diff --git a/aten/src/ATen/CMakeLists.txt b/aten/src/ATen/CMakeLists.txt
-index edd789d..b8c7b56 100644
---- a/aten/src/ATen/CMakeLists.txt
-+++ b/aten/src/ATen/CMakeLists.txt
-@@ -191,7 +191,7 @@ add_subdirectory(quantized)
- add_subdirectory(nnapi)
+diff --git a/scripts/build_android.sh b/scripts/build_android.sh
+index be01859..180b808 100755
+--- a/scripts/build_android.sh
++++ b/scripts/build_android.sh
+@@ -63,6 +63,7 @@ CMAKE_ARGS=()
+ CMAKE_ARGS+=("-DCMAKE_PREFIX_PATH=$($PYTHON -c 'import sysconfig; print(sysconfig.get_path("purelib"))')")
+ CMAKE_ARGS+=("-DPYTHON_EXECUTABLE=$($PYTHON -c 'import sys; print(sys.executable)')")
+ CMAKE_ARGS+=("-DBUILD_CUSTOM_PROTOBUF=OFF")
++CMAKE_ARGS+=("-USE_NNAPI=ON")
  
- if(BUILD_LITE_INTERPRETER)
--  set(all_cpu_cpp ${generated_sources} ${core_generated_sources} ${cpu_kernel_cpp})
-+  set(all_cpu_cpp ${generated_sources} ${core_generated_sources} ${ATen_NNAPI_SRCS} ${cpu_kernel_cpp})
-   append_filelist("jit_core_sources" all_cpu_cpp)
-   append_filelist("aten_cpu_source_non_codegen_list" all_cpu_cpp)
-   append_filelist("aten_native_source_non_codegen_list" all_cpu_cpp)
+ # custom build with selected ops
+ if [ -n "${SELECTED_OP_LIST}" ]; then
 ```
 
 > attention! 需要执行 `rm build_android -rf` 再重新编译，不可直接重新编译
