@@ -36,6 +36,9 @@ torchscript_model_optimized._save_for_lite_interpreter("model.pt", _use_flatbuff
 ```
 
 [reference](https://pytorch.org/tutorials/advanced/cpp_export.html)
+- test/mobile/custom_build/predictor.cpp
+- binaries/speed_benchmark_torch.cc
+
 ```cpp
 // demo.cpp
 #include <torch/csrc/jit/mobile/import.h>
@@ -43,7 +46,14 @@ torchscript_model_optimized._save_for_lite_interpreter("model.pt", _use_flatbuff
 #include <iostream>
 
 int main(int argc, const char* argv[]) {
+#if BUILD_LITE_INTERPRETER
+  auto module = torch::jit::_load_for_mobile(FLAGS_model);
+#else
+  // Disable graph optimizer to ensure list of unused ops are not changed for
+  // custom mobile build.
+  torch::jit::GraphOptimizerEnabledGuard no_optimizer_guard(false);
   auto module = torch::jit::_load_for_mobile(argv[1]);
+#endif
   std::cout << "ok\n";
 }
 ```
