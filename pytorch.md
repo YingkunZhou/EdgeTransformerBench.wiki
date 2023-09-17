@@ -2,6 +2,7 @@ TODO:
 
 - -DUSE_NNAPI=ON -DBUILD_LITE_INTERPRETER=ON ?
 - https://pytorch.org/cppdocs/
+- `[1] id 25104 name speed_benchmark from 0x0000007ff3c216dc in xnn_f32_gemm_minmax_ukernel_6x8.asm_aarch64_neonfma_prfm_cortex_a75 at ~/pytorch/third_party/XNNPACK/src/f32-gemm/gen/f32-gemm-6x8-minmax-asm-aarch64-neonfma-prfm-cortex-a75.S:435` 明明是在a76上运行的🤔️
 
 # [START LOCALLY](https://pytorch.org/get-started/locally/)
 
