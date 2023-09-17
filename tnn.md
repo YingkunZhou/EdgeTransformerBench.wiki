@@ -1,3 +1,6 @@
+TODO:
+- tnn::DEVICE_NAIVE ?
+
 # [TNN repo](https://github.com/Tencent/TNN)
 
 ```bash
