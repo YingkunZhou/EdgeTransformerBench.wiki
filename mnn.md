@@ -1,3 +1,6 @@
+TODO:
+- int precision = 2;
+
 # support matrix
 
 | System            | CPU   | Vulkan  | OpenCL  | OpenGL |
