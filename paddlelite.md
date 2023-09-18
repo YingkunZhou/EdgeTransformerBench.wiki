@@ -149,22 +149,40 @@ pytorch2paddle(module=torch.jit.load('.pt/efficientformerv2_s0.pt'),
 ```
 
 - efficientformerv2 ✅
-- SwiftFormer ❌ convert error!
+- SwiftFormer ❌
+<details>
+  <summary>convert error!</summary>
+
 ```log
 ========= 1 OPs are not supported yet ===========
 ========== aten::linalg_vector_norm ============
 ```
-- EMO ❌convert error!
+</details>
+
+- EMO ❌
+<details>
+  <summary>convert error!</summary>
+
 ```log
 ========= 1 OPs are not supported yet ===========
 ========== aten::pad ============
 ```
-- edgenext ❌ convert error!
+</details>
+
+- edgenext ❌
+<details>
+  <summary>convert error!</summary>
+
 ```bash
 ========= 1 OPs are not supported yet ===========
 ========== aten::linalg_vector_norm ============
 ```
-- mobilevitv2 ❌ convert error!
+</details>
+
+- mobilevitv2 ❌
+<details>
+  <summary>convert error!</summary>
+
 ```bash
 Error: This model is not supported, because 1 ops are not supported on 'arm'. These unsupported ops are: 'expand_as_v2'.
 
@@ -184,22 +202,38 @@ FatalError: `Process abort signal` is detected by the operating system.
 
 [1]    20557 abort (core dumped)  ipython
 ```
-- mobilevit ❌ convert error!
+</details>
+
+- mobilevit ❌
+<details>
+  <summary>convert error!</summary>
+
 ```bash
   [Hint: Expected capacity == in_size, but received capacity:65536 != in_size:50176.] (at /paddle/paddle/fluid/operators/reshape_op.cc:234)
   [operator < reshape2 > error]
 ```
-- LeViT ❌ convert error!
+</details>
+
+- LeViT ❌
+<details>
+  <summary>convert error!</summary>
+
 ```bash
 ========= 1 OPs are not supported yet ===========
 ========== aten::reshape_as ============
 ```
-- tf_efficientnetv2 ❌ convert error!
+</details>
+
+- tf_efficientnetv2 ❌ 
+<details>
+  <summary>convert error!</summary>
+
 ```bash
 ========= 2 OPs are not supported yet ===========
 ========== aten::ceil ============
 ========== aten::pad ============
 ```
+</details>
 
 # MISC
 
