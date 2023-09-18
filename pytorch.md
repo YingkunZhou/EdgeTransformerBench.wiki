@@ -463,6 +463,8 @@ if __name__ == "__main__":
 export ANDROID_NDK=<xxxx>
 ANDROID_NDK=$ANDROID_NDK ANDROID_NATIVE_API_LEVEL=30 ANDROID_ABI=arm64-v8a \
 ./scripts/build_android.sh -DBUILD_BINARY=ON -DBUILD_SHARED_LIBS=ON
+ANDROID_NDK=$ANDROID_NDK ANDROID_NATIVE_API_LEVEL=30 ANDROID_ABI=arm64-v8a \
+./scripts/build_android.sh -DBUILD_BINARY=ON -DBUILD_SHARED_LIBS=ON -DBUILD_LITE_INTERPRETER=OFF
 # Installation completed, now you can copy the headers/libs from /home/albert/work/work/pytorch/build_android/install to your Android project directory.
 ```
 
