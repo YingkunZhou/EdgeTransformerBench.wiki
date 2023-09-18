@@ -31,6 +31,7 @@ USE_CUDA=0 USE_VULKAN=1 USE_VULKAN_SHADERC_RUNTIME=1 USE_VULKAN_WRAPPER=0 python
 
 <details>
   <summary>编译参数dump如下</summary>
+
 ```bash
 --   TORCH_VERSION         : 2.2.0
 --   BUILD_CAFFE2          : OFF
