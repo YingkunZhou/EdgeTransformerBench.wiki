@@ -51,7 +51,7 @@ index b3f9eba..655b067 100644
 ```
 </details>
 
-# [推理框架Linux / macOS编译](https://www.yuque.com/mnn/cn/build_linux)
+# [推理框架编译](https://www.yuque.com/mnn/cn/build_linux)
 
 <details>
 <summary>how to build</summary>
@@ -97,7 +97,7 @@ mkdir build_64 && cd build_64 && ../build_64.sh
 </details>
 
 <details>
-<summary> **注：在Jetson orin上最新的MNN需要用clang才能编译成功** </summary>
+<summary>**注：在Jetson orin上最新的MNN需要用clang才能编译成功**</summary>
 
 
 ```bash
@@ -107,15 +107,15 @@ export CXX=clang++
 ```
 </details>
 
-
-
-## 模型转换
+<details>
+<summary>模型转换</summary>
 
 ```bash
 cmake -D MNN_BUILD_CONVERTER=ON
 
 ./MNNConvert -f ONNX --modelFile ../onnx/debug.onnx --MNNModel debug.mnn --bizCode MNN
 ```
+</details>
 
 # Linux
 
@@ -126,6 +126,9 @@ sudo apt install libvulkan-dev # to install /usr/lib/aarch64-linux-gnu/libvulkan
 ```
 
 ## OpenGL (Edge2)
+
+<details>
+<summary>the patch to build</summary>
 
 ```diff
 diff --git a/source/backend/opengl/GLHead.hpp b/source/backend/opengl/GLHead.hpp
@@ -155,6 +158,10 @@ index a346b79..406795a 100644
          }
 
 ```
+</details>
+
+<details>
+<summary>尝试编译</summary>
 
 ```bash
 mkdir -p build && build
@@ -177,8 +184,10 @@ lrwxrwxrwx 1 albert albert  37 Aug 24 11:06 libmali.so.1 -> libmali-valhall-g610
 cmake -D CMAKE_BUILD_TYPE=Release -D MNN_OPENGL=ON .. -D CMAKE_INSTALL_PREFIX=.. /install-opengl -D MNN_SEP_BUILD=OFF
 make install -j10
 ```
+</details>
 
----
+<details>
+<summary>compile and execute demo</summary>
 
 ```bash
 #export OPENCV_LIB=$HOME/miniforge3/envs/py3.8/lib
@@ -202,8 +211,10 @@ g++ -g -DDEBUG -o mnn_perf-debug mnn_perf.cpp utils.cpp  -std=c++17 -I$MNN_INC -
 # export LD_LIBRARY_PATH=$OPENCV_LIB:$MNN_LIB
 export LD_LIBRARY_PATH=$MNN_LIB
 ```
+</details>
 
-**panfrost opengl** seems cannot run!!
+<details>
+<summary>**panfrost opengl** seems cannot run!!</summary>
 
 ```bash
 $ ./mnn_perf --only-test res --backend g
@@ -215,10 +226,13 @@ terminate called after throwing an instance of 'std::logic_error'
   what():  basic_string: construction from null is not valid
 [1]    174026 abort      ./mnn_perf --only-test res --backend g
 ```
+</details>
 
 ### OpenGL debug journey (edge2)
 
 first reference to [glmark2-es-wayland](https://github.com/glmark2/glmark2)
+<details>
+<summary>we get following patch</summary>
 ```diff
 diff --git a/source/backend/opengl/GLContext.cpp b/source/backend/opengl/GLContext.cpp
 index 53be996..b09f227 100644
@@ -263,6 +277,10 @@ index 53be996..b09f227 100644
                                                  EGL_OPENGL_ES2_BIT,
                                                  EGL_RED_SIZE,
 ```
+</details>
+
+<details>
+<summary>also need to modify cmake config file</summary>
 
 ```bash
 # CMakeLists.txt
@@ -270,8 +288,10 @@ list(APPEND MNN_EXTRA_DEPENDS wayland-client)
 # source/backend/opengl/CMakeLists.txt
 target_link_libraries(MNN_GL MNN GLESv3 wayland-client EGL)
 ```
+</details>
 
-try to use wayland display, and then works
+<details>
+<summary>try to use wayland display, and then works</summary>
 
 ```bash
 $ ./mnn_perf-test --only-test=res --backend=g
@@ -287,9 +307,12 @@ Create exection error : 112
 Can't run session because not resized
 (index: 999,  score: 0.000000), (index: 998,  score: 0.000000), (index: 997,  score: 0.000000), 
 ```
+</details>
 
-这个Don't support type [Pooling3D]就很怪，因为opencl明明是支持的，opengl和opencl的后段又有什么区别呢
-打开打印语句
+这个Don't support type [Pooling3D]就很怪，因为opencl明明是支持的，opengl和opencl的后段又有什么区别呢?
+
+<details>
+<summary>打开打印语句</summary>
 
 ```diff
 diff --git a/source/backend/opencl/core/OpenCLBackend.cpp b/source/backend/opencl/core/OpenCLBackend.cpp
@@ -329,8 +352,11 @@ index b091237..c421c70 100644
  }
 
 ```
+</details>
 
-可以看出opencl在原本应该是112的地方使用了128，溯源后发现是应为CompilerType的问题，opencl使用了Compiler_Loop，而opengl使用了Compiler_Origin，把它替换掉，还是会跑出问题：
+可以看出opencl在原本应该是112的地方使用了128，溯源后发现是应为CompilerType的问题，opencl使用了Compiler_Loop，而opengl使用了Compiler_Origin
+<details>
+<summary>把它替换掉，还是会跑出问题：</summary>
 
 ```log
 Start OpenCLBackend::onCreate 128
@@ -387,6 +413,7 @@ source/backend/tensorrt/execution/plugin/RasterPlugin.cpp
 source/backend/tensorrt/execution/plugin/Raster.cu
 source/backend/tensorrt/execution/TRTRaster.hpp
 ```
+</details>
 
 这就很尴尬了，opengl没给Raster算子的实现！！！
 
@@ -394,7 +421,10 @@ source/backend/tensorrt/execution/TRTRaster.hpp
 > 3、如果你们在 opencl 后端额外做了很多优化的话，可以把它的 Compile_Type 设成 Origin ，类似当前的 OpenGL 后端配置，这样不会进行几何计算的拆解
 
 这里还有两个细节需要注意：
-1. 最基础的CPU backend也没有支持OpType_Pooling3D，通过grep可以得知：
+1. 最基础的CPU backend也没有支持OpType_Pooling3D
+<details>
+<summary>通过grep可以得知：</summary>
+
 ```bash
 ./tools/converter/source/tensorflow/Pooling3DTf.cpp:16:    return MNN::OpType_Pooling3D;
 ./tools/converter/source/optimizer/postconvert/AddTensorFormatConverter.cpp:41:        case MNN::OpType_Pooling3D:
@@ -408,8 +438,12 @@ source/backend/tensorrt/execution/TRTRaster.hpp
 ./source/shape/ShapeRegister.cpp:180:___Pool3DSizeComputer__OpType_Pooling3D__();
 ./test/op/Pool3DTest.cpp:29:    op->type       = OpType_Pooling3D;
 ```
+</details>
 
-2. 虽然opengl不支持Raster算子，但是可以回退到CPU backend进行执行，所以最后的结果按理来说没有问题，参见如下代码逻辑：
+2. 虽然opengl不支持Raster算子，但是可以回退到CPU backend进行执行，所以最后的结果按理来说没有问题
+<details>
+<summary>参见如下代码逻辑：</summary>
+
 ```bash
             if (nullptr == iter.execution) {
                 iter.execution.reset(mBackend->onCreate(iter.inputs, iter.outputs, iter.op));
@@ -474,6 +508,7 @@ eglChooseConfig error !!!
 mContext error !!! 
 [1]    128017 segmentation fault  ./mnn_perf --only-test=res --backend=g
 ```
+</details>
 
 ## OpenCL (Edge2)
 
@@ -494,6 +529,9 @@ sudo apt-get install clinfo ocl-icd-libopencl1 ocl-icd-dev ocl-icd-opencl-dev li
 ```
 
 ### OpenCL debug journey (edge2)
+
+<details>
+<summary>把仓库更新到最新之后，一切都变得好了起来！！！</summary>
 
 魔改Levit
 ```diff
@@ -784,8 +822,7 @@ index 20942e0..98a8e62 100644
          if (nullptr != op->name()) {
              MNN_PRINT("Don't support type %s memObject:%d, %s\n", EnumNameOpType(op->type()), mOpenCLRuntime->getGpuMemType(), op->name()->c_str());
 ```
-
-### 把仓库更新到最新之后，一切都变得好了起来！！！
+</details>
 
 和android下的mali GPU现象一致，除了LeViT(_192)，目前手头有点两个闭源GPU驱动g15/6和g13表现的不一样
 > 感觉g13会好一些
