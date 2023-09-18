@@ -231,7 +231,6 @@ python3 prepare_model.py
 <summary>prepare_model.py</summary>
 
 ```python
-# prepare_model.py
 import sys
 import os
 import torch
@@ -340,17 +339,19 @@ ANDROID_ABI=arm64-v8a ./scripts/build_android.sh -DBUILD_BINARY=ON -DBUILD_SHARE
 
 - Code 5. Run benchmarking program on a mobile device
 
-use android termux
-
 [terminating with uncaught exception of type c10::Error: PytorchStreamReader failed locating file bytecode.pkl: file not found ()](https://github.com/pytorch/android-demo-app/issues/157)
 > Hi, buddies) This information solved the problem for me. Hope this will be helpful for you as well. https://pytorch.org/tutorials/recipes/mobile_interpreter.html.
 > spoiler alert. You should use `script._save_for_lite_interpreter()` instead `script.save()`
+
+<details>
+<summary>use android termux</summary>
 
 ```bash
 ./speed_benchmark_torch --model=ptl/mobilenetv2-quant_core-cpu.ptl --pthreadpool_size=1 --warmup=10 --iter=200 --use_bundled_input=0
 # or
 ./speed_benchmark_torch --model=ptl/mobilenetv2-quant_core-cpu.ptl --pthreadpool_size=1 --warmup=10 --iter=200 --input_dims="1,3,224,224" --input_type="float"
 ```
+</summary>
 
 但是这两个哪个是对的呢？结果相差很大啊
 <details>
