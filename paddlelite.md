@@ -108,6 +108,7 @@ pip install xxxxx.whl
 [F  9/ 4  0: 3:25. 51 ...e-Lite/lite/kernels/host/cast_compute.cc:164 Run] other has not been implemented transform with dtype3 X, dtype0 Out
 ```
 </details>
+
 - EMO
 <details>
 <summary> ❌conversion error!</summary>
@@ -150,6 +151,7 @@ FatalError: `Process abort signal` is detected by the operating system.
 [F  9/ 4  0:23:55.496 ...p/Paddle-Lite/lite/operators/slice_op.cc:47 InferShapeImpl] Check failed: (param_.axes[i] < in_dims.size()): -1!<3 The index of dimension in axes must be less than the size of input shape.
 ```
 </details>
+
 - LeViT ✅
   - use fuse option
 <details>
@@ -161,8 +163,6 @@ FatalError: `Process abort signal` is detected by the operating system.
 ```
 </details>
   - opencl ❌精度完全算错！
-
-
 
 ### pytorch -> pdlite❓
 
