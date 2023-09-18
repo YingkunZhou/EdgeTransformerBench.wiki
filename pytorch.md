@@ -23,6 +23,8 @@ make install -j32
 
 ## [build pytorch](https://qengineering.eu/install-pytorch-on-raspberry-pi-4.html)
 
+- https://github.com/pytorch/pytorch/issues/69609
+
 ```bash
 conda create -n pytorch python=3.8 pip
 conda activate pytorch
