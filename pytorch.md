@@ -216,6 +216,43 @@ USE_CUDA=0 USE_VULKAN=1 python setup.py bdist_wheel
 ```
 </details>
 
+<details>
+<summary>一些修改细节</summary>
+
+- 为了防止编译错误
+```diff
+diff --git a/aten/src/ATen/native/vulkan/impl/Arithmetic.cpp b/aten/src/ATen/native/vulkan/impl/Arithmetic.cpp
+index ef6b794..42ab7bf 100644
+--- a/aten/src/ATen/native/vulkan/impl/Arithmetic.cpp
++++ b/aten/src/ATen/native/vulkan/impl/Arithmetic.cpp
+@@ -17,6 +17,7 @@ api::ShaderInfo get_shader(const OpType type) {
+     case OpType::DIV:
+       return VK_KERNEL(div);
+   }
++  return VK_KERNEL(div);
+ }
+ 
+ struct Params final {
+```
+
+- 关于Vulkan后端的奇怪规定
+```diff
+diff --git a/aten/src/ATen/native/vulkan/ops/Clamp.cpp b/aten/src/ATen/native/vulkan/ops/Clamp.cpp
+index dc22b98..e9de33b 100644
+--- a/aten/src/ATen/native/vulkan/ops/Clamp.cpp
++++ b/aten/src/ATen/native/vulkan/ops/Clamp.cpp
+@@ -398,6 +398,7 @@ Tensor& activation_scalar_(
+ }
+ 
+ Tensor gelu(const Tensor& self_arg, c10::string_view approximate) {
++  approximate = "tanh";
+   TORCH_CHECK(
+       approximate == "tanh", "Vulkan: gelu only supported for tanh type");
+   Scalar kBetaVec = M_SQRT2 * M_2_SQRTPI * 0.5;
+```
+
+</details>
+
 # [pytorch android Quick Start! -- Improve PyTorch App Performance with Android NNAPI Support](https://community.arm.com/arm-community-blogs/b/ai-and-ml-blog/posts/improve-pytorch-app-performance-with-android-nnapi-support-386430784)
 
 - Code 1. Install procedure of PyTorch and torchvision 跳过这一步，但仍要下pytorch源码
