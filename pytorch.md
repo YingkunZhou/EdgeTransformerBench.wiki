@@ -143,6 +143,10 @@ pip3 install torch torchvision torchaudio --index-url https://download.pytorch.o
 
 [reference](https://pytorch.org/tutorials/recipes/mobile_perf.html#ios-benchmarking-setup)
 - https://pytorch.org/mobile/android/
+
+<details>
+<summary>prepare the model file</summary>
+
 ```python
 import torch
 import torchvision
@@ -155,11 +159,15 @@ traced_script_module = torch.jit.trace(model, example)
 torchscript_model_optimized = optimize_for_mobile(traced_script_module)
 torchscript_model_optimized._save_for_lite_interpreter("model.pt", _use_flatbuffer=True)
 ```
+</details>
 
 [reference](https://pytorch.org/tutorials/advanced/cpp_export.html)
 - test/mobile/custom_build/predictor.cpp
 - binaries/speed_benchmark_torch.cc
 - https://github.com/ljk53/pytorch-android-cpp-demo/blob/master/predictor.cpp
+
+<details>
+<summary>use C++ API to load model</summary>
 
 ```cpp
 // demo.cpp
@@ -179,8 +187,13 @@ int main(int argc, const char* argv[]) {
   std::cout << "ok\n";
 }
 ```
+</details>
 
 [reference](https://www.kdnuggets.com/2021/11/deep-learning-mobile-phone-pytorch-c-api.html)
+
+<details>
+<summary>compile and execute</summary>
+
 ```bash
 g++ demo.cpp \
   -I$PWD/pytorch/include \
@@ -189,10 +202,14 @@ g++ demo.cpp \
 
 LD_LIBRARY_PATH=$PWD/pytorch/lib ./a.out model.ptl
 ```
+</details>
 
 ## [Improve PyTorch App Performance with Android NNAPI Support](https://community.arm.com/arm-community-blogs/b/ai-and-ml-blog/posts/improve-pytorch-app-performance-with-android-nnapi-support-386430784)
 
 - Code 1. Install procedure of PyTorch and torchvision 跳过这一步，但仍要下pytorch源码
+
+<details>
+<summary>get pytorch source code</summary>
 
 ```bash
 git clone https://github.com/pytorch/pytorch
@@ -201,6 +218,7 @@ git submodule sync
 git submodule update --init --recursive
 pip install pyyaml
 ```
+</details>
 
 - Code 2. Python script for model preparation & Code 3. Run the model preparation script 
 
@@ -208,6 +226,9 @@ pip install pyyaml
 mkdir mobilenetv2-nnapi
 python3 prepare_model.py
 ```
+
+<details>
+<summary>prepare_model.py</summary>
 
 ```python
 # prepare_model.py
@@ -306,6 +327,7 @@ if __name__ == "__main__":
     for quantize_mode in ["none", "core", "full"]:
         make_mobilenetv2_nnapi(quantize_mode)
 ```
+</details>
 
 - Code 4.Build benchmarking program
 
@@ -331,6 +353,9 @@ use android termux
 ```
 
 但是这两个哪个是对的呢？结果相差很大啊
+<details>
+<summary>result diff</summary>
+
 ```bash
 $ ./speed_benchmark_torch --model=ptl/mobilenetv2-quant_none-cpu.ptl --pthreadpool_size=1 --warmup=10 --iter=200 --input_dims="1,3,224,224" --input_type="float"
 Starting benchmark.
@@ -344,6 +369,7 @@ Running warmup runs.
 Main runs.
 Main run finished. Microseconds per iter: 33761.5. Iters per second: 29.6195
 ```
+</details>
 
 鉴于运行nnpai模型时，报出以下错误：
 ```bash
@@ -373,8 +399,9 @@ index edd789d..b8c7b56 100644
 另外还有关于type的问题：
 <img width="935" alt="image" src="https://github.com/YingkunZhou/EdgeTransformerPerf/assets/43129850/dd36627d-0232-4d50-8e53-788ef707b230">
 
+<details>
+<summary>运行情况统计：</summary>
 
-## 运行情况统计：
 ```bash
 ./speed_benchmark_torch --model=ptl/mobilenetv2-quant_none-nnapi.ptl --pthreadpool_size=1 --warmup=10 --iter=200 --input_dims="1,3,224,224" --input_type="float"
 # khadas edge2
@@ -391,7 +418,6 @@ Main run finished. Microseconds per iter: 49963.1. Iters per second: 20.0148
 Main run finished. Microseconds per iter: 18037.9. Iters per second: 55.4387
 ```
 
-
 ```bash
 ./speed_benchmark_torch --model=ptl/mobilenetv2-quant_core-nnapi.ptl --pthreadpool_size=1 --warmup=10 --iter=200  --input_dims="1,3,224,224" --input_type="float"
 # khadas edge2
@@ -407,6 +433,7 @@ Main run finished. Microseconds per iter: 293571. Iters per second: 3.40633
 ## run on gpu
 Main run finished. Microseconds per iter: 13118.4. Iters per second: 76.2289
 ```
+</details>
 
 # misc
 
