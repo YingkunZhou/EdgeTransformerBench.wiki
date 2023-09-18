@@ -4,9 +4,91 @@ TODO:
 - https://pytorch.org/cppdocs/
 - `[1] id 25104 name speed_benchmark from 0x0000007ff3c216dc in xnn_f32_gemm_minmax_ukernel_6x8.asm_aarch64_neonfma_prfm_cortex_a75 at ~/pytorch/third_party/XNNPACK/src/f32-gemm/gen/f32-gemm-6x8-minmax-asm-aarch64-neonfma-prfm-cortex-a75.S:435` 明明是在a76上运行的🤔️
 
+# [Quick Start!](https://pytorch.org/get-started/locally/)
+
+```bash
+# conda create -n py3.8 python=3.8 pip ipython
+pip3 install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cpu
+```
+
+## reference
+
+- **[PYTORCH MOBILE PERFORMANCE RECIPES](https://pytorch.org/tutorials/recipes/mobile_perf.html#benchmarking)**
+- [PYTORCH VULKAN BACKEND USER WORKFLOW](https://pytorch.org/tutorials/prototype/vulkan_workflow.html)
+- [Deep Learning on your phone: PyTorch Lite Interpreter for mobile platforms](https://towardsdatascience.com/deep-learning-on-your-phone-pytorch-lite-interpreter-for-mobile-platforms-ae73d0b17eaa)
+- [TORCH.UTILS.MOBILE_OPTIMIZER](https://pytorch.org/docs/stable/mobile_optimizer.html)
+> This API is in beta and may change in the near future.
+
+### pytorch mobile c++ quick demo
+
+[reference](https://pytorch.org/tutorials/recipes/mobile_perf.html#ios-benchmarking-setup)
+- https://pytorch.org/mobile/android/
+
+<details>
+<summary>prepare the model file</summary>
+
+```python
+import torch
+import torchvision
+from torch.utils.mobile_optimizer import optimize_for_mobile
+
+model = torchvision.models.mobilenet_v2(pretrained=True)
+model.eval()
+example = torch.rand(1, 3, 224, 224)
+traced_script_module = torch.jit.trace(model, example)
+torchscript_model_optimized = optimize_for_mobile(traced_script_module)
+torchscript_model_optimized._save_for_lite_interpreter("model.pt", _use_flatbuffer=True)
+```
+</details>
+
+[reference](https://pytorch.org/tutorials/advanced/cpp_export.html)
+- test/mobile/custom_build/predictor.cpp
+- binaries/speed_benchmark_torch.cc
+- https://github.com/ljk53/pytorch-android-cpp-demo/blob/master/predictor.cpp
+
+<details>
+<summary>use C++ API to load model</summary>
+
+```cpp
+// demo.cpp
+#include <torch/csrc/jit/mobile/import.h>
+#include <torch/script.h>
+#include <iostream>
+
+int main(int argc, const char* argv[]) {
+#if BUILD_LITE_INTERPRETER
+  auto module = torch::jit::_load_for_mobile(FLAGS_model);
+#else
+  // Disable graph optimizer to ensure list of unused ops are not changed for
+  // custom mobile build.
+  torch::jit::GraphOptimizerEnabledGuard no_optimizer_guard(false);
+  auto module = torch::jit::load(argv[1]);
+#endif
+  std::cout << "ok\n";
+}
+```
+</details>
+
+[reference](https://www.kdnuggets.com/2021/11/deep-learning-mobile-phone-pytorch-c-api.html)
+
+<details>
+<summary>compile and execute</summary>
+
+```bash
+g++ demo.cpp \
+  -I$PWD/pytorch/include \
+  -L$PWD/pytorch/lib \
+  -lc10 -ltorch_cpu -ltorch
+
+LD_LIBRARY_PATH=$PWD/pytorch/lib ./a.out model.ptl
+```
+</details>
+
 # [how to build](https://pytorch.org/tutorials/prototype/vulkan_workflow.html)
 
-## first pytorch build dependent on glslc
+<details>
+<summary>firstly, pytorch build dependent on glslc</summary>
+
 ```bash
 git clone https://github.com/google/shaderc --depth=1
 cd shaderc
@@ -20,10 +102,13 @@ mkdir build && cd build
 cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$(pwd)/install" ..
 make install -j32
 ```
+</details>
 
-## [build pytorch](https://qengineering.eu/install-pytorch-on-raspberry-pi-4.html)
-
+- https://qengineering.eu/install-pytorch-on-raspberry-pi-4.html
 - https://github.com/pytorch/pytorch/issues/69609
+
+<details>
+<summary>build pytorch</summary>
 
 ```bash
 conda create -n pytorch python=3.8 pip
@@ -36,6 +121,7 @@ pip install numpy # to enable USE_NUMPY by default
 USE_CUDA=0 USE_VULKAN=1 python setup.py install
 USE_CUDA=0 USE_VULKAN=1 python setup.py bdist_wheel 
 ```
+</details>
 
 <details>
   <summary>编译参数dump如下</summary>
@@ -123,88 +209,7 @@ USE_CUDA=0 USE_VULKAN=1 python setup.py bdist_wheel
 ```
 </details>
 
-
-# [START LOCALLY](https://pytorch.org/get-started/locally/)
-
-```bash
-# conda create -n py3.8 python=3.8 pip ipython
-pip3 install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cpu
-```
-
-## reference
-
-- **[PYTORCH MOBILE PERFORMANCE RECIPES](https://pytorch.org/tutorials/recipes/mobile_perf.html#benchmarking)**
-- [PYTORCH VULKAN BACKEND USER WORKFLOW](https://pytorch.org/tutorials/prototype/vulkan_workflow.html)
-- [Deep Learning on your phone: PyTorch Lite Interpreter for mobile platforms](https://towardsdatascience.com/deep-learning-on-your-phone-pytorch-lite-interpreter-for-mobile-platforms-ae73d0b17eaa)
-- [TORCH.UTILS.MOBILE_OPTIMIZER](https://pytorch.org/docs/stable/mobile_optimizer.html)
-> This API is in beta and may change in the near future.
-
-### pytorch mobile c++ quick demo
-
-[reference](https://pytorch.org/tutorials/recipes/mobile_perf.html#ios-benchmarking-setup)
-- https://pytorch.org/mobile/android/
-
-<details>
-<summary>prepare the model file</summary>
-
-```python
-import torch
-import torchvision
-from torch.utils.mobile_optimizer import optimize_for_mobile
-
-model = torchvision.models.mobilenet_v2(pretrained=True)
-model.eval()
-example = torch.rand(1, 3, 224, 224)
-traced_script_module = torch.jit.trace(model, example)
-torchscript_model_optimized = optimize_for_mobile(traced_script_module)
-torchscript_model_optimized._save_for_lite_interpreter("model.pt", _use_flatbuffer=True)
-```
-</details>
-
-[reference](https://pytorch.org/tutorials/advanced/cpp_export.html)
-- test/mobile/custom_build/predictor.cpp
-- binaries/speed_benchmark_torch.cc
-- https://github.com/ljk53/pytorch-android-cpp-demo/blob/master/predictor.cpp
-
-<details>
-<summary>use C++ API to load model</summary>
-
-```cpp
-// demo.cpp
-#include <torch/csrc/jit/mobile/import.h>
-#include <torch/script.h>
-#include <iostream>
-
-int main(int argc, const char* argv[]) {
-#if BUILD_LITE_INTERPRETER
-  auto module = torch::jit::_load_for_mobile(FLAGS_model);
-#else
-  // Disable graph optimizer to ensure list of unused ops are not changed for
-  // custom mobile build.
-  torch::jit::GraphOptimizerEnabledGuard no_optimizer_guard(false);
-  auto module = torch::jit::load(argv[1]);
-#endif
-  std::cout << "ok\n";
-}
-```
-</details>
-
-[reference](https://www.kdnuggets.com/2021/11/deep-learning-mobile-phone-pytorch-c-api.html)
-
-<details>
-<summary>compile and execute</summary>
-
-```bash
-g++ demo.cpp \
-  -I$PWD/pytorch/include \
-  -L$PWD/pytorch/lib \
-  -lc10 -ltorch_cpu -ltorch
-
-LD_LIBRARY_PATH=$PWD/pytorch/lib ./a.out model.ptl
-```
-</details>
-
-## [Improve PyTorch App Performance with Android NNAPI Support](https://community.arm.com/arm-community-blogs/b/ai-and-ml-blog/posts/improve-pytorch-app-performance-with-android-nnapi-support-386430784)
+# [pytorch android Quick Start! -- Improve PyTorch App Performance with Android NNAPI Support](https://community.arm.com/arm-community-blogs/b/ai-and-ml-blog/posts/improve-pytorch-app-performance-with-android-nnapi-support-386430784)
 
 - Code 1. Install procedure of PyTorch and torchvision 跳过这一步，但仍要下pytorch源码
 
