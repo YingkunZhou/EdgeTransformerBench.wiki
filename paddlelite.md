@@ -96,6 +96,8 @@ pip install xxxxx.whl
 ```
 </details>
 
+----
+
 - efficientformerv2 ✅
 - SwiftFormer
 <details>
@@ -121,8 +123,10 @@ Exception: convert failed node:_stage3_1_Pad_output_0, op_type is Pad
 torch.onnx.errors.SymbolicValueError: Unsupported: ONNX export of Pad in opset 9. The sizes of the padding must be constant. Please try opset version 11
 ```
 </details>
+
 - edgenext ✅
   - opencl ❌runtime error! `segmentation fault`
+
 - mobilevitv2
 <details>
 <summary> ❌conversion error!</summary>
