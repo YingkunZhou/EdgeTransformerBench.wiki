@@ -21,12 +21,14 @@ cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$(pwd)/install" ..
 make install -j32
 ```
 
-## build pytorch
+## [build pytorch](https://qengineering.eu/install-pytorch-on-raspberry-pi-4.html)
 
 ```bash
+export CMAKE_PREFIX_PATH=${CONDA_PREFIX:-"$(dirname $(which conda))/../"}
 # use py3.9 and system gcc/g++ because we need vulkan SDK which installed in system jetson orin
 export PATH=$HOME/work/shaderc/build/install/bin:$PATH
-USE_CUDA=0 USE_VULKAN=1 USE_VULKAN_SHADERC_RUNTIME=1 USE_VULKAN_WRAPPER=0 python setup.py install
+python3 setup.py clean
+USE_CUDA=0 USE_VULKAN=1 python setup.py install
 ```
 
 <details>
