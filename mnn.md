@@ -1,4 +1,5 @@
 TODO:
+- 找到错误的算子，把它们回退到CPU上执行
 - int precision = 2;
 
 # support matrix
@@ -14,9 +15,9 @@ TODO:
 | Samsung S20+(Exynos 990 (7 nm+)) |  ✅   |   ✅  (128+)broadcast  |  ✅  77+603  | ❓ |
 | Xiaomi MIX 2S(SDM845 (10 nm)) |  ✅   |   ✅  (128+)broadcast  |  ✅  603?  | ❓ |
 
-TODO:找到错误的算子，把它们回退到CPU上执行
+<details>
+<summary>目前为了使MNN在各个设备上能够跑通Vulkan和OpenCL后端（是的，他们仍有bug），主要的修改patch如下，不同的测试设备和不同的网络模型需要做不同的调整修改：</summary>
 
-目前为了使MNN在各个设备上能够跑通Vulkan和OpenCL后端（是的，他们仍有bug），主要的修改patch如下，不同的测试设备和不同的网络模型需要做不同的调整修改：
 ```diff
 diff --git a/source/backend/opencl/core/OpenCLBackend.cpp b/source/backend/opencl/core/OpenCLBackend.cpp
 index d8b3775..c9d4617 100644
@@ -48,9 +49,12 @@ index b3f9eba..655b067 100644
          if (shader.empty()) {
 
 ```
-
+</details>
 
 # [推理框架Linux / macOS编译](https://www.yuque.com/mnn/cn/build_linux)
+
+<details>
+<summary>how to build</summary>
 
 ```bash
 git clone --depth=10 https://github.com/alibaba/MNN.git
@@ -90,13 +94,20 @@ make install -j32
 export ANDROID_NDK=<prefix>/android-ndk-r22b
 mkdir build_64 && cd build_64 && ../build_64.sh
 ```
+</details>
 
-> 注：在Jetson orin上最新的MNN需要用clang才能编译成功
+<details>
+<summary> **注：在Jetson orin上最新的MNN需要用clang才能编译成功** </summary>
+
+
 ```bash
 export CC=clang
 export CXX=clang++
 ## set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -stdlib=libc++")
 ```
+</details>
+
+
 
 ## 模型转换
 
