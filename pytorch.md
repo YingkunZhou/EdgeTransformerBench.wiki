@@ -19,7 +19,7 @@ pip3 install torch torchvision torchaudio --index-url https://download.pytorch.o
 - [TORCH.UTILS.MOBILE_OPTIMIZER](https://pytorch.org/docs/stable/mobile_optimizer.html)
 > This API is in beta and may change in the near future.
 
-### pytorch mobile c++ quick demo
+## pytorch mobile c++ minimal demo
 
 [reference](https://pytorch.org/tutorials/recipes/mobile_perf.html#ios-benchmarking-setup)
 - https://pytorch.org/mobile/android/
