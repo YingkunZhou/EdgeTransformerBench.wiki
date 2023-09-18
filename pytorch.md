@@ -351,7 +351,7 @@ ANDROID_ABI=arm64-v8a ./scripts/build_android.sh -DBUILD_BINARY=ON -DBUILD_SHARE
 # or
 ./speed_benchmark_torch --model=ptl/mobilenetv2-quant_core-cpu.ptl --pthreadpool_size=1 --warmup=10 --iter=200 --input_dims="1,3,224,224" --input_type="float"
 ```
-</summary>
+</details>
 
 但是这两个哪个是对的呢？结果相差很大啊
 <details>
