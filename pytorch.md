@@ -24,10 +24,13 @@ make install -j32
 ## [build pytorch](https://qengineering.eu/install-pytorch-on-raspberry-pi-4.html)
 
 ```bash
+conda create -n pytorch python=3.8 pip
+conda activate pytorch
 export CMAKE_PREFIX_PATH=${CONDA_PREFIX:-"$(dirname $(which conda))/../"}
-# use py3.9 and system gcc/g++ because we need vulkan SDK which installed in system jetson orin
+# don't conda install gcc/clang, use system gcc/g++ because we need vulkan SDK which installed in system jetson orin
 export PATH=$HOME/work/shaderc/build/install/bin:$PATH
 python3 setup.py clean
+pip install numpy # to enable USE_NUMPY by default
 USE_CUDA=0 USE_VULKAN=1 python setup.py install
 USE_CUDA=0 USE_VULKAN=1 python setup.py bdist_wheel 
 ```
