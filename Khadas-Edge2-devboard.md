@@ -6,19 +6,25 @@
 
 `dd if=/dev/zero of=/dev/mmcblk0 conv=fsync,notrunc bs=512 count=8`
 
-- [Max out the Edge2 performance (Optional)](https://forum.khadas.com/t/guide-best-option-for-armbian-afterburner-image-by-monkablyat/19261)
+[Max out the Edge2 performance (Optional)](https://forum.khadas.com/t/guide-best-option-for-armbian-afterburner-image-by-monkablyat/19261)
+<details>
+<summary>tweak</summary>
 
 ```bash
 alias performance="echo performance | sudo tee /sys/bus/cpu/devices/cpu[046]/cpufreq/scaling_governor /sys/class/devfreq/dmc/governor /sys/class/devfreq/fb000000.gpu/governor"
 alias ondemand="echo ondemand | sudo tee /sys/bus/cpu/devices/cpu[046]/cpufreq/scaling_governor && echo dmc_ondemand | sudo tee /sys/class/devfreq/dmc/governor && echo simple_ondemand | sudo tee /sys/class/devfreq/fb000000.gpu/governor"
 alias powersave="echo powersave | sudo tee /sys/bus/cpu/devices/cpu[046]/cpufreq/scaling_governor /sys/class/devfreq/dmc/governor /sys/class/devfreq/fb000000.gpu/governor"
 ```
+</details>
 
-- [Edge2 Cooling Fan](https://docs.khadas.com/products/sbc/edge2/add-ons/cooling-fan)
+[Edge2 Cooling Fan](https://docs.khadas.com/products/sbc/edge2/add-ons/cooling-fan)
+<details>
+<summary>tweak</summary>
 
 ```bash
 alias fanon="echo 30 | sudo tee /sys/class/fan/trigger_temp_low && echo 40 | sudo tee /sys/class/fan/trigger_temp_mid && echo 50 | sudo tee /sys/class/fan/trigger_temp_high"
 ```
+</details>
 
 ## CPU
 
@@ -241,9 +247,7 @@ Creating MNN Interpreter: tf_efficientnetv2_b3
 ```
 </details>
 
-## Mail G610
-
-- [Mali-G610](https://developer.arm.com/Processors/Mali-G610)
+## [Mail G610](https://developer.arm.com/Processors/Mali-G610)
 
 <details>
 <summary>dmesg log</summary>
