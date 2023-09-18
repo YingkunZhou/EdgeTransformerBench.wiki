@@ -33,12 +33,16 @@ export CXX=$HOME/miniforge3/bin/g++
  --toolchain=gcc
 ```
 
+<details>
+<summary>compile and execute demo</summary>
+
 ```bash
 export PDLITE_INC=$HOME/work/Paddle-Lite/build.lite.linux.armv8.gcc/inference_lite_lib.armlinux.armv8/cxx/include
 export PDLITE_LIB=$HOME/work/Paddle-Lite/build.lite.linux.armv8.gcc/inference_lite_lib.armlinux.armv8/cxx/lib
 g++ -O3 -o pdlite_perf pdlite_perf.cpp utils.cpp  -std=c++17 -I$PDLITE_INC  -L$PDLITE_LIB -lpaddle_light_api_shared `pkg-config --cflags --libs opencv4`
 LD_LIBRARY_PATH=$PDLITE_LIB ./pdlite_perf --only-test=efficientformerv2_s0 #2>/dev/null
 ```
+</details>
 
 ## [cross build for android](https://www.paddlepaddle.org.cn/lite/v2.12/source_compile/linux_x86_compile_android.html)
 
@@ -70,6 +74,9 @@ use a x86-64 machine to convert the model, in order to avoid building paddlepadd
 - [paddlepaddle](https://pypi.org/project/paddlepaddle/#description): `pip install paddlepaddle`
   - https://github.com/PaddlePaddle/X2Paddle
 - paddlelite (attention: 必须和运行的库的版本一致！，不然edgenext模型跑不过)
+<details>
+  <summary>how to build paddlelite for x86 python</summary>
+
 ```bash
 # here we use conda python 3.8
 conda install patchelf
@@ -87,14 +94,22 @@ cd Paddle-Lite
 find . | grep "\.whl"
 pip install xxxxx.whl
 ```
+</details>
 
 - efficientformerv2 ✅
-- SwiftFormer ❌runtime error!
+- SwiftFormer
+<details>
+<summary> ❌runtime error!</summary>
+
   - --opset-version >= 9
 ```log
 [F  9/ 4  0: 3:25. 51 ...e-Lite/lite/kernels/host/cast_compute.cc:164 Run] other has not been implemented transform with dtype3 X, dtype0 Out
 ```
-- EMO ❌conversion error! (tf_efficientnetv2 is the same)
+</details>
+- EMO
+<details>
+<summary> ❌conversion error!</summary>
+
 ```bash
 # the same as tf_efficientnetv2
 Exception: The padding value is wrong!
@@ -105,9 +120,13 @@ Exception: convert failed node:_stage3_1_Pad_output_0, op_type is Pad
 ```log
 torch.onnx.errors.SymbolicValueError: Unsupported: ONNX export of Pad in opset 9. The sizes of the padding must be constant. Please try opset version 11
 ```
+</details>
 - edgenext ✅
   - opencl ❌runtime error! `segmentation fault`
-- mobilevitv2 ❌conversion error!
+- mobilevitv2
+<details>
+<summary> ❌conversion error!</summary>
+
 ```log
 [F  9/ 3  1:42:33.691 ...rk/work/Paddle-Lite/lite/core/op_lite.cc:176 AttachOutput] Check failed: is_dispensable || is_have_output:
 FatalError: `Process abort signal` is detected by the operating system.
@@ -115,20 +134,30 @@ FatalError: `Process abort signal` is detected by the operating system.
   [SignalInfo: *** SIGABRT (@0x3e800001a20) received by PID 6688 (TID 0x7fd501eaf740) from PID 6688 ***]
 ```
 通过将`--opset-version == 8` 发现貌似是因为不支持[nn.GroupNorm](https://pytorch.org/docs/stable/generated/torch.nn.GroupNorm.html)所致🤷
+</details>
+
 - mobilevit
   - --opset-version == 9 ✅
-  - --opset-version > 9 ❌runtime error!
+  - --opset-version > 9
+<details>
+<summary>❌runtime error!</summary>
+
 ```log
 [F  9/ 4  0:23:55.496 ...p/Paddle-Lite/lite/operators/slice_op.cc:47 InferShapeImpl] Check failed: (param_.axes[i] < in_dims.size()): -1!<3 The index of dimension in axes must be less than the size of input shape.
 ```
+</details>
 - LeViT ✅
   - use fuse option
-  - by adding HardSwish in x2paddle
-  - opencl ❌精度完全算错！
+<details>
+<summary>  - by adding HardSwish in x2paddle</summary>
+
 ```python
 #/home/albert/miniforge3/envs/py3.8/lib/python3.8/site-packages/x2paddle/op_mapper/onnx2paddle/opset_legacy.py:179
             'HardSwish': ['paddle.nn.Hardswish'],
 ```
+</details>
+  - opencl ❌精度完全算错！
+
 
 
 ### pytorch -> pdlite❓
@@ -149,9 +178,9 @@ pytorch2paddle(module=torch.jit.load('.pt/efficientformerv2_s0.pt'),
 ```
 
 - efficientformerv2 ✅
-- SwiftFormer ❌
+- SwiftFormer
 <details>
-  <summary>convert error!</summary>
+  <summary>❌convert error!</summary>
 
 ```log
 ========= 1 OPs are not supported yet ===========
@@ -159,9 +188,9 @@ pytorch2paddle(module=torch.jit.load('.pt/efficientformerv2_s0.pt'),
 ```
 </details>
 
-- EMO ❌
+- EMO
 <details>
-  <summary>convert error!</summary>
+  <summary>❌convert error!</summary>
 
 ```log
 ========= 1 OPs are not supported yet ===========
@@ -169,9 +198,9 @@ pytorch2paddle(module=torch.jit.load('.pt/efficientformerv2_s0.pt'),
 ```
 </details>
 
-- edgenext ❌
+- edgenext
 <details>
-  <summary>convert error!</summary>
+  <summary>❌convert error!</summary>
 
 ```bash
 ========= 1 OPs are not supported yet ===========
@@ -179,9 +208,9 @@ pytorch2paddle(module=torch.jit.load('.pt/efficientformerv2_s0.pt'),
 ```
 </details>
 
-- mobilevitv2 ❌
+- mobilevitv2
 <details>
-  <summary>convert error!</summary>
+  <summary>❌convert error!</summary>
 
 ```bash
 Error: This model is not supported, because 1 ops are not supported on 'arm'. These unsupported ops are: 'expand_as_v2'.
@@ -204,9 +233,9 @@ FatalError: `Process abort signal` is detected by the operating system.
 ```
 </details>
 
-- mobilevit ❌
+- mobilevit
 <details>
-  <summary>convert error!</summary>
+  <summary>❌convert error!</summary>
 
 ```bash
   [Hint: Expected capacity == in_size, but received capacity:65536 != in_size:50176.] (at /paddle/paddle/fluid/operators/reshape_op.cc:234)
@@ -214,9 +243,9 @@ FatalError: `Process abort signal` is detected by the operating system.
 ```
 </details>
 
-- LeViT ❌
+- LeViT
 <details>
-  <summary>convert error!</summary>
+  <summary>❌convert error!</summary>
 
 ```bash
 ========= 1 OPs are not supported yet ===========
@@ -224,9 +253,9 @@ FatalError: `Process abort signal` is detected by the operating system.
 ```
 </details>
 
-- tf_efficientnetv2 ❌ 
+- tf_efficientnetv2
 <details>
-  <summary>convert error!</summary>
+  <summary>❌ convert error!</summary>
 
 ```bash
 ========= 2 OPs are not supported yet ===========
