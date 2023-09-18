@@ -383,7 +383,10 @@ terminating with uncaught exception of type c10::Error: The implementation of cl
 Exception raised from resolveType at ~/pytorch/torch/csrc/jit/mobile/flatbuffer_loader.cpp:196 (most recent call first):
 ```
 
-参考[About build_android.sh, LITE and NNAPI](https://discuss.pytorch.org/t/about-build-android-sh-lite-and-nnapi/133581/8)，对cmake文件作出一下修改：
+参考[About build_android.sh, LITE and NNAPI](https://discuss.pytorch.org/t/about-build-android-sh-lite-and-nnapi/133581/8)
+<details>
+<summary>对cmake文件作出一下修改：</summary>
+
 ```diff
 diff --git a/aten/src/ATen/CMakeLists.txt b/aten/src/ATen/CMakeLists.txt
 index edd789d..b8c7b56 100644
@@ -399,11 +402,15 @@ index edd789d..b8c7b56 100644
    append_filelist("aten_cpu_source_non_codegen_list" all_cpu_cpp)
    append_filelist("aten_native_source_non_codegen_list" all_cpu_cpp)
 ```
+</details>
 
 > attention! 需要执行 `rm build_android -rf` 再重新编译，不可直接重新编译
 
-另外还有关于type的问题：
+<details>
+<summary>另外还有关于type的问题：</summary>
+
 <img width="935" alt="image" src="https://github.com/YingkunZhou/EdgeTransformerPerf/assets/43129850/dd36627d-0232-4d50-8e53-788ef707b230">
+</details>
 
 <details>
 <summary>运行情况统计：</summary>
