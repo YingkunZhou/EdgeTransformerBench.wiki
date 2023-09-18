@@ -4,6 +4,117 @@ TODO:
 - https://pytorch.org/cppdocs/
 - `[1] id 25104 name speed_benchmark from 0x0000007ff3c216dc in xnn_f32_gemm_minmax_ukernel_6x8.asm_aarch64_neonfma_prfm_cortex_a75 at ~/pytorch/third_party/XNNPACK/src/f32-gemm/gen/f32-gemm-6x8-minmax-asm-aarch64-neonfma-prfm-cortex-a75.S:435` 明明是在a76上运行的🤔️
 
+# [how to build](https://pytorch.org/tutorials/prototype/vulkan_workflow.html)
+
+## first pytorch build dependent on glslc
+```bash
+git clone https://github.com/google/shaderc --depth=1
+cd shaderc
+./utils/git-sync-deps
+# git clone https://github.com/KhronosGroup/glslang.git third_party/glslang
+## https://github.com/KhronosGroup/glslang
+cd third_party/glslang
+git checkout 0c400f67fcf305869c5fb113dd296eca266c9725
+cd ../..
+mkdir build && cd build
+cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$(pwd)/install" ..
+make install -j32
+```
+
+## build pytorch
+
+```bash
+# use py3.9 and system gcc/g++ because we need vulkan SDK which installed in system jetson orin
+export PATH=$HOME/work/shaderc/build/install/bin:$PATH
+USE_CUDA=0 USE_VULKAN=1 USE_VULKAN_SHADERC_RUNTIME=1 USE_VULKAN_WRAPPER=0 python setup.py install
+```
+
+<details>
+  <summary>编译参数dump如下</summary>
+```bash
+--   TORCH_VERSION         : 2.2.0
+--   BUILD_CAFFE2          : OFF
+--   BUILD_CAFFE2_OPS      : OFF
+--   BUILD_STATIC_RUNTIME_BENCHMARK: OFF
+--   BUILD_TENSOREXPR_BENCHMARK: OFF
+--   BUILD_NVFUSER_BENCHMARK: OFF
+--   BUILD_BINARY          : OFF
+--   BUILD_CUSTOM_PROTOBUF : ON
+--     Link local protobuf : ON
+--   BUILD_DOCS            : OFF
+--   BUILD_PYTHON          : True
+--     Python version      : 3.8.10
+--     Python executable   : /usr/bin/python
+--     Pythonlibs version  : 3.8.10
+--     Python library      : /usr/lib/libpython3.8.so.1.0
+--     Python includes     : /usr/include/python3.8
+--     Python site-packages: lib/python3.8/site-packages
+--   BUILD_SHARED_LIBS     : ON
+--   CAFFE2_USE_MSVC_STATIC_RUNTIME     : OFF
+--   BUILD_TEST            : True
+--   BUILD_JNI             : OFF
+--   BUILD_MOBILE_AUTOGRAD : OFF
+--   BUILD_LITE_INTERPRETER: OFF
+--   INTERN_BUILD_MOBILE   : 
+--   TRACING_BASED         : OFF
+--   USE_BLAS              : 1
+--     BLAS                : open
+--     BLAS_HAS_SBGEMM     : 
+--   USE_LAPACK            : 1
+--     LAPACK              : open
+--   USE_ASAN              : OFF
+--   USE_TSAN              : OFF
+--   USE_CPP_CODE_COVERAGE : OFF
+--   USE_CUDA              : 0
+--   USE_ROCM              : OFF
+--   BUILD_NVFUSER         : OFF
+--   USE_EIGEN_FOR_BLAS    : ON
+--   USE_FBGEMM            : OFF
+--     USE_FAKELOWP          : OFF
+--   USE_KINETO            : ON
+--   USE_FFMPEG            : OFF
+--   USE_GFLAGS            : OFF
+--   USE_GLOG              : OFF
+--   USE_LEVELDB           : OFF
+--   USE_LITE_PROTO        : OFF
+--   USE_LMDB              : OFF
+--   USE_METAL             : OFF
+--   USE_PYTORCH_METAL     : OFF
+--   USE_PYTORCH_METAL_EXPORT     : OFF
+--   USE_MPS               : OFF
+--   USE_FFTW              : OFF
+--   USE_MKL               : OFF
+--   USE_MKLDNN            : OFF
+--   USE_UCC               : OFF
+--   USE_ITT               : OFF
+--   USE_NCCL              : OFF
+--   USE_NNPACK            : ON
+--   USE_NUMPY             : ON
+--   USE_OBSERVERS         : ON
+--   USE_OPENCL            : OFF
+--   USE_OPENCV            : OFF
+--   USE_OPENMP            : ON
+--   USE_TBB               : OFF
+--   USE_MIMALLOC          : OFF
+--   USE_VULKAN            : 1
+--     USE_VULKAN_FP16_INFERENCE    : OFF
+--     USE_VULKAN_RELAXED_PRECISION : OFF
+--   USE_PROF              : OFF
+--   USE_QNNPACK           : ON
+--   USE_PYTORCH_QNNPACK   : ON
+--   USE_XNNPACK           : ON
+--   USE_REDIS             : OFF
+--   USE_ROCKSDB           : OFF
+--   USE_ZMQ               : OFF
+--   USE_DISTRIBUTED       : ON
+--     USE_MPI               : OFF
+--     USE_GLOO              : ON
+--     USE_GLOO_WITH_OPENSSL : OFF
+--     USE_TENSORPIPE        : ON
+```
+</details>
+
+
 # [START LOCALLY](https://pytorch.org/get-started/locally/)
 
 ```bash
