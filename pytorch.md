@@ -41,6 +41,13 @@ torchscript_model_optimized._save_for_lite_interpreter("model.pt", _use_flatbuff
 ```
 </details>
 
+- https://towardsdatascience.com/deep-learning-on-your-phone-pytorch-lite-interpreter-for-mobile-platforms-ae73d0b17eaa
+> How is a lite interpreter model different from a TorchScript model?
+
+A lite interpreter model file is a regular TorchScript model file with mobile specific bytecode added to it. You can always load a mobile model as a normal PyTorch TorchScript model, and you can also load it as a lite-interpreter model.
+
+When saved for lite-interpreter (mobile platforms), PyTorch saves additional bytecode for the model’s graph, which is more efficient to execute on device compared to TorchScript. PyTorch also uses lesser binary size in the compiled app relative to running TorchScript.
+
 [reference](https://pytorch.org/tutorials/advanced/cpp_export.html)
 - test/mobile/custom_build/predictor.cpp
 - binaries/speed_benchmark_torch.cc
