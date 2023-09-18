@@ -125,8 +125,8 @@ export CMAKE_PREFIX_PATH=${CONDA_PREFIX:-"$(dirname $(which conda))/../"}
 export PATH=$HOME/work/shaderc/build/install/bin:$PATH
 python3 setup.py clean
 pip install numpy # to enable USE_NUMPY by default
-USE_CUDA=0 USE_VULKAN=1 python setup.py install
-USE_CUDA=0 USE_VULKAN=1 python setup.py bdist_wheel 
+BUILD_BINARY=ON USE_CUDA=0 USE_VULKAN=1 python setup.py install
+BUILD_BINARY=ON USE_CUDA=0 USE_VULKAN=1 python setup.py bdist_wheel 
 ```
 </details>
 
