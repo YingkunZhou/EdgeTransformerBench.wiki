@@ -253,6 +253,86 @@ index dc22b98..e9de33b 100644
 
 </details>
 
+## Vulkan situation
+
+<details>
+<summary>efficientformerv2❌</summary>
+
+`RuntimeError: Could not run 'aten::bmm.out' with arguments from the 'Vulkan' backend.`
+</details>
+
+<details>
+<summary>SwiftFormer❌</summary>
+
+`RuntimeError: Could not run 'aten::linalg_vector_norm.out' with arguments from the 'Vulkan' backend.`
+</details>
+
+<details>
+<summary>EMO❌</summary>
+
+```log
+  File "__torch__.models.emo.___torch_mangle_1586", line 77, in forward
+    prepack_folding_forward__jit_pass_packed_weight_1 = getattr(self, "prepack_folding_forward._jit_pass_packed_weight_1")
+    _2 = ops.vulkan_prepack.run_conv2d_context(_1, prepack_folding_forward__jit_pass_packed_weight_1)
+    _3 = torch.silu(_2)
+         ~~~~~~~~~~ <--- HERE
+    input = torch.mean(_3, [2, 3], True)
+    prepack_folding_forward__jit_pass_packed_weight_2 = getattr(self, "prepack_folding_forward._jit_pass_packed_weight_2")
+RuntimeError: Cannot access data pointer of Tensor that doesn't have storage
+```
+</details>
+
+<details>
+<summary>edgenext❌</summary>
+
+```log
+  File "__torch__.models.edgenext.___torch_mangle_678", line 38, in forward
+    prepack_folding_forward__jit_pass_packed_weight_0 = getattr(self, "prepack_folding_forward._jit_pass_packed_weight_0")
+    _1 = ops.vulkan_prepack.run_conv2d_context(_0, prepack_folding_forward__jit_pass_packed_weight_0)
+    u = torch.mean(_1, [1], True)
+        ~~~~~~~~~~ <--- HERE
+    _2 = torch.sub(_1, u)
+    s = torch.mean(torch.pow(_2, 2), [1], True)
+RuntimeError: Vulkan mean: currently only supports image-wide reduction!
+```
+</details>
+
+<details>
+<summary>mobilevitv2❌</summary>
+
+```log
+  File "__torch__.models.mobilevit_v2.___torch_mangle_1452", line 79, in forward
+    prepack_folding_forward__jit_pass_packed_weight_0 = getattr(self, "prepack_folding_forward._jit_pass_packed_weight_0")
+    _1 = ops.vulkan_prepack.run_conv2d_context(_0, prepack_folding_forward__jit_pass_packed_weight_0)
+    input = torch.silu(_1)
+            ~~~~~~~~~~ <--- HERE
+    prepack_folding_forward__jit_pass_packed_weight_1 = getattr(self, "prepack_folding_forward._jit_pass_packed_weight_1")
+    _2 = ops.vulkan_prepack.run_conv2d_context(input, prepack_folding_forward__jit_pass_packed_weight_1)
+RuntimeError: Cannot access data pointer of Tensor that doesn't have storage
+```
+</details>
+
+<details>
+<summary>mobilevit❌</summary>
+
+```log
+  File "__torch__.models.mobilevit.___torch_mangle_1356", line 47, in forward
+    prepack_folding_forward__jit_pass_packed_weight_0 = getattr(self, "prepack_folding_forward._jit_pass_packed_weight_0")
+    _1 = ops.vulkan_prepack.run_conv2d_context(_0, prepack_folding_forward__jit_pass_packed_weight_0)
+    input = torch.silu(_1)
+            ~~~~~~~~~~ <--- HERE
+    prepack_folding_forward__jit_pass_packed_weight_1 = getattr(self, "prepack_folding_forward._jit_pass_packed_weight_1")
+    _2 = ops.vulkan_prepack.run_conv2d_context(input, prepack_folding_forward__jit_pass_packed_weight_1)
+RuntimeError: Cannot access data pointer of Tensor that doesn't have storage
+```
+</details>
+
+<details>
+<summary>LeViT❌</summary>
+
+`RuntimeError: Could not run 'aten::as_strided' with arguments from the 'Vulkan' backend.`
+</details>
+
 # [pytorch android Quick Start! -- Improve PyTorch App Performance with Android NNAPI Support](https://community.arm.com/arm-community-blogs/b/ai-and-ml-blog/posts/improve-pytorch-app-performance-with-android-nnapi-support-386430784)
 
 - Code 1. Install procedure of PyTorch and torchvision 跳过这一步，但仍要下pytorch源码
