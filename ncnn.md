@@ -1,3 +1,6 @@
+<details>
+<summary>how to build in Linux/android</summary>
+
 ```bash
 # for linux
 sudo apt install libvulkan-dev
@@ -44,8 +47,10 @@ export LD_LIBRARY_PATH=$NCNN_LIB
 # or
 LD_LIBRARY_PATH=$NCNN_LIB ./ncnn_perf [--only-test xxx] [--backend=?]
 ```
+</details>
 
-## 编译模型转化工具
+<details>
+<summary>convert tool building and execute</summary>
 
 ```bash
 cd tools/pnnx
@@ -59,7 +64,8 @@ make -j32
 - pytorch --pnnx-> ncnn: 目前主推的转化方式，pytorch原装进口 ✅
 - pytorch -> onnx -> ncnn: pnnx转换的子集，所以没有存在意义了 ❌
 
----
+</details>
+
 
 整个框架是递归调用的！
 
