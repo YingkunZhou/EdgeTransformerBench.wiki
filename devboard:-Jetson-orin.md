@@ -264,7 +264,7 @@ Creating ncnn net: tf_efficientnetv2_b3
 
 # mnn
 
-commit id: 32f72f4fb983a700d3c8f20549e159ee3860952b
+commit id: `32f72f4fb983a700d3c8f20549e159ee3860952b`
 
 <details>
 <summary>cortex-A78 @ 1 thread @ 2.2GHz </summary>
