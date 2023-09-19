@@ -1,6 +1,7 @@
 TODO:
 
 - TODO: gcc vs clang
+- [ATen parallel backend](https://pytorch.org/docs/stable/notes/cpu_threading_torchscript_inference.html) -- OMP or NATIVE?
 - -DUSE_NNAPI=ON -DBUILD_LITE_INTERPRETER=ON ?
 - https://pytorch.org/cppdocs/
 - `[1] id 25104 name speed_benchmark from 0x0000007ff3c216dc in xnn_f32_gemm_minmax_ukernel_6x8.asm_aarch64_neonfma_prfm_cortex_a75 at ~/pytorch/third_party/XNNPACK/src/f32-gemm/gen/f32-gemm-6x8-minmax-asm-aarch64-neonfma-prfm-cortex-a75.S:435` 明明是在a76上运行的🤔️
@@ -121,8 +122,8 @@ make install -j32
 ```bash
 # clang编译的性能比GCC性能更高！！but why？！
 # 从conda下载的应该是clang编译的，而从Nvidia上下载的jetson orin定制版pytorch应该是用gcc编译的
-export CC=clang-12
-export CXX=clang++-12
+export CC=clang-14
+export CXX=clang++-14
 conda create -n pytorch python=3.8 pip
 conda activate pytorch
 export CMAKE_PREFIX_PATH=${CONDA_PREFIX:-"$(dirname $(which conda))/../"}
@@ -130,7 +131,6 @@ export CMAKE_PREFIX_PATH=${CONDA_PREFIX:-"$(dirname $(which conda))/../"}
 export PATH=$HOME/work/shaderc/build/install/bin:$PATH
 python3 setup.py clean
 pip install numpy # to enable USE_NUMPY by default
-BUILD_BINARY=ON USE_CUDA=0 USE_VULKAN=1 python setup.py install
 BUILD_BINARY=ON USE_CUDA=0 USE_VULKAN=1 python setup.py bdist_wheel 
 ```
 </details>
