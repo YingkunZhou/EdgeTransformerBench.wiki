@@ -81,7 +81,7 @@ Creating ncnn net: tf_efficientnetv2_b3
 </details>
 
 <details>
-<summary>GPU @ 1 thread @ 1.3GHz </summary>
+<summary>GPU Vulkan @ 1 thread @ 1.3GHz </summary>
 
 ```bash
 cat /sys/devices/17000000.ga10b/devfreq/17000000.ga10b/max_freq                                                           
