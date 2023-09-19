@@ -222,7 +222,7 @@ BUILD_BINARY=ON USE_CUDA=0 USE_VULKAN=1 python setup.py bdist_wheel
 </details>
 
 <details>
-<summary>runtime error❌ 关于Vulkan后端的奇怪规定</summary>
+<summary>Vulkan backend runtime error❌</summary>
 
 ```diff
 diff --git a/aten/src/ATen/native/vulkan/ops/Clamp.cpp b/aten/src/ATen/native/vulkan/ops/Clamp.cpp
@@ -239,6 +239,37 @@ index dc22b98..e9de33b 100644
    Scalar kBetaVec = M_SQRT2 * M_2_SQRTPI * 0.5;
 ```
 
+</details>
+
+<details>
+<summary>nnapi backend convert error❌</summary>
+
+```diff
+diff --git a/torch/backends/_nnapi/serializer.py b/torch/backends/_nnapi/serializer.py
+index 6ff3f5f..08ff29f 100644
+--- a/torch/backends/_nnapi/serializer.py
++++ b/torch/backends/_nnapi/serializer.py
+@@ -830,6 +830,9 @@ class _NnapiSerializer:
+         "aten::add": lambda self, node: self.add_add_sub_op(
+             node, NNAPI_OperationCode.ADD, NNAPI_FuseCode.FUSED_NONE
+         ),
++        "aten::add_": lambda self, node: self.add_add_sub_op(
++            node, NNAPI_OperationCode.ADD, NNAPI_FuseCode.FUSED_NONE
++        ),
+         "aten::sub": lambda self, node: self.add_add_sub_op(
+             node, NNAPI_OperationCode.SUB, NNAPI_FuseCode.FUSED_NONE
+         ),
+@@ -842,6 +845,9 @@ class _NnapiSerializer:
+         "aten::relu": lambda self, node: self.add_pointwise_simple_unary_op(
+             node, NNAPI_OperationCode.RELU
+         ),
++        "aten::relu_": lambda self, node: self.add_pointwise_simple_unary_op(
++            node, NNAPI_OperationCode.RELU
++        ),
+         "aten::sigmoid": lambda self, node: self.add_pointwise_simple_unary_op(
+             node, NNAPI_OperationCode.LOGISTIC
+         ),
+```
 </details>
 
 ## Vulkan situation
