@@ -15,6 +15,7 @@ sudo sh -c "echo $GPU_FREQ > /sys/devices/17000000.ga10b/devfreq/17000000.ga10b/
 - GPU idle 2.4W
 
 # ncnn
+0ddc34f5223b634fcaa89f67634b5f88db04bfd3
 
 <details>
 <summary>cortex-A78 @ 1 thread @ 2.2GHz </summary>
