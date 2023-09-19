@@ -119,6 +119,10 @@ make install -j32
 <summary>build pytorch</summary>
 
 ```bash
+# clang编译的性能比GCC性能更高！！but why？！
+# 从conda下载的应该是clang编译的，而从Nvidia上下载的jetson orin定制版pytorch应该是用gcc编译的
+export CC=clang-12
+export CXX=clang++-12
 conda create -n pytorch python=3.8 pip
 conda activate pytorch
 export CMAKE_PREFIX_PATH=${CONDA_PREFIX:-"$(dirname $(which conda))/../"}
@@ -218,25 +222,8 @@ BUILD_BINARY=ON USE_CUDA=0 USE_VULKAN=1 python setup.py bdist_wheel
 </details>
 
 <details>
-<summary>一些修改细节</summary>
+<summary>runtime error❌ 关于Vulkan后端的奇怪规定</summary>
 
-- 为了防止编译错误
-```diff
-diff --git a/aten/src/ATen/native/vulkan/impl/Arithmetic.cpp b/aten/src/ATen/native/vulkan/impl/Arithmetic.cpp
-index ef6b794..42ab7bf 100644
---- a/aten/src/ATen/native/vulkan/impl/Arithmetic.cpp
-+++ b/aten/src/ATen/native/vulkan/impl/Arithmetic.cpp
-@@ -17,6 +17,7 @@ api::ShaderInfo get_shader(const OpType type) {
-     case OpType::DIV:
-       return VK_KERNEL(div);
-   }
-+  return VK_KERNEL(div);
- }
- 
- struct Params final {
-```
-
-- 关于Vulkan后端的奇怪规定
 ```diff
 diff --git a/aten/src/ATen/native/vulkan/ops/Clamp.cpp b/aten/src/ATen/native/vulkan/ops/Clamp.cpp
 index dc22b98..e9de33b 100644
