@@ -93,7 +93,7 @@ Creating ncnn net: tf_efficientnetv2_b3
 </details>
 
 <details>
-<summary>GPU Vulkan @ 1 thread @ 1.3GHz </summary>
+<summary>GPU Vulkan @ 1.3GHz </summary>
 
 ```log
 LD_LIBRARY_PATH=/home/loongson/work/EdgeTransformerPerf/.libs/ncnn/install/lib bin/ncnn-perf --only-test ALL --backend v
