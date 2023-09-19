@@ -1,8 +1,9 @@
 - [NVIDIA Jetson Oin - Performance tuning by setting the CPU, GPU, and Frequency values manually](https://developer.ridgerun.com/wiki/index.php/NVIDIA_Jetson_Orin/JetPack_5.0.2/Performance_Tuning/Set_Values_Manually)
-<details>
-<summary>commands</summary>
   - CPU idle 0.8W
   - GPU idle 2.4W
+
+<details>
+<summary>commands</summary>
 
 ```bash
 cat /sys/devices/17000000.ga10b/devfreq/17000000.ga10b/max_freq                                                           
