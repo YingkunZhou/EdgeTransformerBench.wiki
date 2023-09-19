@@ -21,7 +21,7 @@ sudo sh -c "echo $GPU_FREQ > /sys/devices/17000000.ga10b/devfreq/17000000.ga10b/
 
 ```bash
 $ MODEL=ALL make run-ncnn-perf
-LD_LIBRARY_PATH=/home/loongson/work/EdgeTransformerPerf/.libs/ncnn/install/lib bin/ncnn-perf --only-test ALL --backend z
+LD_LIBRARY_PATH=EdgeTransformerPerf/.libs/ncnn/install/lib bin/ncnn-perf --only-test ALL --backend z
 INFO: Using CPU backend
 INFO: Using num_threads == 1
 Creating ncnn net: efficientformerv2_s0
@@ -99,7 +99,7 @@ Creating ncnn net: tf_efficientnetv2_b3
 
 ```bash
 $ BACK=v MODEL=ALL make run-ncnn-perf
-LD_LIBRARY_PATH=/home/loongson/work/EdgeTransformerPerf/.libs/ncnn/install/lib bin/ncnn-perf --only-test ALL --backend v
+LD_LIBRARY_PATH=EdgeTransformerPerf/.libs/ncnn/install/lib bin/ncnn-perf --only-test ALL --backend v
 INFO: Using Vulkan backend
 INFO: Using num_threads == 1
 [0 NVIDIA Tegra Orin (nvgpu)]  queueC=2[8]  queueG=0[16]  queueT=1[2]
@@ -182,6 +182,80 @@ Creating ncnn net: tf_efficientnetv2_b3
 
 ```bash
 $ BACK=v MODEL=ALL make run-ncnn-perf
-
+LD_LIBRARY_PATH=EdgeTransformerPerf/.libs/ncnn/install/lib bin/ncnn-perf --only-test ALL --backend v
+INFO: Using Vulkan backend
+INFO: Using num_threads == 1
+[0 NVIDIA Tegra Orin (nvgpu)]  queueC=2[8]  queueG=0[16]  queueT=1[2]
+[0 NVIDIA Tegra Orin (nvgpu)]  bugsbn1=0  bugbilz=0  bugcopc=0  bugihfa=0
+[0 NVIDIA Tegra Orin (nvgpu)]  fp16-p/s/a=1/1/1  int8-p/s/a=1/1/1
+[0 NVIDIA Tegra Orin (nvgpu)]  subgroup=32  basic/vote/ballot/shuffle=1/1/1/1
+[0 NVIDIA Tegra Orin (nvgpu)]  fp16-matrix-16_8_8/16_8_16/16_16_16=1/1/1
+Creating ncnn net: efficientformerv2_s0
+(index: 985,  score: 11.718750), (index: 644,  score: 5.000000), (index: 954,  score: 3.851562), 
+[1244 iters] min =  12.55ms max =  19.16ms median =  16.22ms mean =  16.08ms
+Creating ncnn net: efficientformerv2_s1
+(index: 985,  score: 13.257812), (index: 984,  score: 4.402344), (index: 308,  score: 4.296875), 
+[1134 iters] min =  15.07ms max =  20.52ms median =  17.75ms mean =  17.65ms
+Creating ncnn net: efficientformerv2_s2
+(index: 985,  score: 12.671875), (index: 22,  score: 3.951172), (index: 80,  score: 3.574219), 
+[691 iters] min =  21.02ms max =  31.71ms median =  29.23ms mean =  28.95ms
+SwiftFormer_XS model doesn't exist!!!
+SwiftFormer_S model doesn't exist!!!
+SwiftFormer_L1 model doesn't exist!!!
+EMO_1M model doesn't exist!!!
+EMO_2M model doesn't exist!!!
+EMO_5M model doesn't exist!!!
+EMO_6M model doesn't exist!!!
+edgenext_xx_small model doesn't exist!!!
+edgenext_x_small model doesn't exist!!!
+edgenext_small model doesn't exist!!!
+Creating ncnn net: mobilevitv2_050
+(index: 985,  score: 8.414062), (index: 309,  score: 2.660156), (index: 89,  score: 2.488281), 
+[1209 iters] min =  10.59ms max =  26.70ms median =  17.03ms mean =  16.55ms
+Creating ncnn net: mobilevitv2_075
+(index: 985,  score: 8.265625), (index: 309,  score: 2.703125), (index: 308,  score: 2.126953), 
+[892 iters] min =  13.24ms max =  32.89ms median =  21.40ms mean =  22.44ms
+Creating ncnn net: mobilevitv2_100
+(index: 985,  score: 8.242188), (index: 557,  score: 2.320312), (index: 309,  score: 2.097656), 
+[765 iters] min =  18.42ms max =  32.54ms median =  26.89ms mean =  26.16ms
+Creating ncnn net: mobilevitv2_125
+(index: 985,  score: 8.460938), (index: 309,  score: 2.072266), (index: 113,  score: 1.417969), 
+[704 iters] min =  21.63ms max =  36.27ms median =  29.05ms mean =  28.42ms
+Creating ncnn net: mobilevitv2_150
+(index: 985,  score: 9.046875), (index: 308,  score: 2.265625), (index: 301,  score: 2.246094), 
+[635 iters] min =  22.52ms max =  37.63ms median =  31.73ms mean =  31.50ms
+Creating ncnn net: mobilevitv2_175
+(index: 985,  score: 8.921875), (index: 494,  score: 2.087891), (index: 309,  score: 1.878906), 
+[570 iters] min =  27.41ms max =  40.24ms median =  35.56ms mean =  35.12ms
+Creating ncnn net: mobilevitv2_200
+(index: 985,  score: 8.585938), (index: 309,  score: 2.222656), (index: 308,  score: 2.183594), 
+[505 iters] min =  31.62ms max =  47.37ms median =  39.72ms mean =  39.66ms
+Creating ncnn net: mobilevit_xx_small
+(index: 843,  score: 8.492188), (index: 369,  score: 6.578125), (index: 921,  score: 5.855469), 
+[336 iters] min =  42.00ms max =  93.06ms median =  57.01ms mean =  59.70ms
+mobilevit_x_small model doesn't exist!!!
+mobilevit_small model doesn't exist!!!
+LeViT_128S model doesn't exist!!!
+LeViT_128 model doesn't exist!!!
+LeViT_192 model doesn't exist!!!
+LeViT_256 model doesn't exist!!!
+Creating ncnn net: resnet50
+(index: 985,  score: 7.957031), (index: 113,  score: -5.222656), (index: 307,  score: -5.421875), 
+[2941 iters] min =   6.28ms max =   7.94ms median =   6.71ms mean =   6.80ms
+Creating ncnn net: mobilenetv3_large_100
+(index: 985,  score: 9.742188), (index: 310,  score: 2.714844), (index: 308,  score: 2.378906), 
+[1939 iters] min =   7.19ms max =  13.05ms median =  10.39ms mean =  10.32ms
+Creating ncnn net: tf_efficientnetv2_b0
+(index: 985,  score: 9.734375), (index: 309,  score: 2.589844), (index: 310,  score: 2.398438), 
+[1006 iters] min =  14.37ms max =  23.08ms median =  20.22ms mean =  19.89ms
+Creating ncnn net: tf_efficientnetv2_b1
+(index: 985,  score: 9.671875), (index: 309,  score: 2.289062), (index: 310,  score: 2.218750), 
+[786 iters] min =  20.20ms max =  28.39ms median =  25.66ms mean =  25.45ms
+Creating ncnn net: tf_efficientnetv2_b2
+(index: 985,  score: 10.007812), (index: 883,  score: 2.636719), (index: 309,  score: 2.167969), 
+[673 iters] min =  26.22ms max =  32.15ms median =  30.03ms mean =  29.75ms
+Creating ncnn net: tf_efficientnetv2_b3
+(index: 985,  score: 9.187500), (index: 955,  score: 2.855469), (index: 310,  score: 2.226562), 
+[571 iters] min =  30.52ms max =  38.82ms median =  35.02ms mean =  35.03ms
 ```
 </details>
