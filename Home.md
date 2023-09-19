@@ -1,7 +1,7 @@
 Welcome to the EdgeTransformerPerf wiki!
 
 
-[Ubuntu](https://apt.llvm.org/)
+[Ubuntu](https://apt.llvm.org/) >= 20.04
 <details>
 <summary>/etc/apt/sources.list</summary>
 
