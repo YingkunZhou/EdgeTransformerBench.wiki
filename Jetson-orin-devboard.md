@@ -1,4 +1,16 @@
 - [NVIDIA Jetson Oin - Performance tuning by setting the CPU, GPU, and Frequency values manually](https://developer.ridgerun.com/wiki/index.php/NVIDIA_Jetson_Orin/JetPack_5.0.2/Performance_Tuning/Set_Values_Manually)
+<details>
+<summary>commands</summary>
+
+```bash
+cat /sys/devices/17000000.ga10b/devfreq/17000000.ga10b/max_freq                                                           
+1300500000
+
+GPU_FREQ=1300500000         
+
+sudo sh -c "echo $GPU_FREQ > /sys/devices/17000000.ga10b/devfreq/17000000.ga10b/min_freq"
+```
+</details>
 
 # ncnn
 
@@ -83,17 +95,7 @@ Creating ncnn net: tf_efficientnetv2_b3
 <details>
 <summary>GPU Vulkan @ 1 thread @ 1.3GHz </summary>
 
-```bash
-cat /sys/devices/17000000.ga10b/devfreq/17000000.ga10b/max_freq                                                           
-1300500000
-
-GPU_FREQ=1300500000         
-
-sudo sh -c "echo $GPU_FREQ > /sys/devices/17000000.ga10b/devfreq/17000000.ga10b/min_freq"
-```
-
 ```log
-$ BACK=v MODEL=ALL make run-ncnn-perf
 LD_LIBRARY_PATH=/home/loongson/work/EdgeTransformerPerf/.libs/ncnn/install/lib bin/ncnn-perf --only-test ALL --backend v
 INFO: Using Vulkan backend
 INFO: Using num_threads == 1
@@ -104,13 +106,13 @@ INFO: Using num_threads == 1
 [0 NVIDIA Tegra Orin (nvgpu)]  fp16-matrix-16_8_8/16_8_16/16_16_16=1/1/1
 Creating ncnn net: efficientformerv2_s0
 (index: 985,  score: 11.718750), (index: 644,  score: 5.000000), (index: 954,  score: 3.851562), 
-[1239 iters] min =  13.67ms max =  22.47ms median =  16.22ms mean =  16.15ms
+[1902 iters] min =   8.54ms max =  13.55ms median =  10.03ms mean =  10.52ms
 Creating ncnn net: efficientformerv2_s1
 (index: 985,  score: 13.257812), (index: 984,  score: 4.402344), (index: 308,  score: 4.296875), 
-[1138 iters] min =  15.05ms max =  20.53ms median =  17.67ms mean =  17.59ms
+[1829 iters] min =   8.25ms max =  12.56ms median =  10.94ms mean =  10.94ms
 Creating ncnn net: efficientformerv2_s2
 (index: 985,  score: 12.671875), (index: 22,  score: 3.951172), (index: 80,  score: 3.574219), 
-[698 iters] min =  24.59ms max =  32.81ms median =  28.99ms mean =  28.68ms
+[1119 iters] min =  15.11ms max =  20.10ms median =  17.98ms mean =  17.89ms
 SwiftFormer_XS model doesn't exist!!!
 SwiftFormer_S model doesn't exist!!!
 SwiftFormer_L1 model doesn't exist!!!
@@ -123,28 +125,28 @@ edgenext_x_small model doesn't exist!!!
 edgenext_small model doesn't exist!!!
 Creating ncnn net: mobilevitv2_050
 (index: 985,  score: 8.414062), (index: 309,  score: 2.660156), (index: 89,  score: 2.488281), 
-[1153 iters] min =  10.80ms max =  29.23ms median =  16.29ms mean =  17.35ms
+[2701 iters] min =   5.82ms max =  10.43ms median =   7.28ms mean =   7.41ms
 Creating ncnn net: mobilevitv2_075
 (index: 985,  score: 8.265625), (index: 309,  score: 2.703125), (index: 308,  score: 2.126953), 
-[964 iters] min =  13.33ms max =  28.92ms median =  20.81ms mean =  20.75ms
+[1891 iters] min =   8.83ms max =  15.77ms median =  10.58ms mean =  10.58ms
 Creating ncnn net: mobilevitv2_100
 (index: 985,  score: 8.242188), (index: 557,  score: 2.320312), (index: 309,  score: 2.097656), 
-[825 iters] min =  18.28ms max =  31.36ms median =  24.60ms mean =  24.27ms
+[1245 iters] min =  11.67ms max =  26.60ms median =  14.40ms mean =  16.07ms
 Creating ncnn net: mobilevitv2_125
 (index: 985,  score: 8.460938), (index: 309,  score: 2.072266), (index: 113,  score: 1.417969), 
-[675 iters] min =  21.57ms max =  38.75ms median =  29.60ms mean =  29.64ms
+[1041 iters] min =  13.09ms max =  28.48ms median =  16.80ms mean =  19.23ms
 Creating ncnn net: mobilevitv2_150
 (index: 985,  score: 9.046875), (index: 308,  score: 2.265625), (index: 301,  score: 2.246094), 
-[634 iters] min =  23.85ms max =  36.95ms median =  31.88ms mean =  31.56ms
+[1101 iters] min =  14.38ms max =  20.65ms median =  18.10ms mean =  18.17ms
 Creating ncnn net: mobilevitv2_175
 (index: 985,  score: 8.921875), (index: 494,  score: 2.087891), (index: 309,  score: 1.878906), 
-[562 iters] min =  27.46ms max =  43.61ms median =  35.26ms mean =  35.59ms
+[1002 iters] min =  15.63ms max =  23.75ms median =  19.99ms mean =  19.97ms
 Creating ncnn net: mobilevitv2_200
 (index: 985,  score: 8.585938), (index: 309,  score: 2.222656), (index: 308,  score: 2.183594), 
-[534 iters] min =  31.68ms max =  41.12ms median =  37.74ms mean =  37.51ms
+[803 iters] min =  19.13ms max =  33.22ms median =  22.63ms mean =  24.91ms
 Creating ncnn net: mobilevit_xx_small
 (index: 843,  score: 8.492188), (index: 369,  score: 6.578125), (index: 921,  score: 5.855469), 
-[472 iters] min =  33.50ms max =  51.87ms median =  42.82ms mean =  42.45ms
+[555 iters] min =  26.76ms max =  60.83ms median =  30.60ms mean =  36.08ms
 mobilevit_x_small model doesn't exist!!!
 mobilevit_small model doesn't exist!!!
 LeViT_128S model doesn't exist!!!
@@ -153,21 +155,21 @@ LeViT_192 model doesn't exist!!!
 LeViT_256 model doesn't exist!!!
 Creating ncnn net: resnet50
 (index: 985,  score: 7.957031), (index: 113,  score: -5.222656), (index: 307,  score: -5.421875), 
-[4765 iters] min =   3.46ms max =   5.15ms median =   4.40ms mean =   4.20ms
+[4849 iters] min =   3.60ms max =   5.06ms median =   4.28ms mean =   4.13ms
 Creating ncnn net: mobilenetv3_large_100
 (index: 985,  score: 9.742188), (index: 310,  score: 2.714844), (index: 308,  score: 2.378906), 
-[2270 iters] min =   5.15ms max =  11.35ms median =   9.10ms mean =   8.81ms
+[3514 iters] min =   4.36ms max =   7.78ms median =   5.54ms mean =   5.69ms
 Creating ncnn net: tf_efficientnetv2_b0
 (index: 985,  score: 9.734375), (index: 309,  score: 2.589844), (index: 310,  score: 2.398438), 
-[1145 iters] min =  12.53ms max =  20.75ms median =  17.43ms mean =  17.48ms
+[1611 iters] min =   7.24ms max =  16.44ms median =  11.87ms mean =  12.42ms
 Creating ncnn net: tf_efficientnetv2_b1
 (index: 985,  score: 9.671875), (index: 309,  score: 2.289062), (index: 310,  score: 2.218750), 
-[927 iters] min =  18.97ms max =  24.62ms median =  21.56ms mean =  21.59ms
+[1393 iters] min =  10.43ms max =  19.02ms median =  14.28ms mean =  14.37ms
 Creating ncnn net: tf_efficientnetv2_b2
 (index: 985,  score: 10.007812), (index: 883,  score: 2.636719), (index: 309,  score: 2.167969), 
-[764 iters] min =  23.83ms max =  33.91ms median =  26.09ms mean =  26.19ms
+[1054 iters] min =  15.22ms max =  23.41ms median =  18.36ms mean =  18.99ms
 Creating ncnn net: tf_efficientnetv2_b3
 (index: 985,  score: 9.187500), (index: 955,  score: 2.855469), (index: 310,  score: 2.226562), 
-[667 iters] min =  26.85ms max =  33.73ms median =  29.93ms mean =  29.99ms
+[912 iters] min =  18.84ms max =  26.81ms median =  21.34ms mean =  21.94ms
 ```
 </details>
