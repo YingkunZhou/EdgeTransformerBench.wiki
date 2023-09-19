@@ -272,7 +272,7 @@ index 6ff3f5f..08ff29f 100644
 ```
 </details>
 
-## Vulkan situation
+## Vulkan runtime situation
 
 <details>
 <summary>efficientformerv2❌</summary>
@@ -350,6 +350,51 @@ RuntimeError: Cannot access data pointer of Tensor that doesn't have storage
 <summary>LeViT❌</summary>
 
 `RuntimeError: Could not run 'aten::as_strided' with arguments from the 'Vulkan' backend.`
+</details>
+
+## nnapi convert situation
+
+<details>
+<summary>efficientformerv2❌</summary>
+
+`Exception: Unsupported node kind ('aten::gelu') in node %input.5 : Tensor = aten::gelu(%input.1, %51), scope: __module.patch_embed/__module.patch_embed.2`
+</details>
+
+<details>
+<summary>SwiftFormer❌</summary>
+
+`Exception: Unsupported node kind ('aten::gelu') in node %input.19 : Tensor = aten::gelu(%input.17, %105), scope: __module.network.0/__module.network.0.0/__module.network.0.0.act`
+</details>
+
+<details>
+<summary>EMO❌</summary>
+
+`Exception: Unsupported node kind ('aten::silu_') in node %x.5 : Tensor = aten::silu_(%input.3), scope: __module.stage0.1/__module.stage0.1.conv_local/__module.stage0.1.conv_local.act`
+</details>
+
+<details>
+<summary>edgenext❌</summary>
+
+`Exception: Unsupported node kind ('aten::pow') in node %59 : Tensor = aten::pow(%58, %37), scope: __module.downsample_layers.0/__module.downsample_layers.0.1`
+</details>
+
+<details>
+<summary>mobilevitv2❌</summary>
+
+`Exception: Unsupported node kind ('aten::silu') in node %input.5 : Tensor = aten::silu(%input.1), scope: __module.conv_1/__module.conv_1.block/__module.conv_1.block.act`
+</details>
+
+
+<details>
+<summary>mobilevit❌</summary>
+
+`Exception: Unsupported node kind ('aten::silu') in node %input.5 : Tensor = aten::silu(%input.1), scope: __module.conv_1/__module.conv_1.block/__module.conv_1.block.act`
+</details>
+
+<details>
+<summary>LeViT❌</summary>
+
+`Exception: Unsupported node kind ('aten::hardswish') in node %input.5 : Tensor = aten::hardswish(%input.1), scope: __module.patch_embed/__module.patch_embed.1`
 </details>
 
 # [pytorch android Quick Start! -- Improve PyTorch App Performance with Android NNAPI Support](https://community.arm.com/arm-community-blogs/b/ai-and-ml-blog/posts/improve-pytorch-app-performance-with-android-nnapi-support-386430784)
