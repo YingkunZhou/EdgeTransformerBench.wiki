@@ -1,6 +1,8 @@
 - [NVIDIA Jetson Oin - Performance tuning by setting the CPU, GPU, and Frequency values manually](https://developer.ridgerun.com/wiki/index.php/NVIDIA_Jetson_Orin/JetPack_5.0.2/Performance_Tuning/Set_Values_Manually)
 <details>
 <summary>commands</summary>
+  - CPU idle 0.8W
+  - GPU idle 2.4W
 
 ```bash
 cat /sys/devices/17000000.ga10b/devfreq/17000000.ga10b/max_freq                                                           
@@ -12,10 +14,8 @@ sudo sh -c "echo $GPU_FREQ > /sys/devices/17000000.ga10b/devfreq/17000000.ga10b/
 ```
 </details>
 
-- GPU idle 2.4W
-
 # ncnn
-0ddc34f5223b634fcaa89f67634b5f88db04bfd3
+commit id: `0ddc34f5223b634fcaa89f67634b5f88db04bfd3`
 
 <details>
 <summary>cortex-A78 @ 1 thread @ 2.2GHz </summary>
@@ -259,4 +259,21 @@ Creating ncnn net: tf_efficientnetv2_b3
 (index: 985,  score: 9.187500), (index: 955,  score: 2.855469), (index: 310,  score: 2.226562), 
 [571 iters] min =  30.52ms max =  38.82ms median =  35.02ms mean =  35.03ms
 ```
+</details>
+
+# mnn
+
+<details>
+<summary>cortex-A78 @ 1 thread @ 2.2GHz </summary>
+
+</details>
+
+<details>
+<summary>GPU Vulkan @ 1.3GHz</summary>
+
+</details>
+
+<details>
+<summary>GPU Vulkan @ 0.61GHz</summary>
+
 </details>
