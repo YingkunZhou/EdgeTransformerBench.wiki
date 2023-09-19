@@ -12,12 +12,14 @@ sudo sh -c "echo $GPU_FREQ > /sys/devices/17000000.ga10b/devfreq/17000000.ga10b/
 ```
 </details>
 
+- GPU idle 2.4W
+
 # ncnn
 
 <details>
 <summary>cortex-A78 @ 1 thread @ 2.2GHz </summary>
 
-```log
+```bash
 $ MODEL=ALL make run-ncnn-perf
 LD_LIBRARY_PATH=/home/loongson/work/EdgeTransformerPerf/.libs/ncnn/install/lib bin/ncnn-perf --only-test ALL --backend z
 INFO: Using CPU backend
@@ -93,9 +95,10 @@ Creating ncnn net: tf_efficientnetv2_b3
 </details>
 
 <details>
-<summary>GPU Vulkan @ 1.3GHz </summary>
+<summary>GPU Vulkan @ 1.3GHz</summary>
 
-```log
+```bash
+$ BACK=v MODEL=ALL make run-ncnn-perf
 LD_LIBRARY_PATH=/home/loongson/work/EdgeTransformerPerf/.libs/ncnn/install/lib bin/ncnn-perf --only-test ALL --backend v
 INFO: Using Vulkan backend
 INFO: Using num_threads == 1
@@ -171,5 +174,14 @@ Creating ncnn net: tf_efficientnetv2_b2
 Creating ncnn net: tf_efficientnetv2_b3
 (index: 985,  score: 9.187500), (index: 955,  score: 2.855469), (index: 310,  score: 2.226562), 
 [912 iters] min =  18.84ms max =  26.81ms median =  21.34ms mean =  21.94ms
+```
+</details>
+
+<details>
+<summary>GPU Vulkan @ 0.61GHz</summary>
+
+```bash
+$ BACK=v MODEL=ALL make run-ncnn-perf
+
 ```
 </details>
