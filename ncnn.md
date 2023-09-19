@@ -7,7 +7,7 @@ sudo apt install libvulkan-dev
 # for android
 pkg install vulkan-tools vulkan-headers
 
-git clone --depth=50 https://github.com/Tencent/ncnn.git
+git clone https://github.com/Tencent/ncnn.git #--depth=1
 cd ncnn
 # 14b000d2b739bd0f169a9ccfeb042da06fa0a84a
 git submodule update --init
