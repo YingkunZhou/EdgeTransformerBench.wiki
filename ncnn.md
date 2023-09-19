@@ -564,6 +564,7 @@ index 7fa515d.. eb6a451 100644
 
 修改后
 ```log
+Segmentation fault (core dumped)
 ############# pass_ncnn
 slice with step 2 is not supported
 slice with step 2 is not supported
