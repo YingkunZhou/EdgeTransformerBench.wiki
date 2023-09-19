@@ -79,8 +79,13 @@ ncnn肉眼可见的会改变模型精度！
 
 ncnn对新型的SOTA CV模型支持甚少！
 - efficientformerv2 ✅
-- SwiftFormer ❌
+- SwiftFormer
+<details>
+<summary>❌ runtime error</summary>
+
 ```log
+layer load_model 35 normalize_16 failed
+Segmentation fault (core dumped)
 ############# pass_ncnn
 unsupported normalize for 2-rank tensor with axis 1
 unsupported normalize for 2-rank tensor with axis 1
@@ -91,8 +96,14 @@ unsupported normalize for 2-rank tensor with axis 1
 unsupported normalize for 2-rank tensor with axis 1
 unsupported normalize for 2-rank tensor with axis 1
 ```
-- EMO ❌
+</details>
+
+- EMO
+<details>
+<summary>❌ runtime error</summary>
+
 ```log
+Segmentation fault (core dumped)
 ############# pass_ncnn
 fallback batch axis 233 for operand 58
 fallback batch axis 233 for operand 59
@@ -266,8 +277,15 @@ permute 5-rank tensor is not supported yet!
 ignore Slice unbind_7 param dim=0
 ignore Slice unbind_8 param dim=0
 ```
-- edgenext ❌
+</details>
+
+- edgenext
+<details>
+<summary>❌ runtime error</summary>
+
 ```log
+layer load_model 104 normalize_42 failed
+Segmentation fault (core dumped)
 ############# pass_ncnn
 force batch axis 233 for operand 2
 force batch axis 233 for operand 15
@@ -368,9 +386,19 @@ reshape tensor with batch index 1 is not supported yet!
 reshape tensor with batch index 1 is not supported yet!
 reshape tensor with batch index 1 is not supported yet!
 ```
+</details>
+
 - mobilevitv2 ✅
-- mobilevit ❌
+- mobilevit
+<details>
+<summary>❌ runtime error</summary>
+
 ```log
+Creating ncnn net: mobilevit_xx_small # on jetson orin Linux
+(index: 999,  score: -nan), (index: 998,  score: -nan), (index: 997,  score: -nan),
+Creating ncnn net: mobilevit_xx_small # on Exynos 990 Android
+(index: 579,  score: 9.695312), (index: 264,  score: 9.234375), (index: 937,  score: 8.140625), 
+-------------
 fallback batch axis 233 for operand pnnx_expr_345_mul(41,2.500000e-01)
 fallback batch axis 233 for operand pnnx_expr_331_add(38,74)
 fallback batch axis 233 for operand pnnx_expr_329_add(pnnx_expr_331_add(38,74),79)
@@ -399,15 +427,17 @@ fallback batch axis 233 for operand pnnx_expr_45_mul(425,2.041242e-01)
 fallback batch axis 233 for operand pnnx_expr_31_add(pnnx_expr_52_add(pnnx_expr_54_add(pnnx_expr_75_add(pnnx_expr_77_add(338,374),379),416),421),458)
 fallback batch axis 233 for operand pnnx_expr_29_add(pnnx_expr_31_add(pnnx_expr_52_add(pnnx_expr_54_add(pnnx_expr_75_add(pnnx_expr_77_add(338,374),379),416),421),458),463)
 insert_reshape_global_pooling_forward torch.flatten_69 478
--------
-Creating ncnn net: mobilevit_xx_small # on jetson orin Linux
-(index: 999,  score: -nan), (index: 998,  score: -nan), (index: 997,  score: -nan),
-Creating ncnn net: mobilevit_xx_small # on Exynos 990 Android
-(index: 579,  score: 9.695312), (index: 264,  score: 9.234375), (index: 937,  score: 8.140625), 
 ```
-- LeViT ❌
+</details>
+
+- LeViT
+<details>
+<summary>❌ runtime error</summary>
+
 修改前：
 ```log
+layer torch.flatten not exists or registered
+Segmentation fault (core dumped)
 ############# pass_ncnn
 slice with step 2 is not supported
 slice with step 2 is not supported
@@ -503,11 +533,6 @@ ignore torch.flatten torch.flatten_90 param end_dim=1
 ignore torch.flatten torch.flatten_90 param start_dim=0
 ignore torch.flatten torch.flatten_91 param end_dim=1
 ignore torch.flatten torch.flatten_91 param start_dim=0
-
-----
-Creating ncnn net: LeViT_128S
-layer torch.flatten not exists or registered
-[2]    1169843 segmentation fault (core dumped)  ./ncnn_perf-test --only-test LeViT_128S
 ```
 
 将torch.flatten用另一种写法替换掉
@@ -542,6 +567,7 @@ index 7fa515d.. eb6a451 100644
 slice with step 2 is not supported
 slice with step 2 is not supported
 ```
+</details>
 
 # MISC
 
