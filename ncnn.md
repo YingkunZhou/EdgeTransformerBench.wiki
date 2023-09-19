@@ -57,9 +57,11 @@ LD_LIBRARY_PATH=$NCNN_LIB ./ncnn_perf [--only-test xxx] [--backend=?]
 <summary>convert tool building and execute</summary>
 
 ```bash
+# use conda env
 cd tools/pnnx
 # pip install torch
 # remove protobuf & libprotobuf package
+mkdir build && cd build
 cmake ..
 make -j32
 ```
