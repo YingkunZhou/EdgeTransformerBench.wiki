@@ -536,3 +536,7 @@ index 7fa515d.. eb6a451 100644
 slice with step 2 is not supported
 slice with step 2 is not supported
 ```
+
+# MISC
+
+- https://github.com/Tencent/ncnn/blob/master/docs/developer-guide/ncnn-tips-and-tricks.zh.md
