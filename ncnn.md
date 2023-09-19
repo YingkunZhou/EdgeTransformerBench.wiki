@@ -13,7 +13,11 @@ cd ncnn
 git submodule update --init
 mkdir build && cd build
 # build for linux or android
-cmake -D NCNN_SHARED_LIB=ON -D NCNN_VULKAN=ON .. -D CMAKE_BUILD_TYPE=Release -D CMAKE_INSTALL_PREFIX=../install-vulkan -D NCNN_BUILD_BENCHMARK=OFF
+# for linux, no conda env in order to use system vulkan lib
+# It seems like clang is better than gcc?
+export CC=clang-16
+export CXX=clang++-16
+cmake -D NCNN_SHARED_LIB=ON -D NCNN_VULKAN=ON .. -D CMAKE_BUILD_TYPE=Release -D CMAKE_INSTALL_PREFIX=../install -D NCNN_BUILD_BENCHMARK=OFF
 ------------------------
 # cross build for android
 # https:github.com/Tencent/ncnn/wiki/how-to-build#build-for-android
