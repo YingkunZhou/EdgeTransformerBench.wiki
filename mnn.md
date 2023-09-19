@@ -57,7 +57,7 @@ index b3f9eba..655b067 100644
 <summary>how to build</summary>
 
 ```bash
-git clone --depth=10 https://github.com/alibaba/MNN.git
+git clone https://github.com/alibaba/MNN.git #--depth=1
 cd MNN
 # git checkout d8266f9697650d4a90cccea337c2ae3ee070c373
 # the latest commit id is c442ff39ec9a6a99c28bddd465d8074a7b5c1cca --> tag: 2.6.3
