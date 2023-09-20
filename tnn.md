@@ -18,7 +18,11 @@ environment:
 - conda activate py3.8
 - conda install gxx==12.3.0
 
+<details>
+<summary>
 modify the CMakeLists.txt first
+</summary>
+
 ```diff
 diff --git a/CMakeLists.txt b/CMakeLists.txt
 index e50f270..5738f5d 100644
@@ -83,8 +87,15 @@ index d905120..b8455dc 100755
      target_link_libraries(onnx2tnn PRIVATE ${MAC_ACCE})
  endif()
 ```
+</details>
+
+<details>
+<summary>
+building commands
+</summary>
 
 ```bash
+sudo apt install libprotoc-dev
 mkdir build && build
 cmake -D CMAKE_BUILD_TYPE=Release \
 -D CMAKE_SYSTEM_NAME=Linux \
@@ -118,6 +129,7 @@ cd lib; ln -s libTNN.so.0.3.0.0 libTNN.so.0; ln -s libTNN.so.0 libTNN.so; cd -
 cd ../tools/onnx2tnn/onnx-converter
 ln -s ../../../build/tools/onnx2tnn/onnx-converter/onnx2tnn.cpython-38-aarch64-linux-gnu.so .
 ```
+</details>
 
 ## Android
 
