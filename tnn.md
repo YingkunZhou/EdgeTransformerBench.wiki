@@ -251,6 +251,7 @@ Segmentation fault (core dumped)
 </summary>
 
 ```log
+-debug
 D/tnn: get_node_attr_ai [File tools/onnx2tnn/src/core/onnx_utiliE/tnn: TNNWriteProto [File tools/onnx2tnn/src/core/onnx2tnn.cc][Line 326] error::op convert failed onnx:Mod
 
 Segmentation fault (core dumped)
