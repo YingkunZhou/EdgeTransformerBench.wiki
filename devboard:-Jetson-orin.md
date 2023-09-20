@@ -651,6 +651,8 @@ Creating MNN Interpreter: tf_efficientnetv2_b3
 
 # tnn
 
+commid id: `0afdc3b3ad1f5b3bea205ed3426ed2235481a3a7`
+
 <details>
 <summary>cortex-A78 @ 1 thread @ 2.2GHz </summary>
 
