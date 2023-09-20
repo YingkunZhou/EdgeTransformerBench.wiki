@@ -1,6 +1,9 @@
 
 # how to build
 
+<details>
+<summary>build commands</summary>
+
 ```bash
 # use base env is enough
 conda install gxx=12.3.0 clang clangxx bazel cmake pkg-config
@@ -25,6 +28,8 @@ cd -
 git clone https://github.com/google/flatbuffers.git --depth=1
 cp -r flatbuffers/include/flatbuffers include
 ```
+</details>
+
 
 - [XNNPACK backend for TensorFlow Lite](https://github.com/tensorflow/tensorflow/blob/master/tensorflow/lite/delegates/xnnpack/README.md)
 > Note that in this case `Interpreter::SetNumThreads` invocation does not take effect on number of threads used by XNNPACK engine. In order to specify number of threads available for XNNPACK engine you should manually pass the value when constructing the interpreter. The snippet below illustrates this assuming you are using `InterpreterBuilder` to construct the interpreter:
@@ -36,8 +41,10 @@ cp -r flatbuffers/include/flatbuffers include
 ## [cross build for android](https://www.tensorflow.org/lite/android/lite_build?hl=zh-cn#%E4%B8%8D%E4%BD%BF%E7%94%A8_docker_%E8%AE%BE%E7%BD%AE%E6%9E%84%E5%BB%BA%E7%8E%AF%E5%A2%83)
 
 use a x86 machine
-
 > 为此，我们统一使用API == 30
+
+<details>
+<summary>build commands</summary>
 
 ```bash
 ### prepare basic env
@@ -77,6 +84,7 @@ bazel build --verbose_failures -c opt --config=android_arm64 --config=monolithic
 cd bazel-bin
 tar cf tensorflow-lite.tar tensorflow/lite
 ```
+</details>
 
 reference:
 - https://blog.seeso.io/building-tensorflow-lite-c-in-android-1c8de1639e1d
@@ -91,6 +99,8 @@ reference:
 
 > attention! 为了防止各种其他python版本导致的诡异情况，这里我们统一使用python 3.9环境来转换模型
 
+<details>
+<summary>convert commands</summary>
 ```bash
 conda create -n py3.9 python=3.9 pip ipython
 conda activate py3.9
@@ -103,8 +113,7 @@ find a x86-64 machine
 - `pip install git+https://github.com/onnx/onnx-tensorflow.git`
 - `onnx-tf convert -i onnx/mobilevitv2_050.onnx -o tflite/mobilevitv2_050.pb`
 - `python .tf-tflite.py --only-convert=mobilevitv2_050`
-
-----
+</details>
 
 - efficientformerv2 ✅
 - SwiftFormer
@@ -112,8 +121,12 @@ find a x86-64 machine
     - cpu ✅
     - gpu ❌
   - onnx opset-version > 12 ❌
-- EMO ❌conversion error | runtime error
-  - conversion stage
+- EMO 
+<details>
+<summary>
+❌conversion error
+</summary>
+
 ```log
     File "~/miniforge3/envs/py3.9/lib/python3.9/site-packages/onnx_tf/backend_tf_module.py", line 99, in __call__  *
         output_ops = self.backend._onnx_node_to_tensorflow_op(onnx_node,
@@ -136,8 +149,13 @@ find a x86-64 machine
 ```
 
 ![image](https://github.com/YingkunZhou/EdgeTransformerPerf/assets/43129850/4faa1cbe-6527-48a7-b24b-bae6d1e6ca27)
+</details>
 
-  - runtime stage
+<details>
+<summary>
+❌runtime error
+</summary>
+
 ```log
 Creating tflite runtime interpreter: EMO_1M
 INFO: Created TensorFlow Lite delegate for select TF ops.
@@ -149,6 +167,7 @@ ERROR: Node number 0 (RESHAPE) failed to prepare.
 ERROR: Node number 720 (IF) failed to prepare.
 [1]    3647892 segmentation fault (core dumped)
 ```
+</details>
 
 - edgenext
   - cpu ✅
@@ -167,6 +186,9 @@ ERROR: Node number 720 (IF) failed to prepare.
 # how to use
 
 https://blog.tensorflow.org/2020/07/accelerating-tensorflow-lite-xnnpack-integration.html
+
+<details>
+<summary>execution demo</summary>
 
 ```bash
 
@@ -202,6 +224,7 @@ min =   28.27ms max =   30.86ms mean =  28.47ms median =        28.42ms
 ```
 
 有件非常诡异的事情，这个我之前在苹果上转换的模型无法复现，重新转换的模型resnet50速度奇快！
+
 ```log
 Creating tflite runtime interpreter: resnet50
 INFO: Initialized TensorFlow Lite runtime.
@@ -210,6 +233,7 @@ VERBOSE: Replacing 71 out of 127 node(s) with delegate (TfLiteXNNPackDelegate) n
 (index: 985,  score: 8.152998), (index: 113,  score: -5.376539), (index: 310,  score: -5.619974), 
 [179 iters] min = 111.98ms max = 113.36ms median = 112.13ms mean = 112.23ms
 ```
+</details>
 
 # [how to enable gpu](https://www.tensorflow.org/lite/performance/gpu_advanced?hl=zh-cn)
 
@@ -217,12 +241,16 @@ VERBOSE: Replacing 71 out of 127 node(s) with delegate (TfLiteXNNPackDelegate) n
 - [GPU 上的 TensorFlow Lite](https://www.tensorflow.org/lite/performance/gpu_advanced?hl=zh-cn)
   - [Android (C/C++)](https://www.tensorflow.org/lite/performance/gpu_advanced?hl=zh-cn#android_cc)
 
-TFLite GPU for Android C/C++ 使用 [Bazel](https:bazel.io/) 构建系统。 例如，可以使用以下命令构建委托：
+TFLite GPU for Android C/C++ 使用 [Bazel](https:bazel.io/) 构建系统。 
+
+<details>
+<summary>例如，可以使用以下命令构建委托：</summary>
 
 ```bash
 bazel build -c opt --config=android_arm64 tensorflow/lite/delegates/gpu:delegate                           # for static library
 bazel build -c opt --config=android_arm64 tensorflow/lite/delegates/gpu:libtensorflowlite_gpu_delegate.so  # for dynamic library
 ```
+</details>
 
 <img width="878" alt="image" src="https://github.com/YingkunZhou/EdgeTransformerPerf/assets/43129850/e49e13c1-2571-4bed-8dd0-c849ba714a88">
 
@@ -241,6 +269,9 @@ bazel build -c opt --config=android_arm64 tensorflow/lite/delegates/gpu:libtenso
 
 referenced by: https://blog.seeso.io/building-tensorflow-lite-c-in-android-1c8de1639e1d
 
+<details>
+<summary>build commands</summary>
+
 ```bash
 bazel build -c opt --config=android_arm64 //tensorflow/lite/nnapi:nnapi_util
 bazel build -c opt --config=android_arm64 //tensorflow/lite/nnapi:nnapi_implementation
@@ -251,11 +282,11 @@ bazel build -c opt --config=android_arm64 //tensorflow/lite/delegates/nnapi:nnap
 bazel build -c opt --config=android_arm64 //tensorflow/lite/nnapi:nnapi_implementation
 bazel build -c opt --config=android_arm64 //tensorflow/lite/nnapi:nnapi_util
 ```
+</details>
 
 > You must use static library for implementation(libnnapi_delegate_no_nnapi_implementation.a ), and shared library for the others(libnnapi_implementation.so , libnnapi_util.so ).
 
 - [使用支持的模型和运算](https://www.tensorflow.org/lite/android/delegates/nnapi?hl=zh-cn#%E4%BD%BF%E7%94%A8%E6%94%AF%E6%8C%81%E7%9A%84%E6%A8%A1%E5%9E%8B%E5%92%8C%E8%BF%90%E7%AE%97)
-
 
 > 如果 NNAPI 委托不支持模型中的某些运算或参数组合，则框架只会在加速器上运行受支持的计算图部分。剩下的计算图将在 CPU 上运行，这会产生执行拆分。由于 CPU/加速器同步的开销很大，因此，这会导致性能比完全在 CPU 上执行整个网络时更低。
 
@@ -268,7 +299,11 @@ bazel build -c opt --config=android_arm64 //tensorflow/lite/nnapi:nnapi_util
 wget http://download.tensorflow.org/models/mobilenet_v1_2018_08_02/mobilenet_v1_1.0_224_quant.tgz
 ```
 
+<details>
+<summary>
 需要注意还需要按照一下子方式修改tflite_perf.cpp文件，才能够正常运行：
+</summary>
+
 ```diff
 diff --git a/tflite_perf.cpp b/tflite_perf.cpp
 index 8b0bb8a..36698e3 100644
@@ -303,6 +338,7 @@ index 8b0bb8a..36698e3 100644
      return;
  #endif
 ```
+</details>
 
 `pip install tensorflowlite_runtime`能够查看模型输入输出的详细信息
 
@@ -326,10 +362,12 @@ output_details['dtype']
 - [Delegate build guide introduction](https://review.mlplatform.org/plugins/gitiles/ml/armnn/+/3b38eedb3cc8f1c95a9ce62ddfbe926708666e72/delegate/BuildGuideNative.md)
 - [实现自定义委托](https://www.tensorflow.org/lite/performance/implementing_delegate?hl=zh-cn)
 
+<details>
+<summary>build commands</summary>
 
 ```bash
 conda install bazel (==6.3.0)
-cd $BASEDIR
+export BASEDIR=$PWD
 git clone https://github.com/tensorflow/tensorflow.git --depth=1
 cd tensorflow/
 vim BUILD
@@ -374,7 +412,8 @@ cmake .. -DARMCOMPUTE_ROOT=$BASEDIR/ComputeLibrary \
          -DBUILD_ARMNN_TFLITE_DELEGATE=1 \
          -DTENSORFLOW_ROOT=$BASEDIR/tensorflow \
          -DTFLITE_LIB_ROOT=$BASEDIR/tensorflow/bazel-bin \
-         -DFLATBUFFERS_ROOT=$BASEDIR/flatbuffers/install -D CMAKE_CXX_FLAGS=-Wno-error=missing-field-initializers
+         -DFLATBUFFERS_ROOT=$BASEDIR/flatbuffers/install \
+         -D CMAKE_CXX_FLAGS=-Wno-error=missing-field-initializers
 make -j32
 mkdir $BASEDIR/benchmarking
 cd $BASEDIR/benchmarking
@@ -387,6 +426,8 @@ wget https://github.com/ARM-software/ML-zoo/blob/master/models/image_classificat
 cd $BASEDIR/benchmarking
 LD_LIBRARY_PATH=../armnn/build ./benchmark_model --graph=mobilenet_v2_1.0_224_quantized_1_default_1.tflite --external_delegate_path="../armnn/build/delegate/libarmnnDelegate.so" --external_delegate_options="backends:CpuAcc;logging-severity:info"
 ```
+</details>
+
 
 这个`external_delegate_path`还挺有意思的，不需要编译时链接，运行时链接，牛逼
 <img width="640" alt="image" src="https://github.com/YingkunZhou/EdgeTransformerPerf/assets/43129850/a3c3aef3-b894-4a0b-92b7-dd23a10f0786">
@@ -415,21 +456,28 @@ You can specify more optional parameters for running the benchmark.
 
 - 这个链接也有：[下载 Nightly 预构建的 TFLite 工具二进制文件的链接](https://www.tensorflow.org/lite/performance/implementing_delegate?hl=zh-cn#%E4%B8%8B%E8%BD%BD_nightly_%E9%A2%84%E6%9E%84%E5%BB%BA%E7%9A%84_tflite_%E5%B7%A5%E5%85%B7%E4%BA%8C%E8%BF%9B%E5%88%B6%E6%96%87%E4%BB%B6%E7%9A%84%E9%93%BE%E6%8E%A5)
 
-
 - [TFLite Model Benchmark Tool with C++ Binary](https://github.com/tensorflow/tensorflow/tree/master/tensorflow/lite/tools/benchmark#tflite-model-benchmark-tool-with-c-binary)
+
+<details>
+<summary>build commands</summary>
 
 ```bash
 bazel build -c opt tensorflow/lite/tools/benchmark:benchmark_model
 bazel build -c opt --config=monolithic tensorflow/lite/tools/benchmark:benchmark_model_plus_flex --jobs 8
 ```
+</details>
 
 - [how to use benchmark_model](https://review.mlplatform.org/plugins/gitiles/ml/armnn/+/3b38eedb3cc8f1c95a9ce62ddfbe926708666e72/delegate/BuildGuideNative.md#test-the-arm-nn-delegate-using-the-tflite-model-benchmark-tool)
+
+<details>
+<summary>execution demo</summary>
 
 ```bash
 LD_LIBRARY_PATH=../armnn/build ./benchmark_model_plus_flex --graph=tflite/resnet50.tflite
 LD_LIBRARY_PATH=../armnn/build ./benchmark_model_plus_flex --graph=tflite/edgenext_small.tflite --use_xnnpack=false
 LD_LIBRARY_PATH=../armnn/build ./benchmark_model_plus_flex --graph=tflite/resnet50.tflite --external_delegate_path="../armnn/build/delegate/libarmnnDelegate.so" --external_delegate_options="backends:CpuAcc"
 ```
+</details>
 
 - [how to integrate armnn into c++ file](https://github.com/search?q=ModifyGraphWithDelegate%28theArmnnDelegate.get%28%29%29%3B&type=code)
 
@@ -437,7 +485,11 @@ LD_LIBRARY_PATH=../armnn/build ./benchmark_model_plus_flex --graph=tflite/resnet
 - efficientformerv2 s0❌
 - SwiftFormer XS❌
 - edgenext xx_small❓
+<details>
+<summary>
 但是这里有一个玄学问题！！！：
+</summary>
+
 ```bash
 $ LD_LIBRARY_PATH=$TFLITE_LIB ./tflite-perf-test --only-test=xt_small --backend=a   
 Creating tflite runtime interpreter: edgenext_small
@@ -453,6 +505,8 @@ Creating tflite runtime interpreter: edgenext_small
 INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
 (index: 985,  score: 12.120749), (index: 309,  score: 4.450458), (index: 308,  score: 3.965272), 
 ```
+</details>
+
 - mobilevitv2 050❌
 - mobilevit small❌
 - tf_efficientnetv2❌
@@ -469,6 +523,11 @@ INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
 步骤参考上面👆链接
 
 为了方便起见，这里就是用了预先编译好的库：https://github.com/ARM-software/armnn/releases/tag/v23.08
+
+<details>
+<summary>
+对`samples/ImageClassification/run_classifier.py`进行魔改
+</summary>
 
 ```diff
 diff --git a/samples/ImageClassification/run_classifier.py b/samples/ImageClassification/run_classifier.py
@@ -531,7 +590,7 @@ index 4ce8b8b84..b7a5cb635 100644
 +        return img.convert("RGB")
 +
 +# For mobilevit, images are expected to be in BGR pixel order, not RGB.
-+# https://www.adamsmith.haus/python/answers/how-to-rotate-image-colors-from-rgb-to-bgr-in-python
++# https:www.adamsmith.haus/python/answers/how-to-rotate-image-colors-from-rgb-to-bgr-in-python
 +def pil_loader_BGR(path: str) -> Image.Image:
 +    with open(path, "rb") as f:
 +        img = Image.open(f)
@@ -557,18 +616,18 @@ index 4ce8b8b84..b7a5cb635 100644
 +
 +    t.append(
 +        # to maintain same ratio w.r.t. 224 images
-+        transforms.Resize(size, interpolation=transforms.InterpolationMode.BICUBIC),
++        transforms. Resize(size, interpolation=transforms. InterpolationMode.BICUBIC),
 +    )
-+    t.append(transforms.CenterCrop(args.input_size))
-+    t.append(transforms.ToTensor())
++    t.append(transforms. CenterCrop(args.input_size))
++    t.append(transforms. ToTensor())
 +    if is_mobilevit:
 +        pass
 +    elif is_efficientnetv2_b3:
-+        t.append(transforms.Normalize([0.5,0.5,0.5], [0.5,0.5,0.5]))
++        t.append(transforms. Normalize([0.5,0.5,0.5], [0.5,0.5,0.5]))
 +    else:
-+        t.append(transforms.Normalize(IMAGENET_DEFAULT_MEAN, IMAGENET_DEFAULT_STD))
++        t.append(transforms. Normalize(IMAGENET_DEFAULT_MEAN, IMAGENET_DEFAULT_STD))
 +
-+    return transforms.Compose(t)
++    return transforms. Compose(t)
 +
 +def load_image(args):
 +    data_transform = get_transform(args)
@@ -579,27 +638,27 @@ index 4ce8b8b84..b7a5cb635 100644
 +    image = data_transform(image)
 +    # expand batch dimension
 +    return torch.unsqueeze(image, dim=0)
- 
+
  def load_delegate(delegate_path: Path, backends: list):
      """load the armnn delegate.
 @@ -95,7 +118,7 @@ def load_delegate(delegate_path: Path, backends: list):
      return armnn_delegate
- 
- 
--def load_tf_model(model_path: Path, armnn_delegate: tflite.Delegate):
-+def load_tf_model(model_path, armnn_delegate: tflite.Delegate):
+
+
+-def load_tf_model(model_path: Path, armnn_delegate: tflite. Delegate):
++def load_tf_model(model_path, armnn_delegate: tflite. Delegate):
      """load a tflite model for use with the armnn delegate.
- 
+
      args:
-@@ -106,7 +129,7 @@ def load_tf_model(model_path: Path, armnn_delegate: tflite.Delegate):
-       - interpreter: tflite.Interpreter
+@@ -106,7 +129,7 @@ def load_tf_model(model_path: Path, armnn_delegate: tflite. Delegate):
+       - interpreter: tflite. Interpreter
      """
-     interpreter = tflite.Interpreter(
+     interpreter = tflite. Interpreter(
 -        model_path=model_path.as_posix(), experimental_delegates=[armnn_delegate]
 +        model_path=model_path, experimental_delegates=[armnn_delegate]
      )
      interpreter.allocate_tensors()
- 
+
 @@ -186,13 +209,15 @@ def main(args):
      # load in the armnn delegate
      armnn_delegate = load_delegate(args.delegate_path, args.preferred_backends)
@@ -619,7 +678,7 @@ index 4ce8b8b84..b7a5cb635 100644
      labelmapping = create_mapping(args.label_file)
      output_tensor = run_inference(interpreter, input_image)
 @@ -208,12 +233,9 @@ if __name__ == "__main__":
-         formatter_class=argparse.ArgumentDefaultsHelpFormatter
+         formatter_class=argparse. ArgumentDefaultsHelpFormatter
      )
      parser.add_argument(
 -        "--input_image", help="File path of image file", type=Path, required=True
@@ -634,6 +693,10 @@ index 4ce8b8b84..b7a5cb635 100644
      )
      parser.add_argument(
 ```
+</details>
+
+<details>
+<summary>run it!</summary>
 
 ```bash
 python3 run_classifier.py \
@@ -641,3 +704,4 @@ python3 run_classifier.py \
 --delegate_path $PWD/libarmnnDelegate.so \ # 指定自己本地的libarmnnDelegate.so库
 --preferred_backends CpuAcc CpuRef
 ```
+</details>
