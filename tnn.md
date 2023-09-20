@@ -12,16 +12,16 @@ git clone --depth=1 https://github.com/Tencent/TNN.git
 
 ## Linux
 
+<details>
+<summary>
+if use gcc, modify the CMakeLists.txt first, and then build TNN lib (Deprecated) and convert tool
+</summary>
+
 environment:
 - miniforge conda
 - conda create -n py3.8 python=3.8 pip
 - conda activate py3.8
 - conda install gxx==12.3.0
-
-<details>
-<summary>
-modify the CMakeLists.txt first
-</summary>
 
 ```diff
 diff --git a/CMakeLists.txt b/CMakeLists.txt
@@ -87,16 +87,8 @@ index d905120..b8455dc 100755
      target_link_libraries(onnx2tnn PRIVATE ${MAC_ACCE})
  endif()
 ```
-</details>
-
-<details>
-<summary>
-building commands
-</summary>
 
 ```bash
-sudo apt install libprotoc-dev
-sudo apt install libomp-16-dev
 mkdir build && build
 cmake -D CMAKE_BUILD_TYPE=Release \
 -D CMAKE_SYSTEM_NAME=Linux \
@@ -120,7 +112,7 @@ cmake -D CMAKE_BUILD_TYPE=Release \
 
 export LIBRARY_PATH=$HOME/miniforge3/envs/py3.8/lib
 make install -j32
-cd ../install
+cd ../install && mkdir include
 cp -r ../include/tnn include
 cp ../build/dynamic_range_quantization bin
 cp ../build/model_check bin
@@ -131,6 +123,73 @@ cd ../tools/onnx2tnn/onnx-converter
 ln -s ../../../build/tools/onnx2tnn/onnx-converter/onnx2tnn.cpython-38-aarch64-linux-gnu.so .
 ```
 </details>
+
+<details>
+<summary>
+if use system clang(we recommend), modify the CMakeLists.txt first, and then we will try to build with CUDA(optional) in jetson orin
+</summary>
+
+```diff
+diff --git a/source/tnn/device/cuda/CMakeLists.txt b/source/tnn/device/cuda/CMakeLists.txt
+index 03dc534..9be59fb 100644
+--- a/source/tnn/device/cuda/CMakeLists.txt
++++ b/source/tnn/device/cuda/CMakeLists.txt
+@@ -16,6 +16,7 @@ include_directories($ENV{CUDNN_ROOT_DIR}/include)
+ 
+ set(TARGET_ARCH "-gencode arch=compute_75,code=sm_75 \
+                  -gencode arch=compute_70,code=sm_70 \
++                 -gencode arch=compute_87,code=sm_87 \
+                  -gencode arch=compute_61,code=sm_61 \
+                  -gencode arch=compute_60,code=sm_60 \
+                  -gencode arch=compute_53,code=sm_53")
+diff --git a/source/tnn/utils/data_type_utils.cc b/source/tnn/utils/data_type_utils.cc
+index 1b11af6..2518b9b 100644
+--- a/source/tnn/utils/data_type_utils.cc
++++ b/source/tnn/utils/data_type_utils.cc
+@@ -15,6 +15,7 @@
+ #include "tnn/utils/data_type_utils.h"
+ #include <limits.h>
+ #include "tnn/core/macro.h"
++#include <stdint.h>
+ 
+ namespace TNN_NS {
+ 
+
+```
+
+```bash
+sudo apt install libprotoc-dev
+sudo apt install libomp-16-dev
+
+export CUDNN_ROOT_DIR=/usr/local/cuda
+export TENSORRT_ROOT_DIR=/usr/local/cuda
+cd /lib
+sudo ln -s aarch64-linux-gnu/libnvinfer.so .
+sudo ln -s aarch64-linux-gnu/libnvinfer_plugin.so .
+sudo ln -s /usr/lib/aarch64-linux-gnu/libcudnn.so /usr/local/cuda/lib64/
+cd /usr/local/cuda
+sudo ln -s targets/aarch64-linux/lib lib
+cd /usr/local/cuda/lib
+sudo ln -s /usr/lib/aarch64-linux-gnu/libnvinfer.so .
+sudo ln -s /usr/lib/aarch64-linux-gnu/libnvinfer_plugin.so .
+
+cmake -D CMAKE_BUILD_TYPE=Release \
+-D CMAKE_SYSTEM_NAME=Linux \
+-D CMAKE_C_COMPILER=clang-16 \
+-D CMAKE_CXX_COMPILER=clang++-16 \
+-D TNN_ARM_ENABLE=ON \
+-D TNN_TEST_ENABLE=ON \
+-D TNN_CPU_ENABLE=ON \
+-D TNN_RK_NPU_ENABLE=OFF \
+-D TNN_OPENMP_ENABLE=ON \
+-D TNN_OPENCL_ENABLE=ON \
+-D CMAKE_SYSTEM_PROCESSOR=aarch64 \
+-D TNN_BUILD_SHARED=ON \
+-D CMAKE_INSTALL_PREFIX=../install .. \
+-D TNN_CUDA_ENABLE=ON -D TNN_TENSORRT_ENABLE=ON
+```
+</details>
+
 
 ## Android
 
