@@ -431,6 +431,25 @@ cd $BASEDIR
 git clone "https://review.mlplatform.org/ml/armnn" --depth=1
 cd armnn
 # git checkout <branch_name> # e.g. branches/armnn_20_11
+```
+
+```diff
+diff --git a/src/armnn/ExecutionFrame.cpp b/src/armnn/ExecutionFrame.cpp
+index 92a7990..118fa7e 100644
+--- a/src/armnn/ExecutionFrame.cpp
++++ b/src/armnn/ExecutionFrame.cpp
+@@ -39,7 +39,7 @@ void ExecutionFrame::RegisterDebugCallback(const DebugCallbackFunction& func)
+ 
+ void ExecutionFrame::AddWorkloadToQueue(std::unique_ptr<IWorkload> workload)
+ {
+-    m_WorkloadQueue.push_back(move(workload));
++    m_WorkloadQueue.push_back(std::move(workload));
+ }
+ 
+ void ExecutionFrame::SetNextExecutionFrame(IExecutionFrame* nextExecutionFrame)
+```
+
+```bash
 mkdir build && cd build
 # if you've got an arm Gpu add `-DARMCOMPUTECL=1` to the command below
 cmake .. -DARMCOMPUTE_ROOT=$BASEDIR/ComputeLibrary \
@@ -440,7 +459,7 @@ cmake .. -DARMCOMPUTE_ROOT=$BASEDIR/ComputeLibrary \
          -DTENSORFLOW_ROOT=$BASEDIR/tensorflow \
          -DTFLITE_LIB_ROOT=$BASEDIR/tensorflow/bazel-bin \
          -DFLATBUFFERS_ROOT=$BASEDIR/flatbuffers/install \
-         -D CMAKE_CXX_FLAGS=-Wno-error=missing-field-initializers
+         -D CMAKE_CXX_FLAGS="-Wno-error=missing-field-initializers -Wno-error=deprecated-declarations"
 make -j32
 mkdir $BASEDIR/benchmarking
 cd $BASEDIR/benchmarking
