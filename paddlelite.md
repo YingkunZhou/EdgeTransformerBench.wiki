@@ -23,14 +23,53 @@ git clone https://github.com/PaddlePaddle/Paddle-Lite.git #--depth=1
 
 # [how to build](https://qengineering.eu/install-paddle-lite-on-raspberry-pi-4.html)
 
+<details>
+<summary>
+关于编译脚本的定制化修改
+</summary>
+
+```diff
+diff --git a/lite/tools/build_android.sh b/lite/tools/build_android.sh
+index f3dceb9..cf8efac 100755
+--- a/lite/tools/build_android.sh
++++ b/lite/tools/build_android.sh
+@@ -76,7 +76,7 @@ WITH_CONVERT_TO_SSA=ON
+ # use Arm DNN library instead of built-in math library, defaults to OFF.
+ WITH_ARM_DNN_LIBRARY=OFF
+ # num of threads used during compiling..
+-readonly NUM_PROC=${LITE_BUILD_THREADS:-4}
++readonly NUM_PROC=32
+ 
+ 
+@@ -206,9 +206,6 @@ function make_tiny_publish_so {
+ 
+   # Step1. Create directory for compiling.
+   build_dir=$workspace/build.lite.android.$ARCH.$TOOLCHAIN
+-  if [ -d $build_dir ]; then
+-      rm -rf $build_dir
+-  fi
+   mkdir -p $build_dir
+   cd $build_dir
+ 
+diff --git a/lite/tools/build_linux.sh b/lite/tools/build_linux.sh
+index ace7a8b..1ff3c47 100755
+--- a/lite/tools/build_linux.sh
++++ b/lite/tools/build_linux.sh
+@@ -100,7 +100,7 @@ WITH_BENCHMARK=OFF
+ # use Arm DNN library instead of built-in math library, defaults to OFF.
+ WITH_ARM_DNN_LIBRARY=OFF
+ # num of threads used during compiling..
+-readonly NUM_PROC=${LITE_BUILD_THREADS:-4}
++readonly NUM_PROC=32
+```
+</details>
+
+
 ```bash
 # use conda gcc
 export CC=$HOME/miniforge3/bin/gcc
 export CXX=$HOME/miniforge3/bin/g++
-./lite/tools/build_linux.sh \
- --arch=armv8 \
- --with_extra=ON \
- --toolchain=gcc
+./lite/tools/build_linux.sh --arch=armv8 --with_extra=ON --toolchain=gcc
 ```
 
 <details>
