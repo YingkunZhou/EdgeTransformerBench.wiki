@@ -407,6 +407,25 @@ cd ComputeLibrary/
 # git checkout <tag_name> # e.g. v20.11
 # The machine used for this guide only has a Neon CPU which is why I only have "neon=1" but if 
 # your machine has an arm Gpu you can enable that by adding `opencl=1 embed_kernels=1 to the command below
+```
+
+```diff
+diff --git a/SConstruct b/SConstruct
+index 68c518a..05dfe9f 100644
+--- a/SConstruct
++++ b/SConstruct
+@@ -381,7 +381,7 @@ if 'x86' not in env['arch']:
+             auto_toolchain_prefix = "armv7l-tizen-linux-gnueabi-"
+     elif env['estate'] == '64' and 'v8' in env['arch']:
+         if env['os'] == 'linux':
+-            auto_toolchain_prefix = "aarch64-linux-gnu-"
++            auto_toolchain_prefix = ""
+         elif env['os'] == 'bare_metal':
+             auto_toolchain_prefix = "aarch64-elf-"
+         elif env['os'] == 'android':
+```
+
+```bash
 scons arch=arm64-v8a neon=1 extra_cxx_flags="-fPIC" benchmark_tests=0 validation_tests=0 -j 32
 cd $BASEDIR
 git clone "https://review.mlplatform.org/ml/armnn" --depth=1
