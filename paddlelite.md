@@ -17,7 +17,7 @@ TODO:
 # [paddlelite repo](https://github.com/PaddlePaddle/Paddle-Lite)
 
 ```bash
-git clone --depth=1 https://github.com/PaddlePaddle/Paddle-Lite.git
+git clone https://github.com/PaddlePaddle/Paddle-Lite.git #--depth=1
 # e241420f813bd91f5164f0d9ee0bc44166c0a172
 ```
 
@@ -27,7 +27,7 @@ git clone --depth=1 https://github.com/PaddlePaddle/Paddle-Lite.git
 # use conda gcc
 export CC=$HOME/miniforge3/bin/gcc
 export CXX=$HOME/miniforge3/bin/g++
-./lite/tools/build_linux.sh \                                                                                    
+./lite/tools/build_linux.sh \
  --arch=armv8 \
  --with_extra=ON \
  --toolchain=gcc
