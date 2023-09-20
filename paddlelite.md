@@ -38,8 +38,7 @@ index f3dceb9..cf8efac 100755
  WITH_ARM_DNN_LIBRARY=OFF
  # num of threads used during compiling..
 -readonly NUM_PROC=${LITE_BUILD_THREADS:-4}
-+readonly NUM_PROC=32
- 
++readonly NUM_PROC=32 
  
 @@ -206,9 +206,6 @@ function make_tiny_publish_so {
  
@@ -52,7 +51,7 @@ index f3dceb9..cf8efac 100755
    cd $build_dir
  
 diff --git a/lite/tools/build_linux.sh b/lite/tools/build_linux.sh
-index ace7a8b..1ff3c47 100755
+index ace7a8b..d3df143 100755
 --- a/lite/tools/build_linux.sh
 +++ b/lite/tools/build_linux.sh
 @@ -100,7 +100,7 @@ WITH_BENCHMARK=OFF
@@ -60,7 +59,17 @@ index ace7a8b..1ff3c47 100755
  WITH_ARM_DNN_LIBRARY=OFF
  # num of threads used during compiling..
 -readonly NUM_PROC=${LITE_BUILD_THREADS:-4}
-+readonly NUM_PROC=32
++readonly NUM_PROC=32 
+ 
+@@ -344,9 +344,6 @@ function make_publish_so {
+         build_dir=${build_dir}.kunlunxin_xpu
+     fi
+ 
+-    if [ -d $build_dir ]; then
+-        rm -rf $build_dir
+-    fi
+     mkdir -p $build_dir
+     cd $build_dir
 ```
 </details>
 
