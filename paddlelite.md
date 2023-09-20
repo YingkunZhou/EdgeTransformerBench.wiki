@@ -73,14 +73,14 @@ index 79fdbd8..7de771f 100644
  set(ANDROID_ARCH_ABI_LIST "arm64-v8a" "armeabi-v7a" "armeabi-v6" "armeabi" "mips" "mips64" "x86" "x86_64")
  set(ANDROID_STL_TYPE_LIST "c++_static" "gnustl_static" "c++_shared")
  
-+set(ANDROID_NDK /home/albert/work/work/android-ndk-r22b)
++set(ANDROID_NDK xxx/android-ndk-r22b)
  # Android ndk
  if(NOT DEFINED ANDROID_NDK)
      set(ANDROID_NDK $ENV{NDK_ROOT})
 ```
 
 ```bash
-export ANDROID_NDK=android-ndk-r22b
+export ANDROID_NDK=xxx/android-ndk-r22b
 ./lite/tools/build_android.sh --with_extra=ON --with_opencl=ON --toolchain=clang
 ```
 </details>
