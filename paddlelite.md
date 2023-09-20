@@ -155,7 +155,7 @@ export CC=/usr/bin/gcc
 export CXX=/usr/bin/g++ 
 export CXXFLAGS="-Wno-error=array-bounds -Wno-error=pessimizing-move"
 # $HOME/miniforge3/envs/py3.8/lib/python3.8/site-packages/setuptools/_vendor/packaging/version.py:196
-# version = '0.0+e241420'
+# version = '0.0+'+version
 cd Paddle-Lite
 ./lite/tools/build_linux.sh --arch=x86 --with_python=ON --with_extra=ON
 # cd build*
