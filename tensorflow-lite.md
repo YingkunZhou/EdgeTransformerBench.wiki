@@ -28,9 +28,8 @@ bazel build --verbose_failures -c opt //tensorflow/lite:tensorflowlite --define 
 bazel build --verbose_failures -c opt --config=monolithic tensorflow/lite/delegates/flex:tensorflowlite_flex --define tflite_with_xnnpack=true # --jobs 4
 
 # prepare include directory
-tar cf tensorflow-lite.tar tensorflow/lite
-cd ../include
-tar xf ../tensorflow-lite.tar
+cp -r tensorflow/lite include/tensorflow
+cp -r tensorflow/core include/tensorflow # for armnn
 find . ! \( -name '*.h' \) -type f -exec rm -f {} +
 cd -
 git clone https://github.com/google/flatbuffers.git --depth=1
@@ -481,6 +480,18 @@ cmake .. -DARMCOMPUTE_ROOT=$BASEDIR/ComputeLibrary \
          -DFLATBUFFERS_ROOT=$BASEDIR/flatbuffers/install \
          -D CMAKE_CXX_FLAGS="-Wno-error=missing-field-initializers -Wno-error=deprecated-declarations"
 make -j32
+cd $libtensorflow
+mkdir include/armnn
+cp -r $BASEDIR/armnn/include  include/armnn
+cp -r $BASEDIR/armnn/delegate include/armnn
+cp ~/work/tmp/armnn/build/libarmnn.so.33.0 lib
+cp ~/work/tmp/armnn/build/delegate/libarmnnDelegate.so.29.0 lib
+cd lib; ln -s libarmnn.so.33.0 libarmnn.so; ln -s libarmnn.so.33.0 libarmnn.so.33; ln -s libarmnnDelegate.so.29.0 libarmnnDelegate.so; ln -s libarmnnDelegate.so.29.0 libarmnnDelegate.so.29
+```
+
+demo
+
+```bash
 mkdir $BASEDIR/benchmarking
 cd $BASEDIR/benchmarking
 # Get the benchmarking binary.
