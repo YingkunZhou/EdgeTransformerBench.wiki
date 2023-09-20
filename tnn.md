@@ -96,6 +96,7 @@ building commands
 
 ```bash
 sudo apt install libprotoc-dev
+sudo apt install libomp-16-dev
 mkdir build && build
 cmake -D CMAKE_BUILD_TYPE=Release \
 -D CMAKE_SYSTEM_NAME=Linux \
@@ -171,11 +172,62 @@ LD_LIBRARY_PATH=$TNN_LIB ./tnn_perf-test
 - efficientformerv2 
   - cpu ✅
   - opencl ❌ runtime error
-- SwiftFormer ❌ runtime error
+- SwiftFormer
+<details>
+<summary>
+❌ runtime error
+</summary>
+
+```log
+E/tnn: RawBuffer2ArmBlob [File source/tnn/device/arm/acc/arm_layer_acc.cc][Line 135] RawBuffer2ArmBlob:: unsupported buffer and blob data type: 3, 0
+E/tnn: InitLayers [File source/tnn/core/default_network.cc][Line 321] Error Init layer /network.0/network.0.2/attn/Expand (err: 4096 or 0x1000)
+Segmentation fault (core dumped)
+```
+</details>
+
 - EMO ❌ conversion error
-- edgenext ❌ runtime error
-- mobilevitv2 ❌ runtime error
-- mobilevit ❌ runtime error
+- edgenext
+<details>
+<summary>
+❌ runtime error
+</summary>
+
+```log
+E/tnn: RawBuffer2ArmBlob [File source/tnn/device/arm/acc/arm_layer_acc.cc][Line 135] RawBuffer2ArmBlob:: unsupported buffer and blob data type: 3, 0
+E/tnn: InitLayers [File source/tnn/core/default_network.cc][Line 321] Error Init layer /stages.1/stages.1.1/xca/Expand (err: 4096 or 0x1000)
+Segmentation fault (core dumped)
+```
+</details>
+
+- mobilevitv2
+<details>
+<summary>
+❌ runtime error
+</summary>
+
+```log
+E/tnn: RawBuffer2ArmBlob [File source/tnn/device/arm/acc/arm_layer_acc.cc][Line 135] RawBuffer2ArmBlob:: unsupported buffer and blob data type: 3, 0
+E/tnn: InitLayers [File source/tnn/core/default_network.cc][Line 321] Error Init layer /layer_3/layer_3.1/global_rep/global_rep.0/pre_norm_attn/pre_norm_attn.1/Expand (err: 4096 or 0x1000)
+Segmentation fault (core dumped)
+```
+</details>
+
+- mobilevit
+<details>
+<summary>
+❌ runtime error
+</summary>
+
+```log
+ E source/tnn/optimizer/graph_matcher/ir.cc:584 the graph is not connected.
+E/tnn: Optimize [File source/tnn/optimizer/net_optimizer_convert_matmul_to_conv.cc][Line 77] code: 0x6000 msg: source/tnn/optimizer/graph_matcher/ir.cc:584 the graph is not connected.E/tnn: StrideSlice [File source/tnn/utils/dims_function_utils.cc][Line 164] StrideSliceV2Layer param of axes, ends, strides size is invalid
+E/tnn: StrideSlice [File source/tnn/utils/dims_function_utils.cc][Line 164] StrideSliceV2Layer param of axes, ends, strides size is invalid
+E/tnn: StrideSlice [File source/tnn/utils/dims_function_utils.cc][Line 164] StrideSliceV2Layer param of axes, ends, strides size is invalid
+E/tnn: Forward [File source/tnn/core/default_network.cc][Line 603] Forward error code: 0x1000 msg: StrideSliceV2Layer param of axes, ends, strides size is invalid, exit
+Segmentation fault (core dumped)
+```
+</details>
+
 - LeViT
   - cpu ✅
   - opencl ❌ runtime error
