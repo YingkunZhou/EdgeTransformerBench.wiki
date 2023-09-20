@@ -129,7 +129,15 @@ find a x86-64 machine
   - onnx opset-version 12 
     - cpu ✅
     - gpu ❌
-  - onnx opset-version > 12 ❌
+<details>
+<summary>
+onnx opset-version > 12 ❌convert error
+<summary>
+
+```bash
+tensorflow.lite.python.convert_phase.ConverterError: <unknown>:0: error: loc(callsite(callsite(fused["Reshape:", "onnx_tf_prefix_/network.0/network.0.2/attn/Reshape_1@__inference___call___2760"] at fused["PartitionedCall:", "PartitionedCall@__inference_signature_wrapper_3178"]) at fused["PartitionedCall:", "PartitionedCall"])): 'tfl.reshape' op requires 'output' number of elements to match 'input' number of elements, but got 150528 and 48
+```
+</details>
 - EMO 
 <details>
 <summary>
@@ -190,7 +198,18 @@ ERROR: Node number 720 (IF) failed to prepare.
   - onnx opset-version 12
     - cpu ✅
     - gpu ❌
-  - onnx opset-version > 12 ❌
+<details>
+<summary> 
+onnx opset-version > 12 ❌ runtime error
+</summary>
+
+```log
+ERROR: tensorflow/lite/kernels/reshape.cc:92 num_input_elements != num_output_elements (0 != 8)
+ERROR: Node number 0 (RESHAPE) failed to prepare.
+ERROR: Node number 82 (IF) failed to prepare.
+Segmentation fault (core dumped)
+```
+</details>
 
 # how to use
 
