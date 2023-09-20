@@ -715,3 +715,98 @@ tf_efficientnetv2_b3 model doesn't exist!!!
 ```
 </details>
 
+# paddle lite
+
+commid id: `edea477553f595512fcbcaf9faf977494129f3d9`
+
+<details>
+<summary>cortex-A78 @ 1 thread @ 2.2GHz </summary>
+
+```bash
+$ MODEL=ALL make run-pdlite-perf
+LD_LIBRARY_PATH=/home/loongson/work/EdgeTransformerPerf/.libs/Paddle-Lite/lib bin/pdlite-perf --only-test ALL --backend z
+INFO: Using CPU backend
+INFO: Using num_threads == 1
+Creating PaddlePredictor: efficientformerv2_s0
+[I  9/20 16:25:39.297 ...ork/Paddle-Lite/lite/core/device_info.cc:283 get_cpu_arch] Unknow cpu arch: 3394
+[I  9/20 16:25:39.299 ...ork/Paddle-Lite/lite/core/device_info.cc:1330 Setup] ARM multiprocessors name: MODEL NAME      : ARMV8 PROCESSOR REV 1 (V8L)
+
+[I  9/20 16:25:39.299 ...ork/Paddle-Lite/lite/core/device_info.cc:1331 Setup] ARM multiprocessors number: 12
+[I  9/20 16:25:39.299 ...ork/Paddle-Lite/lite/core/device_info.cc:1333 Setup] ARM multiprocessors ID: 0, max freq: 2201, min freq: 2201, cluster ID: 0, CPU ARCH: A-1
+[I  9/20 16:25:39.299 ...ork/Paddle-Lite/lite/core/device_info.cc:1339 Setup] L1 DataCache size is: 
+[I  9/20 16:25:39.299 ...ork/Paddle-Lite/lite/core/device_info.cc:1341 Setup] 64 KB
+[I  9/20 16:25:39.299 ...ork/Paddle-Lite/lite/core/device_info.cc:1343 Setup] L2 Cache size is: 
+[I  9/20 16:25:39.299 ...ork/Paddle-Lite/lite/core/device_info.cc:1345 Setup] 256 KB
+[I  9/20 16:25:39.299 ...ork/Paddle-Lite/lite/core/device_info.cc:1347 Setup] L3 Cache size is: 
+[I  9/20 16:25:39.299 ...ork/Paddle-Lite/lite/core/device_info.cc:1349 Setup] 2048 KB
+[I  9/20 16:25:39.299 ...ork/Paddle-Lite/lite/core/device_info.cc:1351 Setup] Total memory: 31322864KB
+[I  9/20 16:25:39.299 ...ork/Paddle-Lite/lite/core/device_info.cc:1352 Setup] SVE2 support: 0
+[I  9/20 16:25:39.299 ...ork/Paddle-Lite/lite/core/device_info.cc:1353 Setup] SVE2 f32mm support: 0
+[I  9/20 16:25:39.299 ...ork/Paddle-Lite/lite/core/device_info.cc:1354 Setup] SVE2 i8mm support: 0
+(index: 985,  score: 11.863880), (index: 644,  score: 5.181920), (index: 309,  score: 3.783359), 
+[382 iters] min =  51.10ms max =  52.86ms median =  52.46ms mean =  52.44ms
+Creating PaddlePredictor: efficientformerv2_s1
+(index: 985,  score: 13.485666), (index: 984,  score: 4.418849), (index: 308,  score: 4.411816), 
+[252 iters] min =  79.01ms max =  80.02ms median =  79.63ms mean =  79.60ms
+Creating PaddlePredictor: efficientformerv2_s2
+(index: 985,  score: 12.741438), (index: 22,  score: 3.938634), (index: 80,  score: 3.552274), 
+[147 iters] min = 135.97ms max = 137.32ms median = 136.88ms mean = 136.84ms
+SwiftFormer_XS model doesn't exist!!!
+SwiftFormer_S model doesn't exist!!!
+SwiftFormer_L1 model doesn't exist!!!
+EMO_1M model doesn't exist!!!
+EMO_2M model doesn't exist!!!
+EMO_5M model doesn't exist!!!
+EMO_6M model doesn't exist!!!
+Creating PaddlePredictor: edgenext_xx_small
+[I  9/20 16:26:54.847 ...Paddle-Lite/lite/operators/squeeze_op.cc:124 AttachImpl] PaddleLiteV2.12 remove XShape OutputTensor for SqueezeOp.
+(index: 985,  score: 10.566197), (index: 309,  score: 5.252448), (index: 310,  score: 4.913684), 
+[328 iters] min =  60.09ms max =  61.70ms median =  61.14ms mean =  61.14ms
+Creating PaddlePredictor: edgenext_x_small
+[I  9/20 16:27:19.956 ...Paddle-Lite/lite/operators/squeeze_op.cc:124 AttachImpl] PaddleLiteV2.12 remove XShape OutputTensor for SqueezeOp.
+(index: 985,  score: 9.699077), (index: 309,  score: 4.416987), (index: 308,  score: 3.542241), 
+[187 iters] min = 106.66ms max = 108.06ms median = 107.48ms mean = 107.47ms
+Creating PaddlePredictor: edgenext_small
+[I  9/20 16:27:45.155 ...Paddle-Lite/lite/operators/squeeze_op.cc:124 AttachImpl] PaddleLiteV2.12 remove XShape OutputTensor for SqueezeOp.
+(index: 985,  score: 12.120754), (index: 309,  score: 4.450460), (index: 308,  score: 3.965276), 
+[103 iters] min = 190.68ms max = 196.24ms median = 195.26ms mean = 195.18ms
+mobilevitv2_050 model doesn't exist!!!
+mobilevitv2_075 model doesn't exist!!!
+mobilevitv2_100 model doesn't exist!!!
+mobilevitv2_125 model doesn't exist!!!
+mobilevitv2_150 model doesn't exist!!!
+mobilevitv2_175 model doesn't exist!!!
+mobilevitv2_200 model doesn't exist!!!
+Creating PaddlePredictor: mobilevit_xx_small
+(index: 985,  score: 12.435376), (index: 309,  score: 6.497385), (index: 308,  score: 6.236424), 
+[339 iters] min =  58.55ms max =  59.35ms median =  59.02ms mean =  59.02ms
+Creating PaddlePredictor: mobilevit_x_small
+(index: 985,  score: 13.047843), (index: 89,  score: 6.821341), (index: 309,  score: 5.869913), 
+[161 iters] min = 121.19ms max = 125.37ms median = 124.65ms mean = 124.64ms
+Creating PaddlePredictor: mobilevit_small
+(index: 985,  score: 10.445730), (index: 309,  score: 3.723504), (index: 838,  score: 3.721817), 
+[104 iters] min = 191.60ms max = 193.43ms median = 192.65ms mean = 192.68ms
+Creating PaddlePredictor: LeViT_128S
+(index: 985,  score: 11.709342), (index: 308,  score: 3.568015), (index: 309,  score: 3.375860), 
+[578 iters] min =  34.32ms max =  34.95ms median =  34.67ms mean =  34.66ms
+Creating PaddlePredictor: LeViT_128
+(index: 985,  score: 11.346714), (index: 309,  score: 3.408517), (index: 113,  score: 3.297331), 
+[425 iters] min =  45.43ms max =  47.43ms median =  47.16ms mean =  47.15ms
+Creating PaddlePredictor: LeViT_192
+(index: 985,  score: 11.811453), (index: 324,  score: 3.397026), (index: 326,  score: 3.303875), 
+[312 iters] min =  63.81ms max =  64.49ms median =  64.15ms mean =  64.15ms
+Creating PaddlePredictor: LeViT_256
+(index: 985,  score: 11.188838), (index: 108,  score: 3.035203), (index: 309,  score: 2.935844), 
+[190 iters] min = 101.78ms max = 106.04ms median = 105.57ms mean = 105.53ms
+Creating PaddlePredictor: resnet50
+(index: 985,  score: 7.986873), (index: 113,  score: -5.246380), (index: 310,  score: -5.445833), 
+[95 iters] min = 211.39ms max = 213.49ms median = 212.77ms mean = 212.75ms
+Creating PaddlePredictor: mobilenetv3_large_100
+(index: 985,  score: 9.726584), (index: 310,  score: 2.717168), (index: 308,  score: 2.388681), 
+[933 iters] min =  21.24ms max =  21.82ms median =  21.45ms mean =  21.45ms
+tf_efficientnetv2_b0 model doesn't exist!!!
+tf_efficientnetv2_b1 model doesn't exist!!!
+tf_efficientnetv2_b2 model doesn't exist!!!
+tf_efficientnetv2_b3 model doesn't exist!!!
+```
+</details>
