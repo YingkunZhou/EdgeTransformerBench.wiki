@@ -5,6 +5,8 @@
 # by default, we use system officical clang
 export CC=/usr/bin/clang-16
 export CXX=/usr/bin/clang++-16
+# if encount uint8_t not defined and header file at the top of c++ file
+#include <cstdint>
 ```
 
 <details>
