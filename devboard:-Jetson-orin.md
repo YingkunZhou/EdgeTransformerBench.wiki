@@ -648,3 +648,68 @@ Creating MNN Interpreter: tf_efficientnetv2_b3
 [506 iters] min =  39.04ms max =  43.04ms median =  39.56ms mean =  39.56ms
 ```
 </details>
+
+# tnn
+
+<details>
+<summary>cortex-A78 @ 1 thread @ 2.2GHz </summary>
+
+```bash
+$ MODEL=ALL make run-tnn-perf               
+LD_LIBRARY_PATH=/home/loongson/work/EdgeTransformerPerf/.libs/TNN/install/lib bin/tnn-perf --only-test ALL --backend z
+INFO: Using CPU backend
+INFO: Using num_threads == 1
+Creating TNN net: efficientformerv2_s0
+(index: 985,  score: 11.718507), (index: 644,  score: 4.943151), (index: 309,  score: 3.836673), 
+[445 iters] min =  44.56ms max =  55.45ms median =  44.92ms mean =  45.01ms
+Creating TNN net: efficientformerv2_s1
+(index: 985,  score: 13.267982), (index: 984,  score: 4.345347), (index: 308,  score: 4.289361), 
+[293 iters] min =  67.87ms max =  69.30ms median =  68.41ms mean =  68.40ms
+Creating TNN net: efficientformerv2_s2
+(index: 985,  score: 12.624017), (index: 22,  score: 3.935431), (index: 309,  score: 3.621786), 
+[167 iters] min = 118.82ms max = 121.19ms median = 120.41ms mean = 120.40ms
+SwiftFormer_XS model doesn't exist!!!
+SwiftFormer_S model doesn't exist!!!
+SwiftFormer_L1 model doesn't exist!!!
+EMO_1M model doesn't exist!!!
+EMO_2M model doesn't exist!!!
+EMO_5M model doesn't exist!!!
+EMO_6M model doesn't exist!!!
+edgenext_xx_small model doesn't exist!!!
+edgenext_x_small model doesn't exist!!!
+edgenext_small model doesn't exist!!!
+mobilevitv2_050 model doesn't exist!!!
+mobilevitv2_075 model doesn't exist!!!
+mobilevitv2_100 model doesn't exist!!!
+mobilevitv2_125 model doesn't exist!!!
+mobilevitv2_150 model doesn't exist!!!
+mobilevitv2_175 model doesn't exist!!!
+mobilevitv2_200 model doesn't exist!!!
+mobilevit_xx_small model doesn't exist!!!
+mobilevit_x_small model doesn't exist!!!
+mobilevit_small model doesn't exist!!!
+Creating TNN net: LeViT_128S
+(index: 985,  score: 11.709329), (index: 308,  score: 3.567969), (index: 309,  score: 3.375843), 
+[571 iters] min =  34.71ms max =  35.40ms median =  35.04ms mean =  35.04ms
+Creating TNN net: LeViT_128
+(index: 985,  score: 11.346685), (index: 309,  score: 3.408514), (index: 113,  score: 3.297297), 
+[416 iters] min =  46.24ms max =  48.65ms median =  48.20ms mean =  48.19ms
+Creating TNN net: LeViT_192
+(index: 985,  score: 11.811436), (index: 324,  score: 3.397015), (index: 326,  score: 3.303873), 
+[308 iters] min =  64.83ms max =  65.39ms median =  65.02ms mean =  65.04ms
+Creating TNN net: LeViT_256
+(index: 985,  score: 11.188828), (index: 108,  score: 3.035164), (index: 309,  score: 2.935831), 
+[198 iters] min = 100.88ms max = 102.12ms median = 101.21ms mean = 101.26ms
+Creating TNN net: resnet50
+(index: 985,  score: 7.986876), (index: 113,  score: -5.246382), (index: 310,  score: -5.445831), 
+[93 iters] min = 212.65ms max = 217.18ms median = 216.20ms mean = 216.21ms
+Creating TNN net: mobilenetv3_large_100
+(index: 985,  score: 9.726579), (index: 310,  score: 2.717163), (index: 308,  score: 2.388682), 
+[1042 iters] min =  19.11ms max =  19.48ms median =  19.19ms mean =  19.20ms
+tf_efficientnetv2_b0 model doesn't exist!!!
+tf_efficientnetv2_b1 model doesn't exist!!!
+tf_efficientnetv2_b2 model doesn't exist!!!
+tf_efficientnetv2_b3 model doesn't exist!!!
+```
+</details>
+
