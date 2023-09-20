@@ -73,12 +73,29 @@ index ace7a8b..d3df143 100755
 ```
 </details>
 
+in order to build with clang successfully, need
+```diff
+diff --git a/lite/api/paddle_place.h b/lite/api/paddle_place.h
+index c5757b8..2c87f41 100644
+--- a/lite/api/paddle_place.h
++++ b/lite/api/paddle_place.h
+@@ -15,6 +15,7 @@
+ #pragma once
+ #include <set>
+ #include <string>
++#include <stdint.h>
+```
+
 
 ```bash
-# use conda gcc
-export CC=$HOME/miniforge3/bin/gcc
-export CXX=$HOME/miniforge3/bin/g++
-./lite/tools/build_linux.sh --arch=armv8 --with_extra=ON --toolchain=gcc
+## use conda gcc
+# export CC=$HOME/miniforge3/bin/gcc
+#export CXX=$HOME/miniforge3/bin/g++
+#./lite/tools/build_linux.sh --arch=armv8 --with_extra=ON --toolchain=gcc
+# use system clang which is much better than gcc (inference performance)
+export CXX=/usr/bin/clang++-16
+export CC=/usr/bin/clang-16 
+./lite/tools/build_linux.sh --arch=armv8 --with_extra=ON --toolchain=clang
 ```
 
 <details>
