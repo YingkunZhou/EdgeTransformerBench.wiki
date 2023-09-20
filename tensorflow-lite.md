@@ -1,6 +1,12 @@
 
 # how to build
 
+```bash
+# by default, we use system officical clang
+export CC=/usr/bin/clang-16
+export CXX=/usr/bin/clang++-16
+```
+
 <details>
 <summary>build commands</summary>
 
