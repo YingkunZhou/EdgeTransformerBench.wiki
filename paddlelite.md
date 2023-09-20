@@ -61,9 +61,30 @@ LD_LIBRARY_PATH=$PDLITE_LIB ./pdlite_perf --only-test=efficientformerv2_s0 #2>/d
   3. 部分 op 采用 cl::Buffer 内存对象会有很好的性能，比如 reshape，transpose，keep_dims 为 false 的 argmax，reduce 等。 支持两种内存对象可配置，通过环境变量 OPENCL_MEMORY_CONFIG_FILE 设置『OpenCL 内存对象配置文件』，实现人为指定部分 op使用 cl::Buffer 实现；
 - 设置 OpenCL 与 CPU 异构推理 对于 cl::Image2D 和 cl::Buffer 均无法支持或者性能差的算子，可以人为指定部分 op 跑 CPU 的实现，可通过环境变量 OPENCL_MEMORY_CONFIG_FILE 设置『OpenCL 内存对象配置文件』实现。 如下的例子使用 benchmark 工具，输入为 PaddlePaddle 的部署模型格式，网络模型为 ch_PP-OCRv3_rec_infer，其中 conv2d，depthwise_conv2d 和 pool2d 三个 op 指定为跑 CPU 实现，剩余 op 跑 OpenCL 后端默认实现(大部分为 cl::Image2D)。
 
+<details>
+<summary>build patch/commands</summary>
+
+```diff
+diff --git a/cmake/os/android.cmake b/cmake/os/android.cmake
+index 79fdbd8..7de771f 100644
+--- a/cmake/os/android.cmake
++++ b/cmake/os/android.cmake
+@@ -16,6 +16,7 @@ set(ANDROID TRUE)
+ set(ANDROID_ARCH_ABI_LIST "arm64-v8a" "armeabi-v7a" "armeabi-v6" "armeabi" "mips" "mips64" "x86" "x86_64")
+ set(ANDROID_STL_TYPE_LIST "c++_static" "gnustl_static" "c++_shared")
+ 
++set(ANDROID_NDK /home/albert/work/work/android-ndk-r22b)
+ # Android ndk
+ if(NOT DEFINED ANDROID_NDK)
+     set(ANDROID_NDK $ENV{NDK_ROOT})
+```
+
 ```bash
+export ANDROID_NDK=android-ndk-r22b
 ./lite/tools/build_android.sh --with_extra=ON --with_opencl=ON --toolchain=clang
 ```
+</details>
+
 
 ## [how to convert model](https://www.paddlepaddle.org.cn/documentation/docs/zh/develop/guides/model_convert/convert_with_x2paddle_cn.html)
 
