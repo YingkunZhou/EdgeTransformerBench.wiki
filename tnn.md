@@ -244,7 +244,19 @@ Segmentation fault (core dumped)
 ```
 </details>
 
-- EMO ❌ conversion error
+- EMO
+<details>
+<summary>
+❌ conversion error
+</summary>
+
+```log
+D/tnn: get_node_attr_ai [File tools/onnx2tnn/src/core/onnx_utiliE/tnn: TNNWriteProto [File tools/onnx2tnn/src/core/onnx2tnn.cc][Line 326] error::op convert failed onnx:Mod
+
+Segmentation fault (core dumped)
+```
+</details>
+
 - edgenext
 <details>
 <summary>
