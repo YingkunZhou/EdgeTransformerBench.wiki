@@ -126,7 +126,7 @@ ln -s ../../../build/tools/onnx2tnn/onnx-converter/onnx2tnn.cpython-38-aarch64-l
 
 <details>
 <summary>
-if use system clang(we recommend), modify the CMakeLists.txt first, and then we will try to build with CUDA(optional) in jetson orin
+if use system clang(Recommend), modify the CMakeLists.txt first, and then we will try to build with CUDA(optional) in jetson orin
 </summary>
 
 ```diff
