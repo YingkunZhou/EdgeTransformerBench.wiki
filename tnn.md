@@ -101,7 +101,6 @@ cmake -D CMAKE_BUILD_TYPE=Release \
 -D TNN_OPENCL_ENABLE=ON \
 -D CMAKE_SYSTEM_PROCESSOR=aarch64 \
 -D TNN_BUILD_SHARED=ON \
--D CMAKE_INSTALL_PREFIX=../install .. \
 
 # in order to build convertor
 -D TNN_CONVERTER_ENABLE=ON \
@@ -110,13 +109,11 @@ cmake -D CMAKE_BUILD_TYPE=Release \
 -D TNN_DYNAMIC_RANGE_QUANTIZATION_ENABLE=ON \
 
 export LIBRARY_PATH=$HOME/miniforge3/envs/py3.8/lib
-make install -j32
-cd ../install && mkdir include
-cp -r ../include/tnn include
-cp ../build/dynamic_range_quantization bin
-cp ../build/model_check bin
-cp ../build/libTNN.so.0.3.0.0 lib
-cd lib; ln -s libTNN.so.0.3.0.0 libTNN.so.0; ln -s libTNN.so.0 libTNN.so; cd -
+make -j32
+mkdir -p ../install/include && mkdir -p ../install/lib
+cp -a libTNN.so* ../install/lib
+cp -r ../include/tnn ../install/include
+
 # reference to tools/onnx2tnn/onnx-converter/build.sh
 cd ../tools/onnx2tnn/onnx-converter
 ln -s ../../../build/tools/onnx2tnn/onnx-converter/onnx2tnn.cpython-38-aarch64-linux-gnu.so .
@@ -184,8 +181,13 @@ cmake -D CMAKE_BUILD_TYPE=Release \
 -D TNN_OPENCL_ENABLE=ON \
 -D CMAKE_SYSTEM_PROCESSOR=aarch64 \
 -D TNN_BUILD_SHARED=ON \
--D CMAKE_INSTALL_PREFIX=../install .. \
 -D TNN_CUDA_ENABLE=ON -D TNN_TENSORRT_ENABLE=ON
+
+make -j32
+
+mkdir -p ../install/include && mkdir -p ../install/lib
+cp -a libTNN.so* ../install/lib
+cp -r ../include/tnn ../install/include
 ```
 </details>
 
