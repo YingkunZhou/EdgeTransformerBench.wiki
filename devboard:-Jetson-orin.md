@@ -816,7 +816,7 @@ tf_efficientnetv2_b3 model doesn't exist!!!
 commit id: `f12ce2113e361dac536d95d6f1b396048259a3c3`
 
 <details>
-<summary>cortex-A78 @ 1 thread @ 2.2GHz **with opencv resize** </summary>
+<summary>cortex-A78 @ 1 thread @ 2.2GHz **with fp32** </summary>
 
 ```bash
 $ MODEL=ALL make run-tflite-perf
@@ -928,7 +928,7 @@ WARNING: Attempting to use a delegate that only supports static-sized tensors wi
 </details>
 
 <details>
-<summary>cortex-A78 @ 1 thread @ 2.2GHz **with pillow resize** </summary>
+<summary>cortex-A78 @ 1 thread @ 2.2GHz **with bf16** </summary>
 
 ```bash
 $ MODEL=ALL make run-tflite-perf
