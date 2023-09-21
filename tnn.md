@@ -4,8 +4,7 @@ TODO:
 # [TNN repo](https://github.com/Tencent/TNN)
 
 ```bash
-git clone --depth=1 https://github.com/Tencent/TNN.git
-# 0afdc3b3ad1f5b3bea205ed3426ed2235481a3a7
+git clone https://github.com/Tencent/TNN.git # --depth=1
 ```
 
 # [how to build](https://qengineering.eu/install-tnn-on-raspberry-pi-4.html)
