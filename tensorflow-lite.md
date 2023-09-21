@@ -131,12 +131,13 @@ find a x86-64 machine
 <details>
 <summary>
 onnx opset-version > 12 ❌convert error
-<summary>
+</summary>
 
 ```bash
 tensorflow.lite.python.convert_phase.ConverterError: <unknown>:0: error: loc(callsite(callsite(fused["Reshape:", "onnx_tf_prefix_/network.0/network.0.2/attn/Reshape_1@__inference___call___2760"] at fused["PartitionedCall:", "PartitionedCall@__inference_signature_wrapper_3178"]) at fused["PartitionedCall:", "PartitionedCall"])): 'tfl.reshape' op requires 'output' number of elements to match 'input' number of elements, but got 150528 and 48
 ```
 </details>
+
 - EMO 
 <details>
 <summary>
