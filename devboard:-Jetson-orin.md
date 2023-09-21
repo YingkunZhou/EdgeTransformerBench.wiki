@@ -810,3 +810,119 @@ tf_efficientnetv2_b2 model doesn't exist!!!
 tf_efficientnetv2_b3 model doesn't exist!!!
 ```
 </details>
+
+# tensorflow lite
+
+commit id: `f12ce2113e361dac536d95d6f1b396048259a3c3`
+
+<details>
+<summary>cortex-A78 @ 1 thread @ 2.2GHz </summary>
+
+```bash
+$ MODEL=ALL make run-tflite-perf
+LD_LIBRARY_PATH=/home/loongson/work/EdgeTransformerPerf/.libs/tensorflow/lib bin/tflite-perf --only-test ALL --backend z
+INFO: Using num_threads == 1
+Creating tflite runtime interpreter: efficientformerv2_s0
+INFO: Created TensorFlow Lite delegate for select TF ops.
+INFO: TfLiteFlexDelegate delegate: 35 nodes delegated out of 831 nodes with 35 partitions.
+
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+(index: 985,  score: 12.656642), (index: 108,  score: 5.208982), (index: 984,  score: 4.614052), 
+[393 iters] min =  47.14ms max =  52.47ms median =  50.95ms mean =  50.95ms
+Creating tflite runtime interpreter: efficientformerv2_s1
+(index: 985,  score: 14.401400), (index: 512,  score: 7.133657), (index: 326,  score: 6.300667), 
+[266 iters] min =  74.48ms max =  86.93ms median =  75.07ms mean =  75.41ms
+Creating tflite runtime interpreter: efficientformerv2_s2
+(index: 985,  score: 12.294003), (index: 108,  score: 4.097857), (index: 644,  score: 4.059546), 
+[165 iters] min = 112.97ms max = 125.55ms median = 121.02ms mean = 121.25ms
+Creating tflite runtime interpreter: SwiftFormer_XS
+(index: 985,  score: 11.656082), (index: 309,  score: 4.865403), (index: 883,  score: 4.670465), 
+[392 iters] min =  50.57ms max =  53.85ms median =  50.91ms mean =  51.04ms
+Creating tflite runtime interpreter: SwiftFormer_S
+(index: 985,  score: 14.615710), (index: 720,  score: 5.028010), (index: 89,  score: 4.631391), 
+[305 iters] min =  65.05ms max =  69.67ms median =  65.52ms mean =  65.74ms
+Creating tflite runtime interpreter: SwiftFormer_L1
+(index: 985,  score: 14.904846), (index: 310,  score: 4.374226), (index: 309,  score: 4.088094), 
+[219 iters] min =  85.55ms max =  92.39ms median =  91.46ms mean =  91.45ms
+EMO_1M model doesn't exist!!!
+EMO_2M model doesn't exist!!!
+EMO_5M model doesn't exist!!!
+EMO_6M model doesn't exist!!!
+Creating tflite runtime interpreter: edgenext_xx_small
+WARNING: Attempting to use a delegate that only supports static-sized tensors with a graph that has dynamic-sized tensors (tensor#996 is a dynamic-sized tensor).
+(index: 985,  score: 10.574258), (index: 310,  score: 5.127322), (index: 309,  score: 4.813240), 
+[350 iters] min =  56.69ms max =  57.53ms median =  57.16ms mean =  57.15ms
+Creating tflite runtime interpreter: edgenext_x_small
+WARNING: Attempting to use a delegate that only supports static-sized tensors with a graph that has dynamic-sized tensors (tensor#1489 is a dynamic-sized tensor).
+(index: 985,  score: 9.733109), (index: 309,  score: 4.522947), (index: 308,  score: 3.611678), 
+[190 iters] min = 101.79ms max = 114.17ms median = 105.26ms mean = 105.32ms
+Creating tflite runtime interpreter: edgenext_small
+WARNING: Attempting to use a delegate that only supports static-sized tensors with a graph that has dynamic-sized tensors (tensor#1489 is a dynamic-sized tensor).
+(index: 985,  score: 12.168671), (index: 309,  score: 4.481769), (index: 308,  score: 3.972034), 
+[141 iters] min = 142.12ms max = 143.33ms median = 142.72ms mean = 142.74ms
+Creating tflite runtime interpreter: mobilevitv2_050
+(index: 985,  score: 8.845340), (index: 309,  score: 3.012393), (index: 89,  score: 2.800360), 
+[368 iters] min =  53.70ms max =  57.60ms median =  54.28ms mean =  54.49ms
+Creating tflite runtime interpreter: mobilevitv2_075
+(index: 985,  score: 8.063389), (index: 309,  score: 2.647400), (index: 308,  score: 2.150668), 
+[220 iters] min =  89.54ms max =  96.99ms median =  90.90ms mean =  91.03ms
+Creating tflite runtime interpreter: mobilevitv2_100
+(index: 985,  score: 8.255550), (index: 557,  score: 2.322341), (index: 309,  score: 2.029139), 
+[153 iters] min = 130.78ms max = 133.82ms median = 131.38ms mean = 131.44ms
+Creating tflite runtime interpreter: mobilevitv2_125
+(index: 985,  score: 8.210611), (index: 309,  score: 2.192470), (index: 132,  score: 1.299099), 
+[115 iters] min = 161.27ms max = 180.04ms median = 174.38ms mean = 174.96ms
+Creating tflite runtime interpreter: mobilevitv2_150
+(index: 985,  score: 8.838170), (index: 308,  score: 2.144078), (index: 301,  score: 2.063063), 
+[89 iters] min = 222.64ms max = 229.95ms median = 225.57ms mean = 225.70ms
+Creating tflite runtime interpreter: mobilevitv2_175
+(index: 985,  score: 8.673342), (index: 309,  score: 2.117110), (index: 494,  score: 1.783873), 
+[73 iters] min = 268.11ms max = 280.99ms median = 277.46ms mean = 277.76ms
+Creating tflite runtime interpreter: mobilevitv2_200
+(index: 985,  score: 8.597152), (index: 309,  score: 2.462746), (index: 883,  score: 2.262056), 
+[60 iters] min = 334.46ms max = 337.80ms median = 336.17ms mean = 336.13ms
+Creating tflite runtime interpreter: mobilevit_xx_small
+(index: 985,  score: 12.612990), (index: 309,  score: 6.408935), (index: 883,  score: 6.122792), 
+[386 iters] min =  51.66ms max =  53.13ms median =  51.89ms mean =  51.92ms
+Creating tflite runtime interpreter: mobilevit_x_small
+(index: 985,  score: 11.732212), (index: 951,  score: 6.617014), (index: 723,  score: 5.806361), 
+[159 iters] min = 116.51ms max = 127.74ms median = 126.55ms mean = 126.43ms
+Creating tflite runtime interpreter: mobilevit_small
+(index: 985,  score: 10.606143), (index: 838,  score: 4.171906), (index: 309,  score: 4.077430), 
+[118 iters] min = 168.88ms max = 171.00ms median = 169.47ms mean = 169.53ms
+Creating tflite runtime interpreter: LeViT_128S
+(index: 985,  score: 11.371873), (index: 949,  score: 4.906947), (index: 904,  score: 4.606572), 
+[1086 iters] min =  17.45ms max =  18.73ms median =  18.42ms mean =  18.42ms
+Creating tflite runtime interpreter: LeViT_128
+(index: 985,  score: 11.173519), (index: 111,  score: 3.877256), (index: 783,  score: 3.428816), 
+[800 iters] min =  24.69ms max =  36.96ms median =  24.93ms mean =  25.01ms
+Creating tflite runtime interpreter: LeViT_192
+(index: 985,  score: 11.933888), (index: 326,  score: 3.711475), (index: 324,  score: 3.631554), 
+[597 iters] min =  33.30ms max =  36.03ms median =  33.46ms mean =  33.55ms
+Creating tflite runtime interpreter: LeViT_256
+(index: 985,  score: 11.975584), (index: 309,  score: 3.963905), (index: 310,  score: 3.277127), 
+[398 iters] min =  50.03ms max =  61.86ms median =  50.22ms mean =  50.36ms
+Creating tflite runtime interpreter: resnet50
+(index: 985,  score: 8.152997), (index: 113,  score: -5.376539), (index: 310,  score: -5.619974), 
+[196 iters] min = 102.10ms max = 103.59ms median = 102.43ms mean = 102.50ms
+Creating tflite runtime interpreter: mobilenetv3_large_100
+(index: 985,  score: 9.779805), (index: 310,  score: 2.848756), (index: 308,  score: 2.550093), 
+[912 iters] min =  20.52ms max =  22.66ms median =  21.94ms mean =  21.94ms
+Creating tflite runtime interpreter: tf_efficientnetv2_b0
+WARNING: Attempting to use a delegate that only supports static-sized tensors with a graph that has dynamic-sized tensors (tensor#649 is a dynamic-sized tensor).
+(index: 985,  score: 9.519145), (index: 309,  score: 2.452715), (index: 310,  score: 2.307111), 
+[418 iters] min =  47.34ms max =  51.05ms median =  47.67ms mean =  47.87ms
+Creating tflite runtime interpreter: tf_efficientnetv2_b1
+WARNING: Attempting to use a delegate that only supports static-sized tensors with a graph that has dynamic-sized tensors (tensor#788 is a dynamic-sized tensor).
+(index: 985,  score: 9.741409), (index: 309,  score: 2.442716), (index: 310,  score: 2.206350), 
+[271 iters] min =  71.02ms max =  75.32ms median =  73.93ms mean =  73.96ms
+Creating tflite runtime interpreter: tf_efficientnetv2_b2
+WARNING: Attempting to use a delegate that only supports static-sized tensors with a graph that has dynamic-sized tensors (tensor#822 is a dynamic-sized tensor).
+(index: 985,  score: 10.074444), (index: 883,  score: 2.494984), (index: 309,  score: 2.232294), 
+[196 iters] min = 101.63ms max = 103.59ms median = 102.02ms mean = 102.07ms
+Creating tflite runtime interpreter: tf_efficientnetv2_b3
+WARNING: Attempting to use a delegate that only supports static-sized tensors with a graph that has dynamic-sized tensors (tensor#958 is a dynamic-sized tensor).
+(index: 985,  score: 8.897607), (index: 955,  score: 2.766511), (index: 310,  score: 2.308449), 
+[119 iters] min = 167.57ms max = 169.85ms median = 168.07ms mean = 168.17ms
+```
+</details>
