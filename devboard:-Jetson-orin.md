@@ -930,6 +930,8 @@ WARNING: Attempting to use a delegate that only supports static-sized tensors wi
 <details>
 <summary>cortex-A78 @ 1 thread @ 2.2GHz **with pillow resize** </summary>
 
+```bash
+$ MODEL=ALL make run-tflite-perf
 LD_LIBRARY_PATH=/home/loongson/work/EdgeTransformerPerf/.libs/tensorflow/lib bin/tflite-perf --only-test ALL --backend z
 INFO: Using num_threads == 1
 Creating tflite runtime interpreter: efficientformerv2_s0
@@ -1034,5 +1036,6 @@ Creating tflite runtime interpreter: tf_efficientnetv2_b3
 WARNING: Attempting to use a delegate that only supports static-sized tensors with a graph that has dynamic-sized tensors (tensor#958 is a dynamic-sized tensor).
 (index: 985,  score: 9.089396), (index: 955,  score: 2.892823), (index: 947,  score: 2.188147), 
 [61 iters] min = 327.16ms max = 333.35ms median = 328.78ms mean = 329.44ms
+```
 </details>
 
