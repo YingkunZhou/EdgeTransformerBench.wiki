@@ -25,14 +25,14 @@ export ANDROID_NDK=$PWD/android-ndk-r22b
 cmake -DCMAKE_TOOLCHAIN_FILE="$ANDROID_NDK/build/cmake/android.toolchain.cmake" \
     -DANDROID_ABI="arm64-v8a" \
     -DANDROID_PLATFORM=android-24 -DNCNN_VULKAN=ON .. \
-    -D CMAKE_INSTALL_PREFIX=../install-vulkan -D NCNN_SHARED_LIB=ON 
+    -D CMAKE_INSTALL_PREFIX=../install -D NCNN_SHARED_LIB=ON 
 
 make install -j32
 
 #export OPENCV_LIB=$HOME/miniforge3/envs/py3.8/lib
 #export OPENCV_INC=$HOME/miniforge3/envs/py3.8/include/opencv4
-export NCNN_LIB=$HOME/work/ncnn/install-vulkan/lib
-export NCNN_INC=$HOME/work/ncnn/install-vulkan/include/ncnn
+export NCNN_LIB=$HOME/work/ncnn/install/lib
+export NCNN_INC=$HOME/work/ncnn/install/include/ncnn
 
 #g++ -O3 -o ncnn_perf ncnn_perf.cpp utils.cpp  -std=c++17 \
 #    -I$NCNN_INC -I$OPENCV_INC -L$NCNN_LIB -L$OPENCV_LIB \
