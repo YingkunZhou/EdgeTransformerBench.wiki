@@ -88,7 +88,7 @@ index d905120..b8455dc 100755
 ```
 
 ```bash
-mkdir build && build
+mkdir -p build && cd build
 cmake -D CMAKE_BUILD_TYPE=Release \
 -D CMAKE_SYSTEM_NAME=Linux \
 -D CMAKE_C_COMPILER=gcc \
@@ -100,7 +100,7 @@ cmake -D CMAKE_BUILD_TYPE=Release \
 -D TNN_OPENMP_ENABLE=ON \
 -D TNN_OPENCL_ENABLE=ON \
 -D CMAKE_SYSTEM_PROCESSOR=aarch64 \
--D TNN_BUILD_SHARED=ON \
+-D TNN_BUILD_SHARED=ON .. \
 
 # in order to build convertor
 -D TNN_CONVERTER_ENABLE=ON \
@@ -169,6 +169,7 @@ cd /usr/local/cuda/lib
 sudo ln -s /usr/lib/aarch64-linux-gnu/libnvinfer.so .
 sudo ln -s /usr/lib/aarch64-linux-gnu/libnvinfer_plugin.so .
 
+mkdir -p build && cd build
 cmake -D CMAKE_BUILD_TYPE=Release \
 -D CMAKE_SYSTEM_NAME=Linux \
 -D CMAKE_C_COMPILER=clang-16 \
@@ -180,7 +181,7 @@ cmake -D CMAKE_BUILD_TYPE=Release \
 -D TNN_OPENMP_ENABLE=ON \
 -D TNN_OPENCL_ENABLE=ON \
 -D CMAKE_SYSTEM_PROCESSOR=aarch64 \
--D TNN_BUILD_SHARED=ON \
+-D TNN_BUILD_SHARED=ON .. \
 -D TNN_CUDA_ENABLE=ON -D TNN_TENSORRT_ENABLE=ON
 
 make -j32
