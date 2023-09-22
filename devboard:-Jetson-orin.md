@@ -1041,201 +1041,356 @@ WARNING: Attempting to use a delegate that only supports static-sized tensors wi
 
 # pytorch
 
+commit id: `d43f9f7707f07593f015704bf00b685bcfaa8333`
+
 <details>
-<summary>cortex-A78 @ 1 thread @ 2.2GHz </summary>
+<summary>cortex-A78 @ 1 thread @ 2.2GHz trace</summary>
 
 ```bash
-$ OMP_NUM_THREADS=1 MODEL=ALL make run-torch-perf                                     
+$ OMP_NUM_THREADS=1 MODEL=ALL make run-torch-perf
 LD_LIBRARY_PATH=/home/loongson/work/EdgeTransformerPerf/.libs/torch/lib bin/torch-perf --only-test ALL --backend z
 INFO: Using num_threads == 1
 Creating PyTorch Interpreter: efficientformerv2_s0
 INFO: Using trace CPU backend
 Creating pytorch module: efficientformerv2_s0
 (index: 985,  score: 11.767040), (index: 644,  score: 4.848290), (index: 108,  score: 3.925722), 
-[108 iters] min = 182.77ms max = 192.02ms median = 185.92ms mean = 186.14ms
+[111 iters] min = 177.83ms max = 187.36ms median = 179.95ms mean = 180.44ms
 Creating PyTorch Interpreter: efficientformerv2_s1
 INFO: Using trace CPU backend
 Creating pytorch module: efficientformerv2_s1
 (index: 985,  score: 13.112445), (index: 89,  score: 4.162668), (index: 984,  score: 4.077518), 
-[74 iters] min = 269.26ms max = 276.85ms median = 272.13ms mean = 272.62ms
+[77 iters] min = 259.16ms max = 263.55ms median = 261.52ms mean = 261.48ms
 Creating PyTorch Interpreter: efficientformerv2_s2
 INFO: Using trace CPU backend
 Creating pytorch module: efficientformerv2_s2
 (index: 985,  score: 12.485485), (index: 22,  score: 3.693229), (index: 309,  score: 3.692007), 
-[45 iters] min = 448.60ms max = 459.01ms median = 452.90ms mean = 452.97ms
+[46 iters] min = 427.88ms max = 442.65ms median = 440.00ms mean = 438.63ms
 Creating PyTorch Interpreter: SwiftFormer_XS
 INFO: Using trace CPU backend
 Creating pytorch module: SwiftFormer_XS
 (index: 985,  score: 11.914165), (index: 883,  score: 5.001730), (index: 310,  score: 4.622921), 
-[189 iters] min = 105.00ms max = 107.30ms median = 106.02ms mean = 106.03ms
+[191 iters] min = 103.84ms max = 105.57ms median = 104.82ms mean = 104.81ms
 Creating PyTorch Interpreter: SwiftFormer_S
 INFO: Using trace CPU backend
 Creating pytorch module: SwiftFormer_S
 (index: 985,  score: 12.528475), (index: 89,  score: 4.334196), (index: 720,  score: 4.178128), 
-[131 iters] min = 148.08ms max = 153.84ms median = 152.86ms mean = 152.84ms
+[134 iters] min = 146.06ms max = 153.88ms median = 150.08ms mean = 150.11ms
 Creating PyTorch Interpreter: SwiftFormer_L1
 INFO: Using trace CPU backend
 Creating pytorch module: SwiftFormer_L1
 (index: 985,  score: 13.233629), (index: 309,  score: 3.921285), (index: 310,  score: 3.807566), 
-[89 iters] min = 225.27ms max = 231.93ms median = 226.97ms mean = 226.95ms
+[90 iters] min = 220.85ms max = 234.25ms median = 222.46ms mean = 222.62ms
 Creating PyTorch Interpreter: EMO_1M
 INFO: Using trace CPU backend
 Creating pytorch module: EMO_1M
 (index: 985,  score: 10.011186), (index: 309,  score: 4.270289), (index: 310,  score: 3.913449), 
-[174 iters] min = 111.87ms max = 117.66ms median = 114.97ms mean = 114.98ms
+[178 iters] min = 111.96ms max = 119.60ms median = 112.67ms mean = 112.76ms
 Creating PyTorch Interpreter: EMO_2M
 INFO: Using trace CPU backend
 Creating pytorch module: EMO_2M
 (index: 985,  score: 9.367957), (index: 309,  score: 3.259869), (index: 308,  score: 3.008150), 
-[125 iters] min = 159.42ms max = 168.38ms median = 160.64ms mean = 160.71ms
+[127 iters] min = 156.53ms max = 168.26ms median = 157.99ms mean = 158.21ms
 Creating PyTorch Interpreter: EMO_5M
 INFO: Using trace CPU backend
 Creating pytorch module: EMO_5M
 (index: 985,  score: 9.141462), (index: 883,  score: 2.990551), (index: 308,  score: 2.454388), 
-[78 iters] min = 255.72ms max = 264.93ms median = 256.99ms mean = 257.19ms
+[79 iters] min = 251.55ms max = 255.42ms median = 253.52ms mean = 253.55ms
 Creating PyTorch Interpreter: EMO_6M
 INFO: Using trace CPU backend
 Creating pytorch module: EMO_6M
 (index: 985,  score: 9.396774), (index: 883,  score: 2.240934), (index: 309,  score: 2.083858), 
-[73 iters] min = 272.81ms max = 278.54ms median = 274.77ms mean = 274.87ms
+[74 iters] min = 264.53ms max = 272.69ms median = 271.29ms mean = 271.14ms
 Creating PyTorch Interpreter: edgenext_xx_small
 INFO: Using trace CPU backend
 Creating pytorch module: edgenext_xx_small
 (index: 985,  score: 10.885462), (index: 309,  score: 4.954111), (index: 310,  score: 4.638609), 
-[336 iters] min =  59.11ms max =  61.52ms median =  59.56ms mean =  59.59ms
+[325 iters] min =  60.74ms max =  63.44ms median =  61.57ms mean =  61.61ms
 Creating PyTorch Interpreter: edgenext_x_small
 INFO: Using trace CPU backend
 Creating pytorch module: edgenext_x_small
 (index: 985,  score: 9.799911), (index: 309,  score: 4.595185), (index: 308,  score: 3.817009), 
-[180 iters] min = 108.57ms max = 112.56ms median = 111.82ms mean = 111.72ms
+[176 iters] min = 110.96ms max = 116.23ms median = 113.86ms mean = 113.85ms
 Creating PyTorch Interpreter: edgenext_small
 INFO: Using trace CPU backend
 Creating pytorch module: edgenext_small
 (index: 985,  score: 12.156296), (index: 309,  score: 4.532576), (index: 308,  score: 4.049803), 
-[100 iters] min = 199.09ms max = 202.98ms median = 200.43ms mean = 200.43ms
+[100 iters] min = 199.35ms max = 203.26ms median = 200.92ms mean = 200.92ms
 Creating PyTorch Interpreter: mobilevitv2_050
 INFO: Using trace CPU backend
 Creating pytorch module: mobilevitv2_050
 (index: 985,  score: 8.315772), (index: 309,  score: 2.612400), (index: 584,  score: 2.352643), 
-[183 iters] min = 106.96ms max = 110.44ms median = 109.61ms mean = 109.59ms
+[183 iters] min = 108.30ms max = 110.28ms median = 109.31ms mean = 109.34ms
 Creating PyTorch Interpreter: mobilevitv2_075
 INFO: Using trace CPU backend
 Creating pytorch module: mobilevitv2_075
 (index: 985,  score: 8.129786), (index: 309,  score: 2.389378), (index: 308,  score: 1.880310), 
-[109 iters] min = 182.06ms max = 190.47ms median = 183.83ms mean = 184.88ms
+[108 iters] min = 182.23ms max = 189.46ms median = 185.90ms mean = 185.39ms
 Creating PyTorch Interpreter: mobilevitv2_100
 INFO: Using trace CPU backend
 Creating pytorch module: mobilevitv2_100
 (index: 985,  score: 8.256277), (index: 557,  score: 2.220437), (index: 309,  score: 1.944912), 
-[73 iters] min = 270.61ms max = 278.65ms median = 275.58ms mean = 275.11ms
+[74 iters] min = 271.38ms max = 276.01ms median = 273.21ms mean = 273.43ms
 Creating PyTorch Interpreter: mobilevitv2_125
 INFO: Using trace CPU backend
 Creating pytorch module: mobilevitv2_125
 (index: 985,  score: 8.281981), (index: 309,  score: 1.962245), (index: 883,  score: 1.285464), 
-[53 iters] min = 375.39ms max = 385.40ms median = 378.90ms mean = 379.18ms
+[53 iters] min = 376.74ms max = 389.01ms median = 382.82ms mean = 382.63ms
 Creating PyTorch Interpreter: mobilevitv2_150
 INFO: Using trace CPU backend
 Creating pytorch module: mobilevitv2_150
 (index: 985,  score: 9.098921), (index: 308,  score: 2.259605), (index: 301,  score: 2.159040), 
-[41 iters] min = 491.54ms max = 501.54ms median = 495.82ms mean = 496.24ms
+[41 iters] min = 488.18ms max = 498.39ms median = 494.68ms mean = 494.78ms
 Creating PyTorch Interpreter: mobilevitv2_175
 INFO: Using trace CPU backend
 Creating pytorch module: mobilevitv2_175
 (index: 985,  score: 8.888677), (index: 494,  score: 2.104781), (index: 309,  score: 1.869408), 
-[32 iters] min = 623.78ms max = 635.89ms median = 630.49ms mean = 629.98ms
+[32 iters] min = 618.76ms max = 632.93ms median = 624.50ms mean = 625.30ms
 Creating PyTorch Interpreter: mobilevitv2_200
 INFO: Using trace CPU backend
 Creating pytorch module: mobilevitv2_200
 (index: 985,  score: 8.531368), (index: 883,  score: 2.248762), (index: 309,  score: 2.237853), 
-[27 iters] min = 765.91ms max = 771.06ms median = 768.73ms mean = 768.55ms
+[26 iters] min = 767.20ms max = 772.86ms median = 769.77ms mean = 769.71ms
 Creating PyTorch Interpreter: mobilevit_xx_small
 INFO: Using trace CPU backend
 Creating pytorch module: mobilevit_xx_small
 (index: 985,  score: 12.652474), (index: 309,  score: 6.357602), (index: 308,  score: 6.236126), 
-[194 iters] min =  99.70ms max = 106.32ms median = 103.39ms mean = 103.56ms
+[194 iters] min = 102.64ms max = 104.45ms median = 103.50ms mean = 103.52ms
 Creating PyTorch Interpreter: mobilevit_x_small
 INFO: Using trace CPU backend
 Creating pytorch module: mobilevit_x_small
 (index: 985,  score: 12.998844), (index: 89,  score: 6.411972), (index: 308,  score: 5.775463), 
-[87 iters] min = 230.57ms max = 234.98ms median = 231.89ms mean = 232.19ms
+[87 iters] min = 223.62ms max = 231.74ms median = 230.19ms mean = 230.14ms
 Creating PyTorch Interpreter: mobilevit_small
 INFO: Using trace CPU backend
 Creating pytorch module: mobilevit_small
 (index: 985,  score: 10.661433), (index: 838,  score: 4.319450), (index: 309,  score: 4.076355), 
-[62 iters] min = 321.98ms max = 324.18ms median = 322.87ms mean = 322.89ms
-Creating PyTorch Interpreter: LeViT_128S
-INFO: Using trace CPU backend
-Creating pytorch module: LeViT_128S
-(index: 985,  score: 11.427822), (index: 308,  score: 3.451138), (index: 309,  score: 3.319760), 
-[506 iters] min =  36.96ms max =  43.98ms median =  39.56ms mean =  39.58ms
-Creating PyTorch Interpreter: LeViT_128
-INFO: Using trace CPU backend
-Creating pytorch module: LeViT_128
-(index: 985,  score: 11.089759), (index: 309,  score: 3.409040), (index: 113,  score: 3.385410), 
-[383 iters] min =  51.64ms max =  61.91ms median =  52.06ms mean =  52.24ms
-Creating PyTorch Interpreter: LeViT_192
-INFO: Using trace CPU backend
-Creating pytorch module: LeViT_192
-(index: 985,  score: 11.594853), (index: 308,  score: 3.186358), (index: 644,  score: 3.177924), 
-[292 iters] min =  65.11ms max =  69.33ms median =  68.53ms mean =  68.50ms
-Creating PyTorch Interpreter: LeViT_256
-INFO: Using trace CPU backend
-Creating pytorch module: LeViT_256
-(index: 985,  score: 11.363821), (index: 108,  score: 3.341186), (index: 310,  score: 2.929482), 
-[182 iters] min = 109.89ms max = 112.29ms median = 110.44ms mean = 110.48ms
-<<<<<<<<<<<<<<<<<<<with fuse
-INFO: Using num_threads == 1
+[62 iters] min = 323.61ms max = 326.88ms median = 325.11ms mean = 325.14ms
 Creating PyTorch Interpreter: LeViT_128S
 INFO: Using trace CPU backend
 Creating pytorch module: LeViT_128S
 (index: 985,  score: 11.427824), (index: 308,  score: 3.451133), (index: 309,  score: 3.319760), 
-[521 iters] min =  36.13ms max =  38.98ms median =  38.48ms mean =  38.45ms
+[529 iters] min =  35.73ms max =  38.82ms median =  37.87ms mean =  37.87ms
 Creating PyTorch Interpreter: LeViT_128
 INFO: Using trace CPU backend
 Creating pytorch module: LeViT_128
 (index: 985,  score: 11.089764), (index: 309,  score: 3.409033), (index: 113,  score: 3.385417), 
-[391 iters] min =  50.66ms max =  51.74ms median =  51.17ms mean =  51.17ms
+[402 iters] min =  49.58ms max =  50.43ms median =  49.83ms mean =  49.85ms
 Creating PyTorch Interpreter: LeViT_192
 INFO: Using trace CPU backend
 Creating pytorch module: LeViT_192
 (index: 985,  score: 11.594853), (index: 308,  score: 3.186353), (index: 644,  score: 3.177923), 
-[297 iters] min =  67.00ms max =  67.96ms median =  67.38ms mean =  67.38ms
+[304 iters] min =  65.60ms max =  66.64ms median =  65.95ms mean =  65.98ms
 Creating PyTorch Interpreter: LeViT_256
 INFO: Using trace CPU backend
 Creating pytorch module: LeViT_256
 (index: 985,  score: 11.363823), (index: 108,  score: 3.341187), (index: 310,  score: 2.929486), 
-[185 iters] min = 107.90ms max = 115.38ms median = 108.46ms mean = 108.68ms
->>>>>>>>>>>>>>>>>>>
+[187 iters] min = 106.31ms max = 107.78ms median = 107.00ms mean = 107.03ms
 Creating PyTorch Interpreter: resnet50
 INFO: Using trace CPU backend
 Creating pytorch module: resnet50
 (index: 985,  score: 7.495990), (index: 113,  score: -4.947911), (index: 310,  score: -5.267944), 
-[59 iters] min = 335.05ms max = 343.12ms median = 341.64ms mean = 341.58ms
+[59 iters] min = 339.89ms max = 343.02ms median = 340.90ms mean = 341.08ms
 Creating PyTorch Interpreter: mobilenetv3_large_100
 INFO: Using trace CPU backend
 Creating pytorch module: mobilenetv3_large_100
 (index: 985,  score: 9.592709), (index: 308,  score: 2.354278), (index: 310,  score: 2.337051), 
-[249 iters] min =  78.68ms max =  88.80ms median =  80.39ms mean =  80.39ms
+[250 iters] min =  76.24ms max =  81.44ms median =  80.10ms mean =  80.09ms
 Creating PyTorch Interpreter: tf_efficientnetv2_b0
 INFO: Using trace CPU backend
 Creating pytorch module: tf_efficientnetv2_b0
 (index: 985,  score: 9.554757), (index: 309,  score: 2.378345), (index: 108,  score: 2.289133), 
-[114 iters] min = 174.36ms max = 176.78ms median = 175.47ms mean = 175.46ms
+[115 iters] min = 173.52ms max = 175.57ms median = 174.66ms mean = 174.65ms
 Creating PyTorch Interpreter: tf_efficientnetv2_b1
 INFO: Using trace CPU backend
 Creating pytorch module: tf_efficientnetv2_b1
 (index: 985,  score: 9.484580), (index: 861,  score: 2.258524), (index: 309,  score: 2.134490), 
-[81 iters] min = 240.99ms max = 252.26ms median = 247.70ms mean = 247.84ms
+[82 iters] min = 239.14ms max = 246.36ms median = 244.74ms mean = 244.71ms
 Creating PyTorch Interpreter: tf_efficientnetv2_b2
 INFO: Using trace CPU backend
 Creating pytorch module: tf_efficientnetv2_b2
 (index: 985,  score: 9.816823), (index: 883,  score: 2.518671), (index: 113,  score: 2.046143), 
-[63 iters] min = 316.11ms max = 326.74ms median = 319.41ms mean = 319.95ms
+[64 iters] min = 314.43ms max = 318.70ms median = 315.43ms mean = 315.64ms
 Creating PyTorch Interpreter: tf_efficientnetv2_b3
 INFO: Using trace CPU backend
 Creating pytorch module: tf_efficientnetv2_b3
 (index: 985,  score: 9.089397), (index: 955,  score: 2.892823), (index: 947,  score: 2.188145), 
-[40 iters] min = 500.20ms max = 509.33ms median = 506.99ms mean = 506.87ms
+[40 iters] min = 503.49ms max = 515.01ms median = 510.30ms mean = 509.93ms
 ```
 </details>
+
+<details>
+<summary>cortex-A78 @ 1 thread @ 2.2GHz trace without guard</summary>
+
+```bash
+$ OMP_NUM_THREADS=1 MODEL=ALL make run-torch-perf
+LD_LIBRARY_PATH=/home/loongson/work/EdgeTransformerPerf/.libs/torch/lib bin/torch-perf --only-test ALL --backend z
+INFO: Using num_threads == 1
+Creating PyTorch Interpreter: efficientformerv2_s0
+INFO: Using trace CPU backend
+Creating pytorch module: efficientformerv2_s0
+(index: 985,  score: 11.767040), (index: 644,  score: 4.848290), (index: 108,  score: 3.925722), 
+[102 iters] min = 193.61ms max = 204.03ms median = 195.79ms mean = 196.35ms
+Creating PyTorch Interpreter: efficientformerv2_s1
+INFO: Using trace CPU backend
+Creating pytorch module: efficientformerv2_s1
+(index: 985,  score: 13.112445), (index: 89,  score: 4.162668), (index: 984,  score: 4.077518), 
+[69 iters] min = 285.87ms max = 297.75ms median = 292.99ms mean = 292.64ms
+Creating PyTorch Interpreter: efficientformerv2_s2
+INFO: Using trace CPU backend
+Creating pytorch module: efficientformerv2_s2
+(index: 985,  score: 12.485485), (index: 22,  score: 3.693229), (index: 309,  score: 3.692007), 
+[41 iters] min = 484.41ms max = 498.20ms median = 489.86ms mean = 490.38ms
+Creating PyTorch Interpreter: SwiftFormer_XS
+INFO: Using trace CPU backend
+Creating pytorch module: SwiftFormer_XS
+(index: 985,  score: 11.914165), (index: 883,  score: 5.001730), (index: 310,  score: 4.622921), 
+[175 iters] min = 112.79ms max = 118.18ms median = 114.36ms mean = 114.89ms
+Creating PyTorch Interpreter: SwiftFormer_S
+INFO: Using trace CPU backend
+Creating pytorch module: SwiftFormer_S
+(index: 985,  score: 12.528475), (index: 89,  score: 4.334196), (index: 720,  score: 4.178128), 
+[124 iters] min = 158.31ms max = 164.00ms median = 162.30ms mean = 162.24ms
+Creating PyTorch Interpreter: SwiftFormer_L1
+INFO: Using trace CPU backend
+Creating pytorch module: SwiftFormer_L1
+(index: 985,  score: 13.233629), (index: 309,  score: 3.921285), (index: 310,  score: 3.807566), 
+[85 iters] min = 233.64ms max = 238.65ms median = 236.54ms mean = 236.39ms
+Creating PyTorch Interpreter: EMO_1M
+INFO: Using trace CPU backend
+Creating pytorch module: EMO_1M
+(index: 985,  score: 10.011186), (index: 309,  score: 4.270289), (index: 310,  score: 3.913449), 
+[155 iters] min = 126.82ms max = 132.85ms median = 129.24ms mean = 129.09ms
+Creating PyTorch Interpreter: EMO_2M
+INFO: Using trace CPU backend
+Creating pytorch module: EMO_2M
+(index: 985,  score: 9.367957), (index: 309,  score: 3.259869), (index: 308,  score: 3.008150), 
+[113 iters] min = 175.01ms max = 180.14ms median = 177.57ms mean = 177.49ms
+Creating PyTorch Interpreter: EMO_5M
+INFO: Using trace CPU backend
+Creating pytorch module: EMO_5M
+(index: 985,  score: 9.141462), (index: 883,  score: 2.990551), (index: 308,  score: 2.454388), 
+[72 iters] min = 279.17ms max = 286.31ms median = 281.47ms mean = 281.58ms
+Creating PyTorch Interpreter: EMO_6M
+INFO: Using trace CPU backend
+Creating pytorch module: EMO_6M
+(index: 985,  score: 9.396774), (index: 883,  score: 2.240934), (index: 309,  score: 2.083858), 
+[67 iters] min = 293.30ms max = 302.16ms median = 299.43ms mean = 299.50ms
+Creating PyTorch Interpreter: edgenext_xx_small
+INFO: Using trace CPU backend
+Creating pytorch module: edgenext_xx_small
+(index: 985,  score: 10.885462), (index: 309,  score: 4.954111), (index: 310,  score: 4.638609), 
+[300 iters] min =  65.76ms max =  68.12ms median =  66.65ms mean =  66.68ms
+Creating PyTorch Interpreter: edgenext_x_small
+INFO: Using trace CPU backend
+Creating pytorch module: edgenext_x_small
+(index: 985,  score: 9.799911), (index: 309,  score: 4.595185), (index: 308,  score: 3.817009), 
+[162 iters] min = 115.96ms max = 132.10ms median = 123.83ms mean = 123.99ms
+Creating PyTorch Interpreter: edgenext_small
+INFO: Using trace CPU backend
+Creating pytorch module: edgenext_small
+(index: 985,  score: 12.156296), (index: 309,  score: 4.532576), (index: 308,  score: 4.049803), 
+[94 iters] min = 207.12ms max = 225.12ms median = 213.15ms mean = 213.62ms
+Creating PyTorch Interpreter: mobilevitv2_050
+INFO: Using trace CPU backend
+Creating pytorch module: mobilevitv2_050
+(index: 985,  score: 8.315772), (index: 309,  score: 2.612400), (index: 584,  score: 2.352643), 
+[171 iters] min = 116.04ms max = 118.19ms median = 116.96ms mean = 116.98ms
+Creating PyTorch Interpreter: mobilevitv2_075
+INFO: Using trace CPU backend
+Creating pytorch module: mobilevitv2_075
+(index: 985,  score: 8.129786), (index: 309,  score: 2.389378), (index: 308,  score: 1.880310), 
+[105 iters] min = 190.96ms max = 193.61ms median = 192.03ms mean = 192.09ms
+Creating PyTorch Interpreter: mobilevitv2_100
+INFO: Using trace CPU backend
+Creating pytorch module: mobilevitv2_100
+(index: 985,  score: 8.256277), (index: 557,  score: 2.220437), (index: 309,  score: 1.944912), 
+[71 iters] min = 280.37ms max = 286.22ms median = 282.68ms mean = 283.05ms
+Creating PyTorch Interpreter: mobilevitv2_125
+INFO: Using trace CPU backend
+Creating pytorch module: mobilevitv2_125
+(index: 985,  score: 8.281981), (index: 309,  score: 1.962245), (index: 883,  score: 1.285464), 
+[52 iters] min = 377.10ms max = 389.40ms median = 384.65ms mean = 384.80ms
+Creating PyTorch Interpreter: mobilevitv2_150
+INFO: Using trace CPU backend
+Creating pytorch module: mobilevitv2_150
+(index: 985,  score: 9.098921), (index: 308,  score: 2.259605), (index: 301,  score: 2.159040), 
+[40 iters] min = 501.58ms max = 507.32ms median = 503.98ms mean = 504.03ms
+Creating PyTorch Interpreter: mobilevitv2_175
+INFO: Using trace CPU backend
+Creating pytorch module: mobilevitv2_175
+(index: 985,  score: 8.888677), (index: 494,  score: 2.104781), (index: 309,  score: 1.869408), 
+[32 iters] min = 628.99ms max = 640.37ms median = 633.73ms mean = 633.93ms
+Creating PyTorch Interpreter: mobilevitv2_200
+INFO: Using trace CPU backend
+Creating pytorch module: mobilevitv2_200
+(index: 985,  score: 8.531368), (index: 883,  score: 2.248762), (index: 309,  score: 2.237853), 
+[26 iters] min = 776.56ms max = 789.01ms median = 780.24ms mean = 781.01ms
+Creating PyTorch Interpreter: mobilevit_xx_small
+INFO: Using trace CPU backend
+Creating pytorch module: mobilevit_xx_small
+(index: 985,  score: 12.652474), (index: 309,  score: 6.357602), (index: 308,  score: 6.236126), 
+[174 iters] min = 114.24ms max = 116.63ms median = 115.30ms mean = 115.31ms
+Creating PyTorch Interpreter: mobilevit_x_small
+INFO: Using trace CPU backend
+Creating pytorch module: mobilevit_x_small
+(index: 985,  score: 12.998844), (index: 89,  score: 6.411972), (index: 308,  score: 5.775463), 
+[82 iters] min = 244.72ms max = 248.40ms median = 246.62ms mean = 246.56ms
+Creating PyTorch Interpreter: mobilevit_small
+INFO: Using trace CPU backend
+Creating pytorch module: mobilevit_small
+(index: 985,  score: 10.661433), (index: 838,  score: 4.319450), (index: 309,  score: 4.076355), 
+[59 iters] min = 339.65ms max = 343.96ms median = 341.76ms mean = 341.75ms
+Creating PyTorch Interpreter: LeViT_128S
+INFO: Using trace CPU backend
+Creating pytorch module: LeViT_128S
+(index: 985,  score: 11.427824), (index: 308,  score: 3.451133), (index: 309,  score: 3.319760), 
+[472 iters] min =  39.60ms max =  43.21ms median =  42.44ms mean =  42.44ms
+Creating PyTorch Interpreter: LeViT_128
+INFO: Using trace CPU backend
+Creating pytorch module: LeViT_128
+(index: 985,  score: 11.089764), (index: 309,  score: 3.409033), (index: 113,  score: 3.385417), 
+[360 iters] min =  55.23ms max =  56.26ms median =  55.55ms mean =  55.57ms
+Creating PyTorch Interpreter: LeViT_192
+INFO: Using trace CPU backend
+Creating pytorch module: LeViT_192
+(index: 985,  score: 11.594853), (index: 308,  score: 3.186353), (index: 644,  score: 3.177923), 
+[278 iters] min =  67.96ms max =  72.79ms median =  71.97ms mean =  71.97ms
+Creating PyTorch Interpreter: LeViT_256
+INFO: Using trace CPU backend
+Creating pytorch module: LeViT_256
+(index: 985,  score: 11.363823), (index: 108,  score: 3.341187), (index: 310,  score: 2.929486), 
+[176 iters] min = 113.25ms max = 114.68ms median = 113.68ms mean = 113.74ms
+Creating PyTorch Interpreter: resnet50
+INFO: Using trace CPU backend
+Creating pytorch module: resnet50
+(index: 985,  score: 7.495990), (index: 113,  score: -4.947911), (index: 310,  score: -5.267944), 
+[58 iters] min = 346.97ms max = 349.31ms median = 348.13ms mean = 348.15ms
+Creating PyTorch Interpreter: mobilenetv3_large_100
+INFO: Using trace CPU backend
+Creating pytorch module: mobilenetv3_large_100
+(index: 985,  score: 9.592709), (index: 308,  score: 2.354278), (index: 310,  score: 2.337051), 
+[227 iters] min =  86.90ms max =  90.81ms median =  88.29ms mean =  88.36ms
+Creating PyTorch Interpreter: tf_efficientnetv2_b0
+INFO: Using trace CPU backend
+Creating pytorch module: tf_efficientnetv2_b0
+(index: 985,  score: 9.554757), (index: 309,  score: 2.378345), (index: 108,  score: 2.289133), 
+[104 iters] min = 191.94ms max = 195.26ms median = 193.52ms mean = 193.56ms
+Creating PyTorch Interpreter: tf_efficientnetv2_b1
+INFO: Using trace CPU backend
+Creating pytorch module: tf_efficientnetv2_b1
+(index: 985,  score: 9.484580), (index: 861,  score: 2.258524), (index: 309,  score: 2.134490), 
+[74 iters] min = 265.83ms max = 273.98ms median = 270.40ms mean = 270.39ms
+Creating PyTorch Interpreter: tf_efficientnetv2_b2
+INFO: Using trace CPU backend
+Creating pytorch module: tf_efficientnetv2_b2
+(index: 985,  score: 9.816823), (index: 883,  score: 2.518671), (index: 113,  score: 2.046143), 
+[58 iters] min = 344.33ms max = 348.21ms median = 346.51ms mean = 346.57ms
+Creating PyTorch Interpreter: tf_efficientnetv2_b3
+INFO: Using trace CPU backend
+Creating pytorch module: tf_efficientnetv2_b3
+(index: 985,  score: 9.089397), (index: 955,  score: 2.892823), (index: 947,  score: 2.188145), 
+[37 iters] min = 546.50ms max = 554.67ms median = 551.19ms mean = 550.94ms
+```
+</details>
+
 
