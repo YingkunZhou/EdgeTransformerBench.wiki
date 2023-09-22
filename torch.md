@@ -221,6 +221,7 @@ BUILD_BINARY=ON USE_CUDA=0 USE_VULKAN=1 python setup.py bdist_wheel
 ```
 </details>
 
+
 <details>
 <summary>Vulkan backend runtime error❌</summary>
 
@@ -270,6 +271,55 @@ index 6ff3f5f..08ff29f 100644
              node, NNAPI_OperationCode.LOGISTIC
          ),
 ```
+</details>
+
+
+<details>
+<summary>Linux cpu mobile CPU backend error❌</summary>
+
+- EMO
+```log
+Creating pytorch module: EMO_1M
+(index: 363,  score: 7.098042), (index: 328,  score: 5.409191), (index: 769,  score: 5.257066), 
+Creating pytorch module: EMO_2M
+(index: 699,  score: 3.296871), (index: 520,  score: 3.237335), (index: 488,  score: 3.080106), 
+Creating pytorch module: EMO_5M
+(index: 741,  score: 5.842388), (index: 846,  score: 5.580930), (index: 885,  score: 5.049117), 
+Creating pytorch module: EMO_6M
+(index: 983,  score: 2.835817), (index: 2,  score: 2.807207), (index: 147,  score: 2.776361), 
+```
+- mobilevitv2
+```log
+Creating pytorch module: mobilevitv2_050
+(index: 470,  score: 37.888622), (index: 43,  score: 36.020939), (index: 887,  score: 32.847816), 
+Creating pytorch module: mobilevitv2_075
+(index: 155,  score: 24.285681), (index: 353,  score: 22.135773), (index: 517,  score: 22.006750), 
+Creating pytorch module: mobilevitv2_100
+(index: 193,  score: 24.245552), (index: 160,  score: 23.736561), (index: 386,  score: 22.456692), 
+Creating pytorch module: mobilevitv2_125
+(index: 852,  score: 29.719034), (index: 36,  score: 26.571074), (index: 357,  score: 25.765173), 
+Creating pytorch module: mobilevitv2_150
+(index: 91,  score: 42.911991), (index: 994,  score: 39.168468), (index: 15,  score: 39.123428), 
+Creating pytorch module: mobilevitv2_175
+(index: 355,  score: 44.312561), (index: 341,  score: 43.000805), (index: 733,  score: 42.077049), 
+Creating pytorch module: mobilevitv2_200
+(index: 975,  score: 42.539143), (index: 374,  score: 35.604237), (index: 988,  score: 34.880028),
+```
+- mobilevit
+```log
+reating pytorch module: mobilevit_xx_small
+(index: 703,  score: 18.165537), (index: 646,  score: 14.215631), (index: 858,  score: 4.228817), 
+Creating pytorch module: mobilevit_x_small
+(index: 794,  score: 49.864689), (index: 838,  score: 40.894344), (index: 977,  score: 8.548670), 
+Creating pytorch module: mobilevit_small
+(index: 688,  score: 58.857357), (index: 545,  score: 1.859277), (index: 442,  score: -6.560894),
+```
+- resnet50
+```bash
+Creating pytorch module: resnet50
+(index: 227,  score: 26.693110), (index: 334,  score: 20.228640), (index: 278,  score: 17.633595),
+```
+
 </details>
 
 ## Vulkan runtime situation
