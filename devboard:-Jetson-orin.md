@@ -1154,6 +1154,89 @@ min =  473.44ms  max =  479.38ms  mean =  476.42ms, median =  476.54ms
 ```
 </details>
 
+<details>
+<summary>cortex-A78 @ 1 thread @ 2.2GHz mobile</summary>
+
+```bash
+$ python python/pytorch_perf.py --use-mobile
+nb processors 12
+model name      : ARMv8 Processor rev 1 (v8l)
+Using 1 cpu thread
+Creating model: efficientformerv2_s0
+[(985, 11.767034530639648), (644, 4.8482985496521), (108, 3.925720691680908)]
+min =  139.63ms  max =  144.78ms  mean =  141.39ms, median =  141.07ms
+Creating model: efficientformerv2_s1
+[(985, 13.112424850463867), (89, 4.162662506103516), (984, 4.077541828155518)]
+min =  208.07ms  max =  214.96ms  mean =  209.95ms, median =  209.47ms
+Creating model: efficientformerv2_s2
+[(985, 12.485469818115234), (22, 3.6932387351989746), (309, 3.6919991970062256)]
+min =  332.43ms  max =  337.24ms  mean =  333.87ms, median =  333.32ms
+Creating model: SwiftFormer_XS
+[(985, 11.914167404174805), (883, 5.001735210418701), (310, 4.622920036315918)]
+min =  141.26ms  max =  148.91ms  mean =  143.21ms, median =  142.86ms
+Creating model: SwiftFormer_S
+[(985, 12.52847671508789), (89, 4.334184646606445), (720, 4.178120136260986)]
+min =  188.78ms  max =  190.36ms  mean =  189.37ms, median =  189.34ms
+Creating model: SwiftFormer_L1
+[(985, 13.233636856079102), (309, 3.921288251876831), (310, 3.8075551986694336)]
+min =  270.77ms  max =  276.59ms  mean =  272.08ms, median =  271.51ms
+Creating model: EMO_1M
+EMO_1M model doesn't exist!!!
+Creating model: EMO_2M
+EMO_2M model doesn't exist!!!
+Creating model: EMO_5M
+EMO_5M model doesn't exist!!!
+Creating model: EMO_6M
+EMO_6M model doesn't exist!!!
+Creating model: edgenext_xx_small
+[(985, 10.885459899902344), (309, 4.954109191894531), (310, 4.63860559463501)]
+min =   78.27ms  max =   82.68ms  mean =   78.91ms, median =   78.64ms
+Creating model: edgenext_x_small
+[(985, 9.799910545349121), (309, 4.595183372497559), (308, 3.817009449005127)]
+min =  152.27ms  max =  155.67ms  mean =  154.24ms, median =  154.18ms
+Creating model: edgenext_small
+[(985, 12.156299591064453), (309, 4.532577037811279), (308, 4.0498046875)]
+min =  258.18ms  max =  260.88ms  mean =  259.02ms, median =  258.92ms
+mobilevitv2_050 model doesn't exist!!!
+mobilevitv2_075 model doesn't exist!!!
+mobilevitv2_100 model doesn't exist!!!
+mobilevitv2_125 model doesn't exist!!!
+mobilevitv2_150 model doesn't exist!!!
+mobilevitv2_175 model doesn't exist!!!
+mobilevitv2_200 model doesn't exist!!!
+mobilevit_xx_small model doesn't exist!!!
+mobilevit_x_small model doesn't exist!!!
+mobilevit_small model doesn't exist!!!
+Creating model: LeViT_128S
+[(985, 11.427816390991211), (308, 3.451131582260132), (309, 3.319758176803589)]
+min =   33.06ms  max =   36.39ms  mean =   33.36ms, median =   33.32ms
+Creating model: LeViT_128
+[(985, 11.089767456054688), (309, 3.40903377532959), (113, 3.3854129314422607)]
+min =   44.99ms  max =   53.04ms  mean =   45.32ms, median =   45.27ms
+Creating model: LeViT_192
+[(985, 11.594850540161133), (308, 3.1863536834716797), (644, 3.177922248840332)]
+min =   59.14ms  max =   60.33ms  mean =   59.62ms, median =   59.60ms
+Creating model: LeViT_256
+[(985, 11.363815307617188), (108, 3.341197967529297), (310, 2.929499387741089)]
+min =   92.87ms  max =   98.64ms  mean =   97.72ms, median =   97.73ms
+resnet50 model doesn't exist!!!
+Creating model: mobilenetv3_large_100
+[(985, 9.59270191192627), (308, 2.354276418685913), (310, 2.3370494842529297)]
+min =   39.37ms  max =   41.29ms  mean =   39.85ms, median =   39.80ms
+Creating model: tf_efficientnetv2_b0
+[(985, 9.554752349853516), (309, 2.3783442974090576), (108, 2.289130449295044)]
+min =  101.98ms  max =  107.25ms  mean =  104.74ms, median =  104.66ms
+Creating model: tf_efficientnetv2_b1
+[(985, 9.48458480834961), (861, 2.25852632522583), (309, 2.1344892978668213)]
+min =  162.56ms  max =  170.07ms  mean =  164.28ms, median =  163.77ms
+Creating model: tf_efficientnetv2_b2
+[(985, 9.816827774047852), (883, 2.518669605255127), (113, 2.0461411476135254)]
+min =  221.56ms  max =  228.30ms  mean =  223.40ms, median =  222.92ms
+Creating model: tf_efficientnetv2_b3
+[(985, 9.08939266204834), (955, 2.8928256034851074), (947, 2.188145399093628)]
+min =  375.23ms  max =  379.12ms  mean =  377.04ms, median =  377.10ms
+```
+</details>
 
 commit id: `d43f9f7707f07593f015704bf00b685bcfaa8333`
 
@@ -1376,3 +1459,7 @@ min =  515.28ms  max =  523.09ms  mean =  517.45ms, median =  517.22ms
 ```
 </details>
 
+<details>
+<summary>cortex-A78 @ 1 thread @ 2.2GHz trace</summary>
+
+</details>
