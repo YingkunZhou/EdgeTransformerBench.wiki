@@ -1605,7 +1605,7 @@ Creating pytorch module: tf_efficientnetv2_b3
 </details>
 
 <details>
-<summary>cortex-A78 @ 1 thread @ 2.2GHz mobile with python</summary>
+<summary>cortex-A78 @ 1 thread @ 2.2GHz trace with python</summary>
 
 ```bash
 nb processors 12
