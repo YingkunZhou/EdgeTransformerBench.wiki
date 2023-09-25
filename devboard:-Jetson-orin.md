@@ -1047,7 +1047,6 @@ version: 2.0.1 by pip install (cannot link libtorch because prebuilt with D_GLIB
 <summary>cortex-A78 @ 1 thread @ 2.2GHz trace</summary>
 
 ```bash
-export OMP_NUM_THREADS=1
 $ python python/pytorch_perf.py --use-trace
 nb processors 12
 model name      : ARMv8 Processor rev 1 (v8l)
@@ -1242,7 +1241,9 @@ commit id: `d43f9f7707f07593f015704bf00b685bcfaa8333`
 
 <details>
 <summary>cortex-A78 @ 1 thread @ 2.2GHz trace w/o openBLAS</summary>
-LD_LIBRARY_PATH=/home/loongson/work/EdgeTransformerPerf/.libs/torch/lib bin/torch-perf --only-test ALL --backend z
+
+```bash
+$ MODEL=ALL make run-torch-perf        
 INFO: Using num_threads == 1
 INFO: Using trace CPU backend
 Creating pytorch module: efficientformerv2_s0
@@ -1344,6 +1345,7 @@ Creating pytorch module: tf_efficientnetv2_b2
 Creating pytorch module: tf_efficientnetv2_b3
 (index: 985,  score: 9.089395), (index: 955,  score: 2.892823), (index: 947,  score: 2.188145), 
 [11 iters] min =1975.51ms max =1979.70ms median =1978.03ms mean =1977.74ms
+```
 </details>
 
 <details>
@@ -1430,7 +1432,7 @@ Creating pytorch module: tf_efficientnetv2_b3
 <summary>cortex-A78 @ 1 thread @ 2.2GHz trace</summary>
 
 ```bash
-$ OMP_NUM_THREADS=1 MODEL=ALL make run-torch-perf        
+$ MODEL=ALL make run-torch-perf        
 INFO: Using num_threads == 1
 INFO: Using trace CPU backend
 Creating pytorch module: efficientformerv2_s0
@@ -1539,7 +1541,7 @@ Creating pytorch module: tf_efficientnetv2_b3
 <summary>cortex-A78 @ 1 thread @ 2.2GHz mobile</summary>
 
 ```bash
-OMP_NUM_THREADS=1 BACK=c MODEL=ALL make run-torch-perf 
+$ BACK=c MODEL=ALL make run-torch-perf 
 LD_LIBRARY_PATH=/home/loongson/work/EdgeTransformerPerf/.libs/torch/lib: bin/torch-perf --only-test ALL --backend c
 INFO: Using num_threads == 1
 INFO: Using mobile CPU backend
