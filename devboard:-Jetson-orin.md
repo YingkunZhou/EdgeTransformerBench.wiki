@@ -1039,6 +1039,119 @@ WARNING: Attempting to use a delegate that only supports static-sized tensors wi
 ```
 </details>
 
+# onnx
+
+commit id:
+
+<details>
+<summary>cortex-A78 @ 1 thread @ 2.2GHz</summary>
+
+```bash
+$ MODEL=ALL make run-onnxruntime-perf 
+INFO: Using num_threads == 1
+INFO: Using CPU backend
+Creating onnx runtime session: efficientformerv2_s0
+(index: 985,  score: 11.767027), (index: 644,  score: 4.848296), (index: 108,  score: 3.925725), 
+[315 iters] min =  63.01ms max =  64.71ms median =  63.52ms mean =  63.54ms
+Creating onnx runtime session: efficientformerv2_s1
+(index: 985,  score: 13.112438), (index: 89,  score: 4.162661), (index: 984,  score: 4.077526), 
+[205 iters] min =  97.14ms max =  99.73ms median =  97.87ms mean =  97.90ms
+Creating onnx runtime session: efficientformerv2_s2
+(index: 985,  score: 12.485476), (index: 22,  score: 3.693230), (index: 309,  score: 3.692003), 
+[120 iters] min = 166.99ms max = 169.06ms median = 167.91ms mean = 167.90ms
+Creating onnx runtime session: SwiftFormer_XS
+(index: 985,  score: 11.914163), (index: 883,  score: 5.001734), (index: 310,  score: 4.622918), 
+[282 iters] min =  70.27ms max =  73.70ms median =  70.89ms mean =  70.93ms
+Creating onnx runtime session: SwiftFormer_S
+(index: 985,  score: 12.528481), (index: 89,  score: 4.334188), (index: 720,  score: 4.178124), 
+[194 iters] min = 101.17ms max = 106.83ms median = 103.18ms mean = 103.26ms
+Creating onnx runtime session: SwiftFormer_L1
+(index: 985,  score: 13.233635), (index: 309,  score: 3.921291), (index: 310,  score: 3.807557), 
+[129 iters] min = 154.54ms max = 158.43ms median = 155.85ms mean = 155.88ms
+Creating onnx runtime session: EMO_1M
+(index: 985,  score: 10.011187), (index: 309,  score: 4.270288), (index: 310,  score: 3.913450), 
+[403 iters] min =  49.11ms max =  52.89ms median =  49.59ms mean =  49.75ms
+Creating onnx runtime session: EMO_2M
+(index: 985,  score: 9.367957), (index: 309,  score: 3.259868), (index: 308,  score: 3.008149), 
+[272 iters] min =  72.87ms max =  76.64ms median =  73.36ms mean =  73.58ms
+Creating onnx runtime session: EMO_5M
+(index: 985,  score: 9.141464), (index: 883,  score: 2.990551), (index: 308,  score: 2.454388), 
+[157 iters] min = 126.94ms max = 130.64ms median = 127.59ms mean = 127.69ms
+Creating onnx runtime session: EMO_6M
+(index: 985,  score: 9.396774), (index: 883,  score: 2.240933), (index: 309,  score: 2.083860), 
+[148 iters] min = 133.66ms max = 137.31ms median = 135.28ms mean = 135.39ms
+Creating onnx runtime session: edgenext_xx_small
+(index: 985,  score: 10.885463), (index: 309,  score: 4.954113), (index: 310,  score: 4.638608), 
+[493 iters] min =  40.35ms max =  41.12ms median =  40.63ms mean =  40.65ms
+Creating onnx runtime session: edgenext_x_small
+(index: 985,  score: 9.799908), (index: 309,  score: 4.595183), (index: 308,  score: 3.817008), 
+[262 iters] min =  75.08ms max =  77.39ms median =  76.60ms mean =  76.62ms
+Creating onnx runtime session: edgenext_small
+(index: 985,  score: 12.156298), (index: 309,  score: 4.532578), (index: 308,  score: 4.049806), 
+[139 iters] min = 142.70ms max = 148.03ms median = 143.79ms mean = 144.01ms
+Creating onnx runtime session: mobilevitv2_050
+(index: 985,  score: 8.315781), (index: 309,  score: 2.612400), (index: 584,  score: 2.352643), 
+[358 iters] min =  54.95ms max =  59.93ms median =  55.75ms mean =  55.99ms
+Creating onnx runtime session: mobilevitv2_075
+(index: 985,  score: 8.129787), (index: 309,  score: 2.389381), (index: 308,  score: 1.880314), 
+[190 iters] min = 104.20ms max = 112.60ms median = 104.82ms mean = 105.36ms
+Creating onnx runtime session: mobilevitv2_100
+(index: 985,  score: 8.256272), (index: 557,  score: 2.220435), (index: 309,  score: 1.944910), 
+[117 iters] min = 170.18ms max = 178.25ms median = 171.52ms mean = 172.08ms
+Creating onnx runtime session: mobilevitv2_125
+(index: 985,  score: 8.281981), (index: 309,  score: 1.962245), (index: 883,  score: 1.285464), 
+[79 iters] min = 242.18ms max = 264.05ms median = 253.34ms mean = 253.41ms
+Creating onnx runtime session: mobilevitv2_150
+(index: 985,  score: 9.098927), (index: 308,  score: 2.259604), (index: 301,  score: 2.159042), 
+[58 iters] min = 345.23ms max = 355.02ms median = 347.09ms mean = 347.29ms
+Creating onnx runtime session: mobilevitv2_175
+(index: 985,  score: 8.888681), (index: 494,  score: 2.104774), (index: 309,  score: 1.869403), 
+[44 iters] min = 457.30ms max = 464.03ms median = 459.28ms mean = 459.70ms
+Creating onnx runtime session: mobilevitv2_200
+(index: 985,  score: 8.531374), (index: 883,  score: 2.248779), (index: 309,  score: 2.237854), 
+[35 iters] min = 580.38ms max = 606.12ms median = 582.96ms mean = 585.05ms
+Creating onnx runtime session: mobilevit_xx_small
+(index: 985,  score: 12.652473), (index: 309,  score: 6.357603), (index: 308,  score: 6.236127), 
+[380 iters] min =  51.82ms max =  56.44ms median =  52.52ms mean =  52.65ms
+Creating onnx runtime session: mobilevit_x_small
+(index: 985,  score: 12.998842), (index: 89,  score: 6.411969), (index: 308,  score: 5.775460), 
+[161 iters] min = 122.51ms max = 131.09ms median = 124.18ms mean = 124.48ms
+Creating onnx runtime session: mobilevit_small
+(index: 985,  score: 10.661427), (index: 838,  score: 4.319448), (index: 309,  score: 4.076354), 
+[101 iters] min = 197.84ms max = 206.19ms median = 198.82ms mean = 199.37ms
+Creating onnx runtime session: LeViT_128S
+(index: 985,  score: 11.427822), (index: 308,  score: 3.451136), (index: 309,  score: 3.319764), 
+[734 iters] min =  25.11ms max =  30.29ms median =  27.15ms mean =  27.28ms
+Creating onnx runtime session: LeViT_128
+(index: 985,  score: 11.089764), (index: 309,  score: 3.409033), (index: 113,  score: 3.385417), 
+[561 iters] min =  35.42ms max =  38.11ms median =  35.66ms mean =  35.69ms
+Creating onnx runtime session: LeViT_192
+(index: 985,  score: 11.594851), (index: 308,  score: 3.186356), (index: 644,  score: 3.177926), 
+[380 iters] min =  49.51ms max =  63.31ms median =  52.58ms mean =  52.75ms
+Creating onnx runtime session: LeViT_256
+(index: 985,  score: 11.363824), (index: 108,  score: 3.341184), (index: 310,  score: 2.929484), 
+[232 iters] min =  86.16ms max =  87.40ms median =  86.52ms mean =  86.55ms
+Creating onnx runtime session: resnet50
+(index: 985,  score: 7.495985), (index: 113,  score: -4.947910), (index: 310,  score: -5.267947), 
+[69 iters] min = 292.98ms max = 303.70ms median = 293.68ms mean = 294.00ms
+Creating onnx runtime session: mobilenetv3_large_100
+(index: 985,  score: 9.592711), (index: 308,  score: 2.354275), (index: 310,  score: 2.337051), 
+[641 iters] min =  31.04ms max =  32.13ms median =  31.22ms mean =  31.23ms
+Creating onnx runtime session: tf_efficientnetv2_b0
+(index: 985,  score: 9.554757), (index: 309,  score: 2.378345), (index: 108,  score: 2.289132), 
+[273 iters] min =  73.20ms max =  75.04ms median =  73.50ms mean =  73.53ms
+Creating onnx runtime session: tf_efficientnetv2_b1
+(index: 985,  score: 9.484577), (index: 861,  score: 2.258525), (index: 309,  score: 2.134489), 
+[176 iters] min = 111.23ms max = 118.58ms median = 113.62ms mean = 113.69ms
+Creating onnx runtime session: tf_efficientnetv2_b2
+(index: 985,  score: 9.816820), (index: 883,  score: 2.518670), (index: 113,  score: 2.046142), 
+[126 iters] min = 158.95ms max = 164.34ms median = 159.52ms mean = 159.68ms
+Creating onnx runtime session: tf_efficientnetv2_b3
+(index: 985,  score: 9.089397), (index: 955,  score: 2.892823), (index: 947,  score: 2.188145), 
+[74 iters] min = 266.32ms max = 275.08ms median = 270.98ms mean = 271.07ms
+```
+</details>
+
 # pytorch (self built by clang-14)
 
 version: 2.0.1 by pip install (cannot link libtorch because prebuilt with D_GLIBCXX_USE_CXX11_ABI==0)
