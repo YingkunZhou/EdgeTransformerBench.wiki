@@ -1041,7 +1041,7 @@ WARNING: Attempting to use a delegate that only supports static-sized tensors wi
 
 # onnx
 
-commit id:
+commit id: `ccb73fd827d29f69b1b5dfcbd4c27188b2364f0d`
 
 <details>
 <summary>cortex-A78 @ 1 thread @ 2.2GHz</summary>
