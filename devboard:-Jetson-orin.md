@@ -1154,7 +1154,7 @@ Creating onnx runtime session: tf_efficientnetv2_b3
 
 # pytorch (self built by clang-14)
 
-version: 2.0.1 by pip install
+version: 2.0.1 by pip install w/ onednn+acl
 
 <details>
 <summary>cortex-A78 @ 1 thread @ 2.2GHz trace w/ python</summary>
