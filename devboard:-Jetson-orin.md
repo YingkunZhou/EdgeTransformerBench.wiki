@@ -1154,10 +1154,10 @@ Creating onnx runtime session: tf_efficientnetv2_b3
 
 # pytorch (self built by clang-14)
 
-version: 2.0.1 by pip install (cannot link libtorch because prebuilt with D_GLIBCXX_USE_CXX11_ABI==0)
+version: 2.0.1 by pip install
 
 <details>
-<summary>cortex-A78 @ 1 thread @ 2.2GHz trace</summary>
+<summary>cortex-A78 @ 1 thread @ 2.2GHz trace w/ python</summary>
 
 ```bash
 $ python python/pytorch_perf.py --use-trace
@@ -1267,7 +1267,7 @@ min =  473.44ms  max =  479.38ms  mean =  476.42ms, median =  476.54ms
 </details>
 
 <details>
-<summary>cortex-A78 @ 1 thread @ 2.2GHz mobile</summary>
+<summary>cortex-A78 @ 1 thread @ 2.2GHz mobile w/ python</summary>
 
 ```bash
 $ python python/pytorch_perf.py --use-mobile
@@ -1348,6 +1348,42 @@ Creating model: tf_efficientnetv2_b3
 [(985, 9.08939266204834), (955, 2.8928256034851074), (947, 2.188145399093628)]
 min =  375.23ms  max =  379.12ms  mean =  377.04ms, median =  377.10ms
 ```
+</details>
+
+- [OpenCV Basics - Others](https://wykvictor.github.io/2018/08/01/OpenCV-6.html)
+- [rebuild your opencv4 from source with "add_definitions(-D_GLIBCXX_USE_CXX11_ABI=0)", have fun.](https://github.com/opencv/opencv/issues/13000#issuecomment-452150611)
+
+```bash
+git clone https://github.com/opencv/opencv.git --depth=1
+cd opencv
+vim CMakeLists.txt
+mkdir build && cd build
+cmake -D CMAKE_INSTALL_PREFIX=../install ..
+make install -j`nproc`
+cd ../install
+vim opencv4.pc
+export PKG_CONFIG_PATH=/opencv/install
+```
+
+```log
+# Package Information for pkg-config
+
+Name: OpenCV
+Description: Open Source Computer Vision Library
+Version: 4.8.0
+Libs: -L/opencv/install/lib -lopencv_imgproc -lopencv_imgcodecs -lopencv_core -lopencv_dnn
+Libs.private: -ldl -lm -lpthread -lrt
+Cflags: -I/opencv/install/include/opencv4
+```
+
+<details>
+<summary>cortex-A78 @ 1 thread @ 2.2GHz trace</summary>
+
+</details>
+
+<details>
+<summary>cortex-A78 @ 1 thread @ 2.2GHz mobile</summary>
+
 </details>
 
 commit id: `d43f9f7707f07593f015704bf00b685bcfaa8333`
