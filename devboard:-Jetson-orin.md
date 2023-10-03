@@ -1039,7 +1039,7 @@ WARNING: Attempting to use a delegate that only supports static-sized tensors wi
 
 
 <details>
-<summary>cortex-A78 @ 1 thread @ 2.2GHz w/ fp32</summary>
+<summary>cortex-A78 @ 1 thread @ 2.2GHz w/ fp32 & fp16</summary>
 
 ```bash
 $ MODEL=ALL make run-tflite-perf
