@@ -1152,7 +1152,7 @@ Creating onnx runtime session: tf_efficientnetv2_b3
 ```
 </details>
 
-# pytorch (self built by clang-14)
+# pytorch (self built by aarch64 ubuntu20.04 docker container with gcc-10)
 
 > commit id `b18e1b684a7673daa3a51128aae4e75ed7aa7cbc`
 
@@ -1733,32 +1733,6 @@ Creating model: tf_efficientnetv2_b3
 min =  375.23ms  max =  379.12ms  mean =  377.04ms, median =  377.10ms
 ```
 </details>
-
-- [OpenCV Basics - Others](https://wykvictor.github.io/2018/08/01/OpenCV-6.html)
-- [rebuild your opencv4 from source with "add_definitions(-D_GLIBCXX_USE_CXX11_ABI=0)", have fun.](https://github.com/opencv/opencv/issues/13000#issuecomment-452150611)
-
-```bash
-git clone https://github.com/opencv/opencv.git --depth=1
-cd opencv
-vim CMakeLists.txt
-mkdir build && cd build
-cmake -D CMAKE_INSTALL_PREFIX=../install ..
-make install -j`nproc`
-cd ../install
-vim opencv4.pc
-export PKG_CONFIG_PATH=/opencv/install
-```
-
-```log
-# Package Information for pkg-config
-
-Name: OpenCV
-Description: Open Source Computer Vision Library
-Version: 4.8.0
-Libs: -L/opencv/install/lib -lopencv_imgproc -lopencv_imgcodecs -lopencv_core -lopencv_dnn
-Libs.private: -ldl -lm -lpthread -lrt
-Cflags: -I/opencv/install/include/opencv4
-```
 
 <details>
 <summary>cortex-A78 @ 1 thread @ 2.2GHz trace</summary>
