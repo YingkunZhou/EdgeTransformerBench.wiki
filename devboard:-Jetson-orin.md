@@ -1374,7 +1374,7 @@ Creating pytorch module: tf_efficientnetv2_b3
 </details>
 
 <details>
-<summary>cortex-A78 @ 1 thread @ 2.2GHz trace w/ onednn+acl by llvm-10</summary>
+<summary>cortex-A78 @ 1 thread @ 2.2GHz trace w/ onednn+acl by llvm-14</summary>
 
 ```bash
 $ OMP_NUM_THREADS=1 MODEL=ALL make run-torch-perf
@@ -1562,7 +1562,7 @@ Creating pytorch module: tf_efficientnetv2_b3
 </details>
 
 <details>
-<summary>cortex-A78 @ 1 thread @ 2.2GHz mobile w/ onednn+acl by llvm-10</summary>
+<summary>cortex-A78 @ 1 thread @ 2.2GHz mobile w/ onednn+acl by llvm-14</summary>
 
 ```bash
 $ OMP_NUM_THREADS=1 BACK=c MODEL=ALL make run-torch-perf
