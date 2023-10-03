@@ -23,7 +23,6 @@ sudo sh -c "echo $GPU_FREQ > /sys/devices/17000000.ga10b/devfreq/17000000.ga10b/
 
 ```bash
 $ MODEL=ALL make run-ncnn-perf
-LD_LIBRARY_PATH=EdgeTransformerPerf/.libs/ncnn/install/lib bin/ncnn-perf --only-test ALL --backend z
 INFO: Using CPU backend
 INFO: Using num_threads == 1
 Creating ncnn net: efficientformerv2_s0
@@ -101,7 +100,6 @@ Creating ncnn net: tf_efficientnetv2_b3
 
 ```bash
 $ BACK=v MODEL=ALL make run-ncnn-perf
-LD_LIBRARY_PATH=EdgeTransformerPerf/.libs/ncnn/install/lib bin/ncnn-perf --only-test ALL --backend v
 INFO: Using Vulkan backend
 INFO: Using num_threads == 1
 [0 NVIDIA Tegra Orin (nvgpu)]  queueC=2[8]  queueG=0[16]  queueT=1[2]
@@ -184,7 +182,6 @@ Creating ncnn net: tf_efficientnetv2_b3
 
 ```bash
 $ BACK=v MODEL=ALL make run-ncnn-perf
-LD_LIBRARY_PATH=EdgeTransformerPerf/.libs/ncnn/install/lib bin/ncnn-perf --only-test ALL --backend v
 INFO: Using Vulkan backend
 INFO: Using num_threads == 1
 [0 NVIDIA Tegra Orin (nvgpu)]  queueC=2[8]  queueG=0[16]  queueT=1[2]
@@ -271,7 +268,6 @@ Creating ncnn net: tf_efficientnetv2_b3
 
 ```bash
 $ MODEL=ALL make run-mnn-perf
-LD_LIBRARY_PATH=/home/loongson/work/EdgeTransformerPerf/.libs/MNN/install/lib bin/mnn-perf --only-test ALL --backend z
 INFO: Using CPU backend
 INFO: Using num_threads == 1
 The device support i8sdot:1, support fp16:1, support i8mm: 0
@@ -382,7 +378,6 @@ Creating MNN Interpreter: tf_efficientnetv2_b3
 
 ```bash
 $ BACK=v MODEL=ALL make run-mnn-perf                                                                                     
-LD_LIBRARY_PATH=/home/loongson/work/EdgeTransformerPerf/.libs/MNN/install/lib bin/mnn-perf --only-test ALL --backend v
 INFO: Using Vulkan backend
 INFO: Using num_threads == 1
 The device support i8sdot:1, support fp16:1, support i8mm: 0
@@ -518,7 +513,6 @@ Creating MNN Interpreter: tf_efficientnetv2_b3
 
 ```bash
 $ BACK=v MODEL=ALL make run-mnn-perf
-LD_LIBRARY_PATH=/home/loongson/work/EdgeTransformerPerf/.libs/MNN/install/lib bin/mnn-perf --only-test ALL --backend v
 INFO: Using Vulkan backend
 INFO: Using num_threads == 1
 The device support i8sdot:1, support fp16:1, support i8mm: 0
@@ -658,7 +652,6 @@ Creating MNN Interpreter: tf_efficientnetv2_b3
 
 ```bash
 $ MODEL=ALL make run-tnn-perf               
-LD_LIBRARY_PATH=/home/loongson/work/EdgeTransformerPerf/.libs/TNN/install/lib bin/tnn-perf --only-test ALL --backend z
 INFO: Using CPU backend
 INFO: Using num_threads == 1
 Creating TNN net: efficientformerv2_s0
@@ -724,7 +717,6 @@ tf_efficientnetv2_b3 model doesn't exist!!!
 
 ```bash
 $ MODEL=ALL make run-pdlite-perf
-LD_LIBRARY_PATH=/home/loongson/work/EdgeTransformerPerf/.libs/Paddle-Lite/lib bin/pdlite-perf --only-test ALL --backend z
 INFO: Using CPU backend
 INFO: Using num_threads == 1
 Creating PaddlePredictor: efficientformerv2_s0
@@ -1043,7 +1035,6 @@ WARNING: Attempting to use a delegate that only supports static-sized tensors wi
 
 ```bash
 $ MODEL=ALL make run-tflite-perf
-bin/tflite-perf --only-test ALL --backend z
 INFO: Using num_threads == 1
 Creating tflite runtime interpreter: efficientformerv2_s0
 INFO: Created TensorFlow Lite delegate for select TF ops.
@@ -1387,7 +1378,6 @@ Creating pytorch module: tf_efficientnetv2_b3
 
 ```bash
 $ OMP_NUM_THREADS=1 MODEL=ALL make run-torch-perf
-LD_LIBRARY_PATH=/home/loongson/work/tmp/torch-acl/lib:/home/loongson/work/tmp/arm_compute-v23.05-bin-linux-arm64-v8.2-a-neon/lib/arm64-v8.2-a-neon bin/torch-perf --only-test ALL --backend z
 INFO: Using num_threads == 1
 INFO: Using trace CPU backend
 Creating pytorch module: efficientformerv2_s0
@@ -1575,7 +1565,78 @@ Creating pytorch module: tf_efficientnetv2_b3
 <summary>cortex-A78 @ 1 thread @ 2.2GHz mobile w/ onednn+acl by llvm-10</summary>
 
 ```bash
-
+$ OMP_NUM_THREADS=1 BACK=c MODEL=ALL make run-torch-perf
+INFO: Using num_threads == 1
+INFO: Using mobile CPU backend
+Creating pytorch module: efficientformerv2_s0
+(index: 985,  score: 11.767035), (index: 644,  score: 4.848297), (index: 108,  score: 3.925725), 
+[131 iters] min = 153.26ms max = 154.11ms median = 153.64ms mean = 153.65ms
+Creating pytorch module: efficientformerv2_s1
+(index: 985,  score: 13.112425), (index: 89,  score: 4.162658), (index: 984,  score: 4.077536), 
+[89 iters] min = 222.46ms max = 226.33ms median = 225.39ms mean = 225.45ms
+Creating pytorch module: efficientformerv2_s2
+(index: 985,  score: 12.485474), (index: 22,  score: 3.693239), (index: 309,  score: 3.691997), 
+[56 iters] min = 360.51ms max = 361.95ms median = 361.49ms mean = 361.49ms
+Creating pytorch module: SwiftFormer_XS
+(index: 985,  score: 11.914165), (index: 883,  score: 5.001735), (index: 310,  score: 4.622919), 
+[135 iters] min = 148.44ms max = 149.62ms median = 149.14ms mean = 149.13ms
+Creating pytorch module: SwiftFormer_S
+(index: 985,  score: 12.528477), (index: 89,  score: 4.334186), (index: 720,  score: 4.178123), 
+[101 iters] min = 198.81ms max = 200.55ms median = 199.52ms mean = 199.55ms
+Creating pytorch module: SwiftFormer_L1
+(index: 985,  score: 13.233641), (index: 309,  score: 3.921288), (index: 310,  score: 3.807556), 
+[71 iters] min = 281.75ms max = 283.94ms median = 282.60ms mean = 282.63ms
+EMO_1M model doesn't exist!!!
+EMO_2M model doesn't exist!!!
+EMO_5M model doesn't exist!!!
+EMO_6M model doesn't exist!!!
+Creating pytorch module: edgenext_xx_small
+(index: 985,  score: 10.885462), (index: 309,  score: 4.954110), (index: 310,  score: 4.638605), 
+[242 iters] min =  81.33ms max =  83.18ms median =  82.77ms mean =  82.76ms
+Creating pytorch module: edgenext_x_small
+(index: 985,  score: 9.799909), (index: 309,  score: 4.595184), (index: 308,  score: 3.817008), 
+[124 iters] min = 161.50ms max = 162.97ms median = 162.24ms mean = 162.27ms
+Creating pytorch module: edgenext_small
+(index: 985,  score: 12.156298), (index: 309,  score: 4.532575), (index: 308,  score: 4.049804), 
+[74 iters] min = 267.18ms max = 272.12ms median = 271.49ms mean = 271.42ms
+mobilevitv2_050 model doesn't exist!!!
+mobilevitv2_075 model doesn't exist!!!
+mobilevitv2_100 model doesn't exist!!!
+mobilevitv2_125 model doesn't exist!!!
+mobilevitv2_150 model doesn't exist!!!
+mobilevitv2_175 model doesn't exist!!!
+mobilevitv2_200 model doesn't exist!!!
+mobilevit_xx_small model doesn't exist!!!
+mobilevit_x_small model doesn't exist!!!
+mobilevit_small model doesn't exist!!!
+Creating pytorch module: LeViT_128S
+(index: 985,  score: 11.427816), (index: 308,  score: 3.451128), (index: 309,  score: 3.319762), 
+[517 iters] min =  38.52ms max =  39.87ms median =  38.74ms mean =  38.75ms
+Creating pytorch module: LeViT_128
+(index: 985,  score: 11.089766), (index: 309,  score: 3.409033), (index: 113,  score: 3.385415), 
+[378 iters] min =  52.68ms max =  53.95ms median =  52.99ms mean =  52.99ms
+Creating pytorch module: LeViT_192
+(index: 985,  score: 11.594851), (index: 308,  score: 3.186354), (index: 644,  score: 3.177923), 
+[311 iters] min =  61.21ms max =  65.42ms median =  64.50ms mean =  64.44ms
+Creating pytorch module: LeViT_256
+(index: 985,  score: 11.363821), (index: 108,  score: 3.341193), (index: 310,  score: 2.929493), 
+[191 iters] min = 103.36ms max = 107.97ms median = 105.29ms mean = 105.16ms
+resnet50 model doesn't exist!!!
+Creating pytorch module: mobilenetv3_large_100
+(index: 985,  score: 9.592703), (index: 308,  score: 2.354278), (index: 310,  score: 2.337049), 
+[502 iters] min =  37.30ms max =  43.18ms median =  39.85ms mean =  39.86ms
+Creating pytorch module: tf_efficientnetv2_b0
+(index: 985,  score: 9.554752), (index: 309,  score: 2.378344), (index: 108,  score: 2.289130), 
+[210 iters] min =  94.49ms max =  95.74ms median =  95.26ms mean =  95.24ms
+Creating pytorch module: tf_efficientnetv2_b1
+(index: 985,  score: 9.484585), (index: 861,  score: 2.258525), (index: 309,  score: 2.134490), 
+[133 iters] min = 147.74ms max = 151.75ms median = 150.98ms mean = 150.95ms
+Creating pytorch module: tf_efficientnetv2_b2
+(index: 985,  score: 9.816826), (index: 883,  score: 2.518668), (index: 113,  score: 2.046140), 
+[97 iters] min = 205.90ms max = 208.26ms median = 207.23ms mean = 207.25ms
+Creating pytorch module: tf_efficientnetv2_b3
+(index: 985,  score: 9.089395), (index: 955,  score: 2.892825), (index: 947,  score: 2.188146), 
+[57 iters] min = 352.16ms max = 355.89ms median = 353.55ms mean = 353.59ms
 ```
 </details>
 
