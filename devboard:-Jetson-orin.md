@@ -1462,7 +1462,7 @@ Creating pytorch module: tf_efficientnetv2_b3
 </details>
 
 <details>
-<summary>cortex-A78 @ 1 thread @ 2.2GHz trace w/ openblas</summary>
+<summary>cortex-A78 @ 1 thread @ 2.2GHz trace w/ openblas by gcc-10</summary>
 
 ```bash
 $ OMP_NUM_THREADS=1 MODEL=ALL make run-torch-perf       
@@ -1567,6 +1567,115 @@ Creating pytorch module: tf_efficientnetv2_b2
 Creating pytorch module: tf_efficientnetv2_b3
 (index: 985,  score: 9.089396), (index: 955,  score: 2.892823), (index: 947,  score: 2.188144), 
 [38 iters] min = 534.78ms max = 544.43ms median = 539.04ms mean = 539.32ms
+```
+</details>
+
+<details>
+<summary>cortex-A78 @ 1 thread @ 2.2GHz trace w/ openblas by gcc-10</summary>
+
+```bash
+$ OMP_NUM_THREADS=1 MODEL=ALL make run-torch-perf                                             
+INFO: Using num_threads == 1
+INFO: Using trace CPU backend
+Creating pytorch module: efficientformerv2_s0
+(index: 985,  score: 11.767040), (index: 644,  score: 4.848290), (index: 108,  score: 3.925722), 
+[113 iters] min = 176.81ms max = 179.70ms median = 178.45ms mean = 178.44ms
+Creating pytorch module: efficientformerv2_s1
+(index: 985,  score: 13.112445), (index: 89,  score: 4.162668), (index: 984,  score: 4.077518), 
+[77 iters] min = 260.08ms max = 263.29ms median = 261.70ms mean = 261.72ms
+Creating pytorch module: efficientformerv2_s2
+(index: 985,  score: 12.485485), (index: 22,  score: 3.693229), (index: 309,  score: 3.692007), 
+[46 iters] min = 435.45ms max = 441.38ms median = 437.41ms mean = 437.82ms
+Creating pytorch module: SwiftFormer_XS
+(index: 985,  score: 11.914165), (index: 883,  score: 5.001730), (index: 310,  score: 4.622921), 
+[192 iters] min = 103.55ms max = 106.57ms median = 104.49ms mean = 104.67ms
+Creating pytorch module: SwiftFormer_S
+(index: 985,  score: 12.528475), (index: 89,  score: 4.334196), (index: 720,  score: 4.178128), 
+[134 iters] min = 148.01ms max = 151.07ms median = 150.27ms mean = 150.25ms
+Creating pytorch module: SwiftFormer_L1
+(index: 985,  score: 13.233629), (index: 309,  score: 3.921285), (index: 310,  score: 3.807566), 
+[90 iters] min = 221.63ms max = 224.13ms median = 223.00ms mean = 222.98ms
+Creating pytorch module: EMO_1M
+(index: 985,  score: 10.011185), (index: 309,  score: 4.270289), (index: 310,  score: 3.913450), 
+[176 iters] min = 110.46ms max = 115.12ms median = 113.89ms mean = 113.83ms
+Creating pytorch module: EMO_2M
+(index: 985,  score: 9.367955), (index: 309,  score: 3.259869), (index: 308,  score: 3.008149), 
+[126 iters] min = 158.16ms max = 160.79ms median = 159.86ms mean = 159.84ms
+Creating pytorch module: EMO_5M
+(index: 985,  score: 9.141462), (index: 883,  score: 2.990552), (index: 308,  score: 2.454388), 
+[79 iters] min = 254.16ms max = 256.14ms median = 254.98ms mean = 255.04ms
+Creating pytorch module: EMO_6M
+(index: 985,  score: 9.396772), (index: 883,  score: 2.240934), (index: 309,  score: 2.083858), 
+[74 iters] min = 272.59ms max = 274.69ms median = 273.85ms mean = 273.76ms
+Creating pytorch module: edgenext_xx_small
+(index: 985,  score: 10.885461), (index: 309,  score: 4.954110), (index: 310,  score: 4.638609), 
+[335 iters] min =  59.11ms max =  61.63ms median =  59.66ms mean =  59.80ms
+Creating pytorch module: edgenext_x_small
+(index: 985,  score: 9.799911), (index: 309,  score: 4.595184), (index: 308,  score: 3.817010), 
+[176 iters] min = 110.72ms max = 119.15ms median = 114.14ms mean = 114.08ms
+Creating pytorch module: edgenext_small
+(index: 985,  score: 12.156297), (index: 309,  score: 4.532577), (index: 308,  score: 4.049804), 
+[101 iters] min = 199.14ms max = 200.60ms median = 199.64ms mean = 199.71ms
+Creating pytorch module: mobilevitv2_050
+(index: 985,  score: 8.315772), (index: 309,  score: 2.612400), (index: 584,  score: 2.352643), 
+[183 iters] min = 106.78ms max = 110.57ms median = 109.47ms mean = 109.51ms
+Creating pytorch module: mobilevitv2_075
+(index: 985,  score: 8.129786), (index: 309,  score: 2.389378), (index: 308,  score: 1.880310), 
+[109 iters] min = 182.85ms max = 188.14ms median = 184.45ms mean = 185.17ms
+Creating pytorch module: mobilevitv2_100
+(index: 985,  score: 8.256277), (index: 557,  score: 2.220437), (index: 309,  score: 1.944912), 
+[73 iters] min = 270.67ms max = 278.37ms median = 274.31ms mean = 274.15ms
+Creating pytorch module: mobilevitv2_125
+(index: 985,  score: 8.281981), (index: 309,  score: 1.962245), (index: 883,  score: 1.285464), 
+[53 iters] min = 374.41ms max = 381.08ms median = 377.27ms mean = 377.47ms
+Creating pytorch module: mobilevitv2_150
+(index: 985,  score: 9.098921), (index: 308,  score: 2.259605), (index: 301,  score: 2.159040), 
+[41 iters] min = 492.50ms max = 500.31ms median = 495.64ms mean = 495.88ms
+Creating pytorch module: mobilevitv2_175
+(index: 985,  score: 8.888677), (index: 494,  score: 2.104781), (index: 309,  score: 1.869408), 
+[33 iters] min = 618.49ms max = 626.80ms median = 622.91ms mean = 623.02ms
+Creating pytorch module: mobilevitv2_200
+(index: 985,  score: 8.531368), (index: 883,  score: 2.248762), (index: 309,  score: 2.237853), 
+[27 iters] min = 762.30ms max = 770.45ms median = 766.59ms mean = 766.92ms
+Creating pytorch module: mobilevit_xx_small
+(index: 985,  score: 12.652476), (index: 309,  score: 6.357601), (index: 308,  score: 6.236126), 
+[194 iters] min = 100.03ms max = 104.00ms median = 103.54ms mean = 103.45ms
+Creating pytorch module: mobilevit_x_small
+(index: 985,  score: 12.998842), (index: 89,  score: 6.411971), (index: 308,  score: 5.775463), 
+[87 iters] min = 230.05ms max = 231.68ms median = 230.90ms mean = 230.87ms
+Creating pytorch module: mobilevit_small
+(index: 985,  score: 10.661433), (index: 838,  score: 4.319451), (index: 309,  score: 4.076356), 
+[62 iters] min = 322.91ms max = 324.86ms median = 323.92ms mean = 323.94ms
+Creating pytorch module: LeViT_128S
+(index: 985,  score: 11.427824), (index: 308,  score: 3.451133), (index: 309,  score: 3.319760), 
+[527 iters] min =  37.81ms max =  38.38ms median =  37.99ms mean =  37.99ms
+Creating pytorch module: LeViT_128
+(index: 985,  score: 11.089764), (index: 309,  score: 3.409033), (index: 113,  score: 3.385417), 
+[401 iters] min =  49.50ms max =  50.28ms median =  49.88ms mean =  49.89ms
+Creating pytorch module: LeViT_192
+(index: 985,  score: 11.594853), (index: 308,  score: 3.186353), (index: 644,  score: 3.177923), 
+[303 iters] min =  63.09ms max =  66.35ms median =  66.12ms mean =  66.04ms
+Creating pytorch module: LeViT_256
+(index: 985,  score: 11.363823), (index: 108,  score: 3.341187), (index: 310,  score: 2.929486), 
+[188 iters] min = 106.14ms max = 107.43ms median = 106.53ms mean = 106.54ms
+Creating pytorch module: resnet50
+(index: 985,  score: 7.495990), (index: 113,  score: -4.947911), (index: 310,  score: -5.267944), 
+[59 iters] min = 322.77ms max = 342.36ms median = 341.34ms mean = 340.91ms
+Creating pytorch module: mobilenetv3_large_100
+(index: 985,  score: 9.592709), (index: 308,  score: 2.354278), (index: 310,  score: 2.337051), 
+[249 iters] min =  78.84ms max =  81.62ms median =  80.48ms mean =  80.50ms
+Creating pytorch module: tf_efficientnetv2_b0
+(index: 985,  score: 9.554757), (index: 309,  score: 2.378345), (index: 108,  score: 2.289133), 
+[114 iters] min = 175.42ms max = 186.83ms median = 176.44ms mean = 176.50ms
+Creating pytorch module: tf_efficientnetv2_b1
+(index: 985,  score: 9.484580), (index: 861,  score: 2.258524), (index: 309,  score: 2.134490), 
+[81 iters] min = 247.21ms max = 249.92ms median = 248.21ms mean = 248.24ms
+Creating pytorch module: tf_efficientnetv2_b2
+(index: 985,  score: 9.816823), (index: 883,  score: 2.518671), (index: 113,  score: 2.046143), 
+[63 iters] min = 318.70ms max = 323.30ms median = 320.32ms mean = 320.31ms
+Creating pytorch module: tf_efficientnetv2_b3
+(index: 985,  score: 9.089397), (index: 955,  score: 2.892823), (index: 947,  score: 2.188145), 
+[40 iters] min = 501.14ms max = 513.98ms median = 511.05ms mean = 510.87ms
 ```
 </details>
 
@@ -2030,562 +2139,5 @@ Creating pytorch module: tf_efficientnetv2_b2
 Creating pytorch module: tf_efficientnetv2_b3
 (index: 985,  score: 9.089395), (index: 955,  score: 2.892825), (index: 947,  score: 2.188146), 
 [54 iters] min = 369.63ms max = 372.97ms median = 371.07ms mean = 371.07ms
-```
-</details>
-
-commit id: `d43f9f7707f07593f015704bf00b685bcfaa8333`
-
-<details>
-<summary>cortex-A78 @ 1 thread @ 2.2GHz trace w/o openBLAS</summary>
-
-```bash
-$ MODEL=ALL make run-torch-perf        
-INFO: Using num_threads == 1
-INFO: Using trace CPU backend
-Creating pytorch module: efficientformerv2_s0
-(index: 985,  score: 11.767027), (index: 644,  score: 4.848284), (index: 108,  score: 3.925736), 
-[55 iters] min = 364.81ms max = 370.14ms median = 369.09ms mean = 369.01ms
-Creating pytorch module: efficientformerv2_s1
-(index: 985,  score: 13.112429), (index: 89,  score: 4.162664), (index: 984,  score: 4.077522), 
-[35 iters] min = 578.35ms max = 582.15ms median = 580.35ms mean = 580.18ms
-Creating pytorch module: efficientformerv2_s2
-(index: 985,  score: 12.485475), (index: 22,  score: 3.693235), (index: 309,  score: 3.692002), 
-[20 iters] min =1038.65ms max =1044.98ms median =1042.98ms mean =1042.39ms
-Creating pytorch module: SwiftFormer_XS
-(index: 985,  score: 11.914167), (index: 883,  score: 5.001725), (index: 310,  score: 4.622920), 
-[49 iters] min = 414.53ms max = 416.04ms median = 415.21ms mean = 415.25ms
-Creating pytorch module: SwiftFormer_S
-(index: 985,  score: 12.528480), (index: 89,  score: 4.334166), (index: 720,  score: 4.178123), 
-[31 iters] min = 651.50ms max = 654.13ms median = 652.34ms mean = 652.36ms
-Creating pytorch module: SwiftFormer_L1
-(index: 985,  score: 13.233655), (index: 309,  score: 3.921287), (index: 310,  score: 3.807587), 
-[20 iters] min =1031.42ms max =1035.25ms median =1034.21ms mean =1034.09ms
-Creating pytorch module: EMO_1M
-(index: 985,  score: 10.011186), (index: 309,  score: 4.270288), (index: 310,  score: 3.913450), 
-[81 iters] min = 246.67ms max = 248.62ms median = 247.41ms mean = 247.43ms
-Creating pytorch module: EMO_2M
-(index: 985,  score: 9.367958), (index: 309,  score: 3.259868), (index: 308,  score: 3.008149), 
-[53 iters] min = 376.69ms max = 382.94ms median = 381.28ms mean = 380.87ms
-Creating pytorch module: EMO_5M
-(index: 985,  score: 9.141463), (index: 883,  score: 2.990551), (index: 308,  score: 2.454389), 
-[29 iters] min = 707.36ms max = 710.59ms median = 708.56ms mean = 708.70ms
-Creating pytorch module: EMO_6M
-(index: 985,  score: 9.396772), (index: 883,  score: 2.240935), (index: 309,  score: 2.083859), 
-[27 iters] min = 754.41ms max = 757.11ms median = 755.65ms mean = 755.70ms
-Creating pytorch module: edgenext_xx_small
-(index: 985,  score: 10.885463), (index: 309,  score: 4.954111), (index: 310,  score: 4.638606), 
-[89 iters] min = 224.93ms max = 225.88ms median = 225.53ms mean = 225.50ms
-Creating pytorch module: edgenext_x_small
-(index: 985,  score: 9.799911), (index: 309,  score: 4.595185), (index: 308,  score: 3.817010), 
-[43 iters] min = 466.16ms max = 468.65ms median = 467.62ms mean = 467.68ms
-Creating pytorch module: edgenext_small
-(index: 985,  score: 12.156294), (index: 309,  score: 4.532577), (index: 308,  score: 4.049802), 
-[20 iters] min =1037.62ms max =1040.35ms median =1039.87ms mean =1039.65ms
-Creating pytorch module: mobilevitv2_050
-(index: 985,  score: 8.315773), (index: 309,  score: 2.612400), (index: 584,  score: 2.352642), 
-[59 iters] min = 342.62ms max = 343.78ms median = 343.18ms mean = 343.21ms
-Creating pytorch module: mobilevitv2_075
-(index: 985,  score: 8.129786), (index: 309,  score: 2.389380), (index: 308,  score: 1.880311), 
-[29 iters] min = 699.91ms max = 707.55ms median = 706.53ms mean = 705.40ms
-Creating pytorch module: mobilevitv2_100
-(index: 985,  score: 8.256277), (index: 557,  score: 2.220438), (index: 309,  score: 1.944911), 
-[17 iters] min =1176.78ms max =1187.38ms median =1178.94ms mean =1180.42ms
-Creating pytorch module: mobilevitv2_125
-(index: 985,  score: 8.281980), (index: 309,  score: 1.962245), (index: 883,  score: 1.285465), 
-[12 iters] min =1806.19ms max =1819.72ms median =1815.57ms mean =1814.44ms
-Creating pytorch module: mobilevitv2_150
-(index: 985,  score: 9.098919), (index: 308,  score: 2.259605), (index: 301,  score: 2.159039), 
-[8 iters] min =2641.79ms max =2686.41ms median =2668.65ms mean =2665.51ms
-Creating pytorch module: mobilevitv2_175
-(index: 985,  score: 8.888677), (index: 494,  score: 2.104781), (index: 309,  score: 1.869407), 
-[6 iters] min =3364.12ms max =3381.93ms median =3378.27ms mean =3374.82ms
-Creating pytorch module: mobilevitv2_200
-(index: 985,  score: 8.531367), (index: 883,  score: 2.248763), (index: 309,  score: 2.237853), 
-[5 iters] min =4316.24ms max =4326.13ms median =4319.64ms mean =4320.58ms
-Creating pytorch module: mobilevit_xx_small
-(index: 985,  score: 12.652474), (index: 309,  score: 6.357601), (index: 308,  score: 6.236125), 
-[59 iters] min = 341.06ms max = 342.21ms median = 341.50ms mean = 341.54ms
-Creating pytorch module: mobilevit_x_small
-(index: 985,  score: 12.998843), (index: 89,  score: 6.411969), (index: 308,  score: 5.775463), 
-[25 iters] min = 800.99ms max = 803.70ms median = 801.98ms mean = 802.11ms
-Creating pytorch module: mobilevit_small
-(index: 985,  score: 10.661433), (index: 838,  score: 4.319451), (index: 309,  score: 4.076357), 
-[14 iters] min =1463.07ms max =1466.38ms median =1464.15ms mean =1464.12ms
-Creating pytorch module: LeViT_128S
-(index: 985,  score: 11.427826), (index: 308,  score: 3.451138), (index: 309,  score: 3.319762), 
-[88 iters] min = 228.27ms max = 229.71ms median = 229.09ms mean = 229.10ms
-Creating pytorch module: LeViT_128
-(index: 985,  score: 11.089765), (index: 309,  score: 3.409035), (index: 113,  score: 3.385414), 
-[65 iters] min = 307.22ms max = 308.68ms median = 308.23ms mean = 308.16ms
-Creating pytorch module: LeViT_192
-(index: 985,  score: 11.594852), (index: 308,  score: 3.186354), (index: 644,  score: 3.177923), 
-[42 iters] min = 482.97ms max = 484.93ms median = 484.17ms mean = 484.16ms
-Creating pytorch module: LeViT_256
-(index: 985,  score: 11.363823), (index: 108,  score: 3.341183), (index: 310,  score: 2.929486), 
-[25 iters] min = 827.12ms max = 830.45ms median = 828.53ms mean = 828.48ms
-Creating pytorch module: resnet50
-(index: 985,  score: 7.495987), (index: 113,  score: -4.947911), (index: 310,  score: -5.267944), 
-[9 iters] min =2345.75ms max =2347.75ms median =2346.32ms mean =2346.54ms
-Creating pytorch module: mobilenetv3_large_100
-(index: 985,  score: 9.592710), (index: 308,  score: 2.354278), (index: 310,  score: 2.337051), 
-[108 iters] min = 185.09ms max = 187.54ms median = 186.49ms mean = 186.50ms
-Creating pytorch module: tf_efficientnetv2_b0
-(index: 985,  score: 9.554757), (index: 309,  score: 2.378344), (index: 108,  score: 2.289133), 
-[38 iters] min = 526.28ms max = 527.75ms median = 527.38ms mean = 527.32ms
-Creating pytorch module: tf_efficientnetv2_b1
-(index: 985,  score: 9.484578), (index: 861,  score: 2.258523), (index: 309,  score: 2.134490), 
-[24 iters] min = 832.69ms max = 834.33ms median = 833.64ms mean = 833.58ms
-Creating pytorch module: tf_efficientnetv2_b2
-(index: 985,  score: 9.816823), (index: 883,  score: 2.518670), (index: 113,  score: 2.046143), 
-[18 iters] min =1148.11ms max =1150.22ms median =1149.17ms mean =1149.14ms
-Creating pytorch module: tf_efficientnetv2_b3
-(index: 985,  score: 9.089395), (index: 955,  score: 2.892823), (index: 947,  score: 2.188145), 
-[11 iters] min =1975.51ms max =1979.70ms median =1978.03ms mean =1977.74ms
-```
-</details>
-
-<details>
-<summary>cortex-A78 @ 1 thread @ 2.2GHz mobile w/o openBLAS</summary>
-
-```bash
-$ BACK=c MODEL=ALL make run-torch-perf
-INFO: Using num_threads == 1
-INFO: Using mobile CPU backend
-Creating pytorch module: efficientformerv2_s0
-(index: 985,  score: 11.767038), (index: 644,  score: 4.848308), (index: 108,  score: 3.925720), 
-[196 iters] min = 101.52ms max = 109.73ms median = 102.27ms mean = 102.51ms
-Creating pytorch module: efficientformerv2_s1
-(index: 985,  score: 13.112428), (index: 89,  score: 4.162663), (index: 984,  score: 4.077536), 
-[135 iters] min = 146.44ms max = 151.70ms median = 147.96ms mean = 148.21ms
-Creating pytorch module: efficientformerv2_s2
-(index: 985,  score: 12.485474), (index: 22,  score: 3.693242), (index: 309,  score: 3.691998), 
-[83 iters] min = 241.88ms max = 243.75ms median = 243.01ms mean = 243.05ms
-Creating pytorch module: SwiftFormer_XS
-(index: 985,  score: 11.914165), (index: 883,  score: 5.001738), (index: 310,  score: 4.622924), 
-[207 iters] min =  96.50ms max =  97.75ms median =  97.07ms mean =  97.07ms
-Creating pytorch module: SwiftFormer_S
-(index: 985,  score: 12.528475), (index: 89,  score: 4.334188), (index: 720,  score: 4.178121), 
-[153 iters] min = 129.48ms max = 132.57ms median = 131.61ms mean = 131.58ms
-Creating pytorch module: SwiftFormer_L1
-(index: 985,  score: 13.233637), (index: 309,  score: 3.921288), (index: 310,  score: 3.807558), 
-[102 iters] min = 196.18ms max = 198.38ms median = 197.12ms mean = 197.12ms
-EMO_1M model doesn't exist!!!
-EMO_2M model doesn't exist!!!
-EMO_5M model doesn't exist!!!
-EMO_6M model doesn't exist!!!
-Creating pytorch module: edgenext_xx_small
-(index: 985,  score: 10.885463), (index: 309,  score: 4.954109), (index: 310,  score: 4.638605), 
-[380 iters] min =  51.48ms max =  55.25ms median =  52.67ms mean =  52.67ms
-Creating pytorch module: edgenext_x_small
-(index: 985,  score: 9.799910), (index: 309,  score: 4.595185), (index: 308,  score: 3.817010), 
-[199 iters] min =  99.46ms max = 105.78ms median = 100.42ms mean = 100.68ms
-Creating pytorch module: edgenext_small
-(index: 985,  score: 12.156295), (index: 309,  score: 4.532575), (index: 308,  score: 4.049803), 
-[114 iters] min = 174.52ms max = 181.52ms median = 175.57ms mean = 176.00ms
-mobilevitv2_050 model doesn't exist!!!
-mobilevitv2_075 model doesn't exist!!!
-mobilevitv2_100 model doesn't exist!!!
-mobilevitv2_125 model doesn't exist!!!
-mobilevitv2_150 model doesn't exist!!!
-mobilevitv2_175 model doesn't exist!!!
-mobilevitv2_200 model doesn't exist!!!
-mobilevit_xx_small model doesn't exist!!!
-mobilevit_x_small model doesn't exist!!!
-mobilevit_small model doesn't exist!!!
-Creating pytorch module: LeViT_128S
-(index: 985,  score: 11.427822), (index: 308,  score: 3.451133), (index: 309,  score: 3.319760), 
-[447 iters] min =  42.75ms max =  52.21ms median =  44.66ms mean =  44.77ms
-Creating pytorch module: LeViT_128
-(index: 985,  score: 11.089767), (index: 309,  score: 3.409033), (index: 113,  score: 3.385414), 
-[306 iters] min =  64.85ms max =  67.99ms median =  65.41ms mean =  65.43ms
-Creating pytorch module: LeViT_192
-(index: 985,  score: 11.594851), (index: 308,  score: 3.186353), (index: 644,  score: 3.177923), 
-[220 iters] min =  88.43ms max =  92.18ms median =  91.33ms mean =  91.30ms
-Creating pytorch module: LeViT_256
-(index: 985,  score: 11.363829), (index: 108,  score: 3.341191), (index: 310,  score: 2.929493), 
-[143 iters] min = 139.46ms max = 141.36ms median = 140.09ms mean = 140.13ms
-resnet50 model doesn't exist!!!
-Creating pytorch module: mobilenetv3_large_100
-(index: 985,  score: 9.592703), (index: 308,  score: 2.354278), (index: 310,  score: 2.337049), 
-[513 iters] min =  38.05ms max =  44.26ms median =  38.95ms mean =  38.99ms
-Creating pytorch module: tf_efficientnetv2_b0
-(index: 985,  score: 9.554752), (index: 309,  score: 2.378344), (index: 108,  score: 2.289130), 
-[191 iters] min = 103.93ms max = 108.62ms median = 104.47ms mean = 104.77ms
-Creating pytorch module: tf_efficientnetv2_b1
-(index: 985,  score: 9.484585), (index: 861,  score: 2.258525), (index: 309,  score: 2.134490), 
-[121 iters] min = 163.97ms max = 173.35ms median = 165.04ms mean = 165.60ms
-Creating pytorch module: tf_efficientnetv2_b2
-(index: 985,  score: 9.816826), (index: 883,  score: 2.518668), (index: 113,  score: 2.046140), 
-[89 iters] min = 224.19ms max = 230.65ms median = 226.14ms mean = 226.51ms
-Creating pytorch module: tf_efficientnetv2_b3
-(index: 985,  score: 9.089395), (index: 955,  score: 2.892825), (index: 947,  score: 2.188146), 
-[52 iters] min = 381.40ms max = 390.16ms median = 384.59ms mean = 385.06ms
-```
-</details>
-
-
-<details>
-<summary>cortex-A78 @ 1 thread @ 2.2GHz trace</summary>
-
-```bash
-$ MODEL=ALL make run-torch-perf        
-INFO: Using num_threads == 1
-INFO: Using trace CPU backend
-Creating pytorch module: efficientformerv2_s0
-(index: 985,  score: 11.767041), (index: 644,  score: 4.848293), (index: 108,  score: 3.925723), 
-[104 iters] min = 191.17ms max = 194.35ms median = 192.55ms mean = 192.53ms
-Creating pytorch module: efficientformerv2_s1
-(index: 985,  score: 13.112441), (index: 89,  score: 4.162665), (index: 984,  score: 4.077516), 
-[70 iters] min = 284.35ms max = 290.00ms median = 287.62ms mean = 287.68ms
-Creating pytorch module: efficientformerv2_s2
-(index: 985,  score: 12.485484), (index: 22,  score: 3.693233), (index: 309,  score: 3.692008), 
-[41 iters] min = 484.66ms max = 493.77ms median = 487.83ms mean = 487.91ms
-Creating pytorch module: SwiftFormer_XS
-(index: 985,  score: 11.914165), (index: 883,  score: 5.001727), (index: 310,  score: 4.622919), 
-[156 iters] min = 124.14ms max = 130.13ms median = 128.42ms mean = 128.26ms
-Creating pytorch module: SwiftFormer_S
-(index: 985,  score: 12.528475), (index: 89,  score: 4.334196), (index: 720,  score: 4.178129), 
-[106 iters] min = 187.26ms max = 190.31ms median = 189.09ms mean = 189.11ms
-Creating pytorch module: SwiftFormer_L1
-(index: 985,  score: 13.233630), (index: 309,  score: 3.921286), (index: 310,  score: 3.807566), 
-[70 iters] min = 284.26ms max = 291.39ms median = 286.56ms mean = 286.72ms
-Creating pytorch module: EMO_1M
-(index: 985,  score: 10.011187), (index: 309,  score: 4.270289), (index: 310,  score: 3.913450), 
-[163 iters] min = 121.89ms max = 126.63ms median = 123.14ms mean = 123.22ms
-Creating pytorch module: EMO_2M
-(index: 985,  score: 9.367955), (index: 309,  score: 3.259868), (index: 308,  score: 3.008149), 
-[114 iters] min = 174.58ms max = 178.90ms median = 175.99ms mean = 176.15ms
-Creating pytorch module: EMO_5M
-(index: 985,  score: 9.141462), (index: 883,  score: 2.990551), (index: 308,  score: 2.454389), 
-[69 iters] min = 290.62ms max = 297.52ms median = 293.02ms mean = 293.27ms
-Creating pytorch module: EMO_6M
-(index: 985,  score: 9.396772), (index: 883,  score: 2.240934), (index: 309,  score: 2.083860), 
-[64 iters] min = 311.18ms max = 319.33ms median = 314.10ms mean = 314.23ms
-Creating pytorch module: edgenext_xx_small
-(index: 985,  score: 10.885465), (index: 309,  score: 4.954111), (index: 310,  score: 4.638608), 
-[282 iters] min =  70.29ms max =  74.31ms median =  70.85ms mean =  70.94ms
-Creating pytorch module: edgenext_x_small
-(index: 985,  score: 9.799910), (index: 309,  score: 4.595184), (index: 308,  score: 3.817010), 
-[147 iters] min = 134.85ms max = 140.29ms median = 136.08ms mean = 136.21ms
-Creating pytorch module: edgenext_small
-(index: 985,  score: 12.156289), (index: 309,  score: 4.532576), (index: 308,  score: 4.049803), 
-[79 iters] min = 254.52ms max = 258.60ms median = 256.09ms mean = 256.23ms
-Creating pytorch module: mobilevitv2_050
-(index: 985,  score: 8.315772), (index: 309,  score: 2.612400), (index: 584,  score: 2.352643), 
-[158 iters] min = 123.88ms max = 128.01ms median = 127.32ms mean = 127.30ms
-Creating pytorch module: mobilevitv2_075
-(index: 985,  score: 8.129786), (index: 309,  score: 2.389379), (index: 308,  score: 1.880310), 
-[87 iters] min = 223.74ms max = 237.04ms median = 231.29ms mean = 231.09ms
-Creating pytorch module: mobilevitv2_100
-(index: 985,  score: 8.256277), (index: 557,  score: 2.220435), (index: 309,  score: 1.944912), 
-[57 iters] min = 348.39ms max = 356.11ms median = 352.03ms mean = 352.18ms
-Creating pytorch module: mobilevitv2_125
-(index: 985,  score: 8.281981), (index: 309,  score: 1.962244), (index: 883,  score: 1.285464), 
-[41 iters] min = 490.16ms max = 499.31ms median = 494.46ms mean = 494.68ms
-Creating pytorch module: mobilevitv2_150
-(index: 985,  score: 9.098921), (index: 308,  score: 2.259606), (index: 301,  score: 2.159040), 
-[31 iters] min = 656.77ms max = 665.33ms median = 660.23ms mean = 660.19ms
-Creating pytorch module: mobilevitv2_175
-(index: 985,  score: 8.888680), (index: 494,  score: 2.104781), (index: 309,  score: 1.869409), 
-[24 iters] min = 841.45ms max = 856.86ms median = 847.48ms mean = 847.82ms
-Creating pytorch module: mobilevitv2_200
-(index: 985,  score: 8.531368), (index: 883,  score: 2.248762), (index: 309,  score: 2.237853), 
-[19 iters] min =1053.30ms max =1062.86ms median =1058.18ms mean =1057.97ms
-Creating pytorch module: mobilevit_xx_small
-(index: 985,  score: 12.652470), (index: 309,  score: 6.357602), (index: 308,  score: 6.236127), 
-[166 iters] min = 118.18ms max = 122.71ms median = 120.80ms mean = 120.85ms
-Creating pytorch module: mobilevit_x_small
-(index: 985,  score: 12.998842), (index: 89,  score: 6.411971), (index: 308,  score: 5.775464), 
-[74 iters] min = 271.52ms max = 275.51ms median = 272.57ms mean = 272.71ms
-Creating pytorch module: mobilevit_small
-(index: 985,  score: 10.661432), (index: 838,  score: 4.319452), (index: 309,  score: 4.076355), 
-[50 iters] min = 401.82ms max = 408.87ms median = 404.64ms mean = 404.33ms
-Creating pytorch module: LeViT_128S
-(index: 985,  score: 11.427824), (index: 308,  score: 3.451135), (index: 309,  score: 3.319761), 
-[386 iters] min =  51.61ms max =  52.30ms median =  51.94ms mean =  51.94ms
-Creating pytorch module: LeViT_128
-(index: 985,  score: 11.089763), (index: 309,  score: 3.409035), (index: 113,  score: 3.385417), 
-[293 iters] min =  67.91ms max =  68.71ms median =  68.37ms mean =  68.37ms
-Creating pytorch module: LeViT_192
-(index: 985,  score: 11.594851), (index: 308,  score: 3.186355), (index: 644,  score: 3.177925), 
-[208 iters] min =  95.85ms max =  97.26ms median =  96.55ms mean =  96.56ms
-Creating pytorch module: LeViT_256
-(index: 985,  score: 11.363823), (index: 108,  score: 3.341184), (index: 310,  score: 2.929485), 
-[127 iters] min = 157.70ms max = 158.91ms median = 158.08ms mean = 158.10ms
-Creating pytorch module: resnet50
-(index: 985,  score: 7.495989), (index: 113,  score: -4.947911), (index: 310,  score: -5.267946), 
-[40 iters] min = 498.83ms max = 509.12ms median = 507.52ms mean = 507.36ms
-Creating pytorch module: mobilenetv3_large_100
-(index: 985,  score: 9.592710), (index: 308,  score: 2.354277), (index: 310,  score: 2.337050), 
-[225 iters] min =  87.53ms max =  90.36ms median =  89.21ms mean =  89.10ms
-Creating pytorch module: tf_efficientnetv2_b0
-(index: 985,  score: 9.554758), (index: 309,  score: 2.378345), (index: 108,  score: 2.289133), 
-[100 iters] min = 196.40ms max = 202.74ms median = 201.78ms mean = 201.65ms
-Creating pytorch module: tf_efficientnetv2_b1
-(index: 985,  score: 9.484581), (index: 861,  score: 2.258525), (index: 309,  score: 2.134490), 
-[69 iters] min = 292.30ms max = 295.09ms median = 293.60ms mean = 293.63ms
-Creating pytorch module: tf_efficientnetv2_b2
-(index: 985,  score: 9.816820), (index: 883,  score: 2.518671), (index: 113,  score: 2.046143), 
-[53 iters] min = 381.71ms max = 386.47ms median = 383.63ms mean = 383.70ms
-Creating pytorch module: tf_efficientnetv2_b3
-(index: 985,  score: 9.089396), (index: 955,  score: 2.892823), (index: 947,  score: 2.188145), 
-[32 iters] min = 623.67ms max = 632.76ms median = 628.41ms mean = 627.94ms
-```
-</details>
-
-<details>
-<summary>cortex-A78 @ 1 thread @ 2.2GHz mobile</summary>
-
-```bash
-BACK=c MODEL=ALL make run-torch-perf
-INFO: Using num_threads == 1
-INFO: Using mobile CPU backend
-Creating pytorch module: efficientformerv2_s0
-(index: 985,  score: 11.767038), (index: 644,  score: 4.848302), (index: 108,  score: 3.925722),
-[239 iters] min =  83.11ms max =  84.31ms median =  83.75ms mean =  83.74ms
-Creating pytorch module: efficientformerv2_s1
-(index: 985,  score: 13.112428), (index: 89,  score: 4.162664), (index: 984,  score: 4.077536),
-[162 iters] min = 122.01ms max = 124.39ms median = 123.67ms mean = 123.66ms
-Creating pytorch module: efficientformerv2_s2
-(index: 985,  score: 12.485475), (index: 22,  score: 3.693243), (index: 309,  score: 3.691999),
-[97 iters] min = 205.57ms max = 207.26ms median = 206.48ms mean = 206.44ms
-Creating pytorch module: SwiftFormer_XS
-(index: 985,  score: 11.914165), (index: 883,  score: 5.001738), (index: 310,  score: 4.622924),
-[224 iters] min =  86.70ms max =  90.48ms median =  89.68ms mean =  89.60ms
-Creating pytorch module: SwiftFormer_S
-(index: 985,  score: 12.528475), (index: 89,  score: 4.334188), (index: 720,  score: 4.178121),
-[163 iters] min = 122.47ms max = 123.95ms median = 123.32ms mean = 123.31ms
-Creating pytorch module: SwiftFormer_L1
-(index: 985,  score: 13.233637), (index: 309,  score: 3.921288), (index: 310,  score: 3.807558),
-[108 iters] min = 184.88ms max = 186.36ms median = 185.35ms mean = 185.37ms
-Creating pytorch module: edgenext_xx_small
-(index: 985,  score: 10.885464), (index: 309,  score: 4.954108), (index: 310,  score: 4.638603),
-[422 iters] min =  47.14ms max =  47.97ms median =  47.49ms mean =  47.50ms
-Creating pytorch module: edgenext_x_small
-(index: 985,  score: 9.799911), (index: 309,  score: 4.595185), (index: 308,  score: 3.817010),
-[219 iters] min =  90.48ms max =  96.14ms median =  91.37ms mean =  91.43ms
-Creating pytorch module: edgenext_small
-(index: 985,  score: 12.156295), (index: 309,  score: 4.532574), (index: 308,  score: 4.049801),
-[124 iters] min = 157.94ms max = 165.23ms median = 162.11ms mean = 162.13ms
-Creating pytorch module: LeViT_128S
-(index: 985,  score: 11.427816), (index: 308,  score: 3.451128), (index: 309,  score: 3.319762),
-[626 iters] min =  31.70ms max =  35.82ms median =  31.94ms mean =  31.98ms
-Creating pytorch module: LeViT_128
-(index: 985,  score: 11.089766), (index: 309,  score: 3.409033), (index: 113,  score: 3.385415),
-[456 iters] min =  41.69ms max =  50.13ms median =  43.81ms mean =  43.89ms
-Creating pytorch module: LeViT_192
-(index: 985,  score: 11.594851), (index: 308,  score: 3.186354), (index: 644,  score: 3.177923),
-[337 iters] min =  58.91ms max =  62.95ms median =  59.42ms mean =  59.51ms
-Creating pytorch module: LeViT_256
-(index: 985,  score: 11.363821), (index: 108,  score: 3.341193), (index: 310,  score: 2.929493),
-[204 iters] min =  97.78ms max = 100.86ms median =  98.43ms mean =  98.47ms
-Creating pytorch module: resnet50
-(index: 227,  score: 26.693110), (index: 334,  score: 20.228640), (index: 278,  score: 17.633595),
-[62 iters] min = 310.55ms max = 331.02ms median = 326.10ms mean = 326.16ms
-Creating pytorch module: mobilenetv3_large_100
-(index: 985,  score: 9.592703), (index: 308,  score: 2.354278), (index: 310,  score: 2.337049),
-[516 iters] min =  38.29ms max =  42.70ms median =  38.75ms mean =  38.82ms
-Creating pytorch module: tf_efficientnetv2_b0
-(index: 985,  score: 9.554752), (index: 309,  score: 2.378344), (index: 108,  score: 2.289130),
-[211 iters] min =  92.39ms max =  95.49ms median =  94.92ms mean =  94.88ms
-Creating pytorch module: tf_efficientnetv2_b1
-(index: 985,  score: 9.484585), (index: 861,  score: 2.258525), (index: 309,  score: 2.134490),
-[134 iters] min = 148.81ms max = 152.69ms median = 149.86ms mean = 149.88ms
-Creating pytorch module: tf_efficientnetv2_b2
-(index: 985,  score: 9.816826), (index: 883,  score: 2.518668), (index: 113,  score: 2.046140),
-[98 iters] min = 204.38ms max = 206.46ms median = 205.14ms mean = 205.18ms
-Creating pytorch module: tf_efficientnetv2_b3
-(index: 985,  score: 9.089395), (index: 955,  score: 2.892825), (index: 947,  score: 2.188146),
-[57 iters] min = 350.33ms max = 354.66ms median = 353.31ms mean = 353.16ms
-```
-</details>
-
-<details>
-<summary>cortex-A78 @ 1 thread @ 2.2GHz trace with python</summary>
-
-```bash
-nb processors 12
-model name      : ARMv8 Processor rev 1 (v8l)
-Using 1 cpu thread
-Creating model: efficientformerv2_s0
-[(985, 11.767045974731445), (644, 4.848291397094727), (108, 3.9257216453552246)]
-min =  259.11ms  max =  276.87ms  mean =  267.25ms, median =  266.36ms
-Creating model: efficientformerv2_s1
-[(985, 13.112443923950195), (89, 4.162667751312256), (984, 4.0775227546691895)]
-min =  384.89ms  max =  407.81ms  mean =  392.57ms, median =  392.13ms
-Creating model: efficientformerv2_s2
-[(985, 12.485483169555664), (22, 3.693233013153076), (309, 3.6920080184936523)]
-min =  667.46ms  max =  683.54ms  mean =  674.19ms, median =  674.07ms
-Creating model: SwiftFormer_XS
-[(985, 11.914164543151855), (883, 5.00172758102417), (310, 4.622920036315918)]
-min =  142.43ms  max =  145.23ms  mean =  143.86ms, median =  143.91ms
-Creating model: SwiftFormer_S
-[(985, 12.528474807739258), (89, 4.334196090698242), (720, 4.178128242492676)]
-min =  212.42ms  max =  223.28ms  mean =  214.42ms, median =  214.22ms
-Creating model: SwiftFormer_L1
-[(985, 13.23362922668457), (309, 3.9212865829467773), (310, 3.8075685501098633)]
-min =  316.70ms  max =  321.31ms  mean =  319.23ms, median =  319.17ms
-Creating model: EMO_1M
-[(985, 10.011184692382812), (309, 4.270287990570068), (310, 3.91344952583313)]
-min =  143.23ms  max =  152.59ms  mean =  146.93ms, median =  146.93ms
-Creating model: EMO_2M
-[(985, 9.367955207824707), (309, 3.2598679065704346), (308, 3.008146286010742)]
-min =  204.81ms  max =  211.58ms  mean =  208.31ms, median =  208.35ms
-Creating model: EMO_5M
-[(985, 9.141462326049805), (883, 2.990551471710205), (308, 2.45438814163208)]
-min =  340.50ms  max =  362.99ms  mean =  349.29ms, median =  348.81ms
-Creating model: EMO_6M
-[(985, 9.396772384643555), (883, 2.240933895111084), (309, 2.083859443664551)]
-min =  369.41ms  max =  381.23ms  mean =  374.60ms, median =  374.18ms
-Creating model: edgenext_xx_small
-[(985, 10.88546371459961), (309, 4.954111576080322), (310, 4.638606548309326)]
-min =   79.64ms  max =   86.30ms  mean =   81.77ms, median =   81.67ms
-Creating model: edgenext_x_small
-[(985, 9.799910545349121), (309, 4.595181465148926), (308, 3.817009449005127)]
-min =  150.69ms  max =  153.01ms  mean =  151.90ms, median =  151.87ms
-Creating model: edgenext_small
-[(985, 12.156291961669922), (309, 4.532576560974121), (308, 4.049802780151367)]
-min =  275.73ms  max =  279.16ms  mean =  277.32ms, median =  277.27ms
-Creating model: mobilevitv2_050
-[(985, 8.349029541015625), (309, 2.5841288566589355), (584, 2.319408893585205)]
-min =  130.78ms  max =  136.06ms  mean =  134.11ms, median =  134.13ms
-Creating model: mobilevitv2_075
-[(985, 8.16434097290039), (309, 2.3874449729919434), (308, 1.8584954738616943)]
-min =  232.63ms  max =  237.86ms  mean =  235.04ms, median =  234.98ms
-Creating model: mobilevitv2_100
-[(985, 8.236355781555176), (557, 2.2240982055664062), (309, 1.8535704612731934)]
-min =  349.61ms  max =  361.37ms  mean =  358.03ms, median =  358.11ms
-Creating model: mobilevitv2_125
-[(985, 8.272744178771973), (309, 2.013664960861206), (883, 1.3231407403945923)]
-min =  505.77ms  max =  515.36ms  mean =  511.19ms, median =  511.07ms
-Creating model: mobilevitv2_150
-[(985, 9.097070693969727), (308, 2.224851369857788), (301, 2.144045829772949)]
-min =  677.88ms  max =  696.57ms  mean =  688.16ms, median =  688.72ms
-Creating model: mobilevitv2_175
-[(985, 8.880784034729004), (494, 2.0807065963745117), (968, 1.8858563899993896)]
-min =  867.35ms  max =  882.03ms  mean =  872.94ms, median =  872.22ms
-Creating model: mobilevitv2_200
-[(985, 8.548130989074707), (309, 2.226963996887207), (883, 2.2137227058410645)]
-min = 1081.48ms  max = 1097.94ms  mean = 1088.40ms, median = 1087.99ms
-Creating model: mobilevit_xx_small
-[(985, 12.629858016967773), (309, 6.416609287261963), (308, 6.263428211212158)]
-min =  122.47ms  max =  139.69ms  mean =  123.88ms, median =  123.47ms
-Creating model: mobilevit_x_small
-[(985, 13.033151626586914), (89, 6.419536113739014), (308, 5.793035984039307)]
-min =  275.45ms  max =  283.89ms  mean =  278.14ms, median =  277.41ms
-Creating model: mobilevit_small
-[(985, 10.672834396362305), (838, 4.352146148681641), (309, 4.135125160217285)]
-min =  407.18ms  max =  422.38ms  mean =  414.47ms, median =  414.04ms
-Creating model: LeViT_128S
-[(985, 11.427820205688477), (308, 3.451133966445923), (309, 3.3197617530822754)]
-min =   52.54ms  max =   60.62ms  mean =   52.87ms, median =   52.82ms
-Creating model: LeViT_128
-[(985, 11.089763641357422), (309, 3.4090380668640137), (113, 3.3854165077209473)]
-min =   66.27ms  max =   74.52ms  mean =   69.38ms, median =   69.37ms
-Creating model: LeViT_192
-[(985, 11.594853401184082), (308, 3.1863536834716797), (644, 3.1779232025146484)]
-min =   96.87ms  max =   98.49ms  mean =   97.29ms, median =   97.26ms
-Creating model: LeViT_256
-[(985, 11.363821029663086), (108, 3.3411924839019775), (310, 2.9294912815093994)]
-min =  158.08ms  max =  164.64ms  mean =  159.36ms, median =  158.85ms
-Creating model: resnet50
-[(985, 7.443356990814209), (113, -5.051445007324219), (310, -5.506591796875)]
-min =  505.06ms  max =  512.77ms  mean =  507.06ms, median =  506.03ms
-Creating model: mobilenetv3_large_100
-[(985, 9.5927095413208), (308, 2.354276180267334), (310, 2.337049961090088)]
-min =  110.94ms  max =  121.97ms  mean =  115.44ms, median =  115.21ms
-Creating model: tf_efficientnetv2_b0
-[(985, 9.554758071899414), (309, 2.378345012664795), (108, 2.289132833480835)]
-min =  261.91ms  max =  280.18ms  mean =  269.31ms, median =  269.51ms
-Creating model: tf_efficientnetv2_b1
-[(985, 9.484580993652344), (861, 2.258525848388672), (309, 2.1344900131225586)]
-min =  362.99ms  max =  384.41ms  mean =  373.95ms, median =  373.28ms
-Creating model: tf_efficientnetv2_b2
-[(985, 9.816821098327637), (883, 2.5186715126037598), (113, 2.046142578125)]
-min =  462.90ms  max =  486.33ms  mean =  474.79ms, median =  475.27ms
-Creating model: tf_efficientnetv2_b3
-[(985, 9.089395523071289), (955, 2.8928234577178955), (947, 2.188145160675049)]
-min =  733.01ms  max =  751.74ms  mean =  741.90ms, median =  742.70ms
-```
-</details>
-
-<details>
-<summary>cortex-A78 @ 1 thread @ 2.2GHz mobile with python</summary>
-
-```bash
-nb processors 12
-model name      : ARMv8 Processor rev 1 (v8l)
-Using 1 cpu thread
-Creating model: efficientformerv2_s0
-[(985, 11.767038345336914), (644, 4.848305702209473), (108, 3.9257235527038574)]
-min =   83.87ms  max =   89.20ms  mean =   86.34ms, median =   86.31ms
-Creating model: efficientformerv2_s1
-[(985, 13.112422943115234), (89, 4.162662506103516), (984, 4.077533721923828)]
-min =  127.52ms  max =  130.16ms  mean =  127.99ms, median =  127.96ms
-Creating model: efficientformerv2_s2
-[(985, 12.485469818115234), (22, 3.693241596221924), (309, 3.6919984817504883)]
-min =  210.00ms  max =  214.99ms  mean =  210.69ms, median =  210.62ms
-Creating model: SwiftFormer_XS
-[(985, 11.914163589477539), (883, 5.001734733581543), (310, 4.622923851013184)]
-min =   90.14ms  max =   94.03ms  mean =   90.89ms, median =   90.86ms
-Creating model: SwiftFormer_S
-[(985, 12.528475761413574), (89, 4.334188461303711), (720, 4.178117752075195)]
-min =  123.85ms  max =  129.10ms  mean =  124.43ms, median =  124.37ms
-Creating model: SwiftFormer_L1
-[(985, 13.233636856079102), (309, 3.9212896823883057), (310, 3.8075575828552246)]
-min =  182.36ms  max =  191.83ms  mean =  186.87ms, median =  186.89ms
-EMO_1M model doesn't exist!!!
-EMO_2M model doesn't exist!!!
-EMO_5M model doesn't exist!!!
-EMO_6M model doesn't exist!!!
-Creating model: edgenext_xx_small
-[(985, 10.885464668273926), (309, 4.954111099243164), (310, 4.63860559463501)]
-min =   48.71ms  max =   49.79ms  mean =   49.17ms, median =   49.16ms
-Creating model: edgenext_x_small
-[(985, 9.799911499023438), (309, 4.5951828956604), (308, 3.8170104026794434)]
-min =   92.17ms  max =   96.64ms  mean =   93.54ms, median =   93.33ms
-Creating model: edgenext_small
-[(985, 12.156294822692871), (309, 4.5325751304626465), (308, 4.049802780151367)]
-min =  162.41ms  max =  170.94ms  mean =  164.65ms, median =  164.45ms
-mobilevitv2_050 model doesn't exist!!!
-mobilevitv2_075 model doesn't exist!!!
-mobilevitv2_100 model doesn't exist!!!
-mobilevitv2_125 model doesn't exist!!!
-mobilevitv2_150 model doesn't exist!!!
-mobilevitv2_175 model doesn't exist!!!
-mobilevitv2_200 model doesn't exist!!!
-mobilevit_xx_small model doesn't exist!!!
-mobilevit_x_small model doesn't exist!!!
-mobilevit_small model doesn't exist!!!
-Creating model: LeViT_128S
-[(985, 11.427816390991211), (308, 3.451131582260132), (309, 3.319758176803589)]
-min =   31.26ms  max =   42.61ms  mean =   33.34ms, median =   33.19ms
-Creating model: LeViT_128
-[(985, 11.089767456054688), (309, 3.40903377532959), (113, 3.3854129314422607)]
-min =   44.70ms  max =   46.05ms  mean =   45.14ms, median =   45.12ms
-Creating model: LeViT_192
-[(985, 11.594850540161133), (308, 3.1863536834716797), (644, 3.177922248840332)]
-min =   60.32ms  max =   61.72ms  mean =   60.67ms, median =   60.63ms
-Creating model: LeViT_256
-[(985, 11.363815307617188), (108, 3.341197967529297), (310, 2.929499387741089)]
-min =   99.01ms  max =  116.51ms  mean =   99.71ms, median =   99.55ms
-Creating model: resnet50
-[(227, 26.561372756958008), (334, 20.109607696533203), (278, 17.572246551513672)]
-min =  322.86ms  max =  329.39ms  mean =  324.29ms, median =  324.15ms
-Creating model: mobilenetv3_large_100
-[(985, 9.592700958251953), (308, 2.354276657104492), (310, 2.337050437927246)]
-min =   36.82ms  max =   41.01ms  mean =   39.48ms, median =   39.50ms
-Creating model: tf_efficientnetv2_b0
-[(985, 9.5547513961792), (309, 2.3783438205718994), (108, 2.289130210876465)]
-min =   95.75ms  max =   97.21ms  mean =   96.27ms, median =   96.25ms
-Creating model: tf_efficientnetv2_b1
-[(985, 9.484585762023926), (861, 2.2585251331329346), (309, 2.134488582611084)]
-min =  148.37ms  max =  162.24ms  mean =  152.08ms, median =  151.85ms
-Creating model: tf_efficientnetv2_b2
-[(985, 9.816824913024902), (883, 2.5186686515808105), (113, 2.0461411476135254)]
-min =  206.58ms  max =  209.35ms  mean =  207.79ms, median =  207.75ms
-Creating model: tf_efficientnetv2_b3
-[(985, 9.089395523071289), (955, 2.8928260803222656), (947, 2.1881461143493652)]
-min =  354.61ms  max =  365.65ms  mean =  359.64ms, median =  359.82ms
 ```
 </details>
