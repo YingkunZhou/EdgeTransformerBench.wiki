@@ -1263,7 +1263,7 @@ Creating onnx runtime session: tf_efficientnetv2_b3
 ```
 </details>
 
-# pytorch (self built by aarch64 ubuntu20.04 docker container with gcc-10)
+# pytorch (self built by aarch64 ubuntu20.04 docker container with llvm-14 > gcc-10)
 
 > commit id `b18e1b684a7673daa3a51128aae4e75ed7aa7cbc`
 
@@ -1755,6 +1755,87 @@ Creating pytorch module: tf_efficientnetv2_b2
 Creating pytorch module: tf_efficientnetv2_b3
 (index: 985,  score: 9.089395), (index: 955,  score: 2.892825), (index: 947,  score: 2.188146), 
 [58 iters] min = 347.59ms max = 352.72ms median = 349.53ms mean = 349.64ms
+```
+</details>
+
+<details>
+<summary>cortex-A78 @ 1 thread @ 2.2GHz mobile w/ openblas by llvm-14</summary>
+
+```bash
+$ OMP_NUM_THREADS=1 BACK=c MODEL=ALL make run-torch-perf                                                                                                     
+INFO: Using num_threads == 1
+INFO: Using mobile CPU backend
+Creating pytorch module: efficientformerv2_s0
+(index: 985,  score: 11.767038), (index: 644,  score: 4.848302), (index: 108,  score: 3.925722), 
+[242 iters] min =  80.70ms max =  83.36ms median =  82.98ms mean =  82.94ms
+Creating pytorch module: efficientformerv2_s1
+(index: 985,  score: 13.112428), (index: 89,  score: 4.162664), (index: 984,  score: 4.077536), 
+[163 iters] min = 121.95ms max = 123.61ms median = 123.10ms mean = 122.86ms
+Creating pytorch module: efficientformerv2_s2
+(index: 985,  score: 12.485475), (index: 22,  score: 3.693243), (index: 309,  score: 3.691999), 
+[98 iters] min = 204.75ms max = 207.10ms median = 205.82ms mean = 205.79ms
+Creating pytorch module: SwiftFormer_XS
+(index: 985,  score: 11.914165), (index: 883,  score: 5.001738), (index: 310,  score: 4.622924), 
+[223 iters] min =  87.24ms max =  90.33ms median =  89.91ms mean =  89.87ms
+Creating pytorch module: SwiftFormer_S
+(index: 985,  score: 12.528475), (index: 89,  score: 4.334188), (index: 720,  score: 4.178121), 
+[163 iters] min = 122.60ms max = 123.69ms median = 123.15ms mean = 123.10ms
+Creating pytorch module: SwiftFormer_L1
+(index: 985,  score: 13.233637), (index: 309,  score: 3.921288), (index: 310,  score: 3.807558), 
+[109 iters] min = 180.96ms max = 185.32ms median = 183.94ms mean = 183.86ms
+EMO_1M model doesn't exist!!!
+EMO_2M model doesn't exist!!!
+EMO_5M model doesn't exist!!!
+EMO_6M model doesn't exist!!!
+Creating pytorch module: edgenext_xx_small
+(index: 985,  score: 10.885464), (index: 309,  score: 4.954108), (index: 310,  score: 4.638605), 
+[425 iters] min =  46.86ms max =  64.11ms median =  47.11ms mean =  47.15ms
+Creating pytorch module: edgenext_x_small
+(index: 985,  score: 9.799910), (index: 309,  score: 4.595186), (index: 308,  score: 3.817011), 
+[221 iters] min =  90.07ms max =  96.27ms median =  90.74ms mean =  90.78ms
+Creating pytorch module: edgenext_small
+(index: 985,  score: 12.156299), (index: 309,  score: 4.532575), (index: 308,  score: 4.049802), 
+[125 iters] min = 159.56ms max = 160.93ms median = 160.51ms mean = 160.51ms
+mobilevitv2_050 model doesn't exist!!!
+mobilevitv2_075 model doesn't exist!!!
+mobilevitv2_100 model doesn't exist!!!
+mobilevitv2_125 model doesn't exist!!!
+mobilevitv2_150 model doesn't exist!!!
+mobilevitv2_175 model doesn't exist!!!
+mobilevitv2_200 model doesn't exist!!!
+mobilevit_xx_small model doesn't exist!!!
+mobilevit_x_small model doesn't exist!!!
+mobilevit_small model doesn't exist!!!
+Creating pytorch module: LeViT_128S
+(index: 985,  score: 11.427816), (index: 308,  score: 3.451128), (index: 309,  score: 3.319762), 
+[659 iters] min =  30.14ms max =  30.74ms median =  30.36ms mean =  30.36ms
+Creating pytorch module: LeViT_128
+(index: 985,  score: 11.089766), (index: 309,  score: 3.409033), (index: 113,  score: 3.385415), 
+[486 iters] min =  39.21ms max =  41.70ms median =  41.22ms mean =  41.19ms
+Creating pytorch module: LeViT_192
+(index: 985,  score: 11.594851), (index: 308,  score: 3.186354), (index: 644,  score: 3.177923), 
+[358 iters] min =  55.51ms max =  56.35ms median =  55.91ms mean =  55.91ms
+Creating pytorch module: LeViT_256
+(index: 985,  score: 11.363821), (index: 108,  score: 3.341193), (index: 310,  score: 2.929493), 
+[214 iters] min =  88.65ms max =  94.15ms median =  93.59ms mean =  93.48ms
+Creating pytorch module: resnet50
+(index: 227,  score: 26.693110), (index: 334,  score: 20.228640), (index: 278,  score: 17.633595), 
+[63 iters] min = 319.68ms max = 321.48ms median = 320.10ms mean = 320.12ms
+Creating pytorch module: mobilenetv3_large_100
+(index: 985,  score: 9.592703), (index: 308,  score: 2.354278), (index: 310,  score: 2.337049), 
+[527 iters] min =  37.41ms max =  38.43ms median =  37.99ms mean =  37.98ms
+Creating pytorch module: tf_efficientnetv2_b0
+(index: 985,  score: 9.554752), (index: 309,  score: 2.378344), (index: 108,  score: 2.289130), 
+[216 iters] min =  90.73ms max =  93.29ms median =  92.95ms mean =  92.91ms
+Creating pytorch module: tf_efficientnetv2_b1
+(index: 985,  score: 9.484585), (index: 861,  score: 2.258525), (index: 309,  score: 2.134490), 
+[137 iters] min = 146.35ms max = 147.87ms median = 146.84ms mean = 146.94ms
+Creating pytorch module: tf_efficientnetv2_b2
+(index: 985,  score: 9.816826), (index: 883,  score: 2.518668), (index: 113,  score: 2.046140), 
+[99 iters] min = 199.65ms max = 204.26ms median = 202.37ms mean = 202.39ms
+Creating pytorch module: tf_efficientnetv2_b3
+(index: 985,  score: 9.089395), (index: 955,  score: 2.892825), (index: 947,  score: 2.188146), 
+[57 iters] min = 349.01ms max = 352.13ms median = 351.07ms mean = 350.95ms
 ```
 </details>
 
