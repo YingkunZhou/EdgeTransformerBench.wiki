@@ -191,7 +191,7 @@ Creating pytorch module: tf_efficientnetv2_b3
 </details>
 
 <details>
-<summary>M1 firestorm @ 1 thread @ 3.0GHz trace w/ openblas</summary>
+<summary>M1 firestorm @ 1 thread @ 3.0GHz trace w/ openblas by clang-14</summary>
 
 ```bash
 $ OMP_NUM_THREADS=1 MODEL=ALL make run-torch-perf
@@ -301,7 +301,7 @@ Creating pytorch module: tf_efficientnetv2_b3
 </details>
 
 <details>
-<summary>M1 firestorm @ 1 thread @ 3.0GHz mobile w/ openblas</summary>
+<summary>M1 firestorm @ 1 thread @ 3.0GHz mobile w/ openblas by clang-14</summary>
 
 ```bash
 $ OMP_NUM_THREADS=1 BACK=c MODEL=ALL make run-torch-perf
