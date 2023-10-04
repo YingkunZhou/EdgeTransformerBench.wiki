@@ -80,6 +80,82 @@ Creating ncnn net: tf_efficientnetv2_b3
 ```
 </details>
 
+<details>
+<summary>M1 firestorm @ 1 thread @ 3.0GHz threads==4</summary>
+
+```bash
+INFO: Using CPU backend
+INFO: Using num_threads == 4
+Creating ncnn net: efficientformerv2_s0
+(index: 985,  score: 11.859375), (index: 644,  score: 4.875000), (index: 108,  score: 4.003906), 
+[1349 iters] min =  14.81ms max =  14.90ms median =  14.84ms mean =  14.84ms
+Creating ncnn net: efficientformerv2_s1
+(index: 985,  score: 12.976562), (index: 308,  score: 4.152344), (index: 984,  score: 4.132812), 
+[916 iters] min =  21.81ms max =  21.86ms median =  21.84ms mean =  21.84ms
+Creating ncnn net: efficientformerv2_s2
+(index: 985,  score: 12.453125), (index: 22,  score: 3.632812), (index: 309,  score: 3.628906), 
+[585 iters] min =  34.17ms max =  34.24ms median =  34.20ms mean =  34.20ms
+SwiftFormer_XS model doesn't exist!!!
+SwiftFormer_S model doesn't exist!!!
+SwiftFormer_L1 model doesn't exist!!!
+EMO_1M model doesn't exist!!!
+EMO_2M model doesn't exist!!!
+EMO_5M model doesn't exist!!!
+EMO_6M model doesn't exist!!!
+edgenext_xx_small model doesn't exist!!!
+edgenext_x_small model doesn't exist!!!
+edgenext_small model doesn't exist!!!
+Creating ncnn net: mobilevitv2_050
+(index: 985,  score: 8.296875), (index: 309,  score: 2.617188), (index: 584,  score: 2.343750), 
+[4722 iters] min =   4.21ms max =   4.28ms median =   4.24ms mean =   4.24ms
+Creating ncnn net: mobilevitv2_075
+(index: 985,  score: 8.117188), (index: 309,  score: 2.384766), (index: 308,  score: 1.889648), 
+[2616 iters] min =   7.63ms max =   7.68ms median =   7.65ms mean =   7.65ms
+Creating ncnn net: mobilevitv2_100
+(index: 985,  score: 8.242188), (index: 557,  score: 2.226562), (index: 309,  score: 1.937500), 
+[1710 iters] min =  11.67ms max =  11.74ms median =  11.70ms mean =  11.70ms
+Creating ncnn net: mobilevitv2_125
+(index: 985,  score: 8.281250), (index: 309,  score: 1.969727), (index: 883,  score: 1.276367), 
+[1174 iters] min =  17.00ms max =  17.08ms median =  17.04ms mean =  17.04ms
+Creating ncnn net: mobilevitv2_150
+(index: 985,  score: 9.070312), (index: 308,  score: 2.230469), (index: 301,  score: 2.130859), 
+[878 iters] min =  22.74ms max =  22.84ms median =  22.78ms mean =  22.78ms
+Creating ncnn net: mobilevitv2_175
+(index: 985,  score: 8.882812), (index: 494,  score: 2.103516), (index: 309,  score: 1.873047), 
+[669 iters] min =  29.87ms max =  29.96ms median =  29.92ms mean =  29.92ms
+Creating ncnn net: mobilevitv2_200
+(index: 985,  score: 8.500000), (index: 883,  score: 2.234375), (index: 309,  score: 2.230469), 
+[539 iters] min =  37.12ms max =  37.22ms median =  37.17ms mean =  37.17ms
+Creating ncnn net: mobilevit_xx_small
+(index: 999,  score: -nan), (index: 998,  score: -nan), (index: 997,  score: -nan), 
+[8197 iters] min =   2.43ms max =   2.46ms median =   2.44ms mean =   2.44ms
+mobilevit_x_small model doesn't exist!!!
+mobilevit_small model doesn't exist!!!
+LeViT_128S model doesn't exist!!!
+LeViT_128 model doesn't exist!!!
+LeViT_192 model doesn't exist!!!
+LeViT_256 model doesn't exist!!!
+Creating ncnn net: resnet50
+(index: 985,  score: 7.359375), (index: 113,  score: -4.937500), (index: 310,  score: -5.242188), 
+[1216 iters] min =  16.43ms max =  16.48ms median =  16.45ms mean =  16.45ms
+Creating ncnn net: mobilenetv3_large_100
+(index: 985,  score: 9.640625), (index: 308,  score: 2.371094), (index: 310,  score: 2.343750), 
+[9063 iters] min =   2.19ms max =   2.23ms median =   2.21ms mean =   2.21ms
+Creating ncnn net: tf_efficientnetv2_b0
+(index: 985,  score: 9.562500), (index: 309,  score: 2.359375), (index: 108,  score: 2.283203), 
+[4269 iters] min =   4.67ms max =   4.71ms median =   4.68ms mean =   4.69ms
+Creating ncnn net: tf_efficientnetv2_b1
+(index: 985,  score: 9.484375), (index: 861,  score: 2.244141), (index: 309,  score: 2.140625), 
+[2972 iters] min =   6.71ms max =   6.76ms median =   6.73ms mean =   6.73ms
+Creating ncnn net: tf_efficientnetv2_b2
+(index: 985,  score: 9.828125), (index: 883,  score: 2.531250), (index: 113,  score: 2.039062), 
+[2106 iters] min =   9.48ms max =   9.52ms median =   9.50ms mean =   9.50ms
+Creating ncnn net: tf_efficientnetv2_b3
+(index: 985,  score: 9.109375), (index: 955,  score: 2.888672), (index: 947,  score: 2.191406), 
+[1187 iters] min =  16.83ms max =  16.89ms median =  16.86ms mean =  16.86ms
+```
+</details>
+
 # pytorch
 
 <details>
