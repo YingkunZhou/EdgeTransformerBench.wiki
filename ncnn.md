@@ -571,6 +571,18 @@ slice with step 2 is not supported
 ```
 </details>
 
+# pricision
+
+<details>
+<summary>CPU FP32</summary>
+
+| Model | Top-1 |  Top-1 <br />//20 est. | Top-1 <br />//50 est. | #params | GMACs
+|:---------------|:----:|:---:|:--:|:--:|:--:|
+| efficientformerv2_s0 |   -   |    | 76.0 |  3.5M    |   0.40G   |
+
+
+</details>
+
 # MISC
 
 - https://github.com/Tencent/ncnn/blob/master/docs/developer-guide/ncnn-tips-and-tricks.zh.md
