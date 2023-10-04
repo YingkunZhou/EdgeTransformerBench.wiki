@@ -80,7 +80,7 @@ Creating ncnn net: tf_efficientnetv2_b3
 </details>
 
 <details>
-<summary>M1 firestorm @ 1 thread @ 3.0GHz threads==4</summary>
+<summary>M1 firestorm @ 1 thread @ 3.0GHz fp32 threads==4</summary>
 
 ```bash
 INFO: Using CPU backend
