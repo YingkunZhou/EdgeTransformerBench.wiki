@@ -1,5 +1,84 @@
+we default use llvm-16 to build dnn lib
 
-# pytorch
+# ncnn
+
+<details>
+<summary>M1 firestorm @ 1 thread @ 3.0GHz fp32</summary>
+
+```bash
+$ MODEL=ALL make run-ncnn-perf
+LD_LIBRARY_PATH=/home/loongson/zhouyingkun/EdgeTransformerPerf/.libs/ncnn/install/lib:/home/loongson/zhouyingkun/arm_compute-v23.05-bin-linux-arm64-v8.2-a-neon/lib/arm64-v8.2-a-neon:/home/loongson/zhouyingkun/opencv/lib bin/ncnn-perf --only-test ALL --backend z
+INFO: Using CPU backend
+INFO: Using num_threads == 1
+Creating ncnn net: efficientformerv2_s0
+(index: 985,  score: 11.859375), (index: 644,  score: 4.875000), (index: 108,  score: 4.003906), 
+[390 iters] min =  51.28ms max =  51.48ms median =  51.33ms mean =  51.33ms
+Creating ncnn net: efficientformerv2_s1
+(index: 985,  score: 12.976562), (index: 308,  score: 4.152344), (index: 984,  score: 4.132812), 
+[260 iters] min =  76.93ms max =  77.05ms median =  76.98ms mean =  76.98ms
+Creating ncnn net: efficientformerv2_s2
+(index: 985,  score: 12.453125), (index: 22,  score: 3.632812), (index: 309,  score: 3.628906), 
+[166 iters] min = 120.80ms max = 120.99ms median = 120.91ms mean = 120.91ms
+SwiftFormer_XS model doesn't exist!!!
+SwiftFormer_S model doesn't exist!!!
+SwiftFormer_L1 model doesn't exist!!!
+EMO_1M model doesn't exist!!!
+EMO_2M model doesn't exist!!!
+EMO_5M model doesn't exist!!!
+EMO_6M model doesn't exist!!!
+edgenext_xx_small model doesn't exist!!!
+edgenext_x_small model doesn't exist!!!
+edgenext_small model doesn't exist!!!
+Creating ncnn net: mobilevitv2_050
+(index: 985,  score: 8.296875), (index: 309,  score: 2.617188), (index: 584,  score: 2.343750), 
+[1695 iters] min =  11.79ms max =  11.85ms median =  11.80ms mean =  11.80ms
+Creating ncnn net: mobilevitv2_075
+(index: 985,  score: 8.117188), (index: 309,  score: 2.384766), (index: 308,  score: 1.889648), 
+[878 iters] min =  22.76ms max =  22.81ms median =  22.78ms mean =  22.78ms
+Creating ncnn net: mobilevitv2_100
+(index: 985,  score: 8.242188), (index: 557,  score: 2.226562), (index: 309,  score: 1.937500), 
+[537 iters] min =  37.18ms max =  37.30ms median =  37.25ms mean =  37.25ms
+Creating ncnn net: mobilevitv2_125
+(index: 985,  score: 8.281250), (index: 309,  score: 1.969727), (index: 883,  score: 1.276367), 
+[365 iters] min =  54.74ms max =  54.88ms median =  54.81ms mean =  54.81ms
+Creating ncnn net: mobilevitv2_150
+(index: 985,  score: 9.070312), (index: 308,  score: 2.230469), (index: 301,  score: 2.130859), 
+[264 iters] min =  75.84ms max =  75.93ms median =  75.89ms mean =  75.89ms
+Creating ncnn net: mobilevitv2_175
+(index: 985,  score: 8.882812), (index: 494,  score: 2.103516), (index: 309,  score: 1.873047), 
+[200 iters] min = 100.17ms max = 100.28ms median = 100.23ms mean = 100.23ms
+Creating ncnn net: mobilevitv2_200
+(index: 985,  score: 8.500000), (index: 883,  score: 2.234375), (index: 309,  score: 2.230469), 
+[155 iters] min = 129.04ms max = 129.26ms median = 129.14ms mean = 129.13ms
+Creating ncnn net: mobilevit_xx_small
+(index: 999,  score: -nan), (index: 998,  score: -nan), (index: 997,  score: -nan), 
+[4044 iters] min =   4.94ms max =   4.96ms median =   4.95ms mean =   4.95ms
+mobilevit_x_small model doesn't exist!!!
+mobilevit_small model doesn't exist!!!
+LeViT_128S model doesn't exist!!!
+LeViT_128 model doesn't exist!!!
+LeViT_192 model doesn't exist!!!
+LeViT_256 model doesn't exist!!!
+Creating ncnn net: resnet50
+(index: 985,  score: 7.359375), (index: 113,  score: -4.937500), (index: 310,  score: -5.242188), 
+[323 iters] min =  61.94ms max =  62.03ms median =  61.99ms mean =  61.99ms
+Creating ncnn net: mobilenetv3_large_100
+(index: 985,  score: 9.640625), (index: 308,  score: 2.371094), (index: 310,  score: 2.343750), 
+[3335 iters] min =   5.98ms max =   6.05ms median =   6.00ms mean =   6.00ms
+Creating ncnn net: tf_efficientnetv2_b0
+(index: 985,  score: 9.562500), (index: 309,  score: 2.359375), (index: 108,  score: 2.283203), 
+[1316 iters] min =  15.17ms max =  15.23ms median =  15.20ms mean =  15.20ms
+Creating ncnn net: tf_efficientnetv2_b1
+(index: 985,  score: 9.484375), (index: 861,  score: 2.244141), (index: 309,  score: 2.140625), 
+[917 iters] min =  21.78ms max =  21.85ms median =  21.81ms mean =  21.81ms
+Creating ncnn net: tf_efficientnetv2_b2
+(index: 985,  score: 9.828125), (index: 883,  score: 2.531250), (index: 113,  score: 2.039062), 
+[634 iters] min =  31.55ms max =  31.63ms median =  31.59ms mean =  31.59ms
+Creating ncnn net: tf_efficientnetv2_b3
+(index: 985,  score: 9.109375), (index: 955,  score: 2.888672), (index: 947,  score: 2.191406), 
+[362 iters] min =  55.33ms max =  55.46ms median =  55.40ms mean =  55.40ms
+```
+</details>
 
 <details>
 <summary>M1 firestorm @ 1 thread @ 3.0GHz trace w/ onednn+acl by gcc-10</summary>
