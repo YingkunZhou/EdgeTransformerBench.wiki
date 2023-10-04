@@ -600,7 +600,7 @@ slice with step 2 is not supported
 </details>
 
 <details>
-<summary>CPU INT8 w/ kl</summary>
+<summary>CPU INT8 default kl</summary>
 
 | Model | Top-1 |  Top-1 <br />//20 est. | Top-1 <br />//50 est. | #params | GMACs
 |:---------------|:----:|:---:|:--:|:--:|:--:|
@@ -619,9 +619,12 @@ slice with step 2 is not supported
 |resnet50 | - | 75.3 | 75.4 | 25.6M | 4.1G |
 ||
 |mobilenetv3_large_100 | - | 1.4 | 1.8 |  5.5M | 0.29G |
+|mobilenetv3_large_100/aciq | - | 64.2 | 63.0 |  5.5M | 0.29G |
 |tf_efficientnetv2_b0  | - | 73.4 | 73.1 |  7.1M | 0.72G |
 |tf_efficientnetv2_b1  | - | 31.8 | 29.1 |  8.1M | 1.2G |
+|tf_efficientnetv2_b1/aciq  | - | 72.3 | 70.0 |  8.1M | 1.2G |
 |tf_efficientnetv2_b2  | - | 33.1 | 28.0 | 10.1M | 1.7G |
+|tf_efficientnetv2_b2/aciq  | - | 76.6 | 74.9 | 10.1M | 1.7G |
 |tf_efficientnetv2_b3  | - | 80.6 | 81.1 | 14.4M | 3.0G |
 </details>
 
