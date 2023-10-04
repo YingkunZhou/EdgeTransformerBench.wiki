@@ -578,8 +578,8 @@ slice with step 2 is not supported
 
 | Model | Top-1 |  Top-1 <br />//20 est. | Top-1 <br />//50 est. | #params | GMACs
 |:---------------|:----:|:---:|:--:|:--:|:--:|
-| efficientformerv2_s0 |   -   |    | 76.0 |  3.5M    |   0.40G   |
-
+| efficientformerv2_s0 |   -   |  75.8  | 76.0 |  3.5M    |   0.40G   |
+| efficientformerv2_s1 |   79.7   |  78.8  | 79.6 |  6.1M    |   0.65G   |
 
 </details>
 
