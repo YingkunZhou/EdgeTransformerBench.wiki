@@ -7,7 +7,6 @@ we default use llvm-16 to build dnn lib
 
 ```bash
 $ MODEL=ALL make run-ncnn-perf
-LD_LIBRARY_PATH=/home/loongson/zhouyingkun/EdgeTransformerPerf/.libs/ncnn/install/lib:/home/loongson/zhouyingkun/arm_compute-v23.05-bin-linux-arm64-v8.2-a-neon/lib/arm64-v8.2-a-neon:/home/loongson/zhouyingkun/opencv/lib bin/ncnn-perf --only-test ALL --backend z
 INFO: Using CPU backend
 INFO: Using num_threads == 1
 Creating ncnn net: efficientformerv2_s0
