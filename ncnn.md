@@ -613,7 +613,39 @@ slice with step 2 is not supported
 </details>
 
 <details>
-<summary>CPU INT8 default kl</summary>
+<summary>CPU INT8 w/ ncnn-kl</summary>
+
+| Model | Top-1 |  Top-1 <br />//20 est. | Top-1 <br />//50 est. | #params | GMACs
+|:---------------|:----:|:---:|:--:|:--:|:--:|
+| efficientformerv2_s0 |   -   |  28.3  | 19.3 |  3.5M    |   0.40G   |
+| efficientformerv2_s1 |   -   |  0  | 0 |  6.1M    |   0.65G   |
+| efficientformerv2_s1/eq |   -   |  26.0  | 18.0 |  6.1M    |   0.65G   |
+| efficientformerv2_s2 |   -   |  19.2  | 13.4 | 12.6M    |   1.25G   |
+||
+| mobilevitv2_050  |   -   |  26.2  | 21.3 | 1.4M   |   0.5G   |
+| mobilevitv2_050/eq  |   -   |  47.6  | 41.8 | 1.4M   |   0.5G   |
+| mobilevitv2_075  |   -   |  63.9  | 60.5 | 2.9M   |   1.0G   |
+| mobilevitv2_100  |   -   |  65.8  | 57.8 | 4.9M   |   1.8G   |
+| mobilevitv2_125  |   -   |  66.3  | 61.8 | 7.5M   |   2.8G   |
+| mobilevitv2_150  |   -   |  60.3  | 50.0 |10.6M   |   4.0G   |
+| mobilevitv2_175  |   -   |  70.0  | 68.7 |14.3M   |   5.5G   |
+| mobilevitv2_200  |   -   |  66.8  | 63.5 |18.4M   |   7.2G   |
+||
+|resnet50 | - | 75.3 | 75.4 | 25.6M | 4.1G |
+||
+|mobilenetv3_large_100 | - | 1.4 | 1.8 |  5.5M | 0.29G |
+|mobilenetv3_large_100/aciq | - | 64.2 | 63.0 |  5.5M | 0.29G |
+|mobilenetv3_large_100/eq | - | 64.3 | 63.4 |  5.5M | 0.29G |
+|tf_efficientnetv2_b0  | - | 73.4 | 73.1 |  7.1M | 0.72G |
+|tf_efficientnetv2_b1  | - | 31.8 | 29.1 |  8.1M | 1.2G |
+|tf_efficientnetv2_b1/aciq  | - | 72.3 | 70.0 |  8.1M | 1.2G |
+|tf_efficientnetv2_b2  | - | 33.1 | 28.0 | 10.1M | 1.7G |
+|tf_efficientnetv2_b2/aciq  | - | 76.6 | 74.9 | 10.1M | 1.7G |
+|tf_efficientnetv2_b3  | - | 80.6 | 81.1 | 14.4M | 3.0G |
+</details>
+
+<details>
+<summary>CPU INT8 w/ ppq</summary>
 
 | Model | Top-1 |  Top-1 <br />//20 est. | Top-1 <br />//50 est. | #params | GMACs
 |:---------------|:----:|:---:|:--:|:--:|:--:|
@@ -629,10 +661,9 @@ slice with step 2 is not supported
 | mobilevitv2_175  |   -   |  70.0  | 68.7 |14.3M   |   5.5G   |
 | mobilevitv2_200  |   -   |  66.8  | 63.5 |18.4M   |   7.2G   |
 ||
-|resnet50 | - | 75.3 | 75.4 | 25.6M | 4.1G |
+|resnet50 | - | 78.0 | 78.9 | 25.6M | 4.1G |
 ||
-|mobilenetv3_large_100 | - | 1.4 | 1.8 |  5.5M | 0.29G |
-|mobilenetv3_large_100/aciq | - | 64.2 | 63.0 |  5.5M | 0.29G |
+|mobilenetv3_large_100 | - | 51.0 | 43.9 |  5.5M | 0.29G |
 |tf_efficientnetv2_b0  | - | 73.4 | 73.1 |  7.1M | 0.72G |
 |tf_efficientnetv2_b1  | - | 31.8 | 29.1 |  8.1M | 1.2G |
 |tf_efficientnetv2_b1/aciq  | - | 72.3 | 70.0 |  8.1M | 1.2G |
