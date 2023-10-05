@@ -573,6 +573,17 @@ slice with step 2 is not supported
 
 # pricision
 
+## reference
+
+- [Post Training Quantization Tools](https://github.com/Tencent/ncnn/blob/master/docs/how-to-use-and-FAQ/quantized-int8-inference.md#post-training-quantization-tools)
+> The ncnn library would use int8 inference automatically, nothing changed in your code
+- [用bf16加速ncnn](https://zhuanlan.zhihu.com/p/112564372)
+- [Quantize model?](https://github.com/open-mmlab/mmdeploy/blob/main/docs/en/02-how-to-run/quantize_model.md#quantize-model)
+> Because of the large amount of imagenet-1k data and ncnn has not released Vulkan int8 version, only part of the test set (4000/50000) is used.
+- [ncnn发布20210507版本，int8量化推理大优化超500%](https://zhuanlan.zhihu.com/p/370689914)
+
+## results
+
 <details>
 <summary>CPU FP32</summary>
 
