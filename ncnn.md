@@ -581,6 +581,8 @@ slice with step 2 is not supported
 - [Quantize model?](https://github.com/open-mmlab/mmdeploy/blob/main/docs/en/02-how-to-run/quantize_model.md#quantize-model)
 > Because of the large amount of imagenet-1k data and ncnn has not released Vulkan int8 version, only part of the test set (4000/50000) is used.
 - [ncnn发布20210507版本，int8量化推理大优化超500%](https://zhuanlan.zhihu.com/p/370689914)
+- [EasyQuant 技术细节答疑 #3](https://github.com/deepglint/EasyQuant/issues/3)
+> A5：EQ的scale搜索对于vgg16这样的大模型目前比较慢（每次的推理耗时较多）。我们正准备提供一些像MobileNet这样的小模型来保证可以快速复现。FP32模型的中间结果存取确实可以减少一些搜索耗时。其他的方式还有对对weight每个channel做并行处理，推理时在优化层做early stop操作等。我们会关注进一步的提速问题。
 
 ## results
 
