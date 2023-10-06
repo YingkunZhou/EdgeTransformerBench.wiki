@@ -673,13 +673,11 @@ slice with step 2 is not supported
 ||
 |resnet50 | - | 78.0 | 78.9 | 25.6M | 4.1G |
 ||
-|mobilenetv3_large_100 | - | 51.0 | 43.9 |  5.5M | 0.29G |
-|tf_efficientnetv2_b0  | - | 73.4 | 73.1 |  7.1M | 0.72G |
-|tf_efficientnetv2_b1  | - | 31.8 | 29.1 |  8.1M | 1.2G |
-|tf_efficientnetv2_b1/aciq  | - | 72.3 | 70.0 |  8.1M | 1.2G |
-|tf_efficientnetv2_b2  | - | 33.1 | 28.0 | 10.1M | 1.7G |
-|tf_efficientnetv2_b2/aciq  | - | 76.6 | 74.9 | 10.1M | 1.7G |
-|tf_efficientnetv2_b3  | - | 80.6 | 81.1 | 14.4M | 3.0G |
+|mobilenetv3_large_100 | - | 51.2 | 44.0 |  5.5M | 0.29G |
+|tf_efficientnetv2_b0  | - | 77.2 | 75.6 |  7.1M | 0.72G |
+|tf_efficientnetv2_b1  | - | 78.2 | 77.9 |  8.1M | 1.2G |
+|tf_efficientnetv2_b2  | - | 80.1 | 79.4 | 10.1M | 1.7G |
+|tf_efficientnetv2_b3  | - | 80.4 | 81.5 | 14.4M | 3.0G |
 </details>
 
 # MISC
