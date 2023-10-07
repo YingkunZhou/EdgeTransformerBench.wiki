@@ -624,6 +624,7 @@ slice with step 2 is not supported
 <details>
 <summary>CPU INT8</summary>
 
+- mod means use my [modification patch](https://github.com/YingkunZhou/EdgeTransformerPerf/blob/main/.libs/ncnn-tools-quantize.patch) for image pre-processing
 - Here is the [orignal usage command](https://github.com/YingkunZhou/EdgeTransformerPerf/blob/a31b12c5727b169916e9a811a2873c7c8cf9b7f2/convert-tools/ncnn-int8.sh)
 - default use kl methods
 
@@ -638,9 +639,9 @@ slice with step 2 is not supported
 | efficientformerv2_s2-**mod** |   -   |  **74.5** | 69.7 | 12.6M    |   1.25G   |
 ||
 | mobilevitv2_050  |   -   |  26.2  | 21.3 | 1.4M   |   0.5G   |
-| mobilevitv2_050/**eq**  |   -   |  **47.6**  | 41.8 | 1.4M   |   0.5G   |
+| mobilevitv2_050/**eq-mod**  |   -   |  **47.9**  | 41.7 | 1.4M   |   0.5G   |
 | mobilevitv2_075  |   -   |  63.9  | 60.5 | 2.9M   |   1.0G   |
-| mobilevitv2_075/**eq**  |   -   |  **68.2** | 66.5 | 2.9M   |   1.0G   |
+| mobilevitv2_075/**eq-mod**  |   -   |  **68.4** | 66.4 | 2.9M   |   1.0G   |
 | mobilevitv2_100  |   -   |  65.8  | 57.8 | 4.9M   |   1.8G   |
 | mobilevitv2_100/**eq**  |   -   |  **68.0**  | 65.4 | 4.9M   |   1.8G   |
 | mobilevitv2_125  |   -   |  66.3  | 61.8 | 7.5M   |   2.8G   |
