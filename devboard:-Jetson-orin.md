@@ -6,10 +6,10 @@
 <summary>commands</summary>
 
 ```bash
-cat /sys/devices/17000000.ga10b/devfreq/17000000.ga10b/max_freq                                                           
+cat /sys/devices/17000000.ga10b/devfreq/17000000.ga10b/max_freq
 1300500000
 
-GPU_FREQ=1300500000         
+GPU_FREQ=1300500000
 
 sudo sh -c "echo $GPU_FREQ > /sys/devices/17000000.ga10b/devfreq/17000000.ga10b/min_freq"
 ```
@@ -19,7 +19,7 @@ sudo sh -c "echo $GPU_FREQ > /sys/devices/17000000.ga10b/devfreq/17000000.ga10b/
 > commit id: `0ddc34f5223b634fcaa89f67634b5f88db04bfd3`
 
 <details>
-<summary>cortex-A78 @ 1 thread @ 2.2GHz </summary>
+<summary>cortex-A78 @ 1 thread @ 2.2GHz w/ fp16(default)</summary>
 
 ```bash
 $ MODEL=ALL make run-ncnn-perf
@@ -96,7 +96,84 @@ Creating ncnn net: tf_efficientnetv2_b3
 </details>
 
 <details>
-<summary>GPU Vulkan @ 1.3GHz</summary>
+<summary>GPU Vulkan @ 1.3GHz w/ fp32</summary>
+
+```bash
+INFO: Using Vulkan backend
+INFO: Using num_threads == 1
+Creating ncnn net: efficientformerv2_s0
+opt status: 111011101 ==> 000000001
+(index: 985,  score: 11.783970), (index: 644,  score: 4.838636), (index: 108,  score: 3.926247), 
+[1368 iters] min =  11.39ms max =  19.37ms median =  14.43ms mean =  14.62ms
+Creating ncnn net: efficientformerv2_s1
+opt status: 111011101 ==> 000000001
+(index: 985,  score: 13.082937), (index: 89,  score: 4.173867), (index: 984,  score: 4.094892), 
+[1162 iters] min =  13.45ms max =  22.63ms median =  16.60ms mean =  17.21ms
+Creating ncnn net: efficientformerv2_s2
+opt status: 111011101 ==> 000000001
+(index: 985,  score: 12.511873), (index: 309,  score: 3.711616), (index: 22,  score: 3.676414), 
+[719 iters] min =  22.15ms max =  34.02ms median =  27.83ms mean =  27.82ms
+Creating ncnn net: mobilevitv2_050
+opt status: 111011101 ==> 000000001
+(index: 985,  score: 8.305042), (index: 309,  score: 2.612881), (index: 584,  score: 2.330210), 
+[1719 iters] min =   8.72ms max =  17.78ms median =  11.68ms mean =  11.64ms
+Creating ncnn net: mobilevitv2_075
+opt status: 111011101 ==> 000000001
+(index: 985,  score: 8.126366), (index: 309,  score: 2.389989), (index: 308,  score: 1.885907), 
+[1209 iters] min =  12.82ms max =  24.75ms median =  16.50ms mean =  16.55ms
+Creating ncnn net: mobilevitv2_100
+opt status: 111011101 ==> 000000001
+(index: 985,  score: 8.254771), (index: 557,  score: 2.225800), (index: 309,  score: 1.942583), 
+[793 iters] min =  16.94ms max =  31.77ms median =  24.20ms mean =  25.25ms
+Creating ncnn net: mobilevitv2_125
+opt status: 111011101 ==> 000000001
+(index: 985,  score: 8.281282), (index: 309,  score: 1.960415), (index: 883,  score: 1.290661), 
+[693 iters] min =  19.85ms max =  35.53ms median =  26.78ms mean =  28.86ms
+Creating ncnn net: mobilevitv2_150
+opt status: 111011101 ==> 000000001
+(index: 985,  score: 9.099475), (index: 308,  score: 2.251911), (index: 301,  score: 2.153154), 
+[637 iters] min =  24.25ms max =  40.12ms median =  31.12ms mean =  31.41ms
+Creating ncnn net: mobilevitv2_175
+opt status: 111011101 ==> 000000001
+(index: 985,  score: 8.900534), (index: 494,  score: 2.110982), (index: 309,  score: 1.876236), 
+[517 iters] min =  32.17ms max =  45.72ms median =  37.18ms mean =  38.70ms
+Creating ncnn net: mobilevitv2_200
+opt status: 111011101 ==> 000000001
+(index: 985,  score: 8.531097), (index: 883,  score: 2.244244), (index: 309,  score: 2.230251), 
+[455 iters] min =  36.96ms max =  50.49ms median =  43.35ms mean =  43.97ms
+Creating ncnn net: mobilevit_xx_small
+opt status: 111011101 ==> 000000001
+(index: 785,  score: 7.877839), (index: 334,  score: 7.784947), (index: 149,  score: 7.445580), 
+[530 iters] min =  29.59ms max =  64.34ms median =  36.34ms mean =  37.78ms
+Creating ncnn net: resnet50
+opt status: 111011101 ==> 000000001
+(index: 985,  score: 7.484056), (index: 113,  score: -4.938168), (index: 310,  score: -5.258437), 
+[1623 iters] min =  12.06ms max =  16.53ms median =  12.20ms mean =  12.32ms
+Creating ncnn net: mobilenetv3_large_100
+opt status: 111011101 ==> 000000001
+(index: 985,  score: 9.600928), (index: 308,  score: 2.362726), (index: 310,  score: 2.348944), 
+[2319 iters] min =   5.81ms max =  12.23ms median =   8.63ms mean =   8.63ms
+Creating ncnn net: tf_efficientnetv2_b0
+opt status: 111011101 ==> 000000001
+(index: 985,  score: 9.552652), (index: 309,  score: 2.377691), (index: 108,  score: 2.288837), 
+[1204 iters] min =  13.38ms max =  20.11ms median =  16.64ms mean =  16.62ms
+Creating ncnn net: tf_efficientnetv2_b1
+opt status: 111011101 ==> 000000001
+(index: 985,  score: 9.484993), (index: 861,  score: 2.249813), (index: 309,  score: 2.138905), 
+[929 iters] min =  17.13ms max =  26.01ms median =  21.06ms mean =  21.54ms
+Creating ncnn net: tf_efficientnetv2_b2
+opt status: 111011101 ==> 000000001
+(index: 985,  score: 9.816036), (index: 883,  score: 2.518359), (index: 113,  score: 2.038458), 
+[832 iters] min =  20.39ms max =  27.97ms median =  24.11ms mean =  24.05ms
+Creating ncnn net: tf_efficientnetv2_b3
+opt status: 111011101 ==> 000000001
+(index: 985,  score: 9.093818), (index: 955,  score: 2.889796), (index: 947,  score: 2.188510), 
+[640 iters] min =  28.29ms max =  35.99ms median =  30.87ms mean =  31.25ms
+```
+</details>
+
+<details>
+<summary>GPU Vulkan @ 1.3GHz w/ fp16</summary>
 
 ```bash
 $ BACK=v MODEL=ALL make run-ncnn-perf
@@ -178,7 +255,84 @@ Creating ncnn net: tf_efficientnetv2_b3
 </details>
 
 <details>
-<summary>GPU Vulkan @ 0.61GHz</summary>
+<summary>GPU Vulkan @ 0.61GHz w/ fp16</summary>
+
+```bash
+INFO: Using Vulkan backend
+INFO: Using num_threads == 1
+Creating ncnn net: efficientformerv2_s0
+opt status: 111011101 ==> 000000001
+(index: 985,  score: 11.783970), (index: 644,  score: 4.838636), (index: 108,  score: 3.926247), 
+[882 iters] min =  18.24ms max =  28.91ms median =  22.68ms mean =  22.68ms
+Creating ncnn net: efficientformerv2_s1
+opt status: 111011101 ==> 000000001
+(index: 985,  score: 13.082937), (index: 89,  score: 4.173867), (index: 984,  score: 4.094892), 
+[763 iters] min =  22.89ms max =  31.04ms median =  26.27ms mean =  26.21ms
+Creating ncnn net: efficientformerv2_s2
+opt status: 111011101 ==> 000000001
+(index: 985,  score: 12.511873), (index: 309,  score: 3.711616), (index: 22,  score: 3.676414), 
+[459 iters] min =  38.85ms max =  48.39ms median =  43.78ms mean =  43.61ms
+Creating ncnn net: mobilevitv2_050
+opt status: 111011101 ==> 000000001
+(index: 985,  score: 8.305042), (index: 309,  score: 2.612881), (index: 584,  score: 2.330210), 
+[771 iters] min =  14.75ms max =  34.26ms median =  28.13ms mean =  25.95ms
+Creating ncnn net: mobilevitv2_075
+opt status: 111011101 ==> 000000001
+(index: 985,  score: 8.126366), (index: 309,  score: 2.389989), (index: 308,  score: 1.885907), 
+[657 iters] min =  21.76ms max =  40.08ms median =  30.61ms mean =  30.45ms
+Creating ncnn net: mobilevitv2_100
+opt status: 111011101 ==> 000000001
+(index: 985,  score: 8.254771), (index: 557,  score: 2.225800), (index: 309,  score: 1.942583), 
+[510 iters] min =  29.53ms max =  45.49ms median =  39.16ms mean =  39.23ms
+Creating ncnn net: mobilevitv2_125
+opt status: 111011101 ==> 000000001
+(index: 985,  score: 8.281282), (index: 309,  score: 1.960415), (index: 883,  score: 1.290661), 
+[425 iters] min =  37.40ms max =  53.53ms median =  46.85ms mean =  47.15ms
+Creating ncnn net: mobilevitv2_150
+opt status: 111011101 ==> 000000001
+(index: 985,  score: 9.099475), (index: 308,  score: 2.251911), (index: 301,  score: 2.153154), 
+[363 iters] min =  46.80ms max =  64.77ms median =  54.54ms mean =  55.14ms
+Creating ncnn net: mobilevitv2_175
+opt status: 111011101 ==> 000000001
+(index: 985,  score: 8.900534), (index: 494,  score: 2.110982), (index: 309,  score: 1.876236), 
+[306 iters] min =  55.72ms max =  75.59ms median =  65.23ms mean =  65.47ms
+Creating ncnn net: mobilevitv2_200
+opt status: 111011101 ==> 000000001
+(index: 985,  score: 8.531097), (index: 883,  score: 2.244244), (index: 309,  score: 2.230251), 
+[268 iters] min =  66.20ms max =  82.78ms median =  74.82ms mean =  74.90ms
+Creating ncnn net: mobilevit_xx_small
+opt status: 111011101 ==> 000000001
+(index: 785,  score: 7.877839), (index: 334,  score: 7.784947), (index: 149,  score: 7.445580), 
+[289 iters] min =  50.09ms max =  95.53ms median =  64.50ms mean =  69.27ms
+Creating ncnn net: resnet50
+opt status: 111011101 ==> 000000001
+(index: 985,  score: 7.484056), (index: 113,  score: -4.938168), (index: 310,  score: -5.258437), 
+[859 iters] min =  22.63ms max =  31.73ms median =  23.03ms mean =  23.29ms
+Creating ncnn net: mobilenetv3_large_100
+opt status: 111011101 ==> 000000001
+(index: 985,  score: 9.600928), (index: 308,  score: 2.362726), (index: 310,  score: 2.348944), 
+[1398 iters] min =   9.65ms max =  16.85ms median =  14.53ms mean =  14.31ms
+Creating ncnn net: tf_efficientnetv2_b0
+opt status: 111011101 ==> 000000001
+(index: 985,  score: 9.552652), (index: 309,  score: 2.377691), (index: 108,  score: 2.288837), 
+[699 iters] min =  23.71ms max =  34.03ms median =  28.73ms mean =  28.63ms
+Creating ncnn net: tf_efficientnetv2_b1
+opt status: 111011101 ==> 000000001
+(index: 985,  score: 9.484993), (index: 861,  score: 2.249813), (index: 309,  score: 2.138905), 
+[561 iters] min =  31.89ms max =  40.85ms median =  35.95ms mean =  35.69ms
+Creating ncnn net: tf_efficientnetv2_b2
+opt status: 111011101 ==> 000000001
+(index: 985,  score: 9.816036), (index: 883,  score: 2.518359), (index: 113,  score: 2.038458), 
+[504 iters] min =  36.98ms max =  44.12ms median =  39.72ms mean =  39.68ms
+Creating ncnn net: tf_efficientnetv2_b3
+opt status: 111011101 ==> 000000001
+(index: 985,  score: 9.093818), (index: 955,  score: 2.889796), (index: 947,  score: 2.188510), 
+[396 iters] min =  45.06ms max =  55.53ms median =  50.58ms mean =  50.60ms
+```
+</details>
+
+<details>
+<summary>GPU Vulkan @ 0.61GHz w/ fp16</summary>
 
 ```bash
 $ BACK=v MODEL=ALL make run-ncnn-perf
