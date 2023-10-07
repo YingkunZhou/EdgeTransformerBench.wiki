@@ -641,8 +641,8 @@ slice with step 2 is not supported
 |resnet50-**mod** | - | 78.3 | 78.6 | 25.6M | 4.1G |
 ||
 |mobilenetv3_large_100 | - | 1.4 | 1.8 |  5.5M | 0.29G |
-|mobilenetv3_large_100/**eq** | - | 64.3 | 63.4 |  5.5M | 0.29G |
-|mobilenetv3_large_100-**mod** | - | **68.3** | 66.5 |  5.5M | 0.29G |
+|mobilenetv3_large_100/**eq-mod** | - | **70.2** | 69.4 |  5.5M | 0.29G |
+|mobilenetv3_large_100-**mod** | - | 68.3 | 66.5 |  5.5M | 0.29G |
 |tf_efficientnetv2_b0  | - | 73.4 | 73.1 |  7.1M | 0.72G |
 |tf_efficientnetv2_b0-**mod**  | - | **75.1** | 74.1 |  7.1M | 0.72G |
 |tf_efficientnetv2_b1  | - | 31.8 | 29.1 |  8.1M | 1.2G |
