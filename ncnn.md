@@ -622,7 +622,10 @@ slice with step 2 is not supported
 </details>
 
 <details>
-<summary>CPU INT8 w/ ncnn-kl</summary>
+<summary>CPU INT8</summary>
+
+- Here is the [orignal usage command](https://github.com/YingkunZhou/EdgeTransformerPerf/blob/a31b12c5727b169916e9a811a2873c7c8cf9b7f2/convert-tools/ncnn-int8.sh)
+- default use kl methods
 
 | Model | Top-1 |  Top-1 <br />//20 est. | Top-1 <br />//50 est. | #params | GMACs
 |:---------------|:----:|:---:|:--:|:--:|:--:|
