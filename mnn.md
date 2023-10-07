@@ -26,7 +26,7 @@ index d8b3775..c9d4617 100644
 @@ -428,7 +428,7 @@ Execution* OpenCLBackend::onCreate(const std::vector<Tensor*>& inputs, const std
      auto creators = gCreator();
      auto iter      = creators->find(std::make_pair(op->type(), mOpenCLRuntime->getGpuMemType()));
- 
+
 -    if (iter == creators->end()) {
 +    if (iter == creators->end() || op->type() == 77) {
          mOpenCLRuntime->setDevideOpRecord();
@@ -68,7 +68,7 @@ mkdir -p build && build
 cmake -D CMAKE_BUILD_TYPE=Release -D MNN_VULKAN=ON -D MNN_OPENCL=ON .. \
 -D CMAKE_INSTALL_PREFIX=../install -D MNN_SEP_BUILD=OFF #-D MNN_OPENGL=ON
 make install -j`nproc`
---------------------------------------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------------------------------------
 # android
 ## way 1: native build
 pkg install mesa-dev # for opengl
@@ -99,7 +99,7 @@ mkdir build_64 && cd build_64 && ../build_64.sh
 </details>
 
 <details>
-<summary>**注：在Jetson orin上最新的MNN需要用clang才能编译成功**</summary>
+<summary> **注：在Jetson orin上最新的MNN需要用clang才能编译成功** </summary>
 
 
 ```bash
@@ -113,7 +113,7 @@ export CXX=clang++
 <summary>模型转换</summary>
 
 ```bash
-cmake -D MNN_BUILD_CONVERTER=ON
+-D MNN_BUILD_CONVERTER=ON
 
 ./MNNConvert -f ONNX --modelFile ../onnx/debug.onnx --MNNModel debug.mnn --bizCode MNN
 ```
@@ -222,8 +222,8 @@ export LD_LIBRARY_PATH=$MNN_LIB
 $ ./mnn_perf --only-test res --backend g
 Creating MNN Interpreter: resnet50
 The device support i8sdot:1, support fp16:1, support i8mm: 0
-eglChooseConfig error !!! 
-mContext error !!! 
+eglChooseConfig error !!!
+mContext error !!!
 terminate called after throwing an instance of 'std::logic_error'
   what():  basic_string: construction from null is not valid
 [1]    174026 abort      ./mnn_perf --only-test res --backend g
@@ -235,6 +235,7 @@ terminate called after throwing an instance of 'std::logic_error'
 first reference to [glmark2-es-wayland](https://github.com/glmark2/glmark2)
 <details>
 <summary>we get following patch</summary>
+
 ```diff
 diff --git a/source/backend/opengl/GLContext.cpp b/source/backend/opengl/GLContext.cpp
 index 53be996..b09f227 100644
@@ -242,7 +243,7 @@ index 53be996..b09f227 100644
 +++ b/source/backend/opengl/GLContext.cpp
 @@ -7,11 +7,24 @@
  //
- 
+
  #include "backend/opengl/GLContext.hpp"
 +#include <wayland-client.h>
 +#include <EGL/eglext.h>
@@ -299,15 +300,15 @@ target_link_libraries(MNN_GL MNN GLESv3 wayland-client EGL)
 $ ./mnn_perf-test --only-test=res --backend=g
 Creating MNN Interpreter: resnet50
 The device support i8sdot:1, support fp16:1, support i8mm: 0
-gpu type : Mali-G610 (Panfrost) 
-gl version : OpenGL ES 3.1 Mesa 23.0.0-devel 
-gpu type : Mali-G610 (Panfrost) 
+gpu type : Mali-G610 (Panfrost)
+gl version : OpenGL ES 3.1 Mesa 23.0.0-devel
+gpu type : Mali-G610 (Panfrost)
 gl version : OpenGL ES 3.1 Mesa 23.0.0-devel
 Don't support type 112, /global_pool/pool/GlobalAveragePool_output_0
 Don't support type [Pooling3D], /global_pool/pool/GlobalAveragePool_output_0
 Create exection error : 112
 Can't run session because not resized
-(index: 999,  score: 0.000000), (index: 998,  score: 0.000000), (index: 997,  score: 0.000000), 
+(index: 999,  score: 0.000000), (index: 998,  score: 0.000000), (index: 997,  score: 0.000000),
 ```
 </details>
 
@@ -326,7 +327,7 @@ index 20942e0..7d285e1 100644
      auto creators = gCreator();
      auto iter      = creators->find(std::make_pair(op->type(), mOpenCLRuntime->getGpuMemType()));
 +    MNN_PRINT("Start OpenCLBackend::onCreate %d\n", op->type());
- 
+
      if (iter == creators->end()) {
 -        #if 0//close log
 +        #if 1//close log
@@ -338,7 +339,7 @@ index b091237..c421c70 100644
 --- a/source/backend/opengl/GLBackend.cpp
 +++ b/source/backend/opengl/GLBackend.cpp
 @@ -290,6 +290,7 @@ void GLBackend::upload(GLuint textureId, const float *inputData, int width, int
- 
+
  Execution *GLBackend::onCreate(const std::vector<Tensor *> &inputs, const std::vector<Tensor *> &outputs,
                                 const MNN::Op *op) {
 +    MNN_PRINT("Start OpenCLBackend::onCreate %d\n", op->type());
@@ -347,7 +348,7 @@ index b091237..c421c70 100644
      if (iter == map->end()) {
 @@ -469,6 +470,7 @@ int GLRuntime::onGetRuntimeStatus(RuntimeStatus statusEnum) const {
  }
- 
+
  Runtime::CompilerType GLRuntime::onGetCompilerType() const {
 +    return Compiler_Loop;
      return Compiler_Origin;
@@ -386,7 +387,7 @@ https://github.com/alibaba/MNN/blob/master/schema/current/MNN_generated.h
 
 然后进过文件名的grep之后
 ```bash
-$ find source | grep Raster         
+$ find source | grep Raster
 source/backend/cpu/CPURaster.hpp
 source/backend/cpu/CPURaster.cpp
 source/backend/vulkan/buffer/execution/VulkanRaster.cpp
@@ -459,63 +460,75 @@ source/backend/tensorrt/execution/TRTRaster.hpp
                 }
             }
 ```
+</details>
 
-但是比较迷的是resnet还是跑错了！
+<details>
+<summary>但是比较迷的是resnet还是跑错了！</summary>
+
 ```bash
 # libmali.so.1 -> /usr/lib/aarch64-linux-gnu/libGL.so.1.7.0
-$ ./mnn_perf-test --only-test=res --backend=g      
+$ ./mnn_perf-test --only-test=res --backend=g
 Creating MNN Interpreter: resnet50
 The device support i8sdot:1, support fp16:1, support i8mm: 0
-gpu type : Mali-G610 (Panfrost) 
-gl version : OpenGL ES 3.1 Mesa 23.0.0-devel 
-gpu type : Mali-G610 (Panfrost) 
-gl version : OpenGL ES 3.1 Mesa 23.0.0-devel 
+gpu type : Mali-G610 (Panfrost)
+gl version : OpenGL ES 3.1 Mesa 23.0.0-devel
+gpu type : Mali-G610 (Panfrost)
+gl version : OpenGL ES 3.1 Mesa 23.0.0-devel
 (index: 833,  score: 2.369141), (index: 921,  score: 1.832031), (index: 742,  score: 1.584961),
-$ ./mnn_perf --only-test=res --backend=g                                    
+$ ./mnn_perf --only-test=res --backend=g
 Creating MNN Interpreter: resnet50
 The device support i8sdot:1, support fp16:1, support i8mm: 0
-gpu type : Mali-G610 (Panfrost) 
-gl version : OpenGL ES 3.1 Mesa 23.0.0-devel 
-gpu type : Mali-G610 (Panfrost) 
-gl version : OpenGL ES 3.1 Mesa 23.0.0-devel 
-(index: 673,  score: 797.500000), (index: 396,  score: 547.500000), (index: 366,  score: 367.500000), 
+gpu type : Mali-G610 (Panfrost)
+gl version : OpenGL ES 3.1 Mesa 23.0.0-devel
+gpu type : Mali-G610 (Panfrost)
+gl version : OpenGL ES 3.1 Mesa 23.0.0-devel
+(index: 673,  score: 797.500000), (index: 396,  score: 547.500000), (index: 366,  score: 367.500000),
 [63 iters] min = 315.68ms max = 331.70ms median = 316.48ms mean = 318.44ms mean = 318.93ms
 ```
+</details>
 
 而且调整推理的次数，结果还不一样。。。。
 
-切换到`libmali-valhall-g610-g15p0-wayland.so`就work了！但其实g15是g6，名字并不准确！
+<details>
+<summary>切换到libmali-valhall-g610-g15p0-wayland.so就work了！但其实g15是g6，名字并不准确！</summary>
+
 ```bash
 # libmali.so.1 -> libmali-valhall-g610-g15p0-wayland.so
 $ ./mnn_perf --only-test=res --backend=g
 Creating MNN Interpreter: resnet50
 The device support i8sdot:1, support fp16:1, support i8mm: 0
 arm_release_ver of this libmali is 'g6p0-01eac0', rk_so_ver is '6'.
-gpu type : Mali-LODX 
-gl version : OpenGL ES 3.2 v1.g6p0-01eac0.ba52c908d926792b8f5fe28f383a2b03 
-gpu type : Mali-LODX 
-gl version : OpenGL ES 3.2 v1.g6p0-01eac0.ba52c908d926792b8f5fe28f383a2b03 
-(index: 985,  score: 7.925781), (index: 113,  score: -5.296875), (index: 308,  score: -5.500000), 
+gpu type : Mali-LODX
+gl version : OpenGL ES 3.2 v1.g6p0-01eac0.ba52c908d926792b8f5fe28f383a2b03
+gpu type : Mali-LODX
+gl version : OpenGL ES 3.2 v1.g6p0-01eac0.ba52c908d926792b8f5fe28f383a2b03
+(index: 985,  score: 7.925781), (index: 113,  score: -5.296875), (index: 308,  score: -5.500000),
 [274 iters] min =  72.53ms max =  80.66ms median =  73.02ms mean =  73.04ms mean =  73.20ms
 ```
+</details>
 
-另外需要注意的是切换到`libmali-valhall-g610-g13p0-x11-wayland-gbm.so`也是不行的
+<details>
+<summary>另外需要注意的是切换到libmali-valhall-g610-g13p0-x11-wayland-gbm.so也是不行的</summary>
+
 ```bash
 # libmali.so.1 -> libmali-valhall-g610-g13p0-x11-wayland-gbm.so
 $ ./mnn_perf --only-test=res --backend=g
 Creating MNN Interpreter: resnet50
 The device support i8sdot:1, support fp16:1, support i8mm: 0
 arm_release_ver: g13p0-01eac0, rk_so_ver: 3
-eglChooseConfig error !!! 
-mContext error !!! 
+eglChooseConfig error !!!
+mContext error !!!
 [1]    128017 segmentation fault  ./mnn_perf --only-test=res --backend=g
 ```
 </details>
 
 ## OpenCL (Edge2)
 
+<details>
+<summary>apt install clinfo and some dev library first</summary>
+
 ```bash
-$ apt search ocl-icd   
+$ apt search ocl-icd
 Sorting... Done
 Full Text Search... Done
 ocl-icd-dev/jammy,now 2.2.14-3 arm64 [installed]
@@ -529,29 +542,31 @@ ocl-icd-opencl-dev/jammy,now 2.2.14-3 arm64 [installed]
 
 sudo apt-get install clinfo ocl-icd-libopencl1 ocl-icd-dev ocl-icd-opencl-dev libhwloc-dev
 ```
+</details>
 
 ### OpenCL debug journey (edge2)
 
-<details>
-<summary>把仓库更新到最新之后，一切都变得好了起来！！！</summary>
+把仓库更新到最新之后，一切都变得好了起来！！！
 
-魔改Levit
+<details>
+<summary>魔改Levit</summary>
+
 ```diff
 diff --git a/levit.py b/levit.py
 index 7fa515d..6b9ebef 100644
 --- a/levit.py
 +++ b/levit.py
 @@ -147,6 +147,7 @@ class Linear_BN(torch.nn.Sequential):
- 
+
      def forward(self, x):
          l, bn = self._modules.values()
 +        return bn(x)
          x = l(x)
          return bn(x.flatten(0, 1)).reshape_as(x)
- 
+
 @@ -198,6 +199,7 @@ class Residual(torch.nn.Module):
          self.drop = drop
- 
+
      def forward(self, x):
 +        return self.m(x)
          if self.training and self.drop > 0:
@@ -559,7 +574,7 @@ index 7fa515d..6b9ebef 100644
                                                device=x.device).ge_(self.drop).div(1 - self.drop).detach()
 @@ -255,8 +257,9 @@ class Attention(torch.nn.Module):
              self.ab = self.attention_biases[:, self.attention_bias_idxs]
- 
+
      def forward(self, x):  # x (B,N,C)
 -        B, N, C = x.shape
 +        # B, N, C = x.shape
@@ -570,7 +585,7 @@ index 7fa515d..6b9ebef 100644
          q = q.permute(0, 2, 1, 3)
 @@ -464,9 +467,9 @@ class LeViT(torch.nn.Module):
          return {x for x in self.state_dict().keys() if 'attention_biases' in x}
- 
+
      def forward(self, x):
 -        x = self.patch_embed(x)
 -        x = x.flatten(2).transpose(1, 2)
@@ -582,27 +597,30 @@ index 7fa515d..6b9ebef 100644
          if self.distillation:
              x = self.head(x), self.head_dist(x)
 ```
+</details>
 
-得到调试网络，结构其实非常简单：
+<details>
+<summary>得到调试网络，结构其实非常简单：</summary>
 
 <img width="729" alt="image" src="https://github.com/YingkunZhou/EdgeTransformerPerf/assets/43129850/089d9bc3-502d-432c-91e8-3fdbce827190">
 
 `python convert.py --only-convert LeViT_128S --debug 196,16`
 
 作用于各个后端的输出：
+
 ```bash
 $ ./mnn_perf-debug --only-test=debug --backend=g
 Creating MNN Interpreter: debug
 The device support i8sdot:1, support fp16:1, support i8mm: 0
 arm_release_ver of this libmali is 'g6p0-01eac0', rk_so_ver is '6'.
-gpu type : Mali-LODX 
-gl version : OpenGL ES 3.2 v1.g6p0-01eac0.ba52c908d926792b8f5fe28f383a2b03 
-gpu type : Mali-LODX 
-gl version : OpenGL ES 3.2 v1.g6p0-01eac0.ba52c908d926792b8f5fe28f383a2b03 
+gpu type : Mali-LODX
+gl version : OpenGL ES 3.2 v1.g6p0-01eac0.ba52c908d926792b8f5fe28f383a2b03
+gpu type : Mali-LODX
+gl version : OpenGL ES 3.2 v1.g6p0-01eac0.ba52c908d926792b8f5fe28f383a2b03
 Don't support type 128
 Don't support type 77, output
 [len: 50176] (0: 0.22279) (1: -1.49101) (-2:-1.48576) (-1:1.51551)
-$ ./mnn_perf-debug --only-test=debug            
+$ ./mnn_perf-debug --only-test=debug
 Creating MNN Interpreter: debug
 The device support i8sdot:1, support fp16:1, support i8mm: 0
 [len: 50176] (0: 0.22279) (1: -1.49101) (-2:-1.48576) (-1:1.51551)
@@ -617,12 +635,15 @@ The device support i8sdot:1, support fp16:1, support i8mm: 0
 arm_release_ver of this libmali is 'g6p0-01eac0', rk_so_ver is '6'.
 [len: 50176] (0: nan) (1: 2.84766) (-2:-0.341064) (-1:-0.207031)
 ```
+</details>
 
 可以看到opencl后端(两个不同的GPU驱动都是)给出的结果是错误的，这在安卓上也是一样的效果，所以大概率不是驱动的问题
 
 目前的解决方案是将77算子back forward到CPU
 
-结合之前在vulkan后端发现的一个reshape的共性bug，有如下patch：
+<details>
+<summary>结合之前在vulkan后端发现的一个reshape的共性bug，有如下patch：</summary>
+
 ```diff
 diff --git a/source/backend/opencl/core/OpenCLBackend.cpp b/source/backend/opencl/core/OpenCLBackend.cpp
 index 20942e0..e513851 100644
@@ -631,13 +652,14 @@ index 20942e0..e513851 100644
 @@ -406,7 +406,7 @@ Execution* OpenCLBackend::onCreate(const std::vector<Tensor*>& inputs, const std
      auto creators = gCreator();
      auto iter      = creators->find(std::make_pair(op->type(), mOpenCLRuntime->getGpuMemType()));
- 
+
 -    if (iter == creators->end()) {
 +    if (iter == creators->end() || op->type() == 128 || op->type() == 77) {
          #if 0//close log
          if (nullptr != op->name()) {
              MNN_PRINT("Don't support type %s memObject:%d, %s\n", EnumNameOpType(op->type()), mOpenCLRuntime->getGpuMemType(), op->name()->c_str());
 ```
+</details>
 
 然后在Edge2的Linux上就能够跑出
 
@@ -647,7 +669,9 @@ index 20942e0..e513851 100644
 
 这三个模型的结果了，但是精度有问题，而且通过进一步调试Levit发现不能简单的通过将部分算子back forward到CPU上执行来补回精度，很奇怪。
 
-这里魔改efficientformer可以很好的说明这一点：
+<details>
+<summary>这里魔改efficientformer可以很好的说明这一点：</summary>
+
 - 一层
 ```diff
 diff --git a/efficientformer_v2.py b/efficientformer_v2.py
@@ -660,25 +684,25 @@ index 2ee5d2c..16a7169 100644
          x = self.norm1(x)
 +        return x
          x = self.act(x)
- 
+
          if self.mid_conv:
              x_mid = self.mid(x)
              x_mid = self.mid_norm(x_mid)
              x = self.act(x_mid)
 -        x = self.drop(x)
 +        #x = self.drop(x)
- 
+
          x = self.fc2(x)
          x = self.norm2(x)
- 
+
 -        x = self.drop(x)
 +        #x = self.drop(x)
          return x
- 
- 
+
+
 @@ -447,6 +448,7 @@ class FFN(nn.Module):
                  layer_scale_init_value * torch.ones(dim).unsqueeze(-1).unsqueeze(-1), requires_grad=True)
- 
+
      def forward(self, x):
 +        return self.mlp(x)
          if self.use_layer_scale:
@@ -696,7 +720,7 @@ index 2ee5d2c..16a7169 100644
                  x_out = norm_layer(x)
 @@ -631,8 +634,9 @@ class EfficientFormerV2(nn.Module):
          return x
- 
+
      def forward(self, x):
 -        x = self.patch_embed(x)
 +        # x = self.patch_embed(x)
@@ -714,7 +738,7 @@ python convert.py --only-convert efficientformerv2_s0 --debug 32,56
 <img width="276" alt="image" src="https://github.com/YingkunZhou/EdgeTransformerPerf/assets/43129850/e47365b3-fa0d-4482-89e5-8bc82470b1b2">
 
 ```bash
-$ ./mnn_perf-debug --only-test=debug            
+$ ./mnn_perf-debug --only-test=debug
 Creating MNN Interpreter: debug
 The device support i8sdot:1, support fp16:1, support i8mm: 0
 [len: 401408] (0: 0.545583) (1: 0.545583) (-2:-6.11306) (-1:-6.11306)
@@ -773,7 +797,7 @@ arm_release_ver: g13p0-01eac0, rk_so_ver: 3
 ```
 
 ```bash
-$ ./mnn_perf-debug --only-test=debug            
+$ ./mnn_perf-debug --only-test=debug
 Creating MNN Interpreter: debug
 The device support i8sdot:1, support fp16:1, support i8mm: 0
 [len: 100352] (0: 1.05672) (1: 1.14461) (-2:-0.517402) (-1:-1.34904)
@@ -783,6 +807,7 @@ The device support i8sdot:1, support fp16:1, support i8mm: 0
 arm_release_ver: g13p0-01eac0, rk_so_ver: 3
 [len: 100352] (0: 1.0459) (1: 1.13379) (-2:-0.522461) (-1:-1.35449)
 ```
+</details>
 
 可以看到误差就是一层一层之后累计的
 
@@ -791,7 +816,9 @@ arm_release_ver: g13p0-01eac0, rk_so_ver: 3
 - edgenext
 - mobilevit
 
-都是因为mali的GPU opencl不支持MNN中layernorm的写法而报错：
+<details>
+<summary>都是因为mali的GPU opencl不支持MNN中layernorm的写法而报错：</summary>
+
 ```log
 Program build log: <source>:53:55: error: scalar operand type has greater rank than the type of the vector element. ('half4' (vector of 4 'half' values) and 'float')
         FLOAT4 value = (FLOAT4)1.0f / sqrt(square_sum + epsilon);
@@ -807,8 +834,11 @@ Program build log: <source>:53:55: error: scalar operand type has greater rank t
 
 error: Compiler frontend failed (error code 63)
 ```
+</details>
 
-为此将603算子旁路到CPU进行执行，修改如下：
+<details>
+<summary>为此将603算子旁路到CPU进行执行，修改如下：</summary>
+
 ```diff
 diff --git a/source/backend/opencl/core/OpenCLBackend.cpp b/source/backend/opencl/core/OpenCLBackend.cpp
 index 20942e0..98a8e62 100644
@@ -817,7 +847,7 @@ index 20942e0..98a8e62 100644
 @@ -406,7 +406,7 @@ Execution* OpenCLBackend::onCreate(const std::vector<Tensor*>& inputs, const std
      auto creators = gCreator();
      auto iter      = creators->find(std::make_pair(op->type(), mOpenCLRuntime->getGpuMemType()));
- 
+
 -    if (iter == creators->end()) {
 +    if (iter == creators->end() || op->type() == 128 || op->type() == 77 || op->type() == 603) {
          #if 0//close log
@@ -833,34 +863,45 @@ index 20942e0..98a8e62 100644
 
 ## Vulkan (Vim3)
 
-大部分的transformer based SOTA模型都是以下输出：
-```log
-(index: 999,  score: nan), (index: 998,  score: nan), (index: 997,  score: nan), 
-```
+<details>
+<summary>大部分的transformer based SOTA模型都是以下输出：</summary>
 
-只有如下给出了正确结果
+```log
+(index: 999,  score: nan), (index: 998,  score: nan), (index: 997,  score: nan),
+```
+</details>
+
+<details>
+<summary>只有如下给出了正确结果</summary>
+
 ```log
 Creating MNN Interpreter: EMO_2M
-(index: 985,  score: 9.460938), (index: 309,  score: 3.371094), (index: 308,  score: 3.232422), 
+(index: 985,  score: 9.460938), (index: 309,  score: 3.371094), (index: 308,  score: 3.232422),
 Creating MNN Interpreter: EMO_5M
-(index: 985,  score: 9.179688), (index: 883,  score: 2.812500), (index: 872,  score: 2.550781), 
+(index: 985,  score: 9.179688), (index: 883,  score: 2.812500), (index: 872,  score: 2.550781),
 ```
+</details>
 
 > 在Jetson Orin上是所有EMO模型都对的
 
-另外还有给出错误结果的
+<details>
+<summary>另外还有给出错误结果的</summary>
+
 ```log
 Creating MNN Interpreter: mobilevit_xx_small
-(index: 378,  score: 6.980469), (index: 388,  score: 6.609375), (index: 387,  score: 6.449219), 
+(index: 378,  score: 6.980469), (index: 388,  score: 6.609375), (index: 387,  score: 6.449219),
 Creating MNN Interpreter: mobilevit_x_small
-(index: 254,  score: 2.107422), (index: 245,  score: 0.705078), (index: 242,  score: 0.056641), 
+(index: 254,  score: 2.107422), (index: 245,  score: 0.705078), (index: 242,  score: 0.056641),
 Creating MNN Interpreter: mobilevit_small
-(index: 306,  score: 2.326172), (index: 114,  score: 1.714844), (index: 686,  score: 1.661133), 
+(index: 306,  score: 2.326172), (index: 114,  score: 1.714844), (index: 686,  score: 1.661133),
 ```
+</details>
 
 ### vulkan debug journey
 
-经过了一番艰苦卓绝的努力，终于定位到问题了
+<details>
+<summary>经过了一番艰苦卓绝的努力，终于定位到问题了</summary>
+
 ```diff
 diff --git a/efficientformer_v2.py b/efficientformer_v2.py
 index 2ee5d2c..eaf2d7c 100644
@@ -868,7 +909,7 @@ index 2ee5d2c..eaf2d7c 100644
 +++ b/efficientformer_v2.py
 @@ -377,6 +377,7 @@ class Mlp(nn.Module):
                  nn.init.constant_(m.bias, 0)
- 
+
      def forward(self, x):
 +        return x
          x = self.fc1(x)
@@ -876,7 +917,7 @@ index 2ee5d2c..eaf2d7c 100644
          x = self.act(x)
 @@ -447,6 +448,8 @@ class FFN(nn.Module):
                  layer_scale_init_value * torch.ones(dim).unsqueeze(-1).unsqueeze(-1), requires_grad=True)
- 
+
      def forward(self, x):
 +        x = self.layer_scale_2 * self.mlp(x)
 +        return x
@@ -895,7 +936,7 @@ index 2ee5d2c..eaf2d7c 100644
                  x_out = norm_layer(x)
 @@ -631,8 +635,8 @@ class EfficientFormerV2(nn.Module):
          return x
- 
+
      def forward(self, x):
 -        x = self.patch_embed(x)
          x = self.forward_tokens(x)
@@ -925,8 +966,10 @@ index 4587af7..33547b4 100644
          auto size = VulkanTensor::getAlignSize(srcTensor) * sizeof(float);
 
 ```
+</details>
 
-然后mobilevitv2就跑通了，前后的性能对比如下，可以发现性能还是略有损失的。
+<details>
+<summary>然后mobilevitv2就跑通了，前后的性能对比如下，可以发现性能还是略有损失的。</summary>
 
 ```bash
 ### before
@@ -934,25 +977,25 @@ $ ./mnn_perf --only-test=mobilevitv --backend=v
 Creating MNN Interpreter: mobilevitv2_050
 parsed /proc/cpuinfo Hardware = "Amlogic"
 The device support i8sdot:0, support fp16:0, support i8mm: 0
-(index: 999,  score: nan), (index: 998,  score: nan), (index: 997,  score: nan), 
+(index: 999,  score: nan), (index: 998,  score: nan), (index: 997,  score: nan),
 [82 iters] min = 181.93ms max = 287.01ms median = 261.80ms mean = 244.07ms mean = 244.52ms
 Creating MNN Interpreter: mobilevitv2_075
-(index: 999,  score: nan), (index: 998,  score: nan), (index: 997,  score: nan), 
+(index: 999,  score: nan), (index: 998,  score: nan), (index: 997,  score: nan),
 [53 iters] min = 304.05ms max = 465.72ms median = 378.59ms mean = 382.60ms mean = 383.11ms
 Creating MNN Interpreter: mobilevitv2_100
-(index: 999,  score: nan), (index: 998,  score: nan), (index: 997,  score: nan), 
+(index: 999,  score: nan), (index: 998,  score: nan), (index: 997,  score: nan),
 [40 iters] min = 454.53ms max = 556.97ms median = 525.17ms mean = 500.00ms mean = 500.48ms
 Creating MNN Interpreter: mobilevitv2_125
-(index: 999,  score: nan), (index: 998,  score: nan), (index: 997,  score: nan), 
+(index: 999,  score: nan), (index: 998,  score: nan), (index: 997,  score: nan),
 [32 iters] min = 602.33ms max = 674.91ms median = 641.82ms mean = 640.74ms mean = 641.18ms
 Creating MNN Interpreter: mobilevitv2_150
-(index: 999,  score: nan), (index: 998,  score: nan), (index: 997,  score: nan), 
+(index: 999,  score: nan), (index: 998,  score: nan), (index: 997,  score: nan),
 [23 iters] min = 839.84ms max = 917.32ms median = 882.97ms mean = 883.69ms mean = 884.11ms
 Creating MNN Interpreter: mobilevitv2_175
-(index: 999,  score: nan), (index: 998,  score: nan), (index: 997,  score: nan), 
+(index: 999,  score: nan), (index: 998,  score: nan), (index: 997,  score: nan),
 [19 iters] min =1069.28ms max =1163.13ms median =1070.94ms mean =1089.48ms mean =1089.88ms
 Creating MNN Interpreter: mobilevitv2_200
-(index: 999,  score: nan), (index: 998,  score: nan), (index: 997,  score: nan), 
+(index: 999,  score: nan), (index: 998,  score: nan), (index: 997,  score: nan),
 [16 iters] min =1282.04ms max =1338.45ms median =1308.50ms mean =1309.95ms mean =1310.36ms
 -----------------------------------------------------------------------------------------------
 ### after
@@ -960,32 +1003,36 @@ $ ./mnn_perf --only-test=mobilevitv --backend=v
 Creating MNN Interpreter: mobilevitv2_050
 parsed /proc/cpuinfo Hardware = "Amlogic"
 The device support i8sdot:0, support fp16:0, support i8mm: 0
-(index: 985,  score: 8.414062), (index: 309,  score: 2.667969), (index: 89,  score: 2.441406), 
+(index: 985,  score: 8.414062), (index: 309,  score: 2.667969), (index: 89,  score: 2.441406),
 [79 iters] min = 186.94ms max = 310.02ms median = 266.11ms mean = 250.80ms mean = 253.91ms
 Creating MNN Interpreter: mobilevitv2_075
-(index: 985,  score: 8.257812), (index: 309,  score: 2.695312), (index: 308,  score: 2.117188), 
+(index: 985,  score: 8.257812), (index: 309,  score: 2.695312), (index: 308,  score: 2.117188),
 [52 iters] min = 306.09ms max = 468.13ms median = 380.91ms mean = 384.01ms mean = 386.83ms
 Creating MNN Interpreter: mobilevitv2_100
-(index: 985,  score: 8.226562), (index: 557,  score: 2.294922), (index: 309,  score: 2.080078), 
+(index: 985,  score: 8.226562), (index: 557,  score: 2.294922), (index: 309,  score: 2.080078),
 [40 iters] min = 450.82ms max = 562.04ms median = 507.25ms mean = 500.48ms mean = 503.14ms
 Creating MNN Interpreter: mobilevitv2_125
-(index: 985,  score: 8.453125), (index: 309,  score: 2.093750), (index: 113,  score: 1.363281), 
+(index: 985,  score: 8.453125), (index: 309,  score: 2.093750), (index: 113,  score: 1.363281),
 [31 iters] min = 619.29ms max = 674.50ms median = 664.89ms mean = 648.03ms mean = 650.65ms
 Creating MNN Interpreter: mobilevitv2_150
-(index: 985,  score: 8.703125), (index: 818,  score: 2.304688), (index: 308,  score: 2.257812), 
+(index: 985,  score: 8.703125), (index: 818,  score: 2.304688), (index: 308,  score: 2.257812),
 [23 iters] min = 869.48ms max = 921.55ms median = 896.59ms mean = 897.98ms mean = 900.47ms
 Creating MNN Interpreter: mobilevitv2_175
-(index: 985,  score: 8.640625), (index: 494,  score: 1.972656), (index: 968,  score: 1.944336), 
+(index: 985,  score: 8.640625), (index: 494,  score: 1.972656), (index: 968,  score: 1.944336),
 [19 iters] min =1071.82ms max =1135.92ms median =1135.92ms mean =1098.78ms mean =1101.16ms
 Creating MNN Interpreter: mobilevitv2_200
-(index: 985,  score: 8.664062), (index: 309,  score: 2.351562), (index: 308,  score: 2.244141), 
+(index: 985,  score: 8.664062), (index: 309,  score: 2.351562), (index: 308,  score: 2.244141),
 [16 iters] min =1301.85ms max =1368.70ms median =1324.45ms mean =1322.81ms mean =1325.30ms
 ```
+</details>
 
-接着在跟踪LeViT的时候发现有如下错误的情况
+<details>
+<summary>接着在跟踪LeViT的时候发现有如下错误的情况</summary>
+
 ![image](https://github.com/YingkunZhou/EdgeTransformerPerf/assets/43129850/fae2799b-506b-4c0a-bf42-7f6cbea612bd)
 
 如上图，`x.view(*x.shape[:2], -1)`【右】的功能和`x.flatten(2)`【左】是一致的，但是明显`x.view(*x.shape[:2], -1)`生成的实际网络要简单很多
+
 ```diff
 diff --git a/levit.py b/levit.py
 index 7fa515d..4f6eb7f 100644
@@ -993,14 +1040,14 @@ index 7fa515d..4f6eb7f 100644
 +++ b/levit.py
 @@ -198,6 +198,7 @@ class Residual(torch.nn.Module):
          self.drop = drop
- 
+
      def forward(self, x):
 +        return self.m(x)
          if self.training and self.drop > 0:
              return x + self.m(x) * torch.rand(x.size(0), 1, 1,
                                                device=x.device).ge_(self.drop).div(1 - self.drop).detach()
 @@ -256,9 +257,10 @@ class Attention(torch.nn.Module):
- 
+
      def forward(self, x):  # x (B,N,C)
          B, N, C = x.shape
 -        qkv = self.qkv(x)
@@ -1013,7 +1060,7 @@ index 7fa515d..4f6eb7f 100644
          v = v.permute(0, 2, 1, 3)
 @@ -464,9 +466,10 @@ class LeViT(torch.nn.Module):
          return {x for x in self.state_dict().keys() if 'attention_biases' in x}
- 
+
      def forward(self, x):
 -        x = self.patch_embed(x)
 -        x = x.flatten(2).transpose(1, 2)
@@ -1026,10 +1073,13 @@ index 7fa515d..4f6eb7f 100644
          if self.distillation:
              x = self.head(x), self.head_dist(x)
 ```
+</details>
 
 问题的描述参见 https://github.com/alibaba/MNN/issues/2562
 
-用pytorch来描述是这样的：
+<details>
+<summary>用pytorch来描述是这样的：</summary>
+
 ```python
 import torch
 import torch.nn as nn
@@ -1050,7 +1100,7 @@ g++ -g -DDEBUG -DDEBUG_C=4096 -o mnn_perf-debug mnn_perf.cpp utils.cpp  -std=c++
 
 如果用CPU后端能够得到正确的结果：
 ```bash
-$ ./mnn_perf-test --only-test=debug            
+$ ./mnn_perf-test --only-test=debug
 Creating MNN Interpreter: debug
 parsed /proc/cpuinfo Hardware = "Amlogic"
 The device support i8sdot:0, support fp16:0, support i8mm: 0
@@ -1077,10 +1127,10 @@ $ ./mnn_perf-test --only-test=debug --backend=g
 Creating MNN Interpreter: debug
 parsed /proc/cpuinfo Hardware = "Amlogic"
 The device support i8sdot:0, support fp16:0, support i8mm: 0
-gpu type : Mali-G52 
-gl version : OpenGL ES 3.2 v1.r16p0-01rel0-32c0b2f.a081bcdde22f85278903af76f9cc56e9 
-gpu type : Mali-G52 
-gl version : OpenGL ES 3.2 v1.r16p0-01rel0-32c0b2f.a081bcdde22f85278903af76f9cc56e9 
+gpu type : Mali-G52
+gl version : OpenGL ES 3.2 v1.r16p0-01rel0-32c0b2f.a081bcdde22f85278903af76f9cc56e9
+gpu type : Mali-G52
+gl version : OpenGL ES 3.2 v1.r16p0-01rel0-32c0b2f.a081bcdde22f85278903af76f9cc56e9
 Don't support type 128
 Don't support type 128
 Don't support type 128
@@ -1093,7 +1143,7 @@ Don't support type 128
 python convert.py --only-convert LeViT_128S --debug 4,16
 cd mnn; ./MNNConvert -f ONNX --modelFile ../onnx/debug.onnx --MNNModel debug.mnn --bizCode MNN
 g++ -g -DDEBUG -DDEBUG_C=4096 -o mnn_perf-debug mnn_perf.cpp utils.cpp  -std=c++17 -I$MNN_INC -L$MNN_LIB -lMNN `pkg-config --cflags --libs opencv4`
-$ ./mnn_perf-test --only-test=debug            
+$ ./mnn_perf-test --only-test=debug
 Creating MNN Interpreter: debug
 parsed /proc/cpuinfo Hardware = "Amlogic"
 The device support i8sdot:0, support fp16:0, support i8mm: 0
@@ -1109,8 +1159,11 @@ parsed /proc/cpuinfo Hardware = "Amlogic"
 The device support i8sdot:0, support fp16:0, support i8mm: 0
 [len: 256] (0: 0) (1: 1) (-2:974) (-1:975)
 ```
+</details>
 
-那就把128算子回退到CPU上执行，
+<details>
+<summary>那就把128算子回退到CPU上执行，</summary>
+
 ```diff
 diff --git a/source/backend/vulkan/image/backend/VulkanBackend.cpp b/source/backend/vulkan/image/backend/VulkanBackend.cpp
 index 33547b4..c38cbb2 100644
@@ -1134,57 +1187,62 @@ $ ./mnn_perf-test --only-test=Le --backend=v
 Creating MNN Interpreter: LeViT_128S
 parsed /proc/cpuinfo Hardware = "Amlogic"
 The device support i8sdot:0, support fp16:0, support i8mm: 0
-(index: 999,  score: 6.109375), (index: 985,  score: 5.468750), (index: 716,  score: 5.066406), 
+(index: 999,  score: 6.109375), (index: 985,  score: 5.468750), (index: 716,  score: 5.066406),
 Creating MNN Interpreter: LeViT_128
-(index: 985,  score: 7.898438), (index: 465,  score: 6.152344), (index: 968,  score: 5.843750), 
+(index: 985,  score: 7.898438), (index: 465,  score: 6.152344), (index: 968,  score: 5.843750),
 Creating MNN Interpreter: LeViT_192
-(index: 985,  score: 8.898438), (index: 947,  score: 6.449219), (index: 992,  score: 5.289062), 
+(index: 985,  score: 8.898438), (index: 947,  score: 6.449219), (index: 992,  score: 5.289062),
 Creating MNN Interpreter: LeViT_256
-(index: 879,  score: 8.710938), (index: 112,  score: 7.492188), (index: 999,  score: 6.875000), 
+(index: 879,  score: 8.710938), (index: 112,  score: 7.492188), (index: 999,  score: 6.875000),
 ```
 
 能给出具体数值了，但是结果还是不对；但是这里有一个意外之喜，那就是mobilevit能够跑对了，而且这么一改反而性能还提高了一点，神奇！
+
 ```bash
 ########## before
 $ ./mnn_perf --only-test mobilevit_ --backend=v
 Creating MNN Interpreter: mobilevit_xx_small
 parsed /proc/cpuinfo Hardware = "Amlogic"
 The device support i8sdot:0, support fp16:0, support i8mm: 0
-(index: 378,  score: 6.980469), (index: 388,  score: 6.609375), (index: 387,  score: 6.449219), 
+(index: 378,  score: 6.980469), (index: 388,  score: 6.609375), (index: 387,  score: 6.449219),
 [37 iters] min = 423.82ms max = 618.31ms median = 468.95ms mean = 547.39ms mean = 551.33ms
 Creating MNN Interpreter: mobilevit_x_small
-(index: 254,  score: 2.107422), (index: 245,  score: 0.705078), (index: 242,  score: 0.056641), 
+(index: 254,  score: 2.107422), (index: 245,  score: 0.705078), (index: 242,  score: 0.056641),
 [38 iters] min = 450.06ms max = 709.02ms median = 479.54ms mean = 526.55ms mean = 529.76ms
 Creating MNN Interpreter: mobilevit_small
-(index: 306,  score: 2.326172), (index: 114,  score: 1.714844), (index: 686,  score: 1.661133), 
+(index: 306,  score: 2.326172), (index: 114,  score: 1.714844), (index: 686,  score: 1.661133),
 [30 iters] min = 574.93ms max = 877.98ms median = 626.55ms mean = 670.52ms mean = 673.68ms
 ----------------------------------------------------------------------------------------------
 ########## after
-$ ./mnn_perf --only-test mobilevit_ --backend=v 
+$ ./mnn_perf --only-test mobilevit_ --backend=v
 Creating MNN Interpreter: mobilevit_xx_small
 parsed /proc/cpuinfo Hardware = "Amlogic"
 The device support i8sdot:0, support fp16:0, support i8mm: 0
-(index: 985,  score: 12.460938), (index: 309,  score: 6.507812), (index: 308,  score: 6.222656), 
+(index: 985,  score: 12.460938), (index: 309,  score: 6.507812), (index: 308,  score: 6.222656),
 [37 iters] min = 318.21ms max = 617.63ms median = 570.81ms mean = 542.69ms mean = 546.55ms
 Creating MNN Interpreter: mobilevit_x_small
-(index: 985,  score: 13.070312), (index: 89,  score: 6.812500), (index: 309,  score: 5.839844), 
+(index: 985,  score: 13.070312), (index: 89,  score: 6.812500), (index: 309,  score: 5.839844),
 [40 iters] min = 377.96ms max = 665.04ms median = 597.75ms mean = 499.82ms mean = 501.56ms
 Creating MNN Interpreter: mobilevit_small
-(index: 985,  score: 10.468750), (index: 309,  score: 3.750000), (index: 838,  score: 3.707031), 
+(index: 985,  score: 10.468750), (index: 309,  score: 3.750000), (index: 838,  score: 3.707031),
 [31 iters] min = 584.63ms max = 750.87ms median = 750.87ms mean = 650.45ms mean = 652.12ms
 ```
+</details>
 
 这一改动在Jetson orin上使得以下模型能够正常运行
 - SwiftFormer
 - mobilevit
 - edgenext
 
-在Jetson orin上运行这三个模型目前以后的正确修改前后的性能对比:
+<details>
+<summary>在Jetson orin上运行这三个模型目前以后的正确修改前后的性能对比:</summary>
 
 ![image](https://github.com/YingkunZhou/EdgeTransformerPerf/assets/43129850/309af6dc-e486-4bae-815c-ca707276104f)
+</details>
 
+<details>
+<summary>所以接着调试，又出现了一个低级bug</summary>
 
-所以接着调试，又出现了一个低级bug
 ```diff
 diff --git a/levit.py b/levit.py
 index 7fa515d..1010191 100644
@@ -1192,7 +1250,7 @@ index 7fa515d..1010191 100644
 +++ b/levit.py
 @@ -198,6 +198,7 @@ class Residual(torch.nn.Module):
          self.drop = drop
- 
+
      def forward(self, x):
 +        return self.m(x)
          if self.training and self.drop > 0:
@@ -1200,7 +1258,7 @@ index 7fa515d..1010191 100644
                                                device=x.device).ge_(self.drop).div(1 - self.drop).detach()
 @@ -255,6 +256,7 @@ class Attention(torch.nn.Module):
              self.ab = self.attention_biases[:, self.attention_bias_idxs]
- 
+
      def forward(self, x):  # x (B,N,C)
 +        """
          B, N, C = x.shape
@@ -1211,7 +1269,7 @@ index 7fa515d..1010191 100644
          k = k.permute(0, 2, 1, 3)
          v = v.permute(0, 2, 1, 3)
 +        """
- 
+
 +        x = x + self.ab
 +        return x
          attn = (
@@ -1226,7 +1284,7 @@ index 7fa515d..1010191 100644
          x = self.proj(x)
 @@ -464,9 +470,8 @@ class LeViT(torch.nn.Module):
          return {x for x in self.state_dict().keys() if 'attention_biases' in x}
- 
+
      def forward(self, x):
 -        x = self.patch_embed(x)
 -        x = x.flatten(2).transpose(1, 2)
@@ -1243,9 +1301,13 @@ index 7fa515d..1010191 100644
 然后就能得到MNN网络模型了:
 <img width="735" alt="image" src="https://github.com/YingkunZhou/EdgeTransformerPerf/assets/43129850/326a8539-1209-48f6-b6c3-4d06d8919ba5">
 
+</details>
+
 bug描述参见 https://github.com/alibaba/MNN/issues/2562
 
-目前的解决方案是将其back到CPU执行：
+<details>
+<summary>目前的解决方案是将其back到CPU执行：</summary>
+
 ```diff
 diff --git a/source/backend/vulkan/image/execution/VulkanBinary.cpp b/source/backend/vulkan/image/execution/VulkanBinary.cpp
 index b3f9eba..f68189e 100644
@@ -1270,24 +1332,27 @@ index b3f9eba..f68189e 100644
          if (shader.empty()) {
 
 ```
+</details>
 
-这样一来，LeViT终于跑通了，前后到性能对比如下：
+<details>
+<summary>这样一来，LeViT终于跑通了，前后到性能对比如下：</summary>
+
 ```bash
 ########### before
 $ ./mnn_perf --only-test Le --backend=v
 Creating MNN Interpreter: LeViT_128S
 parsed /proc/cpuinfo Hardware = "Amlogic"
 The device support i8sdot:0, support fp16:0, support i8mm: 0
-(index: 999,  score: nan), (index: 998,  score: nan), (index: 997,  score: nan), 
+(index: 999,  score: nan), (index: 998,  score: nan), (index: 997,  score: nan),
 [92 iters] min = 146.31ms max = 235.12ms median = 222.81ms mean = 214.94ms mean = 218.09ms
 Creating MNN Interpreter: LeViT_128
-(index: 999,  score: nan), (index: 998,  score: nan), (index: 997,  score: nan), 
+(index: 999,  score: nan), (index: 998,  score: nan), (index: 997,  score: nan),
 [66 iters] min = 184.64ms max = 338.27ms median = 328.94ms mean = 301.46ms mean = 304.59ms
 Creating MNN Interpreter: LeViT_192
-(index: 999,  score: nan), (index: 998,  score: nan), (index: 997,  score: nan), 
+(index: 999,  score: nan), (index: 998,  score: nan), (index: 997,  score: nan),
 [60 iters] min = 241.25ms max = 422.28ms median = 388.10ms mean = 333.36ms mean = 336.37ms
 Creating MNN Interpreter: LeViT_256
-(index: 999,  score: nan), (index: 998,  score: nan), (index: 997,  score: nan), 
+(index: 999,  score: nan), (index: 998,  score: nan), (index: 997,  score: nan),
 [50 iters] min = 280.61ms max = 540.58ms median = 420.44ms mean = 401.42ms mean = 404.50ms
 ------------------------------------------------------------------------------------------
 ########### after
@@ -1295,26 +1360,30 @@ $ ./mnn_perf --only-test Le --backend=v
 Creating MNN Interpreter: LeViT_128S
 parsed /proc/cpuinfo Hardware = "Amlogic"
 The device support i8sdot:0, support fp16:0, support i8mm: 0
-(index: 985,  score: 11.703125), (index: 308,  score: 3.591797), (index: 309,  score: 3.382812), 
+(index: 985,  score: 11.703125), (index: 308,  score: 3.591797), (index: 309,  score: 3.382812),
 [46 iters] min = 336.30ms max = 477.36ms median = 459.20ms mean = 437.99ms mean = 441.49ms
 Creating MNN Interpreter: LeViT_128
-(index: 985,  score: 11.343750), (index: 309,  score: 3.447266), (index: 113,  score: 3.291016), 
+(index: 985,  score: 11.343750), (index: 309,  score: 3.447266), (index: 113,  score: 3.291016),
 [33 iters] min = 506.19ms max = 671.31ms median = 641.24ms mean = 613.40ms mean = 617.43ms
 Creating MNN Interpreter: LeViT_192
-(index: 985,  score: 11.781250), (index: 324,  score: 3.406250), (index: 326,  score: 3.328125), 
+(index: 985,  score: 11.781250), (index: 324,  score: 3.406250), (index: 326,  score: 3.328125),
 [28 iters] min = 569.09ms max = 791.01ms median = 756.90ms mean = 733.99ms mean = 737.39ms
 Creating MNN Interpreter: LeViT_256
-(index: 985,  score: 11.195312), (index: 108,  score: 3.046875), (index: 309,  score: 2.949219), 
+(index: 985,  score: 11.195312), (index: 108,  score: 3.046875), (index: 309,  score: 2.949219),
 [23 iters] min = 728.85ms max = 957.64ms median = 793.62ms mean = 893.77ms mean = 895.65ms
 ```
+</details>
 
 可以看到对性能的影响还是很大的。
 
-但此时在Vim3上还有大片的网络模型输出结果是nan，为了该清楚这个问题，就要继续debug下去，利用efficientformerv2缩减，构造我们的测试网络，如下图
+但此时在Vim3上还有大片的网络模型输出结果是nan，为了该清楚这个问题，就要继续debug下去，利用efficientformerv2缩减，
+<details>
+<summary>构造我们的测试网络，如下图</summary>
 
 <img width="1106" alt="image" src="https://github.com/YingkunZhou/EdgeTransformerPerf/assets/43129850/1c204dee-f457-48d3-b2ec-82d301c5c2d1">
 
 非常的简单
+
 ```diff
 diff --git a/efficientformer_v2.py b/efficientformer_v2.py
 index 2ee5d2c..f2df920 100644
@@ -1322,14 +1391,14 @@ index 2ee5d2c..f2df920 100644
 +++ b/efficientformer_v2.py
 @@ -377,14 +377,17 @@ class Mlp(nn.Module):
                  nn.init.constant_(m.bias, 0)
- 
+
      def forward(self, x):
 +        """
          x = self.fc1(x)
          x = self.norm1(x)
          x = self.act(x)
 +        """
- 
+
          if self.mid_conv:
 -            x_mid = self.mid(x)
 -            x_mid = self.mid_norm(x_mid)
@@ -1338,11 +1407,11 @@ index 2ee5d2c..f2df920 100644
              x = self.act(x_mid)
 +        return x
          x = self.drop(x)
- 
+
          x = self.fc2(x)
 @@ -447,6 +450,7 @@ class FFN(nn.Module):
                  layer_scale_init_value * torch.ones(dim).unsqueeze(-1).unsqueeze(-1), requires_grad=True)
- 
+
      def forward(self, x):
 +        return self.mlp(x)
          if self.use_layer_scale:
@@ -1360,7 +1429,7 @@ index 2ee5d2c..f2df920 100644
                  x_out = norm_layer(x)
 @@ -631,8 +636,9 @@ class EfficientFormerV2(nn.Module):
          return x
- 
+
      def forward(self, x):
 -        x = self.patch_embed(x)
 +        # x = self.patch_embed(x)
@@ -1378,6 +1447,7 @@ python convert.py --only-convert efficientformerv2_s0 --debug 128,56
 通过第一层batchnorm，可以得到结果`[len: 401408] (0: -72.4048) (1: -72.4048) (-2:3.8044) (-1:3.8044)`
 
 接着通过第二层gelu，问题就出现了，正确的结果应该是`[len: 401408] (0: -0) (1: -0) (-2:3.80078) (-1:3.80078)`；orin的cpu和vulkan后端以及Vim3的CPU都给出了相同的正确结果，但是唯独Vim3的vulkan给出了`[len: 401408] (0: nan) (1: nan) (-2:3.80469) (-1:3.80469)`的怪诞结果。
+</details>
 
 为此我们有以下结论：
 1. 应该是Vim3 android Vulkan驱动的bug，因为不开源，所以我无能为力
@@ -1396,6 +1466,9 @@ python convert.py --only-convert efficientformerv2_s0 --debug 128,56
 pkg install mesa-dev
 ```
 
+<details>
+<summary>事实证明 OpenGL没多大卵用，不要也罢。。。</summary>
+
 ![image](https://github.com/YingkunZhou/EdgeTransformerPerf/assets/43129850/495a079d-5c88-4b93-bd5a-21bd5f73cc6f)
 
 emmmmm..... /system/lib64/libz.so有毛病。。。，用以下命令来使用termux的下面的库：
@@ -1408,15 +1481,15 @@ export LD_PRELOAD=/data/data/com.termux/files/usr/lib/libz.so
 Creating MNN Interpreter: resnet50
 parsed /proc/cpuinfo Hardware = "Amlogic"
 The device support i8sdot:0, support fp16:0, support i8mm: 0
-gpu type : Mali-G52 
-gl version : OpenGL ES 3.2 v1.r16p0-01rel0-32c0b2f.a081bcdde22f85278903af76f9cc56e9 
-gpu type : Mali-G52 
-gl version : OpenGL ES 3.2 v1.r16p0-01rel0-32c0b2f.a081bcdde22f85278903af76f9cc56e9 
+gpu type : Mali-G52
+gl version : OpenGL ES 3.2 v1.r16p0-01rel0-32c0b2f.a081bcdde22f85278903af76f9cc56e9
+gpu type : Mali-G52
+gl version : OpenGL ES 3.2 v1.r16p0-01rel0-32c0b2f.a081bcdde22f85278903af76f9cc56e9
 Don't support type 112, /global_pool/pool/GlobalAveragePool_output_0
 Don't support type [Pooling3D], /global_pool/pool/GlobalAveragePool_output_0
 Create exection error : 112
 Can't run session because not resized
-(index: 999,  score: 0.000000), (index: 998,  score: 0.000000), (index: 997,  score: 0.000000), 
+(index: 999,  score: 0.000000), (index: 998,  score: 0.000000), (index: 997,  score: 0.000000),
 ```
 
 - [MNN运行opengl报错，运行vulkan正常](https:github.com/alibaba/MNN/issues/2387)
@@ -1431,12 +1504,12 @@ index b091237..737374e 100644
 +++ b/source/backend/opengl/GLBackend.cpp
 @@ -469,6 +469,7 @@ int GLRuntime::onGetRuntimeStatus(RuntimeStatus statusEnum) const {
  }
- 
+
  Runtime::CompilerType GLRuntime::onGetCompilerType() const {
 +    return Compiler_Loop;
      return Compiler_Origin;
  }
- 
+
 
 ```
 
@@ -1446,15 +1519,16 @@ $ ./mnn_perf --only-test=res --backend=g
 Creating MNN Interpreter: resnet50
 parsed /proc/cpuinfo Hardware = "Amlogic"
 The device support i8sdot:0, support fp16:0, support i8mm: 0
-gpu type : Mali-G52 
-gl version : OpenGL ES 3.2 v1.r16p0-01rel0-32c0b2f.a081bcdde22f85278903af76f9cc56e9 
-gpu type : Mali-G52 
-gl version : OpenGL ES 3.2 v1.r16p0-01rel0-32c0b2f.a081bcdde22f85278903af76f9cc56e9 
+gpu type : Mali-G52
+gl version : OpenGL ES 3.2 v1.r16p0-01rel0-32c0b2f.a081bcdde22f85278903af76f9cc56e9
+gpu type : Mali-G52
+gl version : OpenGL ES 3.2 v1.r16p0-01rel0-32c0b2f.a081bcdde22f85278903af76f9cc56e9
 Don't support type 128
 Don't support type 128
-(index: 985,  score: 8.000000), (index: 113,  score: -5.250000), (index: 307,  score: -5.468750), 
+(index: 985,  score: 8.000000), (index: 113,  score: -5.250000), (index: 307,  score: -5.468750),
 [53 iters] min = 382.15ms max = 386.08ms median = 384.08ms mean = 383.91ms mean = 384.47ms
 ```
+</details>
 
 ## OpenCL
 
@@ -1466,7 +1540,9 @@ pkg install clinfo opencl-vendor-driver
 
 只有mobilevitv2这么一个错的离谱！原因在603算子? 具体的分析参见 https://github.com/alibaba/MNN/issues/2574
 
-得到debug模型的方式是魔改mobilevit_v2.py文件：
+<details>
+<summary>得到debug模型的方式是魔改mobilevit_v2.py文件：</summary>
+
 ```diff
 diff --git a/mobilevit_v2.py b/mobilevit_v2.py
 index d82ff06..de1addd 100644
@@ -1474,7 +1550,7 @@ index d82ff06..de1addd 100644
 +++ b/mobilevit_v2.py
 @@ -133,6 +133,7 @@ class LinearAttnFFN(nn.Module):
          )
- 
+
      def forward(self, x: Tensor) -> Tensor:
 +        return self.pre_norm_attn[0](x)
          # self-attention
@@ -1482,33 +1558,33 @@ index d82ff06..de1addd 100644
          # Feed forward network
 @@ -344,7 +345,7 @@ class MobileViTBlockv2(nn.Module):
          return x
- 
+
      def forward(self, x: Tensor) -> Tensor:
 -        x = self.resize_input_if_needed(x)
 +        # x = self.resize_input_if_needed(x)
- 
+
          fm = self.local_rep(x)
- 
+
 @@ -355,7 +356,9 @@ class MobileViTBlockv2(nn.Module):
              patches, output_size = self.unfolding_pytorch(fm)
- 
+
          # learn global representations on all patches
 -        patches = self.global_rep(patches)
 +        ## [1, 128, 4, 16]
 +        patches = self.global_rep[0](patches)
 +        return patches
- 
+
          # [B x Patch x Patches x C] --> [B x C x Patches x Patch]
          if self.coreml:
 @@ -507,13 +510,16 @@ class MobileViTv2(nn.Module):
              pass
- 
+
      def forward(self, x: Tensor) -> Tensor:
 +        """
          x = self.conv_1(x)
          x = self.layer_1(x)
          x = self.layer_2(x)
- 
+
          x = self.layer_3(x)
          x = self.layer_4(x)
 -        x = self.layer_5(x)
@@ -1517,7 +1593,7 @@ index d82ff06..de1addd 100644
 +        return x
          x = self.classifier(x)
          return x
- 
+
 ```
 
 ```bash
@@ -1525,31 +1601,32 @@ python convert.py --only-convert mobilevitv2_050 --debug 256,8
 ```
 
 感觉是603算子的问题，如果将603旁路到CPU执行，性能的前后对比为
+
 ```bash
 ###### before
-$ LD_LIBRARY_PATH=/vendor/lib64:$MNN_LIB ./mnn_perf --backend=o --only-test=mobilevitv 
+$ LD_LIBRARY_PATH=/vendor/lib64:$MNN_LIB ./mnn_perf --backend=o --only-test=mobilevitv
 Creating MNN Interpreter: mobilevitv2_050
 parsed /proc/cpuinfo Hardware = "Qualcomm Technologies, Inc SDM845"
 The device support i8sdot:0, support fp16:1, support i8mm: 0
-(index: 999,  score: nan), (index: 998,  score: nan), (index: 997,  score: nan), 
+(index: 999,  score: nan), (index: 998,  score: nan), (index: 997,  score: nan),
 [212 iters] min =  86.45ms max = 107.87ms median =  92.85ms mean =  93.87ms mean =  94.73ms
 Creating MNN Interpreter: mobilevitv2_075
-(index: 999,  score: nan), (index: 998,  score: nan), (index: 997,  score: nan), 
+(index: 999,  score: nan), (index: 998,  score: nan), (index: 997,  score: nan),
 [156 iters] min = 120.88ms max = 137.40ms median = 130.35ms mean = 127.31ms mean = 128.30ms
 Creating MNN Interpreter: mobilevitv2_100
-(index: 999,  score: nan), (index: 998,  score: nan), (index: 997,  score: nan), 
+(index: 999,  score: nan), (index: 998,  score: nan), (index: 997,  score: nan),
 [109 iters] min = 175.54ms max = 194.17ms median = 183.11ms mean = 182.26ms mean = 183.65ms
 Creating MNN Interpreter: mobilevitv2_125
-(index: 985,  score: 8.460938), (index: 309,  score: 2.080078), (index: 113,  score: 1.415039), 
+(index: 985,  score: 8.460938), (index: 309,  score: 2.080078), (index: 113,  score: 1.415039),
 [76 iters] min = 258.05ms max = 274.18ms median = 268.46ms mean = 264.31ms mean = 265.22ms
 Creating MNN Interpreter: mobilevitv2_150
-(index: 985,  score: 8.968750), (index: 308,  score: 2.263672), (index: 301,  score: 2.218750), 
+(index: 985,  score: 8.968750), (index: 308,  score: 2.263672), (index: 301,  score: 2.218750),
 [61 iters] min = 323.63ms max = 341.79ms median = 327.66ms mean = 329.72ms mean = 331.22ms
 Creating MNN Interpreter: mobilevitv2_175
-(index: 985,  score: 8.890625), (index: 494,  score: 2.076172), (index: 309,  score: 1.885742), 
+(index: 985,  score: 8.890625), (index: 494,  score: 2.076172), (index: 309,  score: 1.885742),
 [51 iters] min = 389.33ms max = 404.03ms median = 397.05ms mean = 396.92ms mean = 398.61ms
 Creating MNN Interpreter: mobilevitv2_200
-(index: 985,  score: 8.570312), (index: 309,  score: 2.208984), (index: 308,  score: 2.171875), 
+(index: 985,  score: 8.570312), (index: 309,  score: 2.208984), (index: 308,  score: 2.171875),
 [43 iters] min = 462.33ms max = 479.63ms median = 476.62ms mean = 472.68ms mean = 474.33ms
 -----------------------------------------------------------------------------------------------
 ########### after
@@ -1557,28 +1634,29 @@ $ LD_LIBRARY_PATH=/vendor/lib64:$MNN_LIB ./mnn_perf --backend=o --only-test=mobi
 Creating MNN Interpreter: mobilevitv2_050
 parsed /proc/cpuinfo Hardware = "Qualcomm Technologies, Inc SDM845"
 The device support i8sdot:0, support fp16:1, support i8mm: 0
-(index: 985,  score: 8.429688), (index: 309,  score: 2.652344), (index: 89,  score: 2.478516), 
+(index: 985,  score: 8.429688), (index: 309,  score: 2.652344), (index: 89,  score: 2.478516),
 [200 iters] min =  92.66ms max = 113.57ms median =  97.50ms mean =  99.32ms mean = 100.39ms
 Creating MNN Interpreter: mobilevitv2_075
-(index: 985,  score: 8.281250), (index: 309,  score: 2.701172), (index: 308,  score: 2.132812), 
+(index: 985,  score: 8.281250), (index: 309,  score: 2.701172), (index: 308,  score: 2.132812),
 [148 iters] min = 127.37ms max = 146.59ms median = 135.61ms mean = 134.09ms mean = 135.20ms
 Creating MNN Interpreter: mobilevitv2_100
-(index: 985,  score: 8.242188), (index: 557,  score: 2.316406), (index: 309,  score: 2.091797), 
+(index: 985,  score: 8.242188), (index: 557,  score: 2.316406), (index: 309,  score: 2.091797),
 [106 iters] min = 181.88ms max = 201.91ms median = 183.70ms mean = 187.88ms mean = 189.08ms
 Creating MNN Interpreter: mobilevitv2_125
-(index: 985,  score: 8.460938), (index: 309,  score: 2.080078), (index: 113,  score: 1.415039), 
+(index: 985,  score: 8.460938), (index: 309,  score: 2.080078), (index: 113,  score: 1.415039),
 [76 iters] min = 257.35ms max = 276.97ms median = 259.67ms mean = 264.50ms mean = 265.42ms
 Creating MNN Interpreter: mobilevitv2_150
-(index: 985,  score: 8.968750), (index: 308,  score: 2.263672), (index: 301,  score: 2.218750), 
+(index: 985,  score: 8.968750), (index: 308,  score: 2.263672), (index: 301,  score: 2.218750),
 [61 iters] min = 318.29ms max = 334.91ms median = 324.95ms mean = 327.61ms mean = 329.07ms
 Creating MNN Interpreter: mobilevitv2_175
-(index: 985,  score: 8.890625), (index: 494,  score: 2.076172), (index: 309,  score: 1.885742), 
+(index: 985,  score: 8.890625), (index: 494,  score: 2.076172), (index: 309,  score: 1.885742),
 [51 iters] min = 387.83ms max = 405.32ms median = 394.27ms mean = 397.02ms mean = 398.54ms
 Creating MNN Interpreter: mobilevitv2_200
-(index: 985,  score: 8.570312), (index: 309,  score: 2.208984), (index: 308,  score: 2.171875), 
+(index: 985,  score: 8.570312), (index: 309,  score: 2.208984), (index: 308,  score: 2.171875),
 [43 iters] min = 464.43ms max = 484.69ms median = 475.38ms mean = 474.47ms mean = 476.11ms
 
 ```
+</details>
 
 ### OpenCL (Edge2 & Exynos 990) debug journey
 
@@ -1590,8 +1668,8 @@ Creating MNN Interpreter: mobilevitv2_200
 
 现象：
 ```bash
-Map error scalePtrCL == nullptr 
-Map error biasPtrCL == nullptr 
+Map error scalePtrCL == nullptr
+Map error biasPtrCL == nullptr
 (index: 999,  score: nan), (index: 998,  score: nan), (index: 997,  score: nan),
 ```
 > 需要将77算子bypass到CPU执行才能跑对！
@@ -1608,6 +1686,9 @@ Map error biasPtrCL == nullptr
 # MISC
 
 - [How to evaluate Alibaba Open Source's mobile deep learning inference framework MNN?](https:www.zhihu.com/question/323117048/answer/692155927)
+
+<details>
+<summary>interesting grep log</summary>
 
 ```bash
 $ grep GLES -rIn . --exclude-dir=project
@@ -1630,8 +1711,10 @@ $ grep GLES -rIn . --exclude-dir=project
 ./3rd_party/OpenCLHeaders/CL/cl_gl_ext.h:56: *  This allows us to avoid having to decide whether to include GL headers or GLES here.
 ./3rd_party/OpenCLHeaders/CL/cl_platform.h:380:/* Mirror types to GL types. Mirror types allow us to avoid deciding which 87s to load based on whether we are using GL or GLES here. */
 ```
+</details>
 
-### raspberry pi 4b & khadas vim3的 Linux vulkan失败调试之路
+<details>
+<summary>raspberry pi 4b & khadas vim3的 Linux vulkan失败调试之路</summary>
 
 故事起源于https://qengineering.eu/install-vulkan-on-raspberry-pi.html 这片博文，里面堂而皇之的写了MNN的Vulkan性能数据，但是到我这里就不能跑了啊，
 ```log
@@ -1654,7 +1737,7 @@ index fc144af..8abb6ac 100644
      mDeviceFeature.shaderStorageImageWriteWithoutFormat = VK_TRUE;
 -    //vkGetPhysicalDeviceFeatures(mPhysicalDevice, &mDeviceFeature);
 +    vkGetPhysicalDeviceFeatures(mPhysicalDevice, &mDeviceFeature);
- 
+
      VkDeviceCreateInfo deviceCreateInfo{
          /* .sType                   = */ VK_STRUCTURE_TYPE_DEVICE_CREATE_INFO,
 ```
@@ -1663,11 +1746,11 @@ index fc144af..8abb6ac 100644
 $ ./mnn_perf-test --only-test v3 --backend=v
 Creating MNN Interpreter: mobilenetv3_large_100
 The device support i8sdot:0, support fp16:0, support i8mm: 0
-(index: 792,  score: 1.056641), (index: 620,  score: 1.003906), (index: 892,  score: 0.818359), 
+(index: 792,  score: 1.056641), (index: 620,  score: 1.003906), (index: 892,  score: 0.818359),
 $ ./mnn_perf-test --only-test res --backend=v
 Creating MNN Interpreter: resnet50
 The device support i8sdot:0, support fp16:0, support i8mm: 0
-(index: 999,  score: 0.000000), (index: 998,  score: 0.000000), (index: 997,  score: 0.000000), 
+(index: 999,  score: 0.000000), (index: 998,  score: 0.000000), (index: 997,  score: 0.000000),
 ```
 
 - patch 2
@@ -1678,7 +1761,7 @@ index fc144af..2ba4b6e 100644
 --- a/source/backend/vulkan/component/VulkanDevice.cpp
 +++ b/source/backend/vulkan/component/VulkanDevice.cpp
 @@ -8,6 +8,16 @@
- 
+
  #include "backend/vulkan/component/VulkanDevice.hpp"
  #include <string.h>
 +#define VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_8BIT_STORAGE_FEATURES_KHR (VkStructureType)1000177000
@@ -1697,7 +1780,7 @@ index fc144af..2ba4b6e 100644
 @@ -66,6 +76,46 @@ VulkanDevice::VulkanDevice(std::shared_ptr<VulkanInstance> instance, const std::
      mDeviceFeature.shaderStorageImageWriteWithoutFormat = VK_TRUE;
      //vkGetPhysicalDeviceFeatures(mPhysicalDevice, &mDeviceFeature);
- 
+
 +    std::vector<const char*> enabledExtensions = {
 +        "VK_KHR_8bit_storage",
 +        "VK_KHR_16bit_storage",
@@ -1763,3 +1846,4 @@ index fc144af..2ba4b6e 100644
 照着ncnn的源码添加的，但是结果还是一模一样的错误。。。。
 
 khadas vim3的开源panfrost vulkan错的更离谱。。。
+</details>
