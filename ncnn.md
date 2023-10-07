@@ -587,6 +587,8 @@ slice with step 2 is not supported
 - [WIP: ncnn ViT int8 #154](https://github.com/openppl-public/ppq/pull/154)
 - [mmdeploy int8 量化 ncnn ViT part1](https://zhuanlan.zhihu.com/p/535871038)
 - [mmdeploy int8 量化 ncnn ViT part2](https://zhuanlan.zhihu.com/p/554022835)
+- [如何配置fp16进行计算](https://github.com/Tencent/ncnn/issues/927)
+> 最新版本已经实现cpu fp16存储和运算，默认自动开启，无需设置
 
 ## results
 
