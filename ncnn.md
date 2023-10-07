@@ -602,7 +602,7 @@ slice with step 2 is not supported
 > 最新版本已经实现cpu fp16存储和运算，默认自动开启，无需设置
 - [Int8量化-ncnn社区Int8重构之路（三）](https://zhuanlan.zhihu.com/p/61451372)
 > 今年将是深度学习-计算机视觉领域模型低比特量化产品落地的第一年，毕竟各路NPU厂家均采用int8量化压缩方案，安谋科技(我偏不说ARM……)推出了新的框架Cortex-A76/A55，Mali-G76全面支持int8 dot指令，高通的超强DSP int8 tensor虎视眈眈，Intel的AVX512默默吃瓜，NVIDIA黄老板身穿皮衣手持TensorRT说“我不是针对谁……”，三大炼丹炉(TensorFlow、PyTorch、MxNet)也开始发布自己的int8模型训练方案。希望年末int8模型能够满足当前所有的任务精度需求。
-- [[ncnn GLSL extension](https://github.com/Tencent/ncnn/wiki/glsl-extension#ncnn-glsl-extension)]
+- [ncnn GLSL extension](https://github.com/Tencent/ncnn/wiki/glsl-extension#ncnn-glsl-extension)
 > 看样子ncnn的GPU vulkan后端根本没有支持int8啊！！！
 
 ## results
