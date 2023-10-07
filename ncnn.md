@@ -578,6 +578,9 @@ slice with step 2 is not supported
 - [Post Training Quantization Tools](https://github.com/Tencent/ncnn/blob/master/docs/how-to-use-and-FAQ/quantized-int8-inference.md#post-training-quantization-tools)
 > The ncnn library would use int8 inference automatically, nothing changed in your code
 - [用bf16加速ncnn](https://zhuanlan.zhihu.com/p/112564372)
+> 同样表示一个数，bf16所用的内存空间比fp32少一半。手机cpu的cache才多大，少一半可不得了啊！即使fp32运算需要移位转换，仍然能从更少的读和更高的cache命中率得到收益！
+> 不过现在支持bf16运算的cpu还没造出来（很快就要造出来了
+> 所以不得不读取bf16后，转换到fp32做后面的运算，算完后再把输出转换到bf16存出来
 - [Quantize model?](https://github.com/open-mmlab/mmdeploy/blob/main/docs/en/02-how-to-run/quantize_model.md#quantize-model)
 > Because of the large amount of imagenet-1k data and ncnn has not released Vulkan int8 version, only part of the test set (4000/50000) is used.
 - [ncnn发布20210507版本，int8量化推理大优化超500%](https://zhuanlan.zhihu.com/p/370689914)
@@ -593,11 +596,11 @@ slice with step 2 is not supported
 ## results
 
 <details>
-<summary>CPU FP32</summary>
+<summary>CPU FP32/FP16</summary>
 
 | Model | Top-1 |  Top-1 <br />//20 est. | Top-1 <br />//50 est. | #params | GMACs
 |:---------------|:----:|:---:|:--:|:--:|:--:|
-| efficientformerv2_s0 |   -   |  75.8  | 76.0 |  3.5M    |   0.40G   |
+| efficientformerv2_s0 |   -   |  76.3/75.8  | 76.0 |  3.5M    |   0.40G   |
 | efficientformerv2_s1 |   -   |  78.5  | 79.6 |  6.1M    |   0.65G   |
 | efficientformerv2_s2 |   -   |  82.0  | 82.1 | 12.6M    |   1.25G   |
 ||
@@ -611,7 +614,7 @@ slice with step 2 is not supported
 ||
 |resnet50 | - | 79.9 | 81.4 | 25.6M | 4.1G |
 ||
-|mobilenetv3_large_100 | - | 75.1 | 75.4 |  5.5M | 0.29G |
+|mobilenetv3_large_100 | - | 75.6/75.1 | 75.4 |  5.5M | 0.29G |
 |tf_efficientnetv2_b0  | - | 78.4 | 76.9 |  7.1M | 0.72G |
 |tf_efficientnetv2_b1  | - | 79.2 | 79.3 |  8.1M | 1.2G |
 |tf_efficientnetv2_b2  | - | 81.6 | 80.4 | 10.1M | 1.7G |
