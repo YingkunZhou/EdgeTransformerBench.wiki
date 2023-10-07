@@ -217,6 +217,83 @@ Creating ncnn net: tf_efficientnetv2_b3
 </details>
 
 <details>
+<summary>M1 firestorm @ 1 thread @ 3.0GHz fp32 threads==4</summary>
+
+```bash
+INFO: Using CPU backend
+INFO: Using num_threads == 4
+Creating ncnn net: efficientformerv2_s0
+opt status: 111011101 ==> 000000001
+(index: 985,  score: 11.782274), (index: 644,  score: 4.856472), (index: 108,  score: 3.921541), 
+[1561 iters] min =  12.78ms max =  12.89ms median =  12.81ms mean =  12.81ms
+Creating ncnn net: efficientformerv2_s1
+opt status: 111011101 ==> 000000001
+(index: 985,  score: 13.111187), (index: 89,  score: 4.181216), (index: 984,  score: 4.101791), 
+[1067 iters] min =  18.73ms max =  18.80ms median =  18.76ms mean =  18.76ms
+Creating ncnn net: efficientformerv2_s2
+opt status: 111011101 ==> 000000001
+(index: 985,  score: 12.502236), (index: 309,  score: 3.697202), (index: 22,  score: 3.686200), 
+[659 iters] min =  30.32ms max =  30.41ms median =  30.36ms mean =  30.36ms
+Creating ncnn net: mobilevitv2_050
+opt status: 111011101 ==> 000000001
+(index: 985,  score: 8.305047), (index: 309,  score: 2.612882), (index: 584,  score: 2.330211), 
+[3531 iters] min =   5.62ms max =   5.72ms median =   5.66ms mean =   5.67ms
+Creating ncnn net: mobilevitv2_075
+opt status: 111011101 ==> 000000001
+(index: 985,  score: 8.126369), (index: 309,  score: 2.389992), (index: 308,  score: 1.885909), 
+[1906 iters] min =  10.46ms max =  10.54ms median =  10.49ms mean =  10.50ms
+Creating ncnn net: mobilevitv2_100
+opt status: 111011101 ==> 000000001
+(index: 985,  score: 8.254770), (index: 557,  score: 2.225806), (index: 309,  score: 1.942585), 
+[1227 iters] min =  16.24ms max =  16.37ms median =  16.31ms mean =  16.31ms
+Creating ncnn net: mobilevitv2_125
+opt status: 111011101 ==> 000000001
+(index: 985,  score: 8.281292), (index: 309,  score: 1.960417), (index: 883,  score: 1.290664), 
+[790 iters] min =  25.27ms max =  25.48ms median =  25.33ms mean =  25.33ms
+Creating ncnn net: mobilevitv2_150
+opt status: 111011101 ==> 000000001
+(index: 985,  score: 9.099491), (index: 308,  score: 2.251916), (index: 301,  score: 2.153155), 
+[623 iters] min =  32.03ms max =  32.20ms median =  32.11ms mean =  32.11ms
+Creating ncnn net: mobilevitv2_175
+opt status: 111011101 ==> 000000001
+(index: 985,  score: 8.900545), (index: 494,  score: 2.110986), (index: 309,  score: 1.876236), 
+[442 iters] min =  45.22ms max =  45.36ms median =  45.28ms mean =  45.28ms
+Creating ncnn net: mobilevitv2_200
+opt status: 111011101 ==> 000000001
+(index: 985,  score: 8.531105), (index: 883,  score: 2.244246), (index: 309,  score: 2.230253), 
+[380 iters] min =  52.62ms max =  52.74ms median =  52.69ms mean =  52.69ms
+Creating ncnn net: mobilevit_xx_small
+opt status: 111011101 ==> 000000001
+(index: 999,  score: -nan), (index: 998,  score: -nan), (index: 997,  score: -nan), 
+[6311 iters] min =   3.15ms max =   3.20ms median =   3.17ms mean =   3.17ms
+Creating ncnn net: resnet50
+opt status: 111011101 ==> 000000001
+(index: 985,  score: 7.484058), (index: 113,  score: -4.938162), (index: 310,  score: -5.258441), 
+[808 iters] min =  24.73ms max =  24.84ms median =  24.77ms mean =  24.77ms
+Creating ncnn net: mobilenetv3_large_100
+opt status: 111011101 ==> 000000001
+(index: 985,  score: 9.600927), (index: 308,  score: 2.362727), (index: 310,  score: 2.348943), 
+[7127 iters] min =   2.79ms max =   2.84ms median =   2.81ms mean =   2.81ms
+Creating ncnn net: tf_efficientnetv2_b0
+opt status: 111011101 ==> 000000001
+(index: 985,  score: 9.552636), (index: 309,  score: 2.377687), (index: 108,  score: 2.288832), 
+[3608 iters] min =   5.51ms max =   5.63ms median =   5.54ms mean =   5.54ms
+Creating ncnn net: tf_efficientnetv2_b1
+opt status: 111011101 ==> 000000001
+(index: 985,  score: 9.484985), (index: 861,  score: 2.249804), (index: 309,  score: 2.138905), 
+[2525 iters] min =   7.89ms max =   7.96ms median =   7.92ms mean =   7.92ms
+Creating ncnn net: tf_efficientnetv2_b2
+opt status: 111011101 ==> 000000001
+(index: 985,  score: 9.816031), (index: 883,  score: 2.518352), (index: 113,  score: 2.038452), 
+[1761 iters] min =  11.32ms max =  11.43ms median =  11.36ms mean =  11.36ms
+Creating ncnn net: tf_efficientnetv2_b3
+opt status: 111011101 ==> 000000001
+(index: 985,  score: 9.093819), (index: 955,  score: 2.889793), (index: 947,  score: 2.188509), 
+[981 iters] min =  20.34ms max =  20.47ms median =  20.41ms mean =  20.40ms
+```
+</details>
+
+<details>
 <summary>M1 firestorm @ 1 thread @ 3.0GHz fp16 threads==4</summary>
 
 ```bash
@@ -289,6 +366,66 @@ Creating ncnn net: tf_efficientnetv2_b2
 Creating ncnn net: tf_efficientnetv2_b3
 (index: 985,  score: 9.109375), (index: 955,  score: 2.888672), (index: 947,  score: 2.191406), 
 [1187 iters] min =  16.83ms max =  16.89ms median =  16.86ms mean =  16.86ms
+```
+</details>
+
+<details>
+<summary>M1 firestorm @ 1 thread @ 3.0GHz int8 threads==4</summary>
+
+```bash
+INFO: Using CPU backend
+INFO: Using num_threads == 4
+Creating ncnn net: efficientformerv2_s0
+(index: 985,  score: 11.296875), (index: 108,  score: 6.078125), (index: 644,  score: 5.914062), 
+[1508 iters] min =  13.25ms max =  13.29ms median =  13.27ms mean =  13.27ms
+Creating ncnn net: efficientformerv2_s1
+(index: 898,  score: 8.937500), (index: 563,  score: 6.921875), (index: 27,  score: 6.207031), 
+[1040 iters] min =  19.21ms max =  19.30ms median =  19.24ms mean =  19.24ms
+Creating ncnn net: efficientformerv2_s2
+(index: 985,  score: 12.578125), (index: 883,  score: 4.468750), (index: 309,  score: 4.156250), 
+[673 iters] min =  29.72ms max =  29.80ms median =  29.75ms mean =  29.75ms
+Creating ncnn net: mobilevitv2_050
+(index: 985,  score: 10.930462), (index: 506,  score: 6.182128), (index: 584,  score: 5.944051), 
+[4733 iters] min =   4.14ms max =   4.34ms median =   4.23ms mean =   4.23ms
+Creating ncnn net: mobilevitv2_075
+(index: 985,  score: 10.644029), (index: 584,  score: 3.415187), (index: 309,  score: 3.292385), 
+[2896 iters] min =   6.84ms max =   7.01ms median =   6.91ms mean =   6.91ms
+Creating ncnn net: mobilevitv2_100
+(index: 985,  score: 12.304844), (index: 309,  score: 4.603567), (index: 584,  score: 3.558692), 
+[2097 iters] min =   9.45ms max =   9.66ms median =   9.53ms mean =   9.54ms
+Creating ncnn net: mobilevitv2_125
+(index: 985,  score: 16.227858), (index: 309,  score: 5.082381), (index: 738,  score: 3.812296), 
+[1507 iters] min =  13.19ms max =  17.29ms median =  13.26ms mean =  13.27ms
+Creating ncnn net: mobilevitv2_150
+(index: 985,  score: 9.671791), (index: 309,  score: 3.081745), (index: 308,  score: 2.859699), 
+[1212 iters] min =  16.38ms max =  21.26ms median =  16.49ms mean =  16.51ms
+Creating ncnn net: mobilevitv2_175
+(index: 985,  score: 9.482336), (index: 681,  score: 2.202604), (index: 309,  score: 2.173967), 
+[953 iters] min =  20.87ms max =  25.03ms median =  20.98ms mean =  20.99ms
+Creating ncnn net: mobilevitv2_200
+(index: 985,  score: 11.824309), (index: 883,  score: 4.446024), (index: 309,  score: 4.375680), 
+[818 iters] min =  24.32ms max =  31.35ms median =  24.44ms mean =  24.46ms
+Creating ncnn net: mobilevit_xx_small
+(index: 999,  score: -nan), (index: 998,  score: -nan), (index: 997,  score: -nan), 
+[8233 iters] min =   2.42ms max =   2.46ms median =   2.43ms mean =   2.43ms
+Creating ncnn net: resnet50
+(index: 985,  score: 6.716446), (index: 113,  score: -4.833062), (index: 310,  score: -5.049811), 
+[2106 iters] min =   9.47ms max =   9.62ms median =   9.50ms mean =   9.50ms
+Creating ncnn net: mobilenetv3_large_100
+(index: 985,  score: 10.202103), (index: 883,  score: 2.712523), (index: 533,  score: 2.558361), 
+[9485 iters] min =   2.10ms max =   2.13ms median =   2.11ms mean =   2.11ms
+Creating ncnn net: tf_efficientnetv2_b0
+(index: 985,  score: 13.037141), (index: 108,  score: 3.455601), (index: 309,  score: 3.431606), 
+[4942 iters] min =   4.03ms max =   4.09ms median =   4.05ms mean =   4.05ms
+Creating ncnn net: tf_efficientnetv2_b1
+(index: 985,  score: 12.271066), (index: 309,  score: 3.071457), (index: 995,  score: 2.809345), 
+[3286 iters] min =   6.02ms max =   6.14ms median =   6.11ms mean =   6.09ms
+Creating ncnn net: tf_efficientnetv2_b2
+(index: 985,  score: 11.739453), (index: 309,  score: 3.525121), (index: 883,  score: 3.265590), 
+[2459 iters] min =   8.10ms max =   8.19ms median =   8.14ms mean =   8.13ms
+Creating ncnn net: tf_efficientnetv2_b3
+(index: 985,  score: 9.467087), (index: 947,  score: 2.215796), (index: 955,  score: 2.111230), 
+[1455 iters] min =  13.69ms max =  13.79ms median =  13.76ms mean =  13.75ms
 ```
 </details>
 
