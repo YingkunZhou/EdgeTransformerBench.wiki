@@ -584,6 +584,14 @@ slice with step 2 is not supported
 - [Quantize model?](https://github.com/open-mmlab/mmdeploy/blob/main/docs/en/02-how-to-run/quantize_model.md#quantize-model)
 > Because of the large amount of imagenet-1k data and ncnn has not released Vulkan int8 version, only part of the test set (4000/50000) is used.
 - [ncnn发布20210507版本，int8量化推理大优化超500%](https://zhuanlan.zhihu.com/p/370689914)
+  ncnn int8量化推理新特性：
+  - conv/convdw/fc 量化推理支持附带任意激活层
+  - int8特征数据自动转换为elempack=8内存布局，提高访存效率
+  - 实现全部pack1/pack1to4/pack4/pack8to4等的int8 sgemm kernel优化
+  - 实现int8 winograd-f43的kernel优化
+  - 运行时检测armv8.2 dot指令支持，并调用优化的kernel
+  - 启用fp16/bf16的情况下，遇到非conv/convdw/fc层，自动回退到fp16/bf16而不是fp32计算
+
 - [EasyQuant 技术细节答疑 #3](https://github.com/deepglint/EasyQuant/issues/3)
 > A5：EQ的scale搜索对于vgg16这样的大模型目前比较慢（每次的推理耗时较多）。我们正准备提供一些像MobileNet这样的小模型来保证可以快速复现。FP32模型的中间结果存取确实可以减少一些搜索耗时。其他的方式还有对对weight每个channel做并行处理，推理时在优化层做early stop操作等。我们会关注进一步的提速问题。
 - https://github.com/YingkunZhou/EdgeTransformerPerf/blob/main/python/ppq-quant.py
@@ -596,15 +604,15 @@ slice with step 2 is not supported
 ## results
 
 <details>
-<summary>CPU FP32/FP16</summary>
+<summary>CPU/GPU FP32/FP16</summary>
 
 | Model | Top-1 |  Top-1 <br />//20 est. | Top-1 <br />//50 est. | #params | GMACs
 |:---------------|:----:|:---:|:--:|:--:|:--:|
-| efficientformerv2_s0 |   -   |  76.3/75.8  | 76.0 |  3.5M    |   0.40G   |
+| efficientformerv2_s0 |   -   |  76.5(G16)76.3/75.8(C16)  | 76.0 |  3.5M    |   0.40G   |
 | efficientformerv2_s1 |   -   |  78.5  | 79.6 |  6.1M    |   0.65G   |
 | efficientformerv2_s2 |   -   |  82.0  | 82.1 | 12.6M    |   1.25G   |
 ||
-| mobilevitv2_050  |   -   |  69.7  | 66.4 | 1.4M   |   0.5G   |
+| mobilevitv2_050  |   -   |  70.0(G16)/69.7  | 66.4 | 1.4M   |   0.5G   |
 | mobilevitv2_075  |   -   |  75.0  | 74.4 | 2.9M   |   1.0G   |
 | mobilevitv2_100  |   -   |  77.9  | 76.8 | 4.9M   |   1.8G   |
 | mobilevitv2_125  |   -   |  79.2  | 80.5 | 7.5M   |   2.8G   |
@@ -614,7 +622,7 @@ slice with step 2 is not supported
 ||
 |resnet50 | - | 79.9 | 81.4 | 25.6M | 4.1G |
 ||
-|mobilenetv3_large_100 | - | 75.6/75.1 | 75.4 |  5.5M | 0.29G |
+|mobilenetv3_large_100 | - | 75.6/75.1(C16) | 75.4/75.0(G16) |  5.5M | 0.29G |
 |tf_efficientnetv2_b0  | - | 78.4 | 76.9 |  7.1M | 0.72G |
 |tf_efficientnetv2_b1  | - | 79.2 | 79.3 |  8.1M | 1.2G |
 |tf_efficientnetv2_b2  | - | 81.6 | 80.4 | 10.1M | 1.7G |
@@ -622,7 +630,7 @@ slice with step 2 is not supported
 </details>
 
 <details>
-<summary>CPU INT8</summary>
+<summary>CPU/GPU INT8</summary>
 
 - mod means use my [modification patch](https://github.com/YingkunZhou/EdgeTransformerPerf/blob/main/.libs/ncnn-tools-quantize.patch) for [calibration dataset](https://github.com/nihui/imagenet-sample-images) image pre-processing
 - Here is the [orignal usage command](https://github.com/YingkunZhou/EdgeTransformerPerf/blob/a31b12c5727b169916e9a811a2873c7c8cf9b7f2/convert-tools/ncnn-int8.sh)
@@ -666,7 +674,6 @@ slice with step 2 is not supported
 |tf_efficientnetv2_b3  | - | 80.6 | 81.1 | 14.4M | 3.0G |
 |tf_efficientnetv2_b3-**mod**  | - | **80.8** | 80.5 | 14.4M | 3.0G |
 
-
 </details>
 
 <details>
@@ -685,6 +692,33 @@ slice with step 2 is not supported
 |tf_efficientnetv2_b3  | - | 80.4 | 81.5 | 14.4M | 3.0G |
 
 - mobilenetv3_large_100 使用pnnx到转换方式，但最后一层没有量化。。。。
+
+</details>
+
+<details>
+<summary>GPU FP32/FP16</summary>
+
+| Model | Top-1 |  Top-1 <br />//20 est. | Top-1 <br />//50 est. | #params | GMACs
+|:---------------|:----:|:---:|:--:|:--:|:--:|
+| efficientformerv2_s0 |   -   |  76.3/75.8  | 76.5 |  3.5M    |   0.40G   |
+| efficientformerv2_s1 |   -   |  78.5  | 78.7 |  6.1M    |   0.65G   |
+| efficientformerv2_s2 |   -   |  82.0  | 82.2 | 12.6M    |   1.25G   |
+||
+| mobilevitv2_050  |   -   |  69.7  | 66.4 | 1.4M   |   0.5G   |
+| mobilevitv2_075  |   -   |  75.0  | 74.4 | 2.9M   |   1.0G   |
+| mobilevitv2_100  |   -   |  77.9  | 76.8 | 4.9M   |   1.8G   |
+| mobilevitv2_125  |   -   |  79.2  | 80.5 | 7.5M   |   2.8G   |
+| mobilevitv2_150  |   -   |  81.0  | 81.5 |10.6M   |   4.0G   |
+| mobilevitv2_175  |   -   |  80.9  | 81.0 |14.3M   |   5.5G   |
+| mobilevitv2_200  |   -   |  82.0  | 83.0 |18.4M   |   7.2G   |
+||
+|resnet50 | - | 79.9 | 81.4 | 25.6M | 4.1G |
+||
+|mobilenetv3_large_100 | - | 75.6/75.1 | 75.4 |  5.5M | 0.29G |
+|tf_efficientnetv2_b0  | - | 78.4 | 76.9 |  7.1M | 0.72G |
+|tf_efficientnetv2_b1  | - | 79.2 | 79.3 |  8.1M | 1.2G |
+|tf_efficientnetv2_b2  | - | 81.6 | 80.4 | 10.1M | 1.7G |
+|tf_efficientnetv2_b3  | - | 81.6 | 82.2 | 14.4M | 3.0G |
 
 </details>
 
