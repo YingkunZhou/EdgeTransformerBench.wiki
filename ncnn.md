@@ -663,6 +663,8 @@ slice with step 2 is not supported
 <details>
 <summary>CPU INT8 w/ ppq</summary>
 
+- https://github.com/YingkunZhou/EdgeTransformerPerf/blob/main/python/ppq-quant.py
+
 | Model | Top-1 |  Top-1 <br />//20 est. | Top-1 <br />//50 est. | #params | GMACs
 |:---------------|:----:|:---:|:--:|:--:|:--:|
 |resnet50 | - | 78.0 | 78.9 | 25.6M | 4.1G |
