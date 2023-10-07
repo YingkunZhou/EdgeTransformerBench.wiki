@@ -624,7 +624,7 @@ slice with step 2 is not supported
 <details>
 <summary>CPU INT8</summary>
 
-- mod means use my [modification patch](https://github.com/YingkunZhou/EdgeTransformerPerf/blob/main/.libs/ncnn-tools-quantize.patch) for image pre-processing
+- mod means use my [modification patch](https://github.com/YingkunZhou/EdgeTransformerPerf/blob/main/.libs/ncnn-tools-quantize.patch) for [calibration dataset](https://github.com/nihui/imagenet-sample-images) image pre-processing
 - Here is the [orignal usage command](https://github.com/YingkunZhou/EdgeTransformerPerf/blob/a31b12c5727b169916e9a811a2873c7c8cf9b7f2/convert-tools/ncnn-int8.sh)
 - default use kl methods
 
