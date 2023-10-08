@@ -647,16 +647,19 @@ slice with step 2 is not supported
 | efficientformerv2_s0-**mod** |   -   |  35.8  | 27.4 |  3.5M    |   0.40G   |
 | efficientformerv2_s0/**eq-mod** |   -   |  **64.9**  | 60.6 |  3.5M    |   0.40G   |
 | efficientformerv2_s1 |   -   |  0  | 0 |  6.1M    |   0.65G   |
-| efficientformerv2_s1/**eq** |   -   |  **26.0**  | 18.0 |  6.1M    |   0.65G   |
+| efficientformerv2_s1/**eq-mod** |   -   |  **43.9**  | 35.5 |  6.1M    |   0.65G   |
 | efficientformerv2_s2 |   -   |  19.2  | 13.4 | 12.6M    |   1.25G   |
 | efficientformerv2_s2-**mod** |   -   |  **74.5** | 69.7 | 12.6M    |   1.25G   |
 ||
 | mobilevitv2_050  |   -   |  26.2  | 21.3 | 1.4M   |   0.5G   |
-| mobilevitv2_050/**eq-mod**  |   -   |  **47.9**  | 41.7 | 1.4M   |   0.5G   |
+| mobilevitv2_050/**eq-mod**  |   -   |  47.9  | 41.7 | 1.4M   |   0.5G   |
+| mobilevitv2_050/**eq-mod**^^^  |   -   |  **65.3**  | 60.3 | 1.4M   |   0.5G   |
 | mobilevitv2_075  |   -   |  63.9  | 60.5 | 2.9M   |   1.0G   |
-| mobilevitv2_075/**eq-mod**  |   -   |  **68.4** | 66.4 | 2.9M   |   1.0G   |
+| mobilevitv2_075/**eq-mod**  |   -   |  68.4 | 66.4 | 2.9M   |   1.0G   |
+| mobilevitv2_075/**eq-mod**^^^  |   -   |  **72.7** | 71.2 | 2.9M   |   1.0G   |
 | mobilevitv2_100  |   -   |  65.8  | 57.8 | 4.9M   |   1.8G   |
-| mobilevitv2_100/**eq-mod**  |   -   |  **69.0**  | 67.6 | 4.9M   |   1.8G   |
+| mobilevitv2_100/**eq-mod**  |   -   |  69.0  | 67.6 | 4.9M   |   1.8G   |
+| mobilevitv2_100/**eq-mod**^^^  |   -   |  **74.8**  | 74.1 | 4.9M   |   1.8G   |
 | mobilevitv2_125  |   -   |  66.3  | 61.8 | 7.5M   |   2.8G   |
 | mobilevitv2_150  |   -   |  60.3  | 50.0 |10.6M   |   4.0G   |
 | mobilevitv2_175  |   -   |  70.0  | 68.7 |14.3M   |   5.5G   |
@@ -669,7 +672,8 @@ slice with step 2 is not supported
 ||
 |mobilenetv3_large_100 | - | 1.4 | 1.8 |  5.5M | 0.29G |
 |mobilenetv3_large_100-**mod** | - | 68.3 | 66.5 |  5.5M | 0.29G |
-|mobilenetv3_large_100/**eq-mod** | - | **70.2** | 69.4 |  5.5M | 0.29G |
+|mobilenetv3_large_100/**eq-mod** | - | 70.2 | 69.4 |  5.5M | 0.29G |
+|mobilenetv3_large_100/**eq-mod**^^ | - | **72.8** | 72.0 |  5.5M | 0.29G |
 |tf_efficientnetv2_b0  | - | 73.4 | 73.1 |  7.1M | 0.72G |
 |tf_efficientnetv2_b0-**mod**  | - | **75.1** | 74.1 |  7.1M | 0.72G |
 |tf_efficientnetv2_b1  | - | 31.8 | 29.1 |  8.1M | 1.2G |
@@ -678,6 +682,9 @@ slice with step 2 is not supported
 |tf_efficientnetv2_b2-**mod**  | - | **77.9** | 76.8 | 10.1M | 1.7G |
 |tf_efficientnetv2_b3  | - | 80.6 | 81.1 | 14.4M | 3.0G |
 |tf_efficientnetv2_b3-**mod**  | - | **80.8** | 80.5 | 14.4M | 3.0G |
+
+- ^^: 前两层不进行量化
+- ^^^: 前三层不进行量化
 
 </details>
 
