@@ -675,11 +675,14 @@ slice with step 2 is not supported
 |mobilenetv3_large_100/**eq-mod** | - | 70.2 | 69.4 |  5.5M | 0.29G |
 |mobilenetv3_large_100/**eq-mod**^^ | - | **72.8** | 72.0 |  5.5M | 0.29G |
 |tf_efficientnetv2_b0  | - | 73.4 | 73.1 |  7.1M | 0.72G |
-|tf_efficientnetv2_b0-**mod**  | - | **75.1** | 74.1 |  7.1M | 0.72G |
+|tf_efficientnetv2_b0-**mod**  | - | 75.1 | 74.1 |  7.1M | 0.72G |
+|tf_efficientnetv2_b0-**mod**^^  | - | **76.4** | 75.4 |  7.1M | 0.72G |
 |tf_efficientnetv2_b1  | - | 31.8 | 29.1 |  8.1M | 1.2G |
-|tf_efficientnetv2_b1-**mod**  | - | **76.6** | 77.8 |  8.1M | 1.2G |
+|tf_efficientnetv2_b1-**mod**  | - | 76.6 | 77.8 |  8.1M | 1.2G |
+|tf_efficientnetv2_b1-**mod**^^  | - | **77.0** | 78.2 |  8.1M | 1.2G |
 |tf_efficientnetv2_b2  | - | 33.1 | 28.0 | 10.1M | 1.7G |
-|tf_efficientnetv2_b2-**mod**  | - | **77.9** | 76.8 | 10.1M | 1.7G |
+|tf_efficientnetv2_b2-**mod**  | - | 77.9 | 76.8 | 10.1M | 1.7G |
+|tf_efficientnetv2_b2-**mod**^^  | - | **78.7** | 77.5 | 10.1M | 1.7G |
 |tf_efficientnetv2_b3  | - | 80.6 | 81.1 | 14.4M | 3.0G |
 |tf_efficientnetv2_b3-**mod**  | - | **80.8** | 80.5 | 14.4M | 3.0G |
 
