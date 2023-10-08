@@ -157,7 +157,7 @@ Creating ncnn net: tf_efficientnetv2_b3
 </details>
 
 <details>
-<summary>M1 firestorm @ 1 thread @ 3.0GHz int8</summary>
+<summary>M1 firestorm @ 1 thread @ 3.0GHz int8 w/kl-mod</summary>
 
 ```bash
 INFO: Using CPU backend
@@ -370,7 +370,7 @@ Creating ncnn net: tf_efficientnetv2_b3
 </details>
 
 <details>
-<summary>M1 firestorm @ 1 thread @ 3.0GHz int8 threads==4</summary>
+<summary>M1 firestorm @ 1 thread @ 3.0GHz int8 threads==4 w/kl-mod</summary>
 
 ```bash
 INFO: Using CPU backend
