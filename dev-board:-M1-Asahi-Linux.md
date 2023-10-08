@@ -429,6 +429,117 @@ Creating ncnn net: tf_efficientnetv2_b3
 ```
 </details>
 
+# mnn
+
+<details>
+<summary>M1 firestorm @ 1 thread @ 3.0GHz w/ 2.6.2 conversion</summary>
+
+```bash
+INFO: Using CPU backend
+INFO: Using num_threads == 1
+The device support i8sdot:1, support fp16:1, support i8mm: 1
+Creating MNN Interpreter: efficientformerv2_s0
+(index: 985,  score: 11.768960), (index: 644,  score: 4.829375), (index: 108,  score: 3.931292), 
+[1379 iters] min =  14.49ms max =  14.66ms median =  14.51ms mean =  14.51ms
+Creating MNN Interpreter: efficientformerv2_s1
+(index: 985,  score: 13.083185), (index: 89,  score: 4.154803), (index: 984,  score: 4.072508), 
+[879 iters] min =  22.73ms max =  22.83ms median =  22.77ms mean =  22.78ms
+Creating MNN Interpreter: efficientformerv2_s2
+(index: 985,  score: 12.495360), (index: 309,  score: 3.706549), (index: 22,  score: 3.682925), 
+[491 iters] min =  40.70ms max =  40.86ms median =  40.74ms mean =  40.74ms
+Creating MNN Interpreter: SwiftFormer_XS
+(index: 985,  score: 11.912077), (index: 883,  score: 4.997910), (index: 310,  score: 4.615772), 
+[993 iters] min =  20.13ms max =  20.24ms median =  20.15ms mean =  20.15ms
+Creating MNN Interpreter: SwiftFormer_S
+(index: 985,  score: 12.532909), (index: 89,  score: 4.324093), (index: 720,  score: 4.182640), 
+[668 iters] min =  29.91ms max =  30.07ms median =  29.95ms mean =  29.95ms
+Creating MNN Interpreter: SwiftFormer_L1
+(index: 985,  score: 13.235222), (index: 309,  score: 3.921143), (index: 310,  score: 3.798431), 
+[440 iters] min =  45.53ms max =  45.67ms median =  45.54ms mean =  45.55ms
+Creating MNN Interpreter: EMO_1M
+(index: 985,  score: 10.015739), (index: 309,  score: 4.272019), (index: 310,  score: 3.913734), 
+[1625 iters] min =  12.28ms max =  12.67ms median =  12.31ms mean =  12.32ms
+Creating MNN Interpreter: EMO_2M
+(index: 985,  score: 9.377331), (index: 309,  score: 3.261263), (index: 308,  score: 3.011570), 
+[1072 iters] min =  18.61ms max =  18.79ms median =  18.66ms mean =  18.66ms
+Creating MNN Interpreter: EMO_5M
+(index: 985,  score: 9.150205), (index: 883,  score: 2.993564), (index: 308,  score: 2.458643), 
+[611 iters] min =  32.74ms max =  33.51ms median =  32.76ms mean =  32.76ms
+Creating MNN Interpreter: EMO_6M
+(index: 985,  score: 9.407994), (index: 883,  score: 2.236737), (index: 309,  score: 2.090058), 
+[574 iters] min =  34.81ms max =  35.00ms median =  34.88ms mean =  34.88ms
+Creating MNN Interpreter: edgenext_xx_small
+(index: 985,  score: 10.881224), (index: 309,  score: 4.952091), (index: 310,  score: 4.636828), 
+[1920 iters] min =  10.40ms max =  10.56ms median =  10.42ms mean =  10.42ms
+Creating MNN Interpreter: edgenext_x_small
+(index: 985,  score: 9.792659), (index: 309,  score: 4.592906), (index: 308,  score: 3.815865), 
+[1002 iters] min =  19.94ms max =  20.18ms median =  19.95ms mean =  19.96ms
+Creating MNN Interpreter: edgenext_small
+(index: 985,  score: 12.166285), (index: 309,  score: 4.538562), (index: 308,  score: 4.057699), 
+[495 iters] min =  40.40ms max =  40.58ms median =  40.43ms mean =  40.44ms
+Creating MNN Interpreter: mobilevitv2_050
+(index: 985,  score: 8.315649), (index: 309,  score: 2.612311), (index: 584,  score: 2.352622), 
+[1077 iters] min =  18.52ms max =  18.79ms median =  18.58ms mean =  18.58ms
+Creating MNN Interpreter: mobilevitv2_075
+(index: 985,  score: 8.129767), (index: 309,  score: 2.389330), (index: 308,  score: 1.880279), 
+[573 iters] min =  34.90ms max =  35.27ms median =  34.95ms mean =  34.96ms
+Creating MNN Interpreter: mobilevitv2_100
+(index: 985,  score: 8.256266), (index: 557,  score: 2.220439), (index: 309,  score: 1.944910), 
+[360 iters] min =  55.61ms max =  56.08ms median =  55.66ms mean =  55.67ms
+Creating MNN Interpreter: mobilevitv2_125
+(index: 985,  score: 8.281974), (index: 309,  score: 1.962234), (index: 883,  score: 1.285449), 
+[249 iters] min =  80.32ms max =  80.94ms median =  80.37ms mean =  80.38ms
+Creating MNN Interpreter: mobilevitv2_150
+(index: 985,  score: 9.098869), (index: 308,  score: 2.259607), (index: 301,  score: 2.159089), 
+[183 iters] min = 109.37ms max = 110.05ms median = 109.41ms mean = 109.44ms
+Creating MNN Interpreter: mobilevitv2_175
+(index: 985,  score: 8.888629), (index: 494,  score: 2.104702), (index: 309,  score: 1.869344), 
+[141 iters] min = 142.69ms max = 143.23ms median = 142.74ms mean = 142.79ms
+Creating MNN Interpreter: mobilevitv2_200
+(index: 985,  score: 8.531386), (index: 883,  score: 2.248808), (index: 309,  score: 2.237848), 
+[111 iters] min = 180.40ms max = 181.30ms median = 180.49ms mean = 180.56ms
+Creating MNN Interpreter: mobilevit_xx_small
+(index: 985,  score: 12.652774), (index: 309,  score: 6.357562), (index: 308,  score: 6.236053), 
+[1121 iters] min =  17.83ms max =  18.02ms median =  17.85ms mean =  17.86ms
+Creating MNN Interpreter: mobilevit_x_small
+(index: 985,  score: 12.998943), (index: 89,  score: 6.411653), (index: 308,  score: 5.775373), 
+[527 iters] min =  37.94ms max =  38.32ms median =  37.98ms mean =  37.99ms
+Creating MNN Interpreter: mobilevit_small
+(index: 985,  score: 10.661409), (index: 838,  score: 4.319293), (index: 309,  score: 4.076161), 
+[333 iters] min =  60.08ms max =  60.62ms median =  60.12ms mean =  60.14ms
+Creating MNN Interpreter: LeViT_128S
+(index: 985,  score: 11.427715), (index: 308,  score: 3.451081), (index: 309,  score: 3.319754), 
+[2279 iters] min =   8.75ms max =   8.85ms median =   8.78ms mean =   8.78ms
+Creating MNN Interpreter: LeViT_128
+(index: 985,  score: 11.089683), (index: 309,  score: 3.409015), (index: 113,  score: 3.385430), 
+[1691 iters] min =  11.78ms max =  11.89ms median =  11.83ms mean =  11.83ms
+Creating MNN Interpreter: LeViT_192
+(index: 985,  score: 11.594749), (index: 308,  score: 3.186351), (index: 644,  score: 3.177884), 
+[1156 iters] min =  17.28ms max =  17.42ms median =  17.31ms mean =  17.31ms
+Creating MNN Interpreter: LeViT_256
+(index: 985,  score: 11.363626), (index: 108,  score: 3.341140), (index: 310,  score: 2.929424), 
+[700 iters] min =  28.57ms max =  28.81ms median =  28.60ms mean =  28.61ms
+Creating MNN Interpreter: resnet50
+(index: 985,  score: 7.495943), (index: 113,  score: -4.947984), (index: 310,  score: -5.267875), 
+[271 iters] min =  73.86ms max =  74.83ms median =  73.92ms mean =  73.93ms
+Creating MNN Interpreter: mobilenetv3_large_100
+(index: 985,  score: 9.592710), (index: 308,  score: 2.354276), (index: 310,  score: 2.337051), 
+[2352 iters] min =   8.49ms max =   8.56ms median =   8.50ms mean =   8.50ms
+Creating MNN Interpreter: tf_efficientnetv2_b0
+(index: 985,  score: 9.555032), (index: 309,  score: 2.378399), (index: 108,  score: 2.289180), 
+[1096 iters] min =  18.23ms max =  18.42ms median =  18.26ms mean =  18.26ms
+Creating MNN Interpreter: tf_efficientnetv2_b1
+(index: 985,  score: 9.484729), (index: 861,  score: 2.258651), (index: 309,  score: 2.134489), 
+[746 iters] min =  26.80ms max =  27.15ms median =  26.81ms mean =  26.82ms
+Creating MNN Interpreter: tf_efficientnetv2_b2
+(index: 985,  score: 9.816973), (index: 883,  score: 2.518728), (index: 113,  score: 2.046238), 
+[517 iters] min =  38.70ms max =  39.17ms median =  38.73ms mean =  38.73ms
+Creating MNN Interpreter: tf_efficientnetv2_b3
+(index: 985,  score: 9.089290), (index: 955,  score: 2.892854), (index: 947,  score: 2.188154), 
+[302 iters] min =  66.31ms max =  67.13ms median =  66.34ms mean =  66.36ms
+```
+</details>
+
 # pytorch
 
 <details>
