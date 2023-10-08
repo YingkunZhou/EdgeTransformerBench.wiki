@@ -1718,7 +1718,7 @@ Map error biasPtrCL == nullptr
 | edgenext_xx_small  |   -   |  70.8  | 70.7 | 1.3M   |   0.26G   |
 | edgenext_x_small   |   -   |  74.8  | 74.7 | 2.3M   |   0.54G   |
 | edgenext_small/usi |   -   |  80.6  | 79.9 | 5.6M   |   1.26G   |
-||
+|: fp16上述模型结果完全错误为Nan :|
 | mobilevitv2_050  |   -   |  69.9  | 66.6 | 1.4M   |   0.5G   |
 | mobilevitv2_075  |   -   |  75.1  | 74.3 | 2.9M   |   1.0G   |
 | mobilevitv2_100  |   -   |  77.9  | 76.9 | 4.9M   |   1.8G   |
