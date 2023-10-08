@@ -656,7 +656,7 @@ slice with step 2 is not supported
 | mobilevitv2_075  |   -   |  63.9  | 60.5 | 2.9M   |   1.0G   |
 | mobilevitv2_075/**eq-mod**  |   -   |  **68.4** | 66.4 | 2.9M   |   1.0G   |
 | mobilevitv2_100  |   -   |  65.8  | 57.8 | 4.9M   |   1.8G   |
-| mobilevitv2_100/**eq**  |   -   |  **68.0**  | 65.4 | 4.9M   |   1.8G   |
+| mobilevitv2_100/**eq-mod**  |   -   |  **69.0**  | 67.6 | 4.9M   |   1.8G   |
 | mobilevitv2_125  |   -   |  66.3  | 61.8 | 7.5M   |   2.8G   |
 | mobilevitv2_150  |   -   |  60.3  | 50.0 |10.6M   |   4.0G   |
 | mobilevitv2_175  |   -   |  70.0  | 68.7 |14.3M   |   5.5G   |
