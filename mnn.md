@@ -1683,6 +1683,16 @@ Map error biasPtrCL == nullptr
 - efficientformerv2, 77算子CPU | 精度无法弥补，而且精度惨不忍睹！(0.4760, 0.6780, 0.7370) ❓❓
 - LeViT, 77算子CPU | 存在巨大的精度误差，验证集的准确率不到10% ... ...❓❓❓
 
+# pricision
+
+## reference
+
+- [模型压缩与量化](https://github.com/alibaba/MNN/blob/master/tools/quantization/README_CN.md#%E6%A8%A1%E5%9E%8B%E5%8E%8B%E7%BC%A9%E4%B8%8E%E9%87%8F%E5%8C%96)
+
+```bash
+-D MNN_BUILD_QUANTOOLS=ON
+```
+
 # MISC
 
 - [How to evaluate Alibaba Open Source's mobile deep learning inference framework MNN?](https:www.zhihu.com/question/323117048/answer/692155927)
