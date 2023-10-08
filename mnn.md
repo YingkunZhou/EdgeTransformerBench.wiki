@@ -1695,6 +1695,12 @@ Map error biasPtrCL == nullptr
 -D MNN_BUILD_QUANTOOLS=ON
 ```
 
+- [模型压缩工具箱](https://mnn-docs.readthedocs.io/en/latest/tools/compress.html)
+> 表中标*的模型表示量化时跳过了第一层或者前两层不量化，以提升精度。
+- [单输入模型离线量化工具](https://github.com/alibaba/MNN/blob/master/docs/tools/quant.md#%E5%8D%95%E8%BE%93%E5%85%A5%E6%A8%A1%E5%9E%8B%E7%A6%BB%E7%BA%BF%E9%87%8F%E5%8C%96%E5%B7%A5%E5%85%B7)
+- MNN FP16压缩工具
+`--fp16`
+
 ## result
 
 <details>
