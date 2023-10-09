@@ -1713,6 +1713,7 @@ Map error biasPtrCL == nullptr
 - 支持Tflite int8量化模型转换到MNN模型；[2.5.0](https://github.com/alibaba/MNN/releases/tag/2.5.0)
 - NNAPI 支持int8 量化模型；[2.4.0 NNAPI后端/CUDA后端支持量化模型](https://github.com/alibaba/MNN/releases/tag/2.4.0)
 - [2.2.0 NNAPI / ARMv8.6 矩阵乘指令支持](https://github.com/alibaba/MNN/releases/tag/2.2.0)
+  - MNN-NNAPI后端支持，NNAPI使用accelerator设备进行推理，在中端和高端设备上相比CPU单线程均有性能优势；在高端设备上相比CPU 4线程仍有性能优势。
 > 新增ARMv8.6指令支持后，GemmInt8, GemmBF16性能提升
 - 1.2 新增ARM BF16后端 [MNN 1.2.0 Release Notes](https://github.com/alibaba/MNN/releases/tag/1.2.0)
   - `MNN_CUDA_BF16`
