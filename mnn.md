@@ -1701,6 +1701,7 @@ Map error biasPtrCL == nullptr
 - [模型压缩工具箱](https://github.com/alibaba/MNN/blob/master/docs/tools/compress.md)
 - [训练量化](https://www.yuque.com/mnn/cn/bhz5eu)
 - MNN FP16压缩工具 `--fp16`
+- [@liuqinglong110 你模型输入是什么格式，量化时就指定什么格式，跟别人的模型没关系。量化是有误差的，可能你这个模型量化之后误差较大，feature量化方法可以试试EMA方法。如果还不行的话，可以用MNN转换器的权值量化选项，仅压缩模型大小到原来4分之一，速度和float一样，精度基本无损](https://github.com/alibaba/MNN/issues/1593)
 - [模型量化后为什么比浮点慢](https://github.com/alibaba/MNN/wiki/faq#%E6%A8%A1%E5%9E%8B%E9%87%8F%E5%8C%96%E5%90%8E%E4%B8%BA%E4%BB%80%E4%B9%88%E6%AF%94%E6%B5%AE%E7%82%B9%E6%85%A2)
   - 浮点性能是 MNN 优化的第一优先级
   - 模型量化后，由于部分算子不支持量化，出现回退到浮点计算的情况，交接处产生额外转换耗时。
@@ -1732,7 +1733,7 @@ Map error biasPtrCL == nullptr
 ## result
 
 <details>
-<summary>CPU/GPU FP32/FP16</summary>
+<summary>CPU/GPU FP32/FP16 (--fp16 storage)</summary>
 
 | Model | Top-1 |  Top-1 <br />//20 est. | Top-1 <br />//50 est. | #params | GMACs
 |:---------------|:----:|:---:|:--:|:--:|:--:|
