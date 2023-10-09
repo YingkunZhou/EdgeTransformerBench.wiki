@@ -418,7 +418,7 @@ Creating ncnn net: tf_efficientnetv2_b3
 > commit id: `32f72f4fb983a700d3c8f20549e159ee3860952b`
 
 <details>
-<summary>cortex-A78 @ 1 thread @ 2.2GHz w/ fp32 + 2.6.2 conversion </summary>
+<summary>cortex-A78 @ 1 thread @ 2.2GHz w/ fp32 + 2.6.2 conversion (can use --fp16 storage to half model size)</summary>
 
 ```bash
 $ MODEL=ALL make run-mnn-perf
