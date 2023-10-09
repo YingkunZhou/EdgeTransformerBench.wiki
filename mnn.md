@@ -1714,6 +1714,18 @@ Map error biasPtrCL == nullptr
 - NNAPI 支持int8 量化模型；[2.4.0 NNAPI后端/CUDA后端支持量化模型](https://github.com/alibaba/MNN/releases/tag/2.4.0)
 - [2.2.0 NNAPI / ARMv8.6 矩阵乘指令支持](https://github.com/alibaba/MNN/releases/tag/2.2.0)
 > 新增ARMv8.6指令支持后，GemmInt8, GemmBF16性能提升
+- 1.2 新增ARM BF16后端 [MNN 1.2.0 Release Notes](https://github.com/alibaba/MNN/releases/tag/1.2.0)
+  - `MNN_CUDA_BF16`
+  - `MNN_SUPPORT_BF16`
+> BF16 可以给中低端手机和高端机的小核带来性能收益，并且降低内存占用。经MNN团队内部测试，BF16相对于FP32在不同机型的中低端核心(A53 A55 A53kyro A55kyro)上，不同模型有 5%- 30%的优化。
+- [MNN卷积性能提升90%！ARMv86正式投用](https://developer.aliyun.com/article/1091793)
+> 目前fp16和int8在支持ARMv82的设备上使用sdot加速能够带来超过fp32的性能；
+>
+> 简介： ARMv86指令集新增了通用矩阵乘指令与bf16的支持，这些指令理论性能是ARMv82sdot的2倍；使用这些指令实现int8/bf16矩阵乘能够带来显著的性能提升。本文使用ARMv86的新增指令对MNN的ConvInt8和MatMul算子进行实现，最高得到了大约90%的性能提升。
+>
+> 本文主要介绍加速指令为smmla与bfmmla利用smmla计算GEMM-int8，bfmmla指令来计算GEMM-bf16；这两条指令相比sdot指令，在延迟不变的情况下，计算量是sdot的2倍，因此相比sdot理论加速比为100%。
+>
+> 对于int8量化模型，在用户执行推理时会模型使用int8精度计算量化算子。如果设备支持ARMv86则会使用smmla指令加速的算子。对于浮点模型，在用户执行模型推理时，可以通过BackendConfig中的Precision选项来控制推理精度，选择默认精度Precision_Normal时会使用fp32进行推理，选择低精度Precision_Low时则会使用fp16进行推理。为了区分fp16与bf16，我们新增了`Precision_Low_BF16` 选项，当用户将精度设为此选项时，会执行bf16后端，如果设备支持ARMv86则会使用bfmmla指令加速的算子。
 
 ## result
 
