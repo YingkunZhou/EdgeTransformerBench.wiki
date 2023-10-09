@@ -1701,6 +1701,19 @@ Map error biasPtrCL == nullptr
 - [模型压缩工具箱](https://github.com/alibaba/MNN/blob/master/docs/tools/compress.md)
 - [训练量化](https://www.yuque.com/mnn/cn/bhz5eu)
 - MNN FP16压缩工具 `--fp16`
+- [模型量化后为什么比浮点慢](https://github.com/alibaba/MNN/wiki/faq#%E6%A8%A1%E5%9E%8B%E9%87%8F%E5%8C%96%E5%90%8E%E4%B8%BA%E4%BB%80%E4%B9%88%E6%AF%94%E6%B5%AE%E7%82%B9%E6%85%A2)
+  - 浮点性能是 MNN 优化的第一优先级
+  - 模型量化后，由于部分算子不支持量化，出现回退到浮点计算的情况，交接处产生额外转换耗时。
+  - 浮点计算的 Winorad 算法/Strassen 算法未应用于量化计算，相应的性能优化效果量化后不支持。
+  - ARMv8.2 + 量化计算有 sdot 指令，但同时 FP32 相对之前架构发射数也提升了一倍，编译 MNN 打开 MNN_ARM82 启用 sdot 指令则量化计算更快，否则 FP32 更快，理想情况比 FP32 快1倍以上，比 FP16 快 20%。
+- cuda支持int8 -- [【新增Int8 量化算子，OpenCL后端适配 recordable queue】2.6.0](https://github.com/alibaba/MNN/releases/tag/2.6.0)
+- [MNN CUDA支持int8推理，矩阵乘可提速一倍！](https://zhuanlan.zhihu.com/p/642558929)
+> 目前INT8量化实现放在单独的文件夹中，并且使用单独的宏隔离开。用户需要使用INT8量化推理的话，需要在编译阶段手动开启MNN_CUDA_QUANT宏即可编译cuda int8的源码。
+- [opencl support int8](https://github.com/alibaba/MNN/issues/769)
+- 支持Tflite int8量化模型转换到MNN模型；[2.5.0](https://github.com/alibaba/MNN/releases/tag/2.5.0)
+- NNAPI 支持int8 量化模型；[2.4.0 NNAPI后端/CUDA后端支持量化模型](https://github.com/alibaba/MNN/releases/tag/2.4.0)
+- [2.2.0 NNAPI / ARMv8.6 矩阵乘指令支持](https://github.com/alibaba/MNN/releases/tag/2.2.0)
+> 新增ARMv8.6指令支持后，GemmInt8, GemmBF16性能提升
 
 ## result
 
