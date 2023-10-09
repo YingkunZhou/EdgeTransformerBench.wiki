@@ -638,7 +638,7 @@ Creating MNN Interpreter: tf_efficientnetv2_b3
 </details>
 
 <details>
-<summary>cortex-A78 @ 1 thread @ 2.2GHz w/ fp16 + 2.6.2 conversion </summary>
+<summary>cortex-A78 @ 1 thread @ 2.2GHz w/ fp16 + 2.6.2 conversion (can use --fp16 storage to half model size)</summary>
 
 ```bash
 INFO: Using CPU backend
