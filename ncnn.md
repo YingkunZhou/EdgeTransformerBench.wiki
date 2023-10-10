@@ -649,7 +649,8 @@ slice with step 2 is not supported
 | efficientformerv2_s1 |   -   |  0  | 0 |  6.1M    |   0.65G   |
 | efficientformerv2_s1/**eq-mod** |   -   |  **43.9**  | 35.5 |  6.1M    |   0.65G   |
 | efficientformerv2_s2 |   -   |  19.2  | 13.4 | 12.6M    |   1.25G   |
-| efficientformerv2_s2-**mod** |   -   |  **74.5** | 69.7 | 12.6M    |   1.25G   |
+| efficientformerv2_s2-**mod** |   -   |  74.5 | 69.7 | 12.6M    |   1.25G   |
+| efficientformerv2_s2-**eq-mod** |   -   |  **78.8** | 77.5 | 12.6M    |   1.25G   |
 ||
 | mobilevitv2_050  |   -   |  26.2  | 21.3 | 1.4M   |   0.5G   |
 | mobilevitv2_050/**eq-mod**  |   -   |  47.9  | 41.7 | 1.4M   |   0.5G   |
@@ -680,7 +681,8 @@ slice with step 2 is not supported
 |mobilenetv3_large_100/**eq-mod**^^ | - | **72.8** | 72.0 |  5.5M | 0.29G |
 |tf_efficientnetv2_b0  | - | 73.4 | 73.1 |  7.1M | 0.72G |
 |tf_efficientnetv2_b0-**mod**  | - | 75.1 | 74.1 |  7.1M | 0.72G |
-|tf_efficientnetv2_b0-**mod**^^  | - | **76.4** | 75.4 |  7.1M | 0.72G |
+|tf_efficientnetv2_b0-**mod**^^  | - | 76.4 | 75.4 |  7.1M | 0.72G |
+|tf_efficientnetv2_b0-**eq-mod**  | - | **78.2** | 76.5 |  7.1M | 0.72G |
 |tf_efficientnetv2_b1  | - | 31.8 | 29.1 |  8.1M | 1.2G |
 |tf_efficientnetv2_b1-**mod**  | - | 76.6 | 77.8 |  8.1M | 1.2G |
 |tf_efficientnetv2_b1-**mod**^^  | - | **77.0** | 78.2 |  8.1M | 1.2G |
