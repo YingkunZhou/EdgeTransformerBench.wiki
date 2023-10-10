@@ -609,7 +609,7 @@ slice with step 2 is not supported
 ## results
 
 <details>
-<summary>CPU/GPU FP32/FP16</summary>
+<summary>CPU/GPU FP32/FP16 (ncnn format default is fp16 storage)</summary>
 
 | Model | Top-1 |  Top-1 <br />//20 est. | Top-1 <br />//50 est. | #params | GMACs
 |:---------------|:----:|:---:|:--:|:--:|:--:|
@@ -664,6 +664,8 @@ slice with step 2 is not supported
 | mobilevitv2_125/**eq-mod**  |   -   |  74.8  | 73.3 | 7.5M   |   2.8G   |
 | mobilevitv2_125/**eq-mod**^^^  |   -   |  **76.7**  | 77.9 | 7.5M   |   2.8G   |
 | mobilevitv2_150  |   -   |  60.3  | 50.0 |10.6M   |   4.0G   |
+| mobilevitv2_150/**eq-mod**  |   -   |  74.9  | 75.2 |10.6M   |   4.0G   |
+| mobilevitv2_150/**eq-mod**^^^  |   -   |  **78.8**  | 80.6 |10.6M   |   4.0G   |
 | mobilevitv2_175  |   -   |  70.0  | 68.7 |14.3M   |   5.5G   |
 | mobilevitv2_175-**mod**  |   -   |  **73.2**  | 60.2 |14.3M   |   5.5G   |
 | mobilevitv2_200  |   -   |  66.8  | 63.5 |18.4M   |   7.2G   |
