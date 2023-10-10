@@ -1729,6 +1729,10 @@ Map error biasPtrCL == nullptr
 > 本文主要介绍加速指令为smmla与bfmmla利用smmla计算GEMM-int8，bfmmla指令来计算GEMM-bf16；这两条指令相比sdot指令，在延迟不变的情况下，计算量是sdot的2倍，因此相比sdot理论加速比为100%。
 >
 > 对于int8量化模型，在用户执行推理时会模型使用int8精度计算量化算子。如果设备支持ARMv86则会使用smmla指令加速的算子。对于浮点模型，在用户执行模型推理时，可以通过BackendConfig中的Precision选项来控制推理精度，选择默认精度Precision_Normal时会使用fp32进行推理，选择低精度Precision_Low时则会使用fp16进行推理。为了区分fp16与bf16，我们新增了`Precision_Low_BF16` 选项，当用户将精度设为此选项时，会执行bf16后端，如果设备支持ARMv86则会使用bfmmla指令加速的算子。
+- [深度学习推理框架-MNN量化性能测评](https://zhuanlan.zhihu.com/p/349509912)
+> armv8.2：在2018年开始出现这种指令集的arm处理器，主要的arm CPU有：A76、A77、A55等。这种指令集开始支持：int8计算的dot指令，以及fp16计算的fmla指令。由于在之前的arm处理器的int8量化计算都是将int8转成int16再进行计算（防止int8*int8->int8溢出），计算过后生成一个int32，因此性能上完全没有体现出int8位宽窄的优势，但是在出现了dot指令。dot指令每个周期可以计算出16个int8的乘加操作，生成4个int32.如下图：
+>
+> 这个指令完全利用了int8位宽优势，还能保证不溢出。单指令的吞吐量直接比f32的情况高了4倍。 因此armv8.2之后的处理器int8量化之后性能提升很多。
 
 ## result
 
