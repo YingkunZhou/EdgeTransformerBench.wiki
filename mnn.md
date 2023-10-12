@@ -1734,6 +1734,9 @@ Map error biasPtrCL == nullptr
 >
 > 这个指令完全利用了int8位宽优势，还能保证不溢出。单指令的吞吐量直接比f32的情况高了4倍。 因此armv8.2之后的处理器int8量化之后性能提升很多。
 - [Deploy Model with MNN](https://github.com/openppl-public/ppq/blob/master/md_doc/deploy_for_mnn.md#deploy-model-with-mnn)
+  - https://github.com/openppl-public/ppq/blob/master/ppq/samples/Tutorial/calibration.py
+  - https://github.com/openppl-public/ppq/blob/master/ppq/samples/Tutorial/quantize.py
+- [谈谈MNN的模型量化（一）数学模型](https://zhuanlan.zhihu.com/p/81243626)
 
 ## result
 
