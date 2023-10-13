@@ -1113,6 +1113,7 @@ Creating MNN Interpreter: tf_efficientnetv2_b3
 (index: 678,  score: 1.706579), (index: 584,  score: 1.616759), (index: 904,  score: 1.437119), 
 [157 iters] min = 126.77ms max = 129.96ms median = 127.43ms mean = 127.41ms
 ```
+</details>
 
 # tnn
 
