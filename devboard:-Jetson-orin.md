@@ -1022,6 +1022,9 @@ Creating MNN Interpreter: efficientformerv2_s1
 efficientformerv2_s1 model doesn't exist!!!
 Creating MNN Interpreter: efficientformerv2_s2
 efficientformerv2_s2 model doesn't exist!!!
+[ - ] efficientformerv2_s0.mnn    max =   29.616 ms  min =   29.181 ms  avg =   29.420 ms
+[ - ] efficientformerv2_s1.mnn    max =   42.532 ms  min =   42.056 ms  avg =   42.373 ms
+[ - ] efficientformerv2_s2.mnn    max =   69.602 ms  min =   68.106 ms  avg =   69.256 ms
 Creating MNN Interpreter: SwiftFormer_XS
 (index: 990,  score: 19.464653), (index: 988,  score: 19.464653), (index: 986,  score: 19.464653), 
 [581 iters] min =  34.12ms max =  38.63ms median =  34.45ms mean =  34.46ms
