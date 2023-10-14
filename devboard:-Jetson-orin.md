@@ -417,10 +417,10 @@ Creating ncnn net: tf_efficientnetv2_b3
 
 > commit id: `32f72f4fb983a700d3c8f20549e159ee3860952b`
 
-use 2.5.0/2.6.2 convesion tools
+`newUnary->main.AsUnaryOp()->opType = UnaryOpOperation_GELU`
 
 <details>
-<summary>cortex-A78 @ 1 thread @ 2.2GHz w/ fp32 + 2.6.2 conversion (can use --fp16 storage to half model size)</summary>
+<summary>cortex-A78 @ 1 thread @ 2.2GHz w/ fp32 (can use --fp16 storage to half model size)</summary>
 
 - `--weightQuantBits 8 --weightQuantAsymmetric` performance is the same.
 
@@ -532,7 +532,7 @@ Creating MNN Interpreter: tf_efficientnetv2_b3
 </details>
 
 <details>
-<summary>cortex-A78 @ 1 thread @ 2.2GHz w/ fp32 </summary>
+<summary>cortex-A78 @ 1 thread @ 2.2GHz w/ fp32 + UnaryOpOperation_GELU_STANDARD </summary>
 
 ```bash
 $ MODEL=ALL make run-mnn-perf
@@ -642,7 +642,7 @@ Creating MNN Interpreter: tf_efficientnetv2_b3
 </details>
 
 <details>
-<summary>cortex-A78 @ 1 thread @ 2.2GHz w/ fp16 + 2.6.2 conversion (can use --fp16 storage to half model size)</summary>
+<summary>cortex-A78 @ 1 thread @ 2.2GHz w/ fp16 (can use --fp16 storage to half model size)</summary>
 
 - `--weightQuantBits 8 --weightQuantAsymmetric` performance is the same.
 
