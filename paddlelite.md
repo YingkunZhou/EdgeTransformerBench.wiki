@@ -368,6 +368,11 @@ FatalError: `Process abort signal` is detected by the operating system.
 
 注意：目前 Paddle Lite 仅支持第一种反量化预测方式。
 
+use gcc-10 to build opt
+```bash
+./lite/tools/build.sh build_optimize_tool
+```
+
 ## result
 
 
