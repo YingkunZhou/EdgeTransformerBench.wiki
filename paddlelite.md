@@ -373,6 +373,8 @@ use gcc-10 to build opt
 ./lite/tools/build.sh build_optimize_tool
 ```
 
+- https://www.paddlepaddle.org.cn/lite/develop/user_guides/opt/opt_bin.html
+
 ## result
 
 
