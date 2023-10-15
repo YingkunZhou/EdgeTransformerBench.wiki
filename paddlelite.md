@@ -354,6 +354,24 @@ FatalError: `Process abort signal` is detected by the operating system.
 ```
 </details>
 
+# precision
+
+## reference
+
+- [离线量化-动态离线量化](https://www.paddlepaddle.org.cn/lite/develop/user_guides/quant/quant_post_dynamic.html)
+
+动态离线量化，将模型中特定 OP 的权重从 FP32 类型量化成 INT8/16 类型。
+该量化模型有两种预测方式：
+
+- 第一种是反量化预测方式，即是首先将 INT8/16 类型的权重反量化成 FP32 类型，然后再使用 FP32 浮运算运算进行预测；
+- 第二种量化预测方式，即是预测中动态计算量化 OP 输入的量化信息，基于量化的输入和权重进行 INT8 整形运算。
+
+注意：目前 Paddle Lite 仅支持第一种反量化预测方式。
+
+## result
+
+
+
 # MISC
 
 - [X2Paddle支持OP列表](https://github.com/PaddlePaddle/X2Paddle/blob/develop/docs/inference_model_convertor/op_list.md)
