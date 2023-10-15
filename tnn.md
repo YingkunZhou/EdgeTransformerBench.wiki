@@ -305,3 +305,9 @@ Segmentation fault (core dumped)
 - LeViT
   - cpu ✅
   - opencl ❌ runtime error
+
+# precision
+
+## reference
+
+- [模型量化](https://github.com/Tencent/TNN/blob/master/doc/cn/user/quantization.md)
