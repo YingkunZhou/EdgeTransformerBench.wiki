@@ -358,7 +358,9 @@ FatalError: `Process abort signal` is detected by the operating system.
 
 ## reference
 
-- [离线量化-动态离线量化](https://www.paddlepaddle.org.cn/lite/develop/user_guides/quant/quant_post_dynamic.html)
+- [离线量化-动态离线量化](https://github.com/PaddlePaddle/Paddle-Lite/blob/develop/docs/user_guides/quant/quant_post_dynamic.md)
+- [动态离线量化完整示例](https://github.com/PaddlePaddle/Paddle-Lite/blob/develop/docs/user_guides/quant/quant_post_dynamic_demo.md)
+- [离线量化-静态离线量化](https://github.com/PaddlePaddle/Paddle-Lite/blob/develop/docs/user_guides/quant/quant_post_static.md)
 
 动态离线量化，将模型中特定 OP 的权重从 FP32 类型量化成 INT8/16 类型。
 该量化模型有两种预测方式：
@@ -374,6 +376,8 @@ use gcc-10 to build opt
 ```
 
 - https://www.paddlepaddle.org.cn/lite/develop/user_guides/opt/opt_bin.html
+<img width="871" alt="image" src="https://github.com/YingkunZhou/EdgeTransformerPerf/assets/43129850/c7f649af-f100-470f-863b-6f39089ae211">
+
 
 ## result
 
