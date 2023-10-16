@@ -311,3 +311,25 @@ Segmentation fault (core dumped)
 ## reference
 
 - [模型量化](https://github.com/Tencent/TNN/blob/master/doc/cn/user/quantization.md)
+
+## result
+
+<details>
+<summary>CPU FP32</summary>
+
+| Model | Top-1 |  Top-1 <br />//20 est. | Top-1 <br />//50 est. | #params | GMACs
+|:---------------|:----:|:---:|:--:|:--:|:--:|
+| efficientformerv2_s0 |   -   |  76.2  | 76.1 |  3.5M    |   0.40G   |
+| efficientformerv2_s1 |   -   |  78.8  | 79.8 |  6.1M    |   0.65G   |
+| efficientformerv2_s2 |   -   |  82.1  | 82.0 | 12.6M    |   1.25G   |
+||
+| LeViT_128S     |   -   |  75.9  | 76.1 | 7.8M   |   0.30G   |
+| LeViT_128      |   -   |  79.4  | 78.1 | 9.2M   |   0.41G   |
+| LeViT_192      |   -   |  79.6  | 79.6 | 11 M   |   0.66G   |
+| LeViT_256      |   -   |  81.1  | 81.4 | 19 M   |   1.12G   |
+||
+|resnet50 | - | 79.6 | 81.3 | 25.6M | 4.1G |
+||
+|mobilenetv3_large_100 | - | 75.6 | 75.3 |  5.5M | 0.29G |
+</details>
+
