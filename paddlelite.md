@@ -378,9 +378,36 @@ use gcc-10 to build opt
 - https://www.paddlepaddle.org.cn/lite/develop/user_guides/opt/opt_bin.html
 <img width="871" alt="image" src="https://github.com/YingkunZhou/EdgeTransformerPerf/assets/43129850/c7f649af-f100-470f-863b-6f39089ae211">
 
+- [cannot import name 'MSRA' from 'paddle.fluid.initializer' (/opt/conda/envs/python35-paddle120-env/lib/python3.7/site-packages/paddle/fluid/initializer.py) ](https://github.com/PaddlePaddle/Paddle/issues/55765)
 
 ## result
 
+<details>
+<summary>CPU/GPU FP32/FP16 (`--fp16` storage)</summary>
+
+| Model | Top-1 |  Top-1 <br />//20 est. | Top-1 <br />//50 est. | #params | GMACs
+|:---------------|:----:|:---:|:--:|:--:|:--:|
+| efficientformerv2_s0 |   -   |  75.9  | 75.9 |  3.5M    |   0.40G   |
+| efficientformerv2_s1 |   -   |  78.8  | 80.2 |  6.1M    |   0.65G   |
+| efficientformerv2_s2 |   -   |  82.1  | 81.8 | 12.6M    |   1.25G   |
+||
+| edgenext_xx_small  |   -   |  70.8  | 70.7 | 1.3M   |   0.26G   |
+| edgenext_x_small   |   -   |  74.8  | 74.8 | 2.3M   |   0.54G   |
+| edgenext_small/usi |   -   |  80.6  | 79.9 | 5.6M   |   1.26G   |
+||
+| mobilevit_xx_small  |   -   |  68.9  | 66.5 | 1.3M   |   0.36G   |
+| mobilevit_x_small   |   -   |  74.0  | 73.7 | 2.3M   |   0.89G   |
+| mobilevit_small     |   -   |  77.6  | 77.9 | 5.6M   |   2.0 G   |
+||
+| LeViT_128S     |   -   |  75.9  | 76.1 | 7.8M   |   0.30G   |
+| LeViT_128      |   -   |  79.4  | 78.1 | 9.2M   |   0.41G   |
+| LeViT_192      |   -   |  79.6  | 79.6 | 11 M   |   0.66G   |
+| LeViT_256      |   -   |  81.1  | 81.4 | 19 M   |   1.12G   |
+||
+|resnet50 | - | 79.6 | 81.3 | 25.6M | 4.1G |
+||
+|mobilenetv3_large_100 | - | 75.6 | 75.3 |  5.5M | 0.29G |
+</details>
 
 
 # MISC
