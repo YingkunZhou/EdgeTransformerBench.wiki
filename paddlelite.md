@@ -383,7 +383,7 @@ use gcc-10 to build opt
 ## result
 
 <details>
-<summary>CPU/GPU FP32/FP16 (`--fp16` storage)</summary>
+<summary>CPU/GPU FP32</summary>
 
 | Model | Top-1 |  Top-1 <br />//20 est. | Top-1 <br />//50 est. | #params | GMACs
 |:---------------|:----:|:---:|:--:|:--:|:--:|
@@ -407,8 +407,8 @@ use gcc-10 to build opt
 |resnet50 | - | 79.6 | 81.3 | 25.6M | 4.1G |
 ||
 |mobilenetv3_large_100 | - | 75.6 | 75.3 |  5.5M | 0.29G |
-</details>
 
+</details>
 
 # MISC
 
