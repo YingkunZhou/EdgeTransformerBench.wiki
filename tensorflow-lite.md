@@ -788,3 +788,37 @@ python3 run_classifier.py \
 --preferred_backends CpuAcc CpuRef
 ```
 </details>
+
+# precison
+
+## reference
+
+- [模型优化](https://www.tensorflow.org/lite/performance/model_optimization?hl=zh-cn)
+<img width="860" alt="image" src="https://github.com/YingkunZhou/EdgeTransformerPerf/assets/43129850/e3263b23-a38c-46c8-bf95-e5d9247f342c">
+- [训练后量化](https://www.tensorflow.org/lite/performance/post_training_quantization?hl=zh-cn)
+- [动态范围量化](https://www.tensorflow.org/lite/performance/post_training_quant?hl=zh-cn)
+```bash
+converter.optimizations = [tf.lite.Optimize.DEFAULT]
+```
+
+> 推断时，权重从 8 位精度转换为浮点，并使用浮点内核进行计算。此转换会完成一次并缓存，以减少延迟。
+> 为了进一步改善延迟，“动态范围”算子会根据激活的范围将其动态量化为 8 位，并使用 8 位权重和激活执行计算。此优化提供的延迟接近全定点推断。但是，输出仍使用浮点进行存储，因此使用动态范围算子的加速小于全定点计算。
+- [全整数量化](https://www.tensorflow.org/lite/performance/post_training_integer_quant?hl=zh-cn)
+```bash
+converter.optimizations = [tf.lite.Optimize.DEFAULT]
+converter.representative_dataset = representative_dataset
+```
+- [float16 量化](https://www.tensorflow.org/lite/performance/post_training_float16_quant?hl=zh-cn)
+```bash
+converter.optimizations = [tf.lite.Optimize.DEFAULT]
+converter.target_spec.supported_types = [tf.float16]
+```
+> 默认情况下，float16 量化模型在 CPU 上运行时会将权重值“反量化”为 float32。（请注意，GPU 委托不会执行此反量化，因为它可以对 float16 数据进行运算。）
+
+- [仅整数：具有 8 位权重的 16 位激活（实验性）](https://www.tensorflow.org/lite/performance/post_training_integer_quant_16x8?hl=zh-cn)
+```bash
+converter.target_spec.supported_ops = [tf.lite.OpsSet.EXPERIMENTAL_TFLITE_BUILTINS_ACTIVATIONS_INT16_WEIGHTS_INT8, tf.lite.OpsSet.TFLITE_BUILTINS]
+```
+
+## result
+
