@@ -819,6 +819,8 @@ converter.target_spec.supported_types = [tf.float16]
 ```
 
 > 默认情况下，float16 量化模型在 CPU 上运行时会将权重值“反量化”为 float32。（请注意，GPU 委托不会执行此反量化，因为它可以对 float16 数据进行运算。）
+> 您还可以在 GPU 上评估 fp16 量化模型。要使用降低的精度值执行所有算术，请确保在您的应用中创建 `TfLiteGPUDelegateOptions` 结构，并将 `precision_loss_allowed` 设置为 1：
+
 
 - [仅整数：具有 8 位权重的 16 位激活（实验性）](https://www.tensorflow.org/lite/performance/post_training_integer_quant_16x8?hl=zh-cn)
 ```bash
