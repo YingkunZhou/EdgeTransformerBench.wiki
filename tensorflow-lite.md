@@ -822,6 +822,8 @@ converter.target_spec.supported_types = [tf.float16]
 
 - [仅整数：具有 8 位权重的 16 位激活（实验性）](https://www.tensorflow.org/lite/performance/post_training_integer_quant_16x8?hl=zh-cn)
 ```bash
+converter.representative_dataset = representative_dataset
+converter.optimizations = [tf.lite.Optimize.DEFAULT]
 converter.target_spec.supported_ops = [tf.lite.OpsSet.EXPERIMENTAL_TFLITE_BUILTINS_ACTIVATIONS_INT16_WEIGHTS_INT8, tf.lite.OpsSet.TFLITE_BUILTINS]
 ```
 
