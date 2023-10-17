@@ -155,7 +155,8 @@ export ANDROID_NDK=xxx/android-ndk-r22b
 
 ### pytorch -> onnx -> pdlite ❓
 
-use a x86-64 machine to convert the model, in order to avoid building paddlepaddle...
+arm linux is ok
+
 - [x2paddle](https://pypi.org/project/x2paddle/#description): `pip install x2paddle`
 - [paddlepaddle](https://pypi.org/project/paddlepaddle/#description): `pip install paddlepaddle`
   - https://github.com/PaddlePaddle/X2Paddle
@@ -174,7 +175,7 @@ export CXXFLAGS="-Wno-error=array-bounds -Wno-error=pessimizing-move"
 # $HOME/miniforge3/envs/py3.8/lib/python3.8/site-packages/setuptools/_vendor/packaging/version.py:196
 # version = '0.0+e241420'
 cd Paddle-Lite
-./lite/tools/build_linux.sh --arch=x86 --with_python=ON --with_extra=ON
+./lite/tools/build_linux.sh --with_python=ON --with_extra=ON
 # cd build*
 # make publish_inference
 find . | grep "\.whl"
