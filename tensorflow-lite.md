@@ -814,6 +814,7 @@ converter.representative_dataset = representative_dataset
 converter.optimizations = [tf.lite.Optimize.DEFAULT]
 converter.target_spec.supported_types = [tf.float16]
 ```
+
 > 默认情况下，float16 量化模型在 CPU 上运行时会将权重值“反量化”为 float32。（请注意，GPU 委托不会执行此反量化，因为它可以对 float16 数据进行运算。）
 
 - [仅整数：具有 8 位权重的 16 位激活（实验性）](https://www.tensorflow.org/lite/performance/post_training_integer_quant_16x8?hl=zh-cn)
