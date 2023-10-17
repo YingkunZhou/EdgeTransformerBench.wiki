@@ -808,6 +808,7 @@ converter.optimizations = [tf.lite.Optimize.DEFAULT]
 converter.optimizations = [tf.lite.Optimize.DEFAULT]
 converter.representative_dataset = representative_dataset
 ```
+
 - [float16 量化](https://www.tensorflow.org/lite/performance/post_training_float16_quant?hl=zh-cn)
 ```bash
 converter.optimizations = [tf.lite.Optimize.DEFAULT]
