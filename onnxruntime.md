@@ -123,6 +123,15 @@ LD_LIBRARY_PATH=$HOME/work/onnxruntime-qnn/lib ./onnxruntime-perf-qnn --only-tes
 
 不知道为什么在8gen2上，采用qnn后端，无论是`libQnnCpu.so`还是`libQnnHtp.so`都是死用CPU，一点都没有用GPU和NPU的打算？！
 
+# precision
+
+## reference
+
+This tool can be used to quantize select ONNX models. Support is based on operators in the model. Please refer to https://onnxruntime.ai/docs/performance/quantization.html for usage details and https://github.com/microsoft/onnxruntime-inference-examples/tree/main/quantization for examples.
+
+- [Quantize ONNX Models](https://onnxruntime.ai/docs/performance/model-optimizations/quantization.html)
+- [quantize.py](https://github.com/microsoft/onnxruntime/blob/main/onnxruntime/python/tools/quantization/quantize.py)
+
 ### misc
 
 - [What are Qualcomm QNN HTP/DSP Delegates?](https://ai-benchmark.net/index.php?threads/what-are-qualcomm-qnn-htp-dsp-delegates.44/)
