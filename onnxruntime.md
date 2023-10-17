@@ -132,6 +132,34 @@ This tool can be used to quantize select ONNX models. Support is based on operat
 - [Quantize ONNX Models](https://onnxruntime.ai/docs/performance/model-optimizations/quantization.html)
 - [quantize.py](https://github.com/microsoft/onnxruntime/blob/main/onnxruntime/python/tools/quantization/quantize.py)
 
+- Operator-oriented (QOperator). All the quantized operators have their own ONNX definitions, like QLinearConv, MatMulInteger and etc.
+- 面向张量（QDQ;量化和去量化）。这种格式在原始算子之间插入去量化线性（量化线性（张量）），以模拟量化和去量化过程。在静态量化中，QuantizeLinear 和 DeQuantizeLinear 运算符也带有量化参数。在动态量化中，插入了计算量化参数函数原型以动态计算量化参数。通过以下方式生成的模型采用 QDQ 格式
+  - Models quantized by quantize_static or quantize_dynamic API, explained below, with `quant_format=QuantFormat.QDQ`.
+  - 从PyTorch导出的量化感知训练（QAT）模型。？？？（对于后两种情况，无需使用量化工具量化模型。ONNX 运行时可以直接将它们作为量化模型运行。）
+
+> 模型优化执行某些算子融合，使量化工具的工作更容易。例如，在优化过程中，可以将卷积运算符后跟 BatchNormalization 融合为一个，可以非常有效地量化。
+
+预处理API在Python模块 `onnxruntime.quantization.shape_inference` 、函数 `quant_pre_process()` 中。请参阅 `shape_inference.py` 。若要了解可用于预处理的其他选项和更精细的控件，请运行以下命令：
+```bash
+python -m onnxruntime.quantization.shape_inference --help
+```
+
+> 量化模型有两种方法：动态和静态。
+
+- 动态量化动态计算激活的量化参数（刻度和零点）。这些计算增加了推理的成本，而与静态计算相比，通常可以实现更高的准确性。
+> 用于动态量化的Python API在模块 `onnxruntime.quantization.quantize` ，函数 `quantize_dynamic()` 中
+
+- 静态量化方法首先使用一组称为校准数据的输入运行模型。在这些运行期间，我们计算每次激活的量化参数。这些量化参数作为常量写入量化模型，并用于所有输入。我们的量化工具支持三种校准方法：最小最大值、熵和百分位数。详情请参阅 `calibrate.py` 。
+
+动态量化和静态量化之间的主要区别在于如何计算激活的规模和零点。对于静态量化，它们是使用校准数据集预先（离线）计算的。因此，激活在每次正向传递期间具有相同的刻度和零点。对于动态量化，它们是动态计算的（在线），并且特定于每个正向传递。因此，它们更准确，但引入了额外的计算开销。
+> 通常，建议对 RNN 和基于变压器的模型使用动态量化，对 CNN 模型使用静态量化。
+
+> 如果训练后量化方法都无法达到准确性目标，则可以尝试使用量化感知训练 （QAT） 重新训练模型。ONNX 运行时目前不提供重新训练，但可以使用原始框架重新训练模型，并将其转换回 ONNX。
+
+量化值的宽度为 8 位，可以是有符号 （int8） 或无符号 （uint8）。我们可以分别选择激活的符号性和权重，因此数据格式可以是（激活：uint8，权重：uint8），（激活：uint8，权重：int8）等。让我们使用 U8U8 作为 （激活： uint8， weights： uint8）， U8S8 for （激活： uint8， weights： int8） 的简写，以及类似 S8U8 和 S8S8 用于其余两种格式。
+
+> CPU 上的 ONNX 运行时量化可以运行 U8U8、U8S8 和 S8S8。带 QDQ 的 S8S8 是默认设置，可在性能和准确性之间取得平衡。它应该是首选。只有在精度下降很多的情况下，您才能尝试U8U8。请注意，带有 QOperator 的 S8S8 在 x86-64 CPU 上会很慢，一般应避免使用。GPU 上的 ONNX 运行时量化仅支持 S8S8。
+
 ### misc
 
 - [What are Qualcomm QNN HTP/DSP Delegates?](https://ai-benchmark.net/index.php?threads/what-are-qualcomm-qnn-htp-dsp-delegates.44/)
