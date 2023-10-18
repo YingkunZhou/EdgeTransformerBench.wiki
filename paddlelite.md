@@ -155,14 +155,13 @@ export ANDROID_NDK=xxx/android-ndk-r22b
 
 ### pytorch -> onnx -> pdlite ❓
 
-arm linux is ok
-
+use a x86-64 machine to convert the model, in order to avoid building paddlepaddle...
 - [x2paddle](https://pypi.org/project/x2paddle/#description): `pip install x2paddle`
 - [paddlepaddle](https://pypi.org/project/paddlepaddle/#description): `pip install paddlepaddle`
   - https://github.com/PaddlePaddle/X2Paddle
 - paddlelite (attention: 必须和运行的库的版本一致！，不然edgenext模型跑不过)
 <details>
-  <summary>how to build paddlelite for python</summary>
+  <summary>how to build paddlelite for x86 python</summary>
 
 ```bash
 # here we use conda python 3.8
@@ -175,10 +174,7 @@ export CXXFLAGS="-Wno-error=array-bounds -Wno-error=pessimizing-move"
 # $HOME/miniforge3/envs/py3.8/lib/python3.8/site-packages/setuptools/_vendor/packaging/version.py:196
 # version = '0.0+e241420'
 cd Paddle-Lite
-# for x86
 ./lite/tools/build_linux.sh --arch=x86 --with_python=ON --with_extra=ON
-# for arm
-./lite/tools/build_linux.sh --with_python=ON --with_extra=ON
 # cd build*
 # make publish_inference
 find . | grep "\.whl"
