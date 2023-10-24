@@ -693,6 +693,8 @@ Main run finished. Microseconds per iter: 13118.4. Iters per second: 76.2289
 ## reference
 
 - [(BETA) STATIC QUANTIZATION WITH EAGER MODE IN PYTORCH](https://pytorch.org/tutorials/advanced/static_quantization_tutorial.html#quantization-aware-training)
+- [量化](https://github.com/alibaba/TinyNeuralNetwork/blob/main/examples/quantization/README_zh-CN.md)
+
 
 ## result
 
