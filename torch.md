@@ -688,6 +688,14 @@ Main run finished. Microseconds per iter: 13118.4. Iters per second: 76.2289
 ```
 </details>
 
+# precision
+
+## reference
+
+- [(BETA) STATIC QUANTIZATION WITH EAGER MODE IN PYTORCH](https://pytorch.org/tutorials/advanced/static_quantization_tutorial.html#quantization-aware-training)
+
+## result
+
 # misc
 
 - [PYTORCH VULKAN BACKEND USER WORKFLOW](https://pytorch.org/tutorials/prototype/vulkan_workflow.html)
