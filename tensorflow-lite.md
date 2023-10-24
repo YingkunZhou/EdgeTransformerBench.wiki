@@ -829,5 +829,7 @@ converter.optimizations = [tf.lite.Optimize.DEFAULT]
 converter.target_spec.supported_ops = [tf.lite.OpsSet.EXPERIMENTAL_TFLITE_BUILTINS_ACTIVATIONS_INT16_WEIGHTS_INT8, tf.lite.OpsSet.TFLITE_BUILTINS]
 ```
 
+- https://github.com/alibaba/TinyNeuralNetwork/blob/main/examples/quantization/post.py#L62
+
 ## result
 
