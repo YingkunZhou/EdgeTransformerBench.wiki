@@ -880,3 +880,108 @@ tf_efficientnetv2_b0
 > `ERROR (tinynn.converter.base) Unsupported ops: aten::ceil`
 
 </details>
+
+<details>
+<summary>CPU dynmaic INT8 by tinynn conversion</summary>
+
+| Model | Top-1 |  Top-1 <br />//20 est. | Top-1 <br />//50 est. | #params | GMACs
+|:---------------|:----:|:---:|:--:|:--:|:--:|
+| efficientformerv2_s0 |   -   |  41.7  | 38.8 |  3.5M    |   0.40G   |
+| efficientformerv2_s1 |   -   |  48.4  | 40.0 |  6.1M    |   0.65G   |
+| efficientformerv2_s2 |   -   |  57.4  | 56.0 | 12.6M    |   1.25G   |
+||
+| SwiftFormer_XS |   -   |  72.4  | 72.2 | 3.5M   |   0.4G   |
+| SwiftFormer_S  |   -   |  56.4  | 49.9 | 6.1M   |   1.0G   |
+| SwiftFormer_L1 |   -   |  72.9  | 72.4 |12.1M   |   1.6G   |
+||
+| EMO_1M  |   -   |  69.0  | 66.1 | 1.3M   |   0.26G   |
+| EMO_2M  |   -   |  74.0  | 73.4 | 2.3M   |   0.44G   |
+| EMO_5M  |   -   |  76.6  | 75.0 | 5.1M   |   0.90G   |
+| EMO_6M  |   -   |  77.2  | 78.0 | 6.1M   |   0.96G   |
+||
+| edgenext_xx_small  |   -   |  0  | 0 | 1.3M   |   0.26G   |
+| edgenext_x_small   |   -   |  0  | 0 | 2.3M   |   0.54G   |
+| edgenext_small/usi |   -   |  0  | 0 | 5.6M   |   1.26G   |
+||
+| mobilevitv2_075  |   -   |  0  | 0 | 2.9M   |   1.0G   |
+| mobilevitv2_125  |   -   |  0  | 0 | 7.5M   |   2.8G   |
+| mobilevitv2_150  |   -   |  0  | 0 |10.6M   |   4.0G   |
+| mobilevitv2_175  |   -   |  0  | 0 |14.3M   |   5.5G   |
+| mobilevitv2_200  |   -   |  0  | 0 |18.4M   |   7.2G   |
+||
+| mobilevit_xx_small  |   -   |  0  | 0 | 1.3M   |   0.36G   |
+| mobilevit_x_small   |   -   |  0  | 0 | 2.3M   |   0.89G   |
+| mobilevit_small     |   -   |  0  | 0 | 5.6M   |   2.0 G   |
+||
+| LeViT_128S     |   -   |  74.9  | 74.0 | 7.8M   |   0.30G   |
+| LeViT_128      |   -   |  77.8  | 75.7 | 9.2M   |   0.41G   |
+| LeViT_192      |   -   |  79.4  | 78.7 | 11 M   |   0.66G   |
+| LeViT_256      |   -   |  80.9  | 80.7 | 19 M   |   1.12G   |
+||
+|resnet50 | - | 79.7 | 80.3 | 25.6M | 4.1G |
+||
+|mobilenetv3_large_100 | - | 74.4 | 73.2 |  5.5M | 0.29G |
+
+- tf_efficientnetv2_b0 convert error
+```
+ERROR (tinynn.converter.base) Unsupported ops: aten::ceil
+```
+
+- mobilevitv2_050 / 100 runtime error
+```
+ERROR: Node number 147 (CONV_2D) failed to invoke.
+ERROR: Invalid tensor index 65535 (not in [0, 4))
+```
+
+</details>
+
+
+<details>
+<summary>CPU ptq INT8 by tinynn conversion</summary>
+
+| Model | Top-1 |  Top-1 <br />//20 est. | Top-1 <br />//50 est. | #params | GMACs
+|:---------------|:----:|:---:|:--:|:--:|:--:|
+| efficientformerv2_s0 |   -   |  0  | 0 |  3.5M    |   0.40G   |
+| efficientformerv2_s1 |   -   |  0  | 0 |  6.1M    |   0.65G   |
+| efficientformerv2_s2 |   -   |  0  | 0 | 12.6M    |   1.25G   |
+||
+| EMO_1M  |   -   |  26.2  | 22.5 | 1.3M   |   0.26G   |
+| EMO_2M  |   -   |  48.3  | 40.3 | 2.3M   |   0.44G   |
+| EMO_5M  |   -   |  34.4  | 32.4 | 5.1M   |   0.90G   |
+| EMO_6M  |   -   |  17.0  | 16.3 | 6.1M   |   0.96G   |
+||
+|resnet50 | - | 60.0 | 60.7 | 25.6M | 4.1G |
+
+- SwiftFormer_XS convert error
+```
+RuntimeError: Given groups=56, weight of size [56, 56, 3, 3], expected input[4, 56, 28, 28] to have 3136 channels, but got 56 channels instead
+```
+
+- edgenext_xx_small convert error
+```
+NotImplementedError: Could not run 'quantized::add_scalar' with arguments from the 'CPU' backend. This could be because the operator doesn't exist for this backend, or was omitted during the selective/custom build process (if using custom build). If you are a Facebook employee using PyTorch on mobile, please visit https://fburl.com/ptmfixes for possible resolutions. 'quantized::add_scalar' is only available for these backends: [QuantizedCPU, BackendSelect, Python, FuncTorchDynamicLayerBackMode, Functionalize, Named, Conjugate, Negative, ZeroTensor, ADInplaceOrView, AutogradOther, AutogradCPU, AutogradCUDA, AutogradXLA, AutogradMPS, AutogradXPU, AutogradHPU, AutogradLazy, AutogradMeta, Tracer, AutocastCPU, AutocastCUDA, FuncTorchBatched, FuncTorchVmapMode, Batched, VmapMode, FuncTorchGradWrapper, PythonTLSSnapshot, FuncTorchDynamicLayerFrontMode, PythonDispatcher].
+```
+
+- mobilevitv2_050 convert error
+```
+NotImplementedError: Could not run 'aten::_slow_conv2d_forward' with arguments from the 'QuantizedCPU' backend. This could be because the operator doesn't exist for this backend, or was omitted during the selective/custom build process (if using custom build). If you are a Facebook employee using PyTorch on mobile, please visit https://fburl.com/ptmfixes for possible resolutions. 'aten::_slow_conv2d_forward' is only available for these backends: [CPU, BackendSelect, Python, FuncTorchDynamicLayerBackMode, Functionalize, Named, Conjugate, Negative, ZeroTensor, ADInplaceOrView, AutogradOther, AutogradCPU, AutogradCUDA, AutogradHIP, AutogradXLA, AutogradMPS, AutogradIPU, AutogradXPU, AutogradHPU, AutogradVE, AutogradLazy, AutogradMeta, AutogradMTIA, AutogradPrivateUse1, AutogradPrivateUse2, AutogradPrivateUse3, AutogradNestedTensor, Tracer, AutocastCPU, AutocastCUDA, FuncTorchBatched, FuncTorchVmapMode, Batched, VmapMode, FuncTorchGradWrapper, PythonTLSSnapshot, FuncTorchDynamicLayerFrontMode, PythonDispatcher].
+```
+
+- mobilevit_xx_small convert error
+```bash
+RuntimeError: shape '[3584, 2, 14, 2]' is invalid for input of size 262144
+```
+
+- LeViT_128S convert error
+```bash
+RuntimeError: Output 0 of PermuteBackward0 is a view and its base or another view of its base has been modified inplace. This view is the output of a function that returns multiple views. Such functions do not allow the output views to be modified inplace. You should replace the inplace operation by an out-of-place one.
+```
+
+- mobilenetv3_large_100 convert error
+```bash
+RuntimeError: Error(s) in loading state_dict for QMobileNetV3:
+        Unexpected key(s) in state_dict: "blocks_0_0_bn1.running_mean", "blocks_0_0_bn1.running_var", "blocks_0_0_bn1.num_batches_tracked". 
+        size mismatch for blocks_0_0_bn1.weight: copying a param with shape torch.Size([16]) from checkpoint, the shape in current model is torch.Size([8, 8, 1, 1]).
+        size mismatch for blocks_0_0_bn1.bias: copying a param with shape torch.Size([16]) from checkpoint, the shape in current model is torch.Size([8]).
+```
+</details>
