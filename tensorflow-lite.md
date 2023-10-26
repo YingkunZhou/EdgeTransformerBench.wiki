@@ -833,3 +833,50 @@ converter.target_spec.supported_ops = [tf.lite.OpsSet.EXPERIMENTAL_TFLITE_BUILTI
 
 ## result
 
+<details>
+<summary>CPU FP32 by tinynn conversion</summary>
+
+| Model | Top-1 |  Top-1 <br />//20 est. | Top-1 <br />//50 est. | #params | GMACs
+|:---------------|:----:|:---:|:--:|:--:|:--:|
+| efficientformerv2_s0 |   -   |  76.2  | 75.3 |  3.5M    |   0.40G   |
+| efficientformerv2_s1 |   -   |  78.3  | 74.3 |  6.1M    |   0.65G   |
+| efficientformerv2_s2 |   -   |  82.1  | 80.9 | 12.6M    |   1.25G   |
+||
+| SwiftFormer_XS |   -   |  76.2  | 74.1 | 3.5M   |   0.4G   |
+| SwiftFormer_S  |   -   |  78.4  | 77.4 | 6.1M   |   1.0G   |
+| SwiftFormer_L1 |   -   |  80.6  | 81.2 |12.1M   |   1.6G   |
+||
+| EMO_1M  |   -   |  70.4  | 68.7 | 1.3M   |   0.26G   |
+| EMO_2M  |   -   |  74.5  | 73.9 | 2.3M   |   0.44G   |
+| EMO_5M  |   -   |  78.2  | 77.1 | 5.1M   |   0.90G   |
+| EMO_6M  |   -   |  77.9  | 78.5 | 6.1M   |   0.96G   |
+||
+| edgenext_xx_small  |   -   |  0  | 0 | 1.3M   |   0.26G   |
+| edgenext_x_small   |   -   |  0  | 0 | 2.3M   |   0.54G   |
+| edgenext_small/usi |   -   |  0  | 0 | 5.6M   |   1.26G   |
+||
+| mobilevitv2_050  |   -   |  0  | 0 | 1.4M   |   0.5G   |
+| mobilevitv2_075  |   -   |  0  | 0 | 2.9M   |   1.0G   |
+| mobilevitv2_100  |   -   |  0  | 0 | 4.9M   |   1.8G   |
+| mobilevitv2_125  |   -   |  0  | 0 | 7.5M   |   2.8G   |
+| mobilevitv2_150  |   -   |  0  | 0 |10.6M   |   4.0G   |
+| mobilevitv2_175  |   -   |  0  | 0 |14.3M   |   5.5G   |
+| mobilevitv2_200  |   -   |  0  | 0 |18.4M   |   7.2G   |
+||
+| mobilevit_xx_small  |   -   |  0  | 0 | 1.3M   |   0.36G   |
+| mobilevit_x_small   |   -   |  0  | 0 | 2.3M   |   0.89G   |
+| mobilevit_small     |   -   |  0  | 0 | 5.6M   |   2.0 G   |
+||
+| LeViT_128S     |   -   |  75.9  | 76.1 | 7.8M   |   0.30G   |
+| LeViT_128      |   -   |  79.4  | 78.1 | 9.2M   |   0.41G   |
+| LeViT_192      |   -   |  79.6  | 79.6 | 11 M   |   0.66G   |
+| LeViT_256      |   -   |  81.1  | 81.4 | 19 M   |   1.12G   |
+||
+|resnet50 | - | 79.6 | 81.3 | 25.6M | 4.1G |
+||
+|mobilenetv3_large_100 | - | 75.6 | 75.3 |  5.5M | 0.29G |
+
+tf_efficientnetv2_b0
+> `ERROR (tinynn.converter.base) Unsupported ops: aten::ceil`
+
+</details>
