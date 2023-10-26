@@ -545,7 +545,99 @@ Creating MNN Interpreter: tf_efficientnetv2_b3
 <details>
 <summary>M1 firestorm @ 1 thread @ 3.0GHz tinynn fp32</summary>
 ```bash
-
+INFO: Using num_threads == 1
+Creating tflite runtime interpreter: efficientformerv2_s0
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+(index: 985,  score: 13.800571), (index: 644,  score: 6.719913), (index: 662,  score: 4.357441), 
+[1183 iters] min =  16.89ms max =  25.29ms median =  16.91ms mean =  16.92ms
+Creating tflite runtime interpreter: efficientformerv2_s1
+(index: 985,  score: 11.002513), (index: 892,  score: 5.913536), (index: 794,  score: 5.847847), 
+[746 iters] min =  26.83ms max =  26.89ms median =  26.84ms mean =  26.84ms
+Creating tflite runtime interpreter: efficientformerv2_s2
+(index: 985,  score: 14.202505), (index: 574,  score: 5.209904), (index: 650,  score: 4.950992), 
+[409 iters] min =  48.88ms max =  61.16ms median =  48.90ms mean =  48.93ms
+Creating tflite runtime interpreter: SwiftFormer_XS
+(index: 985,  score: 16.348614), (index: 107,  score: 8.219887), (index: 308,  score: 7.765065), 
+[873 iters] min =  22.91ms max =  22.97ms median =  22.93ms mean =  22.93ms
+Creating tflite runtime interpreter: SwiftFormer_S
+(index: 985,  score: 10.332458), (index: 309,  score: 4.304403), (index: 507,  score: 3.876854), 
+[568 iters] min =  35.21ms max =  35.28ms median =  35.22ms mean =  35.22ms
+Creating tflite runtime interpreter: SwiftFormer_L1
+(index: 985,  score: 13.199683), (index: 310,  score: 4.649525), (index: 309,  score: 4.089820), 
+[362 iters] min =  55.36ms max =  55.44ms median =  55.38ms mean =  55.38ms
+Creating tflite runtime interpreter: EMO_1M
+(index: 985,  score: 9.241662), (index: 328,  score: 7.229661), (index: 619,  score: 6.890592), 
+[1538 iters] min =  12.99ms max =  13.11ms median =  13.01ms mean =  13.01ms
+Creating tflite runtime interpreter: EMO_2M
+(index: 985,  score: 9.554611), (index: 493,  score: 6.152699), (index: 310,  score: 3.873620), 
+[987 iters] min =  20.26ms max =  20.34ms median =  20.28ms mean =  20.28ms
+Creating tflite runtime interpreter: EMO_5M
+(index: 985,  score: 8.625879), (index: 794,  score: 5.527351), (index: 108,  score: 4.698321), 
+[533 iters] min =  37.55ms max =  37.62ms median =  37.57ms mean =  37.57ms
+Creating tflite runtime interpreter: EMO_6M
+(index: 985,  score: 9.466664), (index: 446,  score: 5.847961), (index: 885,  score: 4.761618), 
+[499 iters] min =  40.08ms max =  40.19ms median =  40.10ms mean =  40.10ms
+Creating tflite runtime interpreter: edgenext_xx_small
+(index: 144,  score: 5.642828), (index: 858,  score: 5.068350), (index: 132,  score: 5.017061), 
+[1862 iters] min =  10.72ms max =  10.86ms median =  10.74ms mean =  10.74ms
+Creating tflite runtime interpreter: edgenext_x_small
+(index: 904,  score: 9.758960), (index: 905,  score: 8.679010), (index: 828,  score: 7.538647), 
+[954 iters] min =  20.95ms max =  21.09ms median =  20.98ms mean =  20.98ms
+Creating tflite runtime interpreter: edgenext_small
+(index: 904,  score: 6.315926), (index: 753,  score: 5.907308), (index: 905,  score: 5.188027), 
+[475 iters] min =  42.09ms max =  42.17ms median =  42.13ms mean =  42.13ms
+Creating tflite runtime interpreter: mobilevitv2_050
+(index: 905,  score: 7.073186), (index: 688,  score: 5.798759), (index: 530,  score: 4.821216), 
+[1171 iters] min =  17.08ms max =  17.25ms median =  17.09ms mean =  17.09ms
+Creating tflite runtime interpreter: mobilevitv2_075
+(index: 904,  score: 6.283208), (index: 753,  score: 6.140928), (index: 905,  score: 5.674746), 
+[612 iters] min =  32.66ms max =  32.72ms median =  32.68ms mean =  32.68ms
+Creating tflite runtime interpreter: mobilevitv2_100
+(index: 904,  score: 6.422704), (index: 753,  score: 4.768656), (index: 905,  score: 3.757758), 
+[372 iters] min =  53.76ms max =  53.83ms median =  53.77ms mean =  53.77ms
+Creating tflite runtime interpreter: mobilevitv2_125
+(index: 549,  score: 4.407668), (index: 905,  score: 4.018123), (index: 753,  score: 3.660830), 
+[252 iters] min =  79.62ms max =  79.71ms median =  79.64ms mean =  79.64ms
+Creating tflite runtime interpreter: mobilevitv2_150
+(index: 904,  score: 6.959464), (index: 905,  score: 5.279493), (index: 556,  score: 4.383082), 
+[181 iters] min = 110.97ms max = 111.04ms median = 110.99ms mean = 110.99ms
+Creating tflite runtime interpreter: mobilevitv2_175
+(index: 905,  score: 7.720383), (index: 904,  score: 6.793842), (index: 753,  score: 6.216552), 
+[137 iters] min = 146.93ms max = 147.09ms median = 146.95ms mean = 146.96ms
+Creating tflite runtime interpreter: mobilevitv2_200
+(index: 904,  score: 7.456795), (index: 905,  score: 5.135217), (index: 556,  score: 4.294895), 
+[107 iters] min = 188.46ms max = 188.61ms median = 188.48ms mean = 188.49ms
+Creating tflite runtime interpreter: mobilevit_xx_small
+(index: 905,  score: 9.074959), (index: 581,  score: 7.366666), (index: 530,  score: 6.987810), 
+[1478 iters] min =  13.52ms max =  13.61ms median =  13.53ms mean =  13.53ms
+Creating tflite runtime interpreter: mobilevit_x_small
+(index: 905,  score: 8.960419), (index: 904,  score: 7.904361), (index: 753,  score: 6.592516), 
+[620 iters] min =  32.26ms max =  32.33ms median =  32.27ms mean =  32.27ms
+Creating tflite runtime interpreter: mobilevit_small
+(index: 904,  score: 6.754923), (index: 905,  score: 6.661246), (index: 858,  score: 5.174719), 
+[356 iters] min =  56.26ms max =  56.34ms median =  56.28ms mean =  56.28ms
+Creating tflite runtime interpreter: LeViT_128S
+(index: 985,  score: 8.677929), (index: 868,  score: 8.497841), (index: 446,  score: 7.851535), 
+[1894 iters] min =  10.55ms max =  10.58ms median =  10.56ms mean =  10.56ms
+Creating tflite runtime interpreter: LeViT_128
+(index: 985,  score: 9.898071), (index: 619,  score: 5.420589), (index: 539,  score: 4.751773), 
+[1411 iters] min =  14.17ms max =  14.21ms median =  14.18ms mean =  14.18ms
+Creating tflite runtime interpreter: LeViT_192
+(index: 985,  score: 10.134396), (index: 328,  score: 7.682946), (index: 619,  score: 6.307396), 
+[929 iters] min =  21.52ms max =  21.58ms median =  21.53ms mean =  21.53ms
+Creating tflite runtime interpreter: LeViT_256
+(index: 985,  score: 8.615749), (index: 818,  score: 6.255535), (index: 619,  score: 6.188113), 
+[552 iters] min =  36.22ms max =  36.31ms median =  36.24ms mean =  36.24ms
+Creating tflite runtime interpreter: resnet50
+(index: 985,  score: 7.842050), (index: 652,  score: -3.425980), (index: 439,  score: -4.438686), 
+[164 iters] min = 122.44ms max = 122.57ms median = 122.46ms mean = 122.47ms
+Creating tflite runtime interpreter: mobilenetv3_large_100
+(index: 112,  score: 6.790292), (index: 985,  score: 5.795063), (index: 591,  score: 5.150109), 
+[2509 iters] min =   7.97ms max =   8.04ms median =   7.97ms mean =   7.97ms
+tf_efficientnetv2_b0 model doesn't exist!!!
+tf_efficientnetv2_b1 model doesn't exist!!!
+tf_efficientnetv2_b2 model doesn't exist!!!
+tf_efficientnetv2_b3 model doesn't exist!!!
 ```
 </details>
 
@@ -585,19 +677,38 @@ Creating tflite runtime interpreter: EMO_5M
 Creating tflite runtime interpreter: EMO_6M
 (index: 985,  score: 9.536195), (index: 883,  score: 2.864874), (index: 968,  score: 2.779290), 
 [783 iters] min =  25.53ms max =  25.58ms median =  25.55ms mean =  25.55ms
-edgenext_xx_small model doesn't exist!!!
-edgenext_x_small model doesn't exist!!!
-edgenext_small model doesn't exist!!!
-mobilevitv2_050 model doesn't exist!!!
+Creating tflite runtime interpreter: edgenext_xx_small
+(index: 144,  score: 5.726498), (index: 132,  score: 5.228430), (index: 858,  score: 4.910030), 
+[3219 iters] min =   6.21ms max =   6.30ms median =   6.22ms mean =   6.21ms
+Creating tflite runtime interpreter: edgenext_x_small
+(index: 905,  score: 7.151570), (index: 904,  score: 5.593434), (index: 539,  score: 5.189555), 
+[1820 iters] min =  10.98ms max =  11.17ms median =  10.99ms mean =  10.99ms
+Creating tflite runtime interpreter: edgenext_small
+(index: 905,  score: 7.833123), (index: 753,  score: 5.813052), (index: 904,  score: 4.813413), 
+[1087 iters] min =  18.39ms max =  18.57ms median =  18.40ms mean =  18.41ms
+Creating tflite runtime interpreter: mobilevitv2_050
+(index: 905,  score: 6.351662), (index: 688,  score: 6.100896), (index: 811,  score: 5.178001), 
+[1517 iters] min =  13.17ms max =  24.71ms median =  13.18ms mean =  13.19ms
 mobilevitv2_075 model doesn't exist!!!
 mobilevitv2_100 model doesn't exist!!!
-mobilevitv2_125 model doesn't exist!!!
-mobilevitv2_150 model doesn't exist!!!
-mobilevitv2_175 model doesn't exist!!!
-mobilevitv2_200 model doesn't exist!!!
-mobilevit_xx_small model doesn't exist!!!
-mobilevit_x_small model doesn't exist!!!
-mobilevit_small model doesn't exist!!!
+Creating tflite runtime interpreter: mobilevitv2_150
+(index: 885,  score: 4.623362), (index: 905,  score: 3.750659), (index: 148,  score: 3.582521), 
+[404 iters] min =  49.55ms max =  49.69ms median =  49.57ms mean =  49.57ms
+Creating tflite runtime interpreter: mobilevitv2_175
+(index: 885,  score: 5.663316), (index: 854,  score: 5.009308), (index: 144,  score: 4.522904), 
+[328 iters] min =  61.08ms max =  61.18ms median =  61.11ms mean =  61.11ms
+Creating tflite runtime interpreter: mobilevitv2_200
+(index: 905,  score: 6.786233), (index: 650,  score: 5.424253), (index: 904,  score: 4.502124), 
+[272 iters] min =  73.70ms max =  73.83ms median =  73.73ms mean =  73.73ms
+Creating tflite runtime interpreter: mobilevit_xx_small
+(index: 898,  score: 7.621788), (index: 611,  score: 7.552627), (index: 782,  score: 7.434354), 
+[1802 iters] min =  11.09ms max =  11.21ms median =  11.10ms mean =  11.10ms
+Creating tflite runtime interpreter: mobilevit_x_small
+(index: 905,  score: 10.061533), (index: 904,  score: 8.190913), (index: 818,  score: 6.948528), 
+[874 iters] min =  22.79ms max =  22.94ms median =  22.89ms mean =  22.89ms
+Creating tflite runtime interpreter: mobilevit_small
+(index: 905,  score: 8.444880), (index: 904,  score: 3.538346), (index: 794,  score: 3.359672), 
+[633 iters] min =  31.61ms max =  31.68ms median =  31.63ms mean =  31.63ms
 Creating tflite runtime interpreter: LeViT_128S
 (index: 985,  score: 11.338488), (index: 744,  score: 3.550334), (index: 309,  score: 3.416615), 
 [3751 iters] min =   5.32ms max =   5.46ms median =   5.33ms mean =   5.33ms
