@@ -544,6 +544,7 @@ Creating MNN Interpreter: tf_efficientnetv2_b3
 
 <details>
 <summary>M1 firestorm @ 1 thread @ 3.0GHz tinynn fp32</summary>
+
 ```bash
 INFO: Using num_threads == 1
 Creating tflite runtime interpreter: efficientformerv2_s0
@@ -691,6 +692,7 @@ Creating tflite runtime interpreter: mobilevitv2_050
 [1517 iters] min =  13.17ms max =  24.71ms median =  13.18ms mean =  13.19ms
 mobilevitv2_075 model doesn't exist!!!
 mobilevitv2_100 model doesn't exist!!!
+mobilevitv2_125 model doesn't exist!!!
 Creating tflite runtime interpreter: mobilevitv2_150
 (index: 885,  score: 4.623362), (index: 905,  score: 3.750659), (index: 148,  score: 3.582521), 
 [404 iters] min =  49.55ms max =  49.69ms median =  49.57ms mean =  49.57ms
