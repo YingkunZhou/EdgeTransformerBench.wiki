@@ -838,13 +838,13 @@ converter.target_spec.supported_ops = [tf.lite.OpsSet.EXPERIMENTAL_TFLITE_BUILTI
 
 | Model | Top-1 |  Top-1 <br />//20 est. | Top-1 <br />//50 est. | #params | GMACs
 |:---------------|:----:|:---:|:--:|:--:|:--:|
-| efficientformerv2_s0 |   -   |  76.2  | 75.3 |  3.5M    |   0.40G   |
-| efficientformerv2_s1 |   -   |  78.3  | 74.3 |  6.1M    |   0.65G   |
-| efficientformerv2_s2 |   -   |  82.1  | 80.9 | 12.6M    |   1.25G   |
+| efficientformerv2_s0 |   -   |  75.4  | 75.3 |  3.5M    |   0.40G   |
+| efficientformerv2_s1 |   -   |  77.0  | 74.3 |  6.1M    |   0.65G   |
+| efficientformerv2_s2 |   -   |  81.6  | 80.9 | 12.6M    |   1.25G   |
 ||
-| SwiftFormer_XS |   -   |  76.2  | 74.1 | 3.5M   |   0.4G   |
-| SwiftFormer_S  |   -   |  78.4  | 77.4 | 6.1M   |   1.0G   |
-| SwiftFormer_L1 |   -   |  80.6  | 81.2 |12.1M   |   1.6G   |
+| SwiftFormer_XS |   -   |  75.6  | 74.1 | 3.5M   |   0.4G   |
+| SwiftFormer_S  |   -   |  77.4  | 77.4 | 6.1M   |   1.0G   |
+| SwiftFormer_L1 |   -   |  80.0  | 81.2 |12.1M   |   1.6G   |
 ||
 | EMO_1M  |   -   |  70.4  | 68.7 | 1.3M   |   0.26G   |
 | EMO_2M  |   -   |  74.5  | 73.9 | 2.3M   |   0.44G   |
