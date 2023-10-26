@@ -985,3 +985,49 @@ RuntimeError: Error(s) in loading state_dict for QMobileNetV3:
         size mismatch for blocks_0_0_bn1.bias: copying a param with shape torch.Size([16]) from checkpoint, the shape in current model is torch.Size([8]).
 ```
 </details>
+
+
+<details>
+<summary>CPU dynamic int8 by onnx-tf conversion</summary>
+
+| Model | Top-1 |  Top-1 <br />//20 est. | Top-1 <br />//50 est. | #params | GMACs
+|:---------------|:----:|:---:|:--:|:--:|:--:|
+| efficientformerv2_s0 |   -   |  45.8  | 41.0 |  3.5M    |   0.40G   |
+| efficientformerv2_s1 |   -   |  54.6  | 50.7 |  6.1M    |   0.65G   |
+| efficientformerv2_s2 |   -   |  59.1  | 56.9 | 12.6M    |   1.25G   |
+||
+| SwiftFormer_XS |   -   |  75.6  | 75.1 | 3.5M   |   0.4G   |
+| SwiftFormer_S  |   -   |  77.6  | 78.5 | 6.1M   |   1.0G   |
+| SwiftFormer_L1 |   -   |  80.2  | 81.7 |12.1M   |   1.6G   |
+||
+| edgenext_xx_small  |   -   |  69.4  | 69.2 | 1.3M   |   0.26G   |
+| edgenext_x_small   |   -   |  74.0  | 74.6 | 2.3M   |   0.54G   |
+| edgenext_small/usi |   -   |  80.0  | 80.6 | 5.6M   |   1.26G   |
+||
+| mobilevitv2_050  |   -   |  65.8  | 59.4 | 1.4M   |   0.5G   |
+| mobilevitv2_075  |   -   |  69.9  | 69.1 | 2.9M   |   1.0G   |
+| mobilevitv2_100  |   -   |  67.4  | 66.0 | 4.9M   |   1.8G   |
+| mobilevitv2_125  |   -   |  78.3  | 78.2 | 7.5M   |   2.8G   |
+| mobilevitv2_150  |   -   |  80.6  | 78.8 |10.6M   |   4.0G   |
+| mobilevitv2_175  |   -   |  80.4  | 79.6 |14.3M   |   5.5G   |
+| mobilevitv2_200  |   -   |  67.8  | 63.9 |18.4M   |   7.2G   |
+||
+| mobilevit_xx_small  |   -   |  68.0  | 66.9 | 1.3M   |   0.36G   |
+| mobilevit_x_small   |   -   |  48.3  | 43.8 | 2.3M   |   0.89G   |
+| mobilevit_small     |   -   |  73.7  | 74.7 | 5.6M   |   2.0 G   |
+||
+| LeViT_128S     |   -   |  72.8  | 72.8 | 7.8M   |   0.30G   |
+| LeViT_128      |   -   |  77.1  | 76.3 | 9.2M   |   0.41G   |
+| LeViT_192      |   -   |  78.5  | 77.9 | 11 M   |   0.66G   |
+| LeViT_256      |   -   |  78.6  | 78.6 | 19 M   |   1.12G   |
+||
+|resnet50 | - | 79.7 | 80.3 | 25.6M | 4.1G |
+||
+|mobilenetv3_large_100 | - | 75.1 | 73.9 |  5.5M | 0.29G |
+|tf_efficientnetv2_b0  | - | 78.2 | 77.0 |  7.1M | 0.72G |
+|tf_efficientnetv2_b1  | - | 79.2 | 79.2 |  8.1M | 1.2G |
+|tf_efficientnetv2_b2  | - | 81.6 | 80.3 | 10.1M | 1.7G |
+|tf_efficientnetv2_b3  | - | 81.3 | 82.6 | 14.4M | 3.0G |
+
+</details>
+
