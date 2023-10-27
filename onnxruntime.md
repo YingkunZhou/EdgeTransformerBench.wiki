@@ -152,13 +152,24 @@ python -m onnxruntime.quantization.shape_inference --help
 - 静态量化方法首先使用一组称为校准数据的输入运行模型。在这些运行期间，我们计算每次激活的量化参数。这些量化参数作为常量写入量化模型，并用于所有输入。我们的量化工具支持三种校准方法：最小最大值、熵和百分位数。详情请参阅 `calibrate.py` 。
 
 动态量化和静态量化之间的主要区别在于如何计算激活的规模和零点。对于静态量化，它们是使用校准数据集预先（离线）计算的。因此，激活在每次正向传递期间具有相同的刻度和零点。对于动态量化，它们是动态计算的（在线），并且特定于每个正向传递。因此，它们更准确，但引入了额外的计算开销。
-> 通常，建议对 RNN 和基于变压器的模型使用动态量化，对 CNN 模型使用静态量化。
+
+> **通常，建议对 RNN 和基于变压器的模型使用动态量化，对 CNN 模型使用静态量化。**
+
+[NOT_IMPLEMENTED : Could not find an implementation for ConvInteger(10) node with name 'Conv_0_quant'](https://github.com/microsoft/onnxruntime/issues/15888)
+
+但是天有不测风云，onnxruntime的dynamic的量化是专门为transeformer设计的！！！conv跑不通！！！
 
 > 如果训练后量化方法都无法达到准确性目标，则可以尝试使用量化感知训练 （QAT） 重新训练模型。ONNX 运行时目前不提供重新训练，但可以使用原始框架重新训练模型，并将其转换回 ONNX。
 
 量化值的宽度为 8 位，可以是有符号 （int8） 或无符号 （uint8）。我们可以分别选择激活的符号性和权重，因此数据格式可以是（激活：uint8，权重：uint8），（激活：uint8，权重：int8）等。让我们使用 U8U8 作为 （激活： uint8， weights： uint8）， U8S8 for （激活： uint8， weights： int8） 的简写，以及类似 S8U8 和 S8S8 用于其余两种格式。
 
 > CPU 上的 ONNX 运行时量化可以运行 U8U8、U8S8 和 S8S8。带 QDQ 的 S8S8 是默认设置，可在性能和准确性之间取得平衡。它应该是首选。只有在精度下降很多的情况下，您才能尝试U8U8。请注意，带有 QOperator 的 S8S8 在 x86-64 CPU 上会很慢，一般应避免使用。GPU 上的 ONNX 运行时量化仅支持 S8S8。
+
+### Transformer-based models
+
+There are specific optimizations for transformer-based models, such as QAttention for quantization of attention layers. In order to leverage these optimizations, you need to optimize your models using the [Transformer Model Optimization Tool](https://github.com/microsoft/onnxruntime/tree/main/onnxruntime/python/tools/transformers) before quantizing the model.
+
+This [notebook](https://github.com/microsoft/onnxruntime-inference-examples/tree/main/quantization/notebooks/bert) demonstrates the process.
 
 ### misc
 
