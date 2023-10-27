@@ -987,7 +987,7 @@ RuntimeError: Error(s) in loading state_dict for QMobileNetV3:
 </details>
 
 <details>
-<summary>CPU fp32 by onnx-tf conversion</summary>
+<summary>CPU fp32/fp16/bf16 by onnx-tf conversion</summary>
 
 | Model | Top-1 |  Top-1 <br />//20 est. | Top-1 <br />//50 est. | #params | GMACs
 |:---------------|:----:|:---:|:--:|:--:|:--:|
