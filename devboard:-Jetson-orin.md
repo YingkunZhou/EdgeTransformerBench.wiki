@@ -1489,6 +1489,64 @@ tf_efficientnetv2_b3 model doesn't exist!!!
 </details>
 
 <details>
+<summary>cortex-A78 @ 1 thread @ 2.2GHz tinynn ptq int8 *fake*</summary>
+
+```bash
+INFO: Using num_threads == 1
+Creating tflite runtime interpreter: efficientformerv2_s0
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+(index: 990,  score: 15.554351), (index: 957,  score: 15.554351), (index: 956,  score: 15.554351), 
+[634 iters] min =  30.69ms max =  32.47ms median =  31.60ms mean =  31.55ms
+Creating tflite runtime interpreter: efficientformerv2_s1
+(index: 910,  score: 14.773200), (index: 892,  score: 14.773200), (index: 641,  score: 14.773200), 
+[427 iters] min =  45.55ms max =  48.61ms median =  46.99ms mean =  46.90ms
+Creating tflite runtime interpreter: efficientformerv2_s2
+(index: 819,  score: 13.587024), (index: 818,  score: 13.587024), (index: 785,  score: 12.763567), 
+[265 iters] min =  73.84ms max =  77.41ms median =  75.73ms mean =  75.60ms
+SwiftFormer_XS model doesn't exist!!!
+SwiftFormer_S model doesn't exist!!!
+SwiftFormer_L1 model doesn't exist!!!
+Creating tflite runtime interpreter: EMO_1M
+(index: 985,  score: 11.310929), (index: 108,  score: 6.861964), (index: 310,  score: 5.504652), 
+[968 iters] min =  20.40ms max =  20.92ms median =  20.68ms mean =  20.66ms
+Creating tflite runtime interpreter: EMO_2M
+(index: 985,  score: 9.640327), (index: 883,  score: 3.666040), (index: 712,  score: 3.530261), 
+[664 iters] min =  29.69ms max =  30.48ms median =  30.18ms mean =  30.15ms
+Creating tflite runtime interpreter: EMO_5M
+(index: 985,  score: 5.184752), (index: 506,  score: 3.923597), (index: 644,  score: 3.573275), 
+[419 iters] min =  46.99ms max =  48.21ms median =  47.82ms mean =  47.75ms
+Creating tflite runtime interpreter: EMO_6M
+(index: 985,  score: 6.443181), (index: 905,  score: 3.692160), (index: 971,  score: 3.474974), 
+[393 iters] min =  50.04ms max =  54.44ms median =  50.96ms mean =  50.97ms
+edgenext_xx_small model doesn't exist!!!
+edgenext_x_small model doesn't exist!!!
+edgenext_small model doesn't exist!!!
+mobilevitv2_050 model doesn't exist!!!
+mobilevitv2_075 model doesn't exist!!!
+mobilevitv2_100 model doesn't exist!!!
+mobilevitv2_125 model doesn't exist!!!
+mobilevitv2_150 model doesn't exist!!!
+mobilevitv2_175 model doesn't exist!!!
+mobilevitv2_200 model doesn't exist!!!
+mobilevit_xx_small model doesn't exist!!!
+mobilevit_x_small model doesn't exist!!!
+mobilevit_small model doesn't exist!!!
+LeViT_128S model doesn't exist!!!
+LeViT_128 model doesn't exist!!!
+LeViT_192 model doesn't exist!!!
+LeViT_256 model doesn't exist!!!
+Creating tflite runtime interpreter: resnet50
+(index: 985,  score: 5.906343), (index: 310,  score: -4.200066), (index: 308,  score: -4.725074), 
+[257 iters] min =  76.13ms max =  80.59ms median =  78.01ms mean =  77.97ms
+mobilenetv3_large_100 model doesn't exist!!!
+tf_efficientnetv2_b0 model doesn't exist!!!
+tf_efficientnetv2_b1 model doesn't exist!!!
+tf_efficientnetv2_b2 model doesn't exist!!!
+tf_efficientnetv2_b3 model doesn't exist!!!
+```
+</details>
+
+<details>
 <summary>cortex-A78 @ 1 thread @ 2.2GHz onnx-tf dynamic int8, which will use QSymmS8</summary>
 
 ```bash
