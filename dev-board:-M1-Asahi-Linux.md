@@ -795,7 +795,7 @@ tf_efficientnetv2_b3 model doesn't exist!!!
 </details>
 
 <details>
-<summary>M1 firestorm @ 1 thread @ 3.0GHz onnx-tf fp32</summary>
+<summary>M1 firestorm @ 1 thread @ 3.0GHz onnx-tf fp32/fp16/bf16</summary>
 
 ```bash
 INFO: Using num_threads == 1
