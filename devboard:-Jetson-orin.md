@@ -651,31 +651,44 @@ INFO: Using CPU backend
 INFO: Using num_threads == 1
 The device support i8sdot:1, support fp16:1, support i8mm: 0
 Creating MNN Interpreter: efficientformerv2_s0
-efficientformerv2_s0 model doesn't exist!!!
+(index: 999,  score: nan), (index: 998,  score: nan), (index: 997,  score: nan), 
+[953 iters] min =  20.57ms max =  30.35ms median =  20.96ms mean =  21.00ms
 Creating MNN Interpreter: efficientformerv2_s1
-efficientformerv2_s1 model doesn't exist!!!
+(index: 999,  score: nan), (index: 998,  score: nan), (index: 997,  score: nan), 
+[624 iters] min =  31.58ms max =  38.92ms median =  32.11ms mean =  32.10ms
 Creating MNN Interpreter: efficientformerv2_s2
-efficientformerv2_s2 model doesn't exist!!!
+(index: 999,  score: nan), (index: 998,  score: nan), (index: 997,  score: nan), 
+[354 iters] min =  55.72ms max =  59.22ms median =  56.57ms mean =  56.62ms
 Creating MNN Interpreter: SwiftFormer_XS
-SwiftFormer_XS model doesn't exist!!!
+(index: 999,  score: nan), (index: 998,  score: nan), (index: 997,  score: nan), 
+[687 iters] min =  28.45ms max =  33.06ms median =  29.08ms mean =  29.12ms
 Creating MNN Interpreter: SwiftFormer_S
-SwiftFormer_S model doesn't exist!!!
+(index: 999,  score: nan), (index: 998,  score: nan), (index: 997,  score: nan), 
+[475 iters] min =  41.45ms max =  42.61ms median =  42.21ms mean =  42.16ms
 Creating MNN Interpreter: SwiftFormer_L1
-SwiftFormer_L1 model doesn't exist!!!
+(index: 999,  score: nan), (index: 998,  score: nan), (index: 997,  score: nan), 
+[315 iters] min =  62.73ms max =  64.32ms median =  63.74ms mean =  63.68ms
 Creating MNN Interpreter: EMO_1M
-EMO_1M model doesn't exist!!!
+(index: 999,  score: nan), (index: 998,  score: nan), (index: 997,  score: nan), 
+[749 iters] min =  26.10ms max =  27.16ms median =  26.74ms mean =  26.72ms
 Creating MNN Interpreter: EMO_2M
-EMO_2M model doesn't exist!!!
+(index: 999,  score: nan), (index: 998,  score: nan), (index: 997,  score: nan), 
+[520 iters] min =  37.51ms max =  44.80ms median =  38.49ms mean =  38.46ms
 Creating MNN Interpreter: EMO_5M
-EMO_5M model doesn't exist!!!
+(index: 999,  score: nan), (index: 998,  score: nan), (index: 997,  score: nan), 
+[325 iters] min =  60.24ms max =  69.30ms median =  61.68ms mean =  61.68ms
 Creating MNN Interpreter: EMO_6M
-EMO_6M model doesn't exist!!!
+(index: 999,  score: nan), (index: 998,  score: nan), (index: 997,  score: nan), 
+[306 iters] min =  64.01ms max =  70.23ms median =  65.38ms mean =  65.56ms
 Creating MNN Interpreter: edgenext_xx_small
-edgenext_xx_small model doesn't exist!!!
+(index: 999,  score: nan), (index: 998,  score: nan), (index: 997,  score: nan), 
+[1279 iters] min =  15.19ms max =  19.02ms median =  15.60ms mean =  15.64ms
 Creating MNN Interpreter: edgenext_x_small
-edgenext_x_small model doesn't exist!!!
+(index: 999,  score: nan), (index: 998,  score: nan), (index: 997,  score: nan), 
+[682 iters] min =  28.83ms max =  29.79ms median =  29.40ms mean =  29.36ms
 Creating MNN Interpreter: edgenext_small
-edgenext_small model doesn't exist!!!
+(index: 999,  score: nan), (index: 998,  score: nan), (index: 997,  score: nan), 
+[351 iters] min =  56.36ms max =  57.64ms median =  57.17ms mean =  57.11ms
 Creating MNN Interpreter: mobilevitv2_050
 (index: 985,  score: 8.265625), (index: 309,  score: 2.619141), (index: 584,  score: 2.359375), 
 [514 iters] min =  38.00ms max =  42.36ms median =  38.91ms mean =  38.97ms
