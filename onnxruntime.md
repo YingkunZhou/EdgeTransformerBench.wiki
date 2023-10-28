@@ -245,7 +245,33 @@ This [notebook](https://github.com/microsoft/onnxruntime-inference-examples/tree
 |tf_efficientnetv2_b1  | - | 76.0 | 73.3 |  8.1M | 1.2G |
 |tf_efficientnetv2_b2  | - | 74.2 | 71.1 | 10.1M | 1.7G |
 |tf_efficientnetv2_b3  | - | 76.9 | 75.1 | 14.4M | 3.0G |
+
+- EMO
+```bash
+python -m onnxruntime.quantization.preprocess --input .onnx/fp32/EMO_1M.onnx --output .onnx/prep/EMO_1M.onnx
+Exception: Incomplete symbolic shape inference
+```
+
+- edgenext
+```bash
+python -m onnxruntime.quantization.preprocess --input .onnx/fp32/edgenext_xx_small.onnx --output .onnx/prep/edgenext_xx_small.onnx
+assert cls_type in ["tensor_type", "sequence_type"]
+```
+
+- LeViT
+```bash
+python -m onnxruntime.quantization.preprocess --input .onnx/fp32/LeViT_128S.onnx --output .onnx/prep/LeViT_128S.onnx
+assert int(map_to) == int(s)
+```
 </details>
+
+- mobilevitv2
+
+```bash
+python python/onnx-quant.py --only-convert 050 --format int8
+channel_count = weights.shape[channel_axis]
+IndexError: tuple index out of range
+```
 
 ### misc
 
