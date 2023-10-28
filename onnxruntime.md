@@ -263,7 +263,6 @@ assert cls_type in ["tensor_type", "sequence_type"]
 python -m onnxruntime.quantization.preprocess --input .onnx/fp32/LeViT_128S.onnx --output .onnx/prep/LeViT_128S.onnx
 assert int(map_to) == int(s)
 ```
-</details>
 
 - mobilevitv2
 
@@ -272,6 +271,8 @@ python python/onnx-quant.py --only-convert 050 --format int8
 channel_count = weights.shape[channel_axis]
 IndexError: tuple index out of range
 ```
+</details>
+
 
 ### misc
 
