@@ -178,11 +178,11 @@ This [notebook](https://github.com/microsoft/onnxruntime-inference-examples/tree
 
 | Model | Top-1 |  Top-1 <br />//20 est. | Top-1 <br />//50 est. | #params | GMACs
 |:---------------|:----:|:---:|:--:|:--:|:--:|
-| efficientformerv2_s0 |   -   |  76.2  | 76.1 |  3.5M    |   0.40G   |
-| efficientformerv2_s1 |   -   |  78.3  | 79.8 |  6.1M    |   0.65G   |
+| efficientformerv2_s0 |   -   |  76.3  | 76.0 |  3.5M    |   0.40G   |
+| efficientformerv2_s1 |   -   |  78.8  | 79.6 |  6.1M    |   0.65G   |
 | efficientformerv2_s2 |   -   |  82.1  | 82.0 | 12.6M    |   1.25G   |
 ||
-| SwiftFormer_XS |   -   |  76.2  | 75.1 | 3.5M   |   0.4G   |
+| SwiftFormer_XS |   -   |  76.2  | 75.2 | 3.5M   |   0.4G   |
 | SwiftFormer_S  |   -   |  78.4  | 78.2 | 6.1M   |   1.0G   |
 | SwiftFormer_L1 |   -   |  80.6  | 81.8 |12.1M   |   1.6G   |
 ||
@@ -192,7 +192,7 @@ This [notebook](https://github.com/microsoft/onnxruntime-inference-examples/tree
 | EMO_6M  |   -   |  79.1  | 78.1 | 6.1M   |   0.96G   |
 ||
 | edgenext_xx_small  |   -   |  70.8  | 70.7 | 1.3M   |   0.26G   |
-| edgenext_x_small   |   -   |  74.8  | 74.7 | 2.3M   |   0.54G   |
+| edgenext_x_small   |   -   |  74.8  | 74.8 | 2.3M   |   0.54G   |
 | edgenext_small/usi |   -   |  80.6  | 79.9 | 5.6M   |   1.26G   |
 ||
 | mobilevitv2_050  |   -   |  69.9  | 66.6 | 1.4M   |   0.5G   |
@@ -219,6 +219,32 @@ This [notebook](https://github.com/microsoft/onnxruntime-inference-examples/tree
 |tf_efficientnetv2_b1  | - | 79.4 | 79.2 |  8.1M | 1.2G |
 |tf_efficientnetv2_b2  | - | 81.7 | 80.4 | 10.1M | 1.7G |
 |tf_efficientnetv2_b3  | - | 81.8 | 82.3 | 14.4M | 3.0G |
+</details>
+
+<details>
+<summary>CPU static int8</summary>
+
+| Model | Top-1 |  Top-1 <br />//20 est. | Top-1 <br />//50 est. | #params | GMACs
+|:---------------|:----:|:---:|:--:|:--:|:--:|
+| efficientformerv2_s0 |   -   |  0  | 0 |  3.5M    |   0.40G   |
+| efficientformerv2_s1 |   -   |  4.2  | 3.2 |  6.1M    |   0.65G   |
+| efficientformerv2_s2 |   -   |  0.6  | 0.2 | 12.6M    |   1.25G   |
+||
+| SwiftFormer_XS |   -   |  48.7  | 44.8 | 3.5M   |   0.4G   |
+| SwiftFormer_S  |   -   |  36.3  | 32.2 | 6.1M   |   1.0G   |
+| SwiftFormer_L1 |   -   |  53.1  | 44.8 |12.1M   |   1.6G   |
+||
+| mobilevit_xx_small  |   -   |  0  | 0.5 | 1.3M   |   0.36G   |
+| mobilevit_x_small   |   -   |  3.9  | 3.2 | 2.3M   |   0.89G   |
+| mobilevit_small     |   -   |  11.8  | 8.5 | 5.6M   |   2.0 G   |
+||
+|resnet50 | - | 79.1 | 80.2 | 25.6M | 4.1G |
+||
+|mobilenetv3_large_100 | - | 66.7 | 62.2 |  5.5M | 0.29G |
+|tf_efficientnetv2_b0  | - | 75.5 | 74.5 |  7.1M | 0.72G |
+|tf_efficientnetv2_b1  | - | 76.0 | 73.3 |  8.1M | 1.2G |
+|tf_efficientnetv2_b2  | - | 74.2 | 71.1 | 10.1M | 1.7G |
+|tf_efficientnetv2_b3  | - | 76.9 | 75.1 | 14.4M | 3.0G |
 </details>
 
 ### misc
