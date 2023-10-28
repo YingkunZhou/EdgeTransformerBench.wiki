@@ -174,7 +174,7 @@ This [notebook](https://github.com/microsoft/onnxruntime-inference-examples/tree
 ## result
 
 <details>
-<summary>CPU FP32</summary>
+<summary>CPU FP32/FP16(only for resnet50/LeViT)</summary>
 
 | Model | Top-1 |  Top-1 <br />//20 est. | Top-1 <br />//50 est. | #params | GMACs
 |:---------------|:----:|:---:|:--:|:--:|:--:|
