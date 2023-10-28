@@ -1882,6 +1882,178 @@ Creating onnx runtime session: tf_efficientnetv2_b3
 </details>
 
 <details>
+<summary>cortex-A78 @ 1 thread @ 2.2GHz static fp16?!</summary>
+
+只有LeViT/resnet50是正常的，但是LeViT系列性能大降，只有resnet50出现了性能提升
+
+```bash
+INFO: Using num_threads == 1
+INFO: Using CPU backend
+Creating onnx runtime session: efficientformerv2_s0
+(index: 375,  score: 312.645630), (index: 270,  score: 310.344360), (index: 625,  score: 308.174011), 
+[319 iters] min =  60.57ms max =  63.47ms median =  62.93ms mean =  62.79ms
+Creating onnx runtime session: efficientformerv2_s1
+(index: 110,  score: 3713.058594), (index: 519,  score: 3310.613281), (index: 798,  score: 3293.118652), 
+[215 iters] min =  90.24ms max =  94.11ms median =  93.60ms mean =  93.41ms
+Creating onnx runtime session: efficientformerv2_s2
+(index: 68,  score: 1192.941772), (index: 238,  score: 1122.094238), (index: 542,  score: 1113.852417), 
+[132 iters] min = 147.54ms max = 154.09ms median = 152.59ms mean = 152.21ms
+Creating onnx runtime session: SwiftFormer_XS
+(index: 723,  score: 6.027040), (index: 721,  score: 5.818944), (index: 879,  score: 5.662380), 
+[304 iters] min =  63.47ms max =  66.52ms median =  66.00ms mean =  65.83ms
+Creating onnx runtime session: SwiftFormer_S
+(index: 408,  score: 896.605103), (index: 207,  score: 866.244507), (index: 205,  score: 807.019104), 
+[228 iters] min =  85.17ms max =  88.95ms median =  88.38ms mean =  88.10ms
+Creating onnx runtime session: SwiftFormer_L1
+(index: 904,  score: 8.103521), (index: 828,  score: 6.649522), (index: 555,  score: 6.419710), 
+[152 iters] min = 127.93ms max = 133.21ms median = 132.31ms mean = 132.02ms
+Creating onnx runtime session: EMO_1M
+(index: 363,  score: 7.078125), (index: 328,  score: 5.394531), (index: 769,  score: 5.242188), 
+[403 iters] min =  48.11ms max =  50.42ms median =  49.84ms mean =  49.74ms
+Creating onnx runtime session: EMO_2M
+(index: 699,  score: 3.312500), (index: 520,  score: 3.267578), (index: 488,  score: 3.097656), 
+[282 iters] min =  68.79ms max =  72.36ms median =  71.24ms mean =  71.13ms
+Creating onnx runtime session: EMO_5M
+(index: 741,  score: 5.875000), (index: 846,  score: 5.621094), (index: 885,  score: 5.074219), 
+[174 iters] min = 111.14ms max = 116.15ms median = 115.46ms mean = 115.16ms
+Creating onnx runtime session: EMO_6M
+(index: 983,  score: 2.837891), (index: 2,  score: 2.804688), (index: 147,  score: 2.763672), 
+[164 iters] min = 117.81ms max = 123.16ms median = 122.49ms mean = 122.22ms
+Creating onnx runtime session: edgenext_xx_small
+2023-10-28 11:38:31.240536104 [W:onnxruntime:, constant_folding.cc:214 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Add node '/stages.1/stages.1.1/pos_embd/Add_1'
+2023-10-28 11:38:31.240936373 [W:onnxruntime:, constant_folding.cc:214 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Add node '/stages.1/stages.1.1/pos_embd/Add'
+2023-10-28 11:38:31.260037294 [W:onnxruntime:, constant_folding.cc:214 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Add node '/stages.1/stages.1.1/pos_embd/Add_1'
+2023-10-28 11:38:31.260121968 [W:onnxruntime:, constant_folding.cc:214 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Add node '/stages.1/stages.1.1/pos_embd/Add'
+2023-10-28 11:38:31.267220135 [W:onnxruntime:, constant_folding.cc:214 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Add node '/stages.1/stages.1.1/pos_embd/Add_1'
+2023-10-28 11:38:31.267296138 [W:onnxruntime:, constant_folding.cc:214 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Add node '/stages.1/stages.1.1/pos_embd/Add'
+2023-10-28 11:38:31.274348799 [W:onnxruntime:, constant_folding.cc:214 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Add node '/stages.1/stages.1.1/pos_embd/Add_1'
+2023-10-28 11:38:31.274425410 [W:onnxruntime:, constant_folding.cc:214 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Add node '/stages.1/stages.1.1/pos_embd/Add'
+2023-10-28 11:38:31.281498616 [W:onnxruntime:, constant_folding.cc:214 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Add node '/stages.1/stages.1.1/pos_embd/Add_1'
+2023-10-28 11:38:31.281570138 [W:onnxruntime:, constant_folding.cc:214 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Add node '/stages.1/stages.1.1/pos_embd/Add'
+2023-10-28 11:38:31.288618063 [W:onnxruntime:, constant_folding.cc:214 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Add node '/stages.1/stages.1.1/pos_embd/Add_1'
+2023-10-28 11:38:31.288694930 [W:onnxruntime:, constant_folding.cc:214 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Add node '/stages.1/stages.1.1/pos_embd/Add'
+2023-10-28 11:38:31.295689317 [W:onnxruntime:, constant_folding.cc:214 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Add node '/stages.1/stages.1.1/pos_embd/Add_1'
+2023-10-28 11:38:31.295761512 [W:onnxruntime:, constant_folding.cc:214 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Add node '/stages.1/stages.1.1/pos_embd/Add'
+2023-10-28 11:38:31.302783516 [W:onnxruntime:, constant_folding.cc:214 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Add node '/stages.1/stages.1.1/pos_embd/Add_1'
+2023-10-28 11:38:31.302856190 [W:onnxruntime:, constant_folding.cc:214 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Add node '/stages.1/stages.1.1/pos_embd/Add'
+2023-10-28 11:38:31.309880530 [W:onnxruntime:, constant_folding.cc:214 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Add node '/stages.1/stages.1.1/pos_embd/Add_1'
+2023-10-28 11:38:31.309949429 [W:onnxruntime:, constant_folding.cc:214 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Add node '/stages.1/stages.1.1/pos_embd/Add'
+2023-10-28 11:38:31.316873030 [W:onnxruntime:, constant_folding.cc:214 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Add node '/stages.1/stages.1.1/pos_embd/Add_1'
+2023-10-28 11:38:31.316972681 [W:onnxruntime:, constant_folding.cc:214 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Add node '/stages.1/stages.1.1/pos_embd/Add'
+(index: 818,  score: 6.308594), (index: 819,  score: 6.007812), (index: 898,  score: 5.937500), 
+[419 iters] min =  46.43ms max =  48.45ms median =  47.86ms mean =  47.78ms
+Creating onnx runtime session: edgenext_x_small
+2023-10-28 11:38:56.593773458 [W:onnxruntime:, constant_folding.cc:214 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Add node '/stages.1/stages.1.2/pos_embd/Add_1'
+2023-10-28 11:38:56.594107998 [W:onnxruntime:, constant_folding.cc:214 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Add node '/stages.1/stages.1.2/pos_embd/Add'
+2023-10-28 11:38:56.617526908 [W:onnxruntime:, constant_folding.cc:214 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Add node '/stages.1/stages.1.2/pos_embd/Add_1'
+2023-10-28 11:38:56.617604927 [W:onnxruntime:, constant_folding.cc:214 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Add node '/stages.1/stages.1.2/pos_embd/Add'
+2023-10-28 11:38:56.626604754 [W:onnxruntime:, constant_folding.cc:214 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Add node '/stages.1/stages.1.2/pos_embd/Add_1'
+2023-10-28 11:38:56.626685620 [W:onnxruntime:, constant_folding.cc:214 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Add node '/stages.1/stages.1.2/pos_embd/Add'
+2023-10-28 11:38:56.635602212 [W:onnxruntime:, constant_folding.cc:214 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Add node '/stages.1/stages.1.2/pos_embd/Add_1'
+2023-10-28 11:38:56.635680679 [W:onnxruntime:, constant_folding.cc:214 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Add node '/stages.1/stages.1.2/pos_embd/Add'
+2023-10-28 11:38:56.644585623 [W:onnxruntime:, constant_folding.cc:214 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Add node '/stages.1/stages.1.2/pos_embd/Add_1'
+2023-10-28 11:38:56.644662969 [W:onnxruntime:, constant_folding.cc:214 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Add node '/stages.1/stages.1.2/pos_embd/Add'
+2023-10-28 11:38:56.653569833 [W:onnxruntime:, constant_folding.cc:214 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Add node '/stages.1/stages.1.2/pos_embd/Add_1'
+2023-10-28 11:38:56.653643179 [W:onnxruntime:, constant_folding.cc:214 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Add node '/stages.1/stages.1.2/pos_embd/Add'
+2023-10-28 11:38:56.662542587 [W:onnxruntime:, constant_folding.cc:214 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Add node '/stages.1/stages.1.2/pos_embd/Add_1'
+2023-10-28 11:38:56.662617341 [W:onnxruntime:, constant_folding.cc:214 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Add node '/stages.1/stages.1.2/pos_embd/Add'
+2023-10-28 11:38:56.671522733 [W:onnxruntime:, constant_folding.cc:214 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Add node '/stages.1/stages.1.2/pos_embd/Add_1'
+2023-10-28 11:38:56.671598672 [W:onnxruntime:, constant_folding.cc:214 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Add node '/stages.1/stages.1.2/pos_embd/Add'
+2023-10-28 11:38:56.680509631 [W:onnxruntime:, constant_folding.cc:214 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Add node '/stages.1/stages.1.2/pos_embd/Add_1'
+2023-10-28 11:38:56.680588930 [W:onnxruntime:, constant_folding.cc:214 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Add node '/stages.1/stages.1.2/pos_embd/Add'
+2023-10-28 11:38:56.689508818 [W:onnxruntime:, constant_folding.cc:214 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Add node '/stages.1/stages.1.2/pos_embd/Add_1'
+2023-10-28 11:38:56.689582101 [W:onnxruntime:, constant_folding.cc:214 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Add node '/stages.1/stages.1.2/pos_embd/Add'
+(index: 349,  score: 5.171875), (index: 851,  score: 4.894531), (index: 473,  score: 4.738281), 
+[233 iters] min =  83.38ms max =  86.64ms median =  85.96ms mean =  85.84ms
+Creating onnx runtime session: edgenext_small
+2023-10-28 11:39:22.034059509 [W:onnxruntime:, constant_folding.cc:214 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Add node '/stages.1/stages.1.2/pos_embd/Add_1'
+2023-10-28 11:39:22.034410208 [W:onnxruntime:, constant_folding.cc:214 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Add node '/stages.1/stages.1.2/pos_embd/Add'
+2023-10-28 11:39:22.057924402 [W:onnxruntime:, constant_folding.cc:214 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Add node '/stages.1/stages.1.2/pos_embd/Add_1'
+2023-10-28 11:39:22.058011829 [W:onnxruntime:, constant_folding.cc:214 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Add node '/stages.1/stages.1.2/pos_embd/Add'
+2023-10-28 11:39:22.066811867 [W:onnxruntime:, constant_folding.cc:214 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Add node '/stages.1/stages.1.2/pos_embd/Add_1'
+2023-10-28 11:39:22.066890142 [W:onnxruntime:, constant_folding.cc:214 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Add node '/stages.1/stages.1.2/pos_embd/Add'
+2023-10-28 11:39:22.075668611 [W:onnxruntime:, constant_folding.cc:214 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Add node '/stages.1/stages.1.2/pos_embd/Add_1'
+2023-10-28 11:39:22.075745702 [W:onnxruntime:, constant_folding.cc:214 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Add node '/stages.1/stages.1.2/pos_embd/Add'
+2023-10-28 11:39:22.084541580 [W:onnxruntime:, constant_folding.cc:214 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Add node '/stages.1/stages.1.2/pos_embd/Add_1'
+2023-10-28 11:39:22.084617423 [W:onnxruntime:, constant_folding.cc:214 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Add node '/stages.1/stages.1.2/pos_embd/Add'
+2023-10-28 11:39:22.093414805 [W:onnxruntime:, constant_folding.cc:214 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Add node '/stages.1/stages.1.2/pos_embd/Add_1'
+2023-10-28 11:39:22.093490455 [W:onnxruntime:, constant_folding.cc:214 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Add node '/stages.1/stages.1.2/pos_embd/Add'
+2023-10-28 11:39:22.102308254 [W:onnxruntime:, constant_folding.cc:214 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Add node '/stages.1/stages.1.2/pos_embd/Add_1'
+2023-10-28 11:39:22.102390177 [W:onnxruntime:, constant_folding.cc:214 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Add node '/stages.1/stages.1.2/pos_embd/Add'
+2023-10-28 11:39:22.111261065 [W:onnxruntime:, constant_folding.cc:214 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Add node '/stages.1/stages.1.2/pos_embd/Add_1'
+2023-10-28 11:39:22.111336396 [W:onnxruntime:, constant_folding.cc:214 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Add node '/stages.1/stages.1.2/pos_embd/Add'
+2023-10-28 11:39:22.120235381 [W:onnxruntime:, constant_folding.cc:214 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Add node '/stages.1/stages.1.2/pos_embd/Add_1'
+2023-10-28 11:39:22.120313400 [W:onnxruntime:, constant_folding.cc:214 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Add node '/stages.1/stages.1.2/pos_embd/Add'
+2023-10-28 11:39:22.129164223 [W:onnxruntime:, constant_folding.cc:214 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Add node '/stages.1/stages.1.2/pos_embd/Add_1'
+2023-10-28 11:39:22.129236130 [W:onnxruntime:, constant_folding.cc:214 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Add node '/stages.1/stages.1.2/pos_embd/Add'
+(index: 968,  score: 3.546875), (index: 103,  score: 2.960938), (index: 68,  score: 2.880859), 
+[128 iters] min = 152.10ms max = 158.37ms median = 157.26ms mean = 156.89ms
+Creating onnx runtime session: mobilevitv2_050
+(index: 971,  score: 5.484375), (index: 111,  score: 4.992188), (index: 892,  score: 4.632812), 
+[367 iters] min =  52.86ms max =  58.67ms median =  54.52ms mean =  54.51ms
+Creating onnx runtime session: mobilevitv2_075
+(index: 559,  score: 8.578125), (index: 646,  score: 5.570312), (index: 506,  score: 4.902344), 
+[219 iters] min =  89.01ms max =  92.89ms median =  91.82ms mean =  91.67ms
+Creating onnx runtime session: mobilevitv2_100
+(index: 677,  score: 4.464844), (index: 733,  score: 4.078125), (index: 765,  score: 3.970703), 
+[145 iters] min = 134.11ms max = 140.87ms median = 138.30ms mean = 138.10ms
+Creating onnx runtime session: mobilevitv2_125
+(index: 646,  score: 6.011719), (index: 506,  score: 5.980469), (index: 346,  score: 3.451172), 
+[105 iters] min = 187.20ms max = 192.35ms median = 191.31ms mean = 190.96ms
+Creating onnx runtime session: mobilevitv2_150
+(index: 271,  score: 3.404297), (index: 269,  score: 3.142578), (index: 990,  score: 3.023438), 
+[80 iters] min = 248.14ms max = 253.32ms median = 252.25ms mean = 251.88ms
+Creating onnx runtime session: mobilevitv2_175
+(index: 271,  score: 4.156250), (index: 194,  score: 3.779297), (index: 369,  score: 3.632812), 
+[63 iters] min = 315.05ms max = 320.30ms median = 319.05ms mean = 318.52ms
+Creating onnx runtime session: mobilevitv2_200
+(index: 855,  score: 5.050781), (index: 508,  score: 4.976562), (index: 689,  score: 4.855469), 
+[49 iters] min = 398.93ms max = 412.54ms median = 411.21ms mean = 410.29ms
+Creating onnx runtime session: mobilevit_xx_small
+(index: 813,  score: 152.250000), (index: 662,  score: 100.187500), (index: 401,  score: 61.343750), 
+[316 iters] min =  61.56ms max =  64.40ms median =  63.58ms mean =  63.46ms
+Creating onnx runtime session: mobilevit_x_small
+(index: 779,  score: 35.718750), (index: 687,  score: 32.218750), (index: 771,  score: 24.000000), 
+[159 iters] min = 121.95ms max = 131.49ms median = 126.15ms mean = 125.99ms
+Creating onnx runtime session: mobilevit_small
+(index: 806,  score: 28.187500), (index: 411,  score: 25.578125), (index: 778,  score: 22.906250), 
+[103 iters] min = 191.30ms max = 206.44ms median = 196.11ms mean = 195.87ms
+Creating onnx runtime session: LeViT_128S
+(index: 985,  score: 11.452311), (index: 308,  score: 3.453630), (index: 309,  score: 3.344767), 
+[400 iters] min =  43.41ms max =  52.68ms median =  50.60ms mean =  50.08ms
+Creating onnx runtime session: LeViT_128
+(index: 985,  score: 11.091269), (index: 309,  score: 3.424088), (index: 113,  score: 3.393584), 
+[304 iters] min =  58.26ms max =  68.92ms median =  66.82ms mean =  65.95ms
+Creating onnx runtime session: LeViT_192
+(index: 985,  score: 11.600651), (index: 644,  score: 3.213440), (index: 308,  score: 3.186548), 
+[246 iters] min =  73.24ms max =  83.79ms median =  82.22ms mean =  81.48ms
+Creating onnx runtime session: LeViT_256
+(index: 985,  score: 11.398668), (index: 108,  score: 3.284300), (index: 309,  score: 2.865213), 
+[139 iters] min = 127.59ms max = 149.03ms median = 145.98ms mean = 144.26ms
+Creating onnx runtime session: resnet50
+(index: 985,  score: 7.519531), (index: 113,  score: -4.972656), (index: 310,  score: -5.296875), 
+[93 iters] min = 202.89ms max = 223.76ms median = 218.29ms mean = 217.32ms
+Creating onnx runtime session: mobilenetv3_large_100
+(index: 925,  score: 4.050781), (index: 409,  score: 3.324219), (index: 635,  score: 3.097656), 
+[629 iters] min =  30.84ms max =  32.18ms median =  31.87ms mean =  31.80ms
+Creating onnx runtime session: tf_efficientnetv2_b0
+2023-10-28 11:46:34.589473728 [W:onnxruntime:, constant_folding.cc:214 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Ceil node '/conv_stem/Ceil'
+2023-10-28 11:46:34.602116522 [W:onnxruntime:, constant_folding.cc:214 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Ceil node '/conv_stem/Ceil'
+2023-10-28 11:46:34.608306380 [W:onnxruntime:, constant_folding.cc:214 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Ceil node '/conv_stem/Ceil'
+2023-10-28 11:46:34.614467245 [W:onnxruntime:, constant_folding.cc:214 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Ceil node '/conv_stem/Ceil'
+2023-10-28 11:46:34.620581293 [W:onnxruntime:, constant_folding.cc:214 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Ceil node '/conv_stem/Ceil'
+2023-10-28 11:46:34.626663211 [W:onnxruntime:, constant_folding.cc:214 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Ceil node '/conv_stem/Ceil'
+2023-10-28 11:46:34.632687977 [W:onnxruntime:, constant_folding.cc:214 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Ceil node '/conv_stem/Ceil'
+2023-10-28 11:46:34.638748327 [W:onnxruntime:, constant_folding.cc:214 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Ceil node '/conv_stem/Ceil'
+2023-10-28 11:46:34.644780005 [W:onnxruntime:, constant_folding.cc:214 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Ceil node '/conv_stem/Ceil'
+2023-10-28 11:46:34.650823715 [W:onnxruntime:, constant_folding.cc:214 ApplyImpl] Could not find a CPU kernel and hence can't constant fold Ceil node '/conv_stem/Ceil'
+Got dynamic batch size. Setting output batch size to 1.
+(index: 953,  score: 4.953125), (index: 470,  score: 4.746094), (index: 489,  score: 4.230469), 
+[301 iters] min =  64.38ms max =  67.21ms median =  66.80ms mean =  66.64ms
+```
+</details>
+
+<details>
 <summary>cortex-A78 @ 1 thread @ 2.2GHz static int8</summary>
 
 ```bash
