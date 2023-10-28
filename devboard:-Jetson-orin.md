@@ -1773,7 +1773,7 @@ WARNING: Attempting to use a delegate that only supports static-sized tensors wi
 > commit id: `ccb73fd827d29f69b1b5dfcbd4c27188b2364f0d`
 
 <details>
-<summary>cortex-A78 @ 1 thread @ 2.2GHz</summary>
+<summary>cortex-A78 @ 1 thread @ 2.2GHz fp32</summary>
 
 ```bash
 $ MODEL=ALL make run-onnxruntime-perf 
@@ -1878,6 +1878,79 @@ Creating onnx runtime session: tf_efficientnetv2_b2
 Creating onnx runtime session: tf_efficientnetv2_b3
 (index: 985,  score: 9.089397), (index: 955,  score: 2.892823), (index: 947,  score: 2.188145), 
 [74 iters] min = 266.32ms max = 275.08ms median = 270.98ms mean = 271.07ms
+```
+</details>
+
+<details>
+<summary>cortex-A78 @ 1 thread @ 2.2GHz static int8</summary>
+
+```bash
+LD_LIBRARY_PATH=/home/loongson/work/EdgeTransformerPerf/.libs/onnxruntime/lib:/home/loongson/work/EdgeTransformerPerf/.libs/onnxruntime/lib bin/onnxruntime-perf --only-test ALL --backend z
+INFO: Using num_threads == 1
+INFO: Using CPU backend
+Creating onnx runtime session: efficientformerv2_s0
+(index: 904,  score: 9.301314), (index: 905,  score: 8.267836), (index: 794,  score: 8.038173), 
+[363 iters] min =  54.12ms max =  55.52ms median =  55.22ms mean =  55.15ms
+Creating onnx runtime session: efficientformerv2_s1
+(index: 985,  score: 8.869938), (index: 644,  score: 6.363216), (index: 108,  score: 6.266804), 
+[246 iters] min =  79.65ms max =  89.93ms median =  81.27ms mean =  81.52ms
+Creating onnx runtime session: efficientformerv2_s2
+(index: 641,  score: 6.804350), (index: 906,  score: 6.651443), (index: 810,  score: 6.039816), 
+[157 iters] min = 125.28ms max = 130.95ms median = 127.68ms mean = 127.62ms
+Creating onnx runtime session: SwiftFormer_XS
+(index: 985,  score: 10.305935), (index: 308,  score: 4.524557), (index: 883,  score: 3.896146), 
+[358 iters] min =  54.81ms max =  56.30ms median =  55.97ms mean =  55.91ms
+Creating onnx runtime session: SwiftFormer_S
+(index: 985,  score: 16.637768), (index: 309,  score: 6.884593), (index: 723,  score: 6.081391), 
+[281 iters] min =  69.94ms max =  71.82ms median =  71.46ms mean =  71.37ms
+Creating onnx runtime session: SwiftFormer_L1
+(index: 985,  score: 14.329005), (index: 904,  score: 8.160891), (index: 905,  score: 4.365128), 
+[208 iters] min =  94.44ms max =  96.91ms median =  96.49ms mean =  96.32ms
+EMO_1M model doesn't exist!!!
+EMO_2M model doesn't exist!!!
+EMO_5M model doesn't exist!!!
+EMO_6M model doesn't exist!!!
+edgenext_xx_small model doesn't exist!!!
+edgenext_x_small model doesn't exist!!!
+edgenext_small model doesn't exist!!!
+mobilevitv2_050 model doesn't exist!!!
+mobilevitv2_075 model doesn't exist!!!
+mobilevitv2_100 model doesn't exist!!!
+mobilevitv2_125 model doesn't exist!!!
+mobilevitv2_150 model doesn't exist!!!
+mobilevitv2_175 model doesn't exist!!!
+mobilevitv2_200 model doesn't exist!!!
+Creating onnx runtime session: mobilevit_xx_small
+(index: 530,  score: 8.487267), (index: 646,  score: 7.858580), (index: 688,  score: 6.391645), 
+[462 iters] min =  42.10ms max =  43.78ms median =  43.40ms mean =  43.34ms
+Creating onnx runtime session: mobilevit_x_small
+(index: 985,  score: 11.108162), (index: 951,  score: 6.572329), (index: 310,  score: 6.294625), 
+[279 iters] min =  70.25ms max =  72.50ms median =  72.02ms mean =  71.91ms
+Creating onnx runtime session: mobilevit_small
+(index: 985,  score: 8.687240), (index: 626,  score: 5.894913), (index: 619,  score: 5.894913), 
+[199 iters] min =  98.64ms max = 101.59ms median = 100.94ms mean = 100.83ms
+LeViT_128S model doesn't exist!!!
+LeViT_128 model doesn't exist!!!
+LeViT_192 model doesn't exist!!!
+LeViT_256 model doesn't exist!!!
+Creating onnx runtime session: resnet50
+(index: 985,  score: 7.083403), (index: 310,  score: -4.857191), (index: 113,  score: -5.261957), 
+[260 iters] min =  75.00ms max =  77.57ms median =  77.16ms mean =  76.96ms
+Creating onnx runtime session: mobilenetv3_large_100
+(index: 985,  score: 10.199331), (index: 883,  score: 2.781636), (index: 310,  score: 2.613052), 
+[1332 iters] min =  14.55ms max =  15.25ms median =  15.04ms mean =  15.02ms
+Creating onnx runtime session: tf_efficientnetv2_b0
+(index: 985,  score: 8.849307), (index: 108,  score: 2.374204), (index: 309,  score: 2.230313), 
+[684 iters] min =  27.97ms max =  29.80ms median =  29.39ms mean =  29.27ms
+Creating onnx runtime session: tf_efficientnetv2_b1
+(index: 985,  score: 9.477756), (index: 309,  score: 2.707930), (index: 949,  score: 1.998710), 
+[453 iters] min =  42.53ms max =  44.99ms median =  44.24ms mean =  44.18ms
+Creating onnx runtime session: tf_efficientnetv2_b2
+(index: 985,  score: 6.901396), (index: 108,  score: 1.757903), (index: 309,  score: 1.562580), 
+[332 iters] min =  58.22ms max =  61.41ms median =  60.56ms mean =  60.37ms
+Creating onnx runtime session: tf_efficientnetv2_b3
+(index: 985,  score: 8.195366), (index: 955,  score: 2.280450), (index: 946,  score: 2.066658), 
+[197 iters] min =  97.99ms max = 102.60ms median = 101.81ms mean = 101.56ms
 ```
 </details>
 
