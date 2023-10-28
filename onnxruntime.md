@@ -171,6 +171,56 @@ There are specific optimizations for transformer-based models, such as QAttentio
 
 This [notebook](https://github.com/microsoft/onnxruntime-inference-examples/tree/main/quantization/notebooks/bert) demonstrates the process.
 
+## result
+
+<details>
+<summary>CPU FP32</summary>
+
+| Model | Top-1 |  Top-1 <br />//20 est. | Top-1 <br />//50 est. | #params | GMACs
+|:---------------|:----:|:---:|:--:|:--:|:--:|
+| efficientformerv2_s0 |   -   |  76.2  | 76.1 |  3.5M    |   0.40G   |
+| efficientformerv2_s1 |   -   |  78.3  | 79.8 |  6.1M    |   0.65G   |
+| efficientformerv2_s2 |   -   |  82.1  | 82.0 | 12.6M    |   1.25G   |
+||
+| SwiftFormer_XS |   -   |  76.2  | 75.1 | 3.5M   |   0.4G   |
+| SwiftFormer_S  |   -   |  78.4  | 78.2 | 6.1M   |   1.0G   |
+| SwiftFormer_L1 |   -   |  80.6  | 81.8 |12.1M   |   1.6G   |
+||
+| EMO_1M  |   -   |  70.8  | 68.3 | 1.3M   |   0.26G   |
+| EMO_2M  |   -   |  74.8  | 73.7 | 2.3M   |   0.44G   |
+| EMO_5M  |   -   |  78.2  | 77.6 | 5.1M   |   0.90G   |
+| EMO_6M  |   -   |  79.1  | 78.1 | 6.1M   |   0.96G   |
+||
+| edgenext_xx_small  |   -   |  70.8  | 70.7 | 1.3M   |   0.26G   |
+| edgenext_x_small   |   -   |  74.8  | 74.7 | 2.3M   |   0.54G   |
+| edgenext_small/usi |   -   |  80.6  | 79.9 | 5.6M   |   1.26G   |
+||
+| mobilevitv2_050  |   -   |  69.9  | 66.6 | 1.4M   |   0.5G   |
+| mobilevitv2_075  |   -   |  75.1  | 74.3 | 2.9M   |   1.0G   |
+| mobilevitv2_100  |   -   |  77.9  | 76.9 | 4.9M   |   1.8G   |
+| mobilevitv2_125  |   -   |  79.2  | 80.7 | 7.5M   |   2.8G   |
+| mobilevitv2_150  |   -   |  80.9  | 81.8 |10.6M   |   4.0G   |
+| mobilevitv2_175  |   -   |  80.7  | 81.0 |14.3M   |   5.5G   |
+| mobilevitv2_200  |   -   |  82.0  | 83.1 |18.4M   |   7.2G   |
+||
+| mobilevit_xx_small  |   -   |  68.9  | 66.5 | 1.3M   |   0.36G   |
+| mobilevit_x_small   |   -   |  74.0  | 73.7 | 2.3M   |   0.89G   |
+| mobilevit_small     |   -   |  77.6  | 77.9 | 5.6M   |   2.0 G   |
+||
+| LeViT_128S     |   -   |  75.9  | 76.1 | 7.8M   |   0.30G   |
+| LeViT_128      |   -   |  79.4  | 78.1 | 9.2M   |   0.41G   |
+| LeViT_192      |   -   |  79.6  | 79.6 | 11 M   |   0.66G   |
+| LeViT_256      |   -   |  81.1  | 81.4 | 19 M   |   1.12G   |
+||
+|resnet50 | - | 79.6 | 81.3 | 25.6M | 4.1G |
+||
+|mobilenetv3_large_100 | - | 75.6 | 75.3 |  5.5M | 0.29G |
+|tf_efficientnetv2_b0  | - | 78.2 | 76.7 |  7.1M | 0.72G |
+|tf_efficientnetv2_b1  | - | 79.4 | 79.2 |  8.1M | 1.2G |
+|tf_efficientnetv2_b2  | - | 81.7 | 80.4 | 10.1M | 1.7G |
+|tf_efficientnetv2_b3  | - | 81.8 | 82.3 | 14.4M | 3.0G |
+</details>
+
 ### misc
 
 - [What are Qualcomm QNN HTP/DSP Delegates?](https://ai-benchmark.net/index.php?threads/what-are-qualcomm-qnn-htp-dsp-delegates.44/)
