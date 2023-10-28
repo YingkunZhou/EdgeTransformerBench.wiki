@@ -1882,7 +1882,7 @@ Creating onnx runtime session: tf_efficientnetv2_b3
 </details>
 
 <details>
-<summary>cortex-A78 @ 1 thread @ 2.2GHz static fp16?!</summary>
+<summary>cortex-A78 @ 1 thread @ 2.2GHz fp16?!</summary>
 
 只有LeViT/resnet50是正常的，但是LeViT系列性能大降，只有resnet50出现了性能提升
 
