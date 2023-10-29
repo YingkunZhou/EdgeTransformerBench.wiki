@@ -234,9 +234,23 @@ This [notebook](https://github.com/microsoft/onnxruntime-inference-examples/tree
 | SwiftFormer_S  |   -   |  36.3  | 32.2 | 6.1M   |   1.0G   |
 | SwiftFormer_L1 |   -   |  53.1  | 44.8 |12.1M   |   1.6G   |
 ||
+| EMO_1M  |   -   |  0.6  | 2.1 | 1.3M   |   0.26G   |
+| EMO_2M  |   -   |  63.6  | 60.9 | 2.3M   |   0.44G   |
+| EMO_5M  |   -   |  0.2  | 0 | 5.1M   |   0.90G   |
+| EMO_6M  |   -   |  0.2  | 0.3 | 6.1M   |   0.96G   |
+||
+| edgenext_xx_small  |   -   |  61.6  | 63.1 | 1.3M   |   0.26G   |
+| edgenext_x_small   |   -   |  45.1  | 48.3 | 2.3M   |   0.54G   |
+| edgenext_small/usi |   -   |  51.7  | 45.0 | 5.6M   |   1.26G   |
+||
 | mobilevit_xx_small  |   -   |  0  | 0.5 | 1.3M   |   0.36G   |
 | mobilevit_x_small   |   -   |  3.9  | 3.2 | 2.3M   |   0.89G   |
 | mobilevit_small     |   -   |  11.8  | 8.5 | 5.6M   |   2.0 G   |
+||
+| LeViT_128S     |   -   |  38.4  | 28.8 | 7.8M   |   0.30G   |
+| LeViT_128      |   -   |  70.4  | 66.6 | 9.2M   |   0.41G   |
+| LeViT_192      |   -   |  75.0  | 74.8 | 11 M   |   0.66G   |
+| LeViT_256      |   -   |  80.1  | 80.2 | 19 M   |   1.12G   |
 ||
 |resnet50 | - | 79.1 | 80.2 | 25.6M | 4.1G |
 ||
