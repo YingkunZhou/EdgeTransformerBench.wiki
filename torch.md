@@ -695,6 +695,10 @@ Main run finished. Microseconds per iter: 13118.4. Iters per second: 76.2289
 - https://pytorch.org/docs/stable/quantization.html
 > New users of quantization are encouraged to try out FX Graph Mode Quantization first, if it does not work, user may try to follow the guideline of [using FX Graph Mode Quantization](https://pytorch.org/tutorials/prototype/fx_graph_mode_quant_guide.html) or fall back to eager mode quantization.
 
+> attach a global qconfig, which contains information about what kind of observers to attach. Use `x86` for server inference and `qnnpack` for mobile inference. Other quantization configurations such as selecting symmetric or asymmetric quantization and MinMax or L2Norm calibration techniques can be specified here.
+
+> Note: the old `fbgemm` is still available but `x86` is the recommended default for server inference.
+
 - [(BETA) STATIC QUANTIZATION WITH EAGER MODE IN PYTORCH](https://pytorch.org/tutorials/advanced/static_quantization_tutorial.html#quantization-aware-training)
 - [量化](https://github.com/alibaba/TinyNeuralNetwork/blob/main/examples/quantization/README_zh-CN.md)
 - [How to apply torch.quantization.quantize_dynamic for conv2d layer?](https://github.com/pytorch/tutorials/issues/899)
