@@ -693,6 +693,8 @@ Main run finished. Microseconds per iter: 13118.4. Iters per second: 76.2289
 ## reference
 
 - https://pytorch.org/docs/stable/quantization.html
+> New users of quantization are encouraged to try out FX Graph Mode Quantization first, if it does not work, user may try to follow the guideline of [using FX Graph Mode Quantization](https://pytorch.org/tutorials/prototype/fx_graph_mode_quant_guide.html) or fall back to eager mode quantization.
+
 - [(BETA) STATIC QUANTIZATION WITH EAGER MODE IN PYTORCH](https://pytorch.org/tutorials/advanced/static_quantization_tutorial.html#quantization-aware-training)
 - [量化](https://github.com/alibaba/TinyNeuralNetwork/blob/main/examples/quantization/README_zh-CN.md)
 - [How to apply torch.quantization.quantize_dynamic for conv2d layer?](https://github.com/pytorch/tutorials/issues/899)
