@@ -708,6 +708,7 @@ Main run finished. Microseconds per iter: 13118.4. Iters per second: 76.2289
 - [Practical Quantization in PyTorch](https://pytorch.org/blog/quantization-in-practice/)
 - [Quantization in Libtorch](https://github.com/pytorch/pytorch/issues/76755)
 ```python
+# miniforge3/lib/python3.10/site-packages/torch/backends/quantized/__init__.py
 # This function should correspond to the enums present in c10/core/QEngine.h
 def _get_qengine_id(qengine: str) -> int:
     if qengine == "none" or qengine == "" or qengine is None:
@@ -733,6 +734,51 @@ def _get_qengine_str(qengine: int) -> str:
 ```
 
 ## result
+
+- Sw
+```python
+prepared_model = prepare_fx(float_model, qconfig_mapping, example_inputs)  # fuse modules and insert observers
+    raise RuntimeError('Tensor type unknown to einops {}'.format(type(tensor)))
+RuntimeError: Tensor type unknown to einops <class 'torch.fx.proxy.Proxy'>
+```
+
+- EMO
+```python
+prepared_model = prepare_fx(float_model, qconfig_mapping, example_inputs)  # fuse modules and insert observers
+    raise RuntimeError('Tensor type unknown to einops {}'.format(type(tensor)))
+RuntimeError: Tensor type unknown to einops <class 'torch.fx.proxy.Proxy'>
+```
+
+- edgenext
+```python
+prepared_model = prepare_fx(float_model, qconfig_mapping, example_inputs)  # fuse modules and insert observers
+    mask = torch.zeros(B, H, W).bool().to(self.token_projection.weight.device)
+TypeError: zeros() received an invalid combination of arguments - got (Proxy, Proxy, Proxy), but expected one of:
+ * (tuple of ints size, *, tuple of names names, torch.dtype dtype, torch.layout layout, torch.device device, bool pin_memory, bool requires_grad)
+ * (tuple of ints size, *, Tensor out, torch.dtype dtype, torch.layout layout, torch.device device, bool pin_memory, bool requires_grad)
+```
+
+- mobilevitv2
+```python
+prepared_model = prepare_fx(float_model, qconfig_mapping, example_inputs)  # fuse modules and insert observers
+    raise TraceError('symbolically traced variables cannot be used as inputs to control flow')
+torch.fx.proxy.TraceError: symbolically traced variables cannot be used as inputs to control flow
+```
+
+- mobilevit
+```python
+prepared_model = prepare_fx(float_model, qconfig_mapping, example_inputs)  # fuse modules and insert observers
+    new_h = int(math.ceil(orig_h / self.patch_h) * self.patch_h)
+TypeError: int() argument must be a string, a bytes-like object or a real number, not 'Proxy'
+```
+
+- tf_efficientnetv2
+```python
+prepared_model = prepare_fx(float_model, qconfig_mapping, example_inputs)  # fuse modules and insert observers
+    raise TraceError('symbolically traced variables cannot be used as inputs to control flow')
+torch.fx.proxy.TraceError: symbolically traced variables cannot be used as inputs to control flow
+```
+
 
 # misc
 
