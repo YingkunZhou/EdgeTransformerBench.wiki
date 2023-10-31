@@ -704,6 +704,7 @@ Main run finished. Microseconds per iter: 13118.4. Iters per second: 76.2289
 - [How to apply torch.quantization.quantize_dynamic for conv2d layer?](https://github.com/pytorch/tutorials/issues/899)
 - [Introduction to Quantization on PyTorch](https://pytorch.org/blog/introduction-to-quantization-on-pytorch/)
 <img width="756" alt="image" src="https://github.com/YingkunZhou/EdgeTransformerPerf/assets/43129850/747d25c4-3ad9-46bb-9a58-f75def6fa909">
+
 - [Practical Quantization in PyTorch](https://pytorch.org/blog/quantization-in-practice/)
 - [Quantization in Libtorch](https://github.com/pytorch/pytorch/issues/76755)
 
