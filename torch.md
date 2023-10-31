@@ -699,6 +699,8 @@ Main run finished. Microseconds per iter: 13118.4. Iters per second: 76.2289
 
 > Note: the old `fbgemm` is still available but `x86` is the recommended default for server inference.
 
+<img width="960" alt="image" src="https://github.com/YingkunZhou/EdgeTransformerPerf/assets/43129850/27aa6cea-5c69-4100-9733-61f9f1981bb8">
+
 - [(BETA) STATIC QUANTIZATION WITH EAGER MODE IN PYTORCH](https://pytorch.org/tutorials/advanced/static_quantization_tutorial.html#quantization-aware-training)
 - [量化](https://github.com/alibaba/TinyNeuralNetwork/blob/main/examples/quantization/README_zh-CN.md)
 - [How to apply torch.quantization.quantize_dynamic for conv2d layer?](https://github.com/pytorch/tutorials/issues/899)
