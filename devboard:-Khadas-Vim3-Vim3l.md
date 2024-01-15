@@ -1,7 +1,9 @@
 # linux
 
 - ~~[Images 23.08.04-rpardini-369](https://github.com/rpardini/armbian-release/releases/tag/23.08.04-rpardini-369)~~
-- 
+- [vim3-ubuntu-22.04-gnome-linux-5.15-fenix-1.6.3-240112.img.xz](https://dl.khadas.com/products/vim3/firmware/ubuntu/generic/)
+- [vim3l-ubuntu-22.04-gnome-linux-5.15-fenix-1.6.3-240112.img.xz](https://dl.khadas.com/products/vim3l/firmware/ubuntu/generic/)
+  - 重大利好，最新系统原装支持opencl！！！
 
 ## utils
 
