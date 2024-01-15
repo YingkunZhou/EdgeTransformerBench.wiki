@@ -1,10 +1,14 @@
 # Linux
 
-[Images 23.08.18-rpardini-426](https://github.com/rpardini/armbian-release/releases/tag/23.08.18-rpardini-426)
+- ~~[Images 23.08.18-rpardini-426](https://github.com/rpardini/armbian-release/releases/tag/23.08.18-rpardini-426)~~
+- [edge2-ubuntu-22.04-gnome-linux-5.10-fenix-1.6.2-240110.img.xz](https://dl.khadas.com/products/edge2/firmware/ubuntu/generic/)
+  - 重大利好，最新系统原装支持opencl！！！
 
 ## utils
 
-`dd if=/dev/zero of=/dev/mmcblk0 conv=fsync,notrunc bs=512 count=8`
+~~`dd if=/dev/zero of=/dev/mmcblk0 conv=fsync,notrunc bs=512 count=8`~~
+
+尴尬，更新上最新的系统之后就没法用这个方法了
 
 [Max out the Edge2 performance (Optional)](https://forum.khadas.com/t/guide-best-option-for-armbian-afterburner-image-by-monkablyat/19261)
 <details>
