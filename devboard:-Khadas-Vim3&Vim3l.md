@@ -7,7 +7,9 @@
 
 ## utils
 
-`dd if=/dev/zero of=/dev/mmcblk1 conv=fsync,notrunc bs=512 count=8`
+~~`dd if=/dev/zero of=/dev/mmcblk1 conv=fsync,notrunc bs=512 count=8`~~
+
+这个方案现在已经无法恢复emmc中的android系统了。。。。
 
 - [activate the Cooling Fan in VIM3](https://forum.khadas.com/t/activating-the-cooling-fan-in-vim3-running-libreelec/5097?page=2)
 
