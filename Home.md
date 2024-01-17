@@ -4,13 +4,22 @@ Welcome to the EdgeTransformerPerf wiki!
 
 - [Ubuntu](https://apt.llvm.org/) >= 20.04
 - [with >= GLIBCXX_3.4.28](https://ubuntu.pkgs.org/20.04/ubuntu-updates-main-arm64/libstdc++6_10.5.0-1ubuntu1~20.04_arm64.deb.html)
-
+- compiler toolchain
 ```bash
 wget http://ports.ubuntu.com/pool/main/g/gcc-10/libstdc++6_10.5.0-1ubuntu1\~20.04_arm64.deb
 sudo dpkg -i libstdc++6_10.5.0-1ubuntu1~20.04_arm64.deb
 ```
 
-we use clang-16 as default compiler toolchain to build DNN frameworks, like NCNN, MNN, etc. 
+we use clang-16 as default compiler toolchain to build DNN frameworks shared library, like NCNN, MNN, etc. 
+
+However, the default compiler to build our benchmark test suite has no limitation, which can be GCC or clang, and any version you like, because we only care about and try to keep the performance reproducibility of DNN frameworks shared library.
+
+- opencv
+
+```bash
+sudo apt install libopencv-dev
+```
+
 
 ```bash
 export CC=/usr/bin/clang-16
@@ -37,3 +46,15 @@ LLVM_VERSION=16
 sudo -E apt install libclang-${LLVM_VERSION}-dev clang-${LLVM_VERSION} llvm-${LLVM_VERSION} libclang-cpp${LLVM_VERSION}-dev libclang-cpp${LLVM_VERSION} llvm-${LLVM_VERSION}-dev libomp-${LLVM_VERSION}-dev 
 ```
 </details>
+
+# Android prerequisite
+
+- compiler
+
+Use ANDROID_NDK to cross compile DNN frameworks shared library. In order to keep performance reproducibility, please use android-ndk-r22b version.
+
+```bash
+export ANDROID_NDK=<path>/android-ndk-r22b
+```
+
+the compiler to build test suite, use the clang/GCC which Termux will provide.
