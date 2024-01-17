@@ -1,6 +1,7 @@
 # Linux
 
 - ~~[Images 23.08.18-rpardini-426](https://github.com/rpardini/armbian-release/releases/tag/23.08.18-rpardini-426)~~
+- [Images 23.10.14-rpardini-628](https://github.com/rpardini/armbian-release/releases/tag/23.10.14-rpardini-628)
 - [edge2-ubuntu-22.04-gnome-linux-5.10-fenix-1.6.2-240110.img.xz](https://dl.khadas.com/products/edge2/firmware/ubuntu/generic/)
   - 重大利好，最新系统原装支持opencl！！！
 
