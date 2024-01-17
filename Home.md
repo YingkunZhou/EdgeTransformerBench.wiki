@@ -12,20 +12,6 @@ sudo dpkg -i libstdc++6_10.5.0-1ubuntu1~20.04_arm64.deb
 
 we use clang-16 as default compiler toolchain to build DNN frameworks shared library, like NCNN, MNN, etc. 
 
-However, the default compiler to build our benchmark test suite has no limitation, which can be GCC or clang, and any version you like, because we only care about and try to keep the performance reproducibility of DNN frameworks shared library.
-
-- opencv
-
-```bash
-sudo apt install libopencv-dev
-```
-
-
-```bash
-export CC=/usr/bin/clang-16
-export CXX=/usr/bin/clang++-16
-```
-
 <details>
 <summary>/etc/apt/sources.list</summary>
 
@@ -46,6 +32,19 @@ LLVM_VERSION=16
 sudo -E apt install libclang-${LLVM_VERSION}-dev clang-${LLVM_VERSION} llvm-${LLVM_VERSION} libclang-cpp${LLVM_VERSION}-dev libclang-cpp${LLVM_VERSION} llvm-${LLVM_VERSION}-dev libomp-${LLVM_VERSION}-dev 
 ```
 </details>
+
+```bash
+export CC=/usr/bin/clang-16
+export CXX=/usr/bin/clang++-16
+```
+
+However, the default compiler to build our benchmark test suite has no limitation, which can be GCC or clang, and any version you like, because we only care about and try to keep the performance reproducibility of DNN frameworks shared library.
+
+- opencv
+
+```bash
+sudo apt install libopencv-dev
+```
 
 # Android prerequisite
 
