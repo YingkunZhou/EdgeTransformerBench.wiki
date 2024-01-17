@@ -61,5 +61,8 @@ the compiler to build test suite, use the clang/GCC which Termux will provide.
 The package which you will need in Termux as following, including compiler toolchain, opencv, opencl, vulkan related packages
 
 ```bash
-pkg install openssh git make clinfo opencl-vendor-driver clpeak opencv vulkan-tools vulkan-headers
+pkg install openssh git opencv \
+  make pkg-config clang \
+  clinfo opencl-vendor-driver clpeak \
+  vulkan-tools vulkan-headers
 ```
