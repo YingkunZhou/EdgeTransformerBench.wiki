@@ -31,3 +31,8 @@ sudo -E apt install libclang-${LLVM_VERSION}-dev clang-${LLVM_VERSION} llvm-${LL
 </summary>
 
 we use clang-16 as default compiler toolchain to build DNN frameworks, like NCNN, MNN, etc.
+
+```bash
+export CC=/usr/bin/clang-16
+export CXX=/usr/bin/clang++-16
+```
