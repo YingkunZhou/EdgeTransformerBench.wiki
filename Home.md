@@ -52,6 +52,8 @@ sudo apt install libopencv-dev
 
 Use ANDROID_NDK to cross compile DNN frameworks shared library. In order to keep performance reproducibility, please use android-ndk-r22b version.
 
+https://github.com/android/ndk/wiki/Unsupported-Downloads
+
 ```bash
 export ANDROID_NDK=<path>/android-ndk-r22b
 ```
