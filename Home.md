@@ -46,6 +46,12 @@ However, the default compiler to build our benchmark test suite has no limitatio
 sudo apt install libopencv-dev
 ```
 
+- openmp
+
+```bash
+sudo apt install libomp-dev
+```
+
 # Android prerequisite
 
 - compiler
