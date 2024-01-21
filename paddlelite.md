@@ -163,6 +163,23 @@ use a x86-64 machine to convert the model, in order to avoid building paddlepadd
 <details>
   <summary>how to build paddlelite for x86 python</summary>
 
+`cd third-party/protobuf-host`
+```diff
+diff --git a/src/google/protobuf/compiler/java/java_file.cc b/src/google/protobuf/compiler/java/java_file.cc
+index 3cbc530eb..da86762e0 100644
+--- a/src/google/protobuf/compiler/java/java_file.cc
++++ b/src/google/protobuf/compiler/java/java_file.cc
+@@ -65,7 +65,7 @@ namespace java {
+ namespace {
+ 
+ struct FieldDescriptorCompare {
+-  bool operator ()(const FieldDescriptor* f1, const FieldDescriptor* f2) {
++  bool operator ()(const FieldDescriptor* f1, const FieldDescriptor* f2) const{
+     if(f1 == NULL) {
+       return false;
+     }
+```
+
 ```bash
 # here we use conda python 3.8
 conda install patchelf
