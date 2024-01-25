@@ -138,7 +138,7 @@ tensorflow.lite.python.convert_phase.ConverterError: <unknown>:0: error: loc(cal
 ```
 </details>
 
-- EMO 
+- EMO ✅ remove useless F.pad, see emo.patch
 <details>
 <summary>
 ❌conversion error
