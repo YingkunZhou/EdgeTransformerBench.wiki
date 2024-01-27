@@ -865,21 +865,21 @@ tf_efficientnetv2_b0
 | EMO_5M  |   -   |  76.6  | 75.0 | 5.1M   |   0.90G   |
 | EMO_6M  |   -   |  77.2  | 78.0 | 6.1M   |   0.96G   |
 ||
-| edgenext_xx_small  |   -   |  0  | 0 | 1.3M   |   0.26G   |
-| edgenext_x_small   |   -   |  0  | 0 | 2.3M   |   0.54G   |
-| edgenext_small/usi |   -   |  0  | 0 | 5.6M   |   1.26G   |
+| edgenext_xx_small  |   -   |  69.9  | 70.3 | 1.3M   |   0.26G   |
+| edgenext_x_small   |   -   |  74.2  | 75.0 | 2.3M   |   0.54G   |
+| edgenext_small/usi |   -   |  79.9  | 79.7 | 5.6M   |   1.26G   |
 ||
-| mobilevitv2_050  |   -   |  35.6  |  | 1.4M   |   0.5G   |
-| mobilevitv2_075  |   -   |  49.3  | 0 | 2.9M   |   1.0G   |
-| mobilevitv2_100  |   -   |  34.1  | 76.9 | 4.9M   |   1.8G   |
-| ~~mobilevitv2_125~~  |   -   |  0  | 0 | 7.5M   |   2.8G   |
-| mobilevitv2_150  |   -   |  49.2  | 0 |10.6M   |   4.0G   |
-| mobilevitv2_175  |   -   |  54.3  | 0 |14.3M   |   5.5G   |
-| mobilevitv2_200  |   -   |  67.8  | 0 |18.4M   |   7.2G   |
+| mobilevitv2_050  |   -   |  35.6  | 28.8 | 1.4M   |   0.5G   |
+| mobilevitv2_075  |   -   |  49.3  | 41.6 | 2.9M   |   1.0G   |
+| mobilevitv2_100  |   -   |  34.1  | 27.4 | 4.9M   |   1.8G   |
+| ~~mobilevitv2_125~~  |   ~~-~~   |  ~~0~~  | ~~0~~ | ~~7.5M~~   |   ~~2.8G~~   |
+| mobilevitv2_150  |   -   |  49.2  | 40.4 |10.6M   |   4.0G   |
+| mobilevitv2_175  |   -   |  54.3  | 46.2 |14.3M   |   5.5G   |
+| mobilevitv2_200  |   -   |  67.8  | 62.8 |18.4M   |   7.2G   |
 ||
-| mobilevit_xx_small  |   -   |  1.2   | 0 | 1.3M   |   0.36G   |
-| mobilevit_x_small   |   -   |  35.1  | 0 | 2.3M   |   0.89G   |
-| mobilevit_small     |   -   |  54.0  | 0 | 5.6M   |   2.0 G   |
+| mobilevit_xx_small  |   -   |  1.2   | 3.5 | 1.3M   |   0.36G   |
+| mobilevit_x_small   |   -   |  35.1  | 30.3 | 2.3M   |   0.89G   |
+| mobilevit_small     |   -   |  54.0  | 47.9 | 5.6M   |   2.0 G   |
 ||
 | LeViT_128S     |   -   |  74.9  | 74.0 | 7.8M   |   0.30G   |
 | LeViT_128      |   -   |  77.8  | 75.7 | 9.2M   |   0.41G   |
