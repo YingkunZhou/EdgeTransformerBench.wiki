@@ -817,21 +817,21 @@ converter.target_spec.supported_ops = [tf.lite.OpsSet.EXPERIMENTAL_TFLITE_BUILTI
 | EMO_5M  |   -   |  78.2  | 77.1 | 5.1M   |   0.90G   |
 | EMO_6M  |   -   |  77.9  | 78.5 | 6.1M   |   0.96G   |
 ||
-| edgenext_xx_small  |   -   |  0  | 0 | 1.3M   |   0.26G   |
-| edgenext_x_small   |   -   |  0  | 0 | 2.3M   |   0.54G   |
-| edgenext_small/usi |   -   |  0  | 0 | 5.6M   |   1.26G   |
+| edgenext_xx_small  |   -   |  70.5  | 71.2 | 1.3M   |   0.26G   |
+| edgenext_x_small   |   -   |  74.4  | 74.5 | 2.3M   |   0.54G   |
+| edgenext_small/usi |   -   |  78.0  | 79.5 | 5.6M   |   1.26G   |
 ||
-| mobilevitv2_050  |   -   |  0  | 0 | 1.4M   |   0.5G   |
-| mobilevitv2_075  |   -   |  0  | 0 | 2.9M   |   1.0G   |
-| mobilevitv2_100  |   -   |  0  | 0 | 4.9M   |   1.8G   |
-| mobilevitv2_125  |   -   |  0  | 0 | 7.5M   |   2.8G   |
-| mobilevitv2_150  |   -   |  0  | 0 |10.6M   |   4.0G   |
-| mobilevitv2_175  |   -   |  0  | 0 |14.3M   |   5.5G   |
-| mobilevitv2_200  |   -   |  0  | 0 |18.4M   |   7.2G   |
+| mobilevitv2_050  |   -   |  69.9  | 66.6 | 1.4M   |   0.5G   |
+| mobilevitv2_075  |   -   |  75.1  | 74.3 | 2.9M   |   1.0G   |
+| mobilevitv2_100  |   -   |  77.9  | 76.9 | 4.9M   |   1.8G   |
+| mobilevitv2_125  |   -   |  79.2  | 80.7 | 7.5M   |   2.8G   |
+| mobilevitv2_150  |   -   |  80.9  | 81.8 |10.6M   |   4.0G   |
+| mobilevitv2_175  |   -   |  80.7  | 81.0 |14.3M   |   5.5G   |
+| mobilevitv2_200  |   -   |  82.0  | 83.1 |18.4M   |   7.2G   |
 ||
-| mobilevit_xx_small  |   -   |  0  | 0 | 1.3M   |   0.36G   |
-| mobilevit_x_small   |   -   |  0  | 0 | 2.3M   |   0.89G   |
-| mobilevit_small     |   -   |  0  | 0 | 5.6M   |   2.0 G   |
+| mobilevit_xx_small  |   -   |  68.9  | 66.5 | 1.3M   |   0.36G   |
+| mobilevit_x_small   |   -   |  74.0  | 73.7 | 2.3M   |   0.89G   |
+| mobilevit_small     |   -   |  77.6  | 77.9 | 5.6M   |   2.0 G   |
 ||
 | LeViT_128S     |   -   |  75.9  | 76.1 | 7.8M   |   0.30G   |
 | LeViT_128      |   -   |  79.4  | 78.1 | 9.2M   |   0.41G   |
