@@ -869,15 +869,17 @@ tf_efficientnetv2_b0
 | edgenext_x_small   |   -   |  0  | 0 | 2.3M   |   0.54G   |
 | edgenext_small/usi |   -   |  0  | 0 | 5.6M   |   1.26G   |
 ||
-| mobilevitv2_075  |   -   |  0  | 0 | 2.9M   |   1.0G   |
-| mobilevitv2_125  |   -   |  0  | 0 | 7.5M   |   2.8G   |
-| mobilevitv2_150  |   -   |  0  | 0 |10.6M   |   4.0G   |
-| mobilevitv2_175  |   -   |  0  | 0 |14.3M   |   5.5G   |
-| mobilevitv2_200  |   -   |  0  | 0 |18.4M   |   7.2G   |
+| mobilevitv2_050  |   -   |  35.6  |  | 1.4M   |   0.5G   |
+| mobilevitv2_075  |   -   |  49.3  | 0 | 2.9M   |   1.0G   |
+| mobilevitv2_100  |   -   |  34.1  | 76.9 | 4.9M   |   1.8G   |
+| ~~mobilevitv2_125~~  |   -   |  0  | 0 | 7.5M   |   2.8G   |
+| mobilevitv2_150  |   -   |  49.2  | 0 |10.6M   |   4.0G   |
+| mobilevitv2_175  |   -   |  54.3  | 0 |14.3M   |   5.5G   |
+| mobilevitv2_200  |   -   |  67.8  | 0 |18.4M   |   7.2G   |
 ||
-| mobilevit_xx_small  |   -   |  0  | 0 | 1.3M   |   0.36G   |
-| mobilevit_x_small   |   -   |  0  | 0 | 2.3M   |   0.89G   |
-| mobilevit_small     |   -   |  0  | 0 | 5.6M   |   2.0 G   |
+| mobilevit_xx_small  |   -   |  1.2   | 0 | 1.3M   |   0.36G   |
+| mobilevit_x_small   |   -   |  35.1  | 0 | 2.3M   |   0.89G   |
+| mobilevit_small     |   -   |  54.0  | 0 | 5.6M   |   2.0 G   |
 ||
 | LeViT_128S     |   -   |  74.9  | 74.0 | 7.8M   |   0.30G   |
 | LeViT_128      |   -   |  77.8  | 75.7 | 9.2M   |   0.41G   |
@@ -893,7 +895,7 @@ tf_efficientnetv2_b0
 ERROR (tinynn.converter.base) Unsupported ops: aten::ceil
 ```
 
-- mobilevitv2_050 / 100 runtime error
+- mobilevitv2_125 runtime error
 ```
 ERROR: Node number 147 (CONV_2D) failed to invoke.
 ERROR: Invalid tensor index 65535 (not in [0, 4))
