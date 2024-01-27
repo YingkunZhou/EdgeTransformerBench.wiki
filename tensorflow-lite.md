@@ -905,7 +905,7 @@ ERROR: Invalid tensor index 65535 (not in [0, 4))
 
 
 <details>
-<summary>CPU ptq INT8 by tinynn conversion</summary>
+<summary> ~~CPU ptq INT8 by tinynn conversion~~ </summary>
 
 | Model | Top-1 |  Top-1 <br />//20 est. | Top-1 <br />//50 est. | #params | GMACs
 |:---------------|:----:|:---:|:--:|:--:|:--:|
