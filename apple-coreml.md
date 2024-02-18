@@ -2,6 +2,8 @@
 
 <img width="728" alt="image" src="https://github.com/YingkunZhou/EdgeTransformerPerf/assets/43129850/6bdf4a4c-ba0e-4364-8030-7ae637f46464">
 
+注意：笔记本电脑测试的时候要接电源！
+
 | Model | M1 Mapping(C/G/N)<br /> M2 Mapping(C/G/N) | ALL | GPU | CPU | #params | GMACs
 |:---------------|:----:|:---:|:--:|:--:|:--:|:--:|
 | efficientformerv2_s0 |   4/0/213<br />0/0/217   |  0.73/0.68<br />0.51  | 4.44<br />7.08 | 50.15<br />48.27 | 3.5M    |   0.40G   |
