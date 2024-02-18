@@ -2,7 +2,7 @@
 
 <img width="728" alt="image" src="https://github.com/YingkunZhou/EdgeTransformerPerf/assets/43129850/6bdf4a4c-ba0e-4364-8030-7ae637f46464">
 
-| Model | M1 Mapping(C/G/N)<br /> M2 Mapping(C/G/N) | ALL(ms) | CPU_AND_GPU(ms) | CPU_ONLY(ms) | #params | GMACs
+| Model | M1 Mapping(C/G/N)<br /> M2 Mapping(C/G/N) | ALL(ms) | CPU_AND_GPU | CPU_ONLY | #params | GMACs
 |:---------------|:----:|:---:|:--:|:--:|:--:|:--:|
 | efficientformerv2_s0 |   4/0/213<br />0/0/217   |  0.73<br />0.51  | 7.08 | 48.27 | 3.5M    |   0.40G   |
 | efficientformerv2_s1 |   4/0/255<br />0/0/259   |  0.86<br />0.62  | 7.81 | 71.37 | 6.1M    |   0.65G   |
