@@ -6,6 +6,8 @@
 - M1 max (32-core GPU)
 - M2 (8-core GPU)
 
+[Converting Deep Learning Models](https://apple.github.io/coremltools/docs-guides/source/convert-learning-models.html)
+
 - torch==2.2.0
 - coremltools==7.1
 - compute: Mixed (FLoat16, Float32, Int32)
