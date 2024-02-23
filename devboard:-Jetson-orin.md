@@ -13,6 +13,15 @@ GPU_FREQ=1300500000
 
 sudo sh -c "echo $GPU_FREQ > /sys/devices/17000000.ga10b/devfreq/17000000.ga10b/min_freq"
 ```
+
+如果想释放最大性能，还有一个最简单粗暴的方式：
+[Compute time in DLA slower than expected - Jetson & Embedded Systems / Jetson AGX Orin - NVIDIA Developer Forums](https://forums.developer.nvidia.com/t/compute-time-in-dla-slower-than-expected/261089/5)
+
+```bash
+$ sudo nvpmodel -m 0
+$ sudo jetson_clocks
+```
+
 </details>
 
 # ncnn
