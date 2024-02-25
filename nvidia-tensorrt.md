@@ -1,5 +1,5 @@
 
-# [Torch-TensorRT 2.x](https://github.com/pytorch/TensorRT)
+# [Torch-TensorRT 1.4](https://github.com/pytorch/TensorRT/tree/release/1.4)
 
 [Installation — Torch-TensorRT documentation (pytorch.org)](https://pytorch.org/TensorRT/getting_started/installation.html)
 
