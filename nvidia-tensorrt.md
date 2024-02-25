@@ -16,5 +16,5 @@ export CXX=/usr/bin/g++
 
 ```bash
 /media/loongson/phd19/home/zhou/graduate9/work/update/onnxruntime/onnxruntime/contrib_ops/cuda/quantization/matmul_bnb4.cu(78): error: dynamic initialization is not supported for a function-scope static __shared__ variable within a __device__/__global__ function
-# 什么贵嘛
+# 什么鬼嘛
 ```
