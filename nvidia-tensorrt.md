@@ -1,6 +1,10 @@
 
 # [Torch-TensorRT 1.4](https://github.com/pytorch/TensorRT/tree/release/1.4)
 
+- 最新的commit的需要torch的版本是2.3~2.4，而且还是要带cuda的torch，英伟达官方最多只提供到2.2，所以你要我到哪里找？
+- 2.2版本的torch-tensorrt，pip --no-deps能装上，但是import后就有未识别的符号，而且google不到解决方案，另外2.x的版本明确说了，别人支持的是cuda-12.x，而不是我现在仅有的cuda-11.4
+所以只能用1.4版本的了
+
 [Installation — Torch-TensorRT documentation (pytorch.org)](https://pytorch.org/TensorRT/getting_started/installation.html)
 
 github的repo和pytorch的网页都有编译命令，选了一个靠谱的就行，主要是修改WORKSPACE的内容。
