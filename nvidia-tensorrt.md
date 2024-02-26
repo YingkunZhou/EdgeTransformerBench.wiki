@@ -6,6 +6,23 @@
 github的repo和pytorch的网页都有编译命令，选了一个靠谱的就行，主要是修改WORKSPACE的内容。
 
 
+[TensorRT/docsrc/user_guide/saving_models.rst at main · pytorch/TensorRT (github.com)](https://github.com/pytorch/TensorRT/blob/main/docsrc/user_guide/saving_models.rst)
+
+In Torch-TensorRT 1.X versions, the primary way to compile and run inference with Torch-TensorRT is using Torchscript IR. For ir=ts, this behavior stays the same in 2.X versions as well.
+
+## Torch-TensorRT 2.X
+
+Dynamo IR
+
+The output type of ir=dynamo compilation of Torch-TensorRT is torch.export.ExportedProgram object by default. In addition, we provide a new parameter output_format in the CompilationSetting object provided before compilation. The output_format can take the following options
+
+exported_program (or) ep : This is the default. Returns an ExportedProgram
+torchscript (or) ts : This returns a TorchScript module
+graph_module (or) fx : This returns a torch.fx.GraphModule which can be traced into Torchscript to save to disk.
+
+
+
+
 # onnxruntime
 
 ```bash
