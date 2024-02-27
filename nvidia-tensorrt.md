@@ -21,9 +21,9 @@ Dynamo IR
 
 The output type of ir=dynamo compilation of Torch-TensorRT is torch.export.ExportedProgram object by default. In addition, we provide a new parameter output_format in the CompilationSetting object provided before compilation. The output_format can take the following options
 
-exported_program (or) ep : This is the default. Returns an ExportedProgram
-torchscript (or) ts : This returns a TorchScript module
-graph_module (or) fx : This returns a torch.fx.GraphModule which can be traced into Torchscript to save to disk.
+- exported_program (or) ep : This is the default. Returns an ExportedProgram
+- torchscript (or) ts : This returns a TorchScript module
+- graph_module (or) fx : This returns a torch.fx.GraphModule which can be traced into Torchscript to save to disk.
 
 
 
