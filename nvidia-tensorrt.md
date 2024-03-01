@@ -76,13 +76,13 @@ index 098e361..98290db 100644
 | edgenext_x_small   |   -   |  69.3  | 73.7 | 2.3M   |   0.54G   |
 | edgenext_small/usi |   -   |  58.6  | 80.2 | 5.6M   |   1.26G   |
 ||
-| mobilevitv2_050  |   -   |  7.2  | 6.9 | 1.4M   |   0.5G   |
-| mobilevitv2_075  |   -   |  2.2  | 49.0 | 2.9M   |   1.0G   |
-| mobilevitv2_100  |   -   |  6.9  | 49.2 | 4.9M   |   1.8G   |
-| mobilevitv2_125  |   -   |  27.2  | 60.3 | 7.5M   |   2.8G   |
-| mobilevitv2_150  |   -   |  32.9  | 36.5 |10.6M   |   4.0G   |
-| mobilevitv2_175  |   -   |  18.2  | 64.2 |14.3M   |   5.5G   |
-| mobilevitv2_200  |   -   |  36.2  | 71.9 |18.4M   |   7.2G   |
+| mobilevitv2_050*  |   -   |  7.2  | 6.9 | 1.4M   |   0.5G   |
+| mobilevitv2_075*  |   -   |  2.2  | 49.0 | 2.9M   |   1.0G   |
+| mobilevitv2_100*  |   -   |  6.9  | 49.2 | 4.9M   |   1.8G   |
+| mobilevitv2_125*  |   -   |  27.2  | 60.3 | 7.5M   |   2.8G   |
+| mobilevitv2_150*  |   -   |  32.9  | 36.5 |10.6M   |   4.0G   |
+| mobilevitv2_175*  |   -   |  18.2  | 64.2 |14.3M   |   5.5G   |
+| mobilevitv2_200*  |   -   |  36.2  | 71.9 |18.4M   |   7.2G   |
 ||
 | mobilevit_xx_small  |   -   |  0  | 20.7 | 1.3M   |   0.36G   |
 | mobilevit_x_small   |   -   |  0.1  | 57.7 | 2.3M   |   0.89G   |
@@ -101,7 +101,10 @@ index 098e361..98290db 100644
 |tf_efficientnetv2_b2  | - | 78.7 | 76.3 | 10.1M | 1.7G |
 |tf_efficientnetv2_b3  | - | 80.2 | 80.4 | 14.4M | 3.0G |
 
+use onnxruntime tensorrt backend to get accuracy
+
 </details>
+
 
 <details>
 <summary>GPU int8</summary>
