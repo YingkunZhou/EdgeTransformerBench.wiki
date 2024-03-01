@@ -108,47 +108,47 @@ index 098e361..98290db 100644
 
 | Model | Top-1 |  Top-1 <br />//20 est. | Top-1 <br />//50 est. | #params | GMACs
 |:---------------|:----:|:---:|:--:|:--:|:--:|
-| efficientformerv2_s0 |   -   |  10.4  | 6.5 |  3.5M    |   0.40G   |
-| efficientformerv2_s1 |   -   |  17.6  | 14.7 |  6.1M    |   0.65G   |
-| efficientformerv2_s2 |   -   |  23.8  | 20.7 | 12.6M    |   1.25G   |
+| efficientformerv2_s0 |   -   |  10.4  | 28.6 |  3.5M    |   0.40G   |
+| efficientformerv2_s1 |   -   |  17.6  | 0 |  6.1M    |   0.65G   |
+| efficientformerv2_s2 |   -   |  23.8  | 71.5 | 12.6M    |   1.25G   |
 ||
-| SwiftFormer_XS |   -   |  62.7  | 58.8 | 3.5M   |   0.4G   |
-| SwiftFormer_S  |   -   |  35.4  | 32.3 | 6.1M   |   1.0G   |
-| SwiftFormer_L1 |   -   |  63.2  | 55.9 |12.1M   |   1.6G   |
+| SwiftFormer_XS |   -   |  62.7  | 65.2 | 3.5M   |   0.4G   |
+| SwiftFormer_S  |   -   |  35.4  | 20.5 | 6.1M   |   1.0G   |
+| SwiftFormer_L1 |   -   |  63.2  | 46.4 |12.1M   |   1.6G   |
 ||
-| EMO_1M  |   -   |  17.8  | 17.0 | 1.3M   |   0.26G   |
-| EMO_2M  |   -   |  50.5  | 42.9 | 2.3M   |   0.44G   |
-| EMO_5M  |   -   |  7.8  | 2.6 | 5.1M   |   0.90G   |
-| EMO_6M  |   -   |  0.1  | 0.0 | 6.1M   |   0.96G   |
+| EMO_1M  |   -   |  17.8  | 56.8 | 1.3M   |   0.26G   |
+| EMO_2M  |   -   |  50.5  | 59.3 | 2.3M   |   0.44G   |
+| EMO_5M  |   -   |  7.8  | 71.5 | 5.1M   |   0.90G   |
+| EMO_6M  |   -   |  0.1  | 70.9 | 6.1M   |   0.96G   |
 ||
-| edgenext_xx_small  |   -   |  63.9  | 65.2 | 1.3M   |   0.26G   |
-| edgenext_x_small   |   -   |  69.3  | 70.0 | 2.3M   |   0.54G   |
-| edgenext_small/usi |   -   |  58.6  | 54.0 | 5.6M   |   1.26G   |
+| edgenext_xx_small  |   -   |  63.9  | 70.5 | 1.3M   |   0.26G   |
+| edgenext_x_small   |   -   |  69.3  | 74.7 | 2.3M   |   0.54G   |
+| edgenext_small/usi |   -   |  58.6  | 79.7 | 5.6M   |   1.26G   |
 ||
-| mobilevitv2_050*  |   -   |  7.2  | 6.9 | 1.4M   |   0.5G   |
-| mobilevitv2_075*  |   -   |  2.2  | 0.9 | 2.9M   |   1.0G   |
-| mobilevitv2_100*  |   -   |  6.9  | 3.0 | 4.9M   |   1.8G   |
-| mobilevitv2_125*  |   -   |  27.2  | 25.0 | 7.5M   |   2.8G   |
-| mobilevitv2_150*  |   -   |  32.9  | 29.7 |10.6M   |   4.0G   |
-| mobilevitv2_175*  |   -   |  18.2  | 14.6 |14.3M   |   5.5G   |
-| mobilevitv2_200*  |   -   |  36.2  | 31.4 |18.4M   |   7.2G   |
+| mobilevitv2_050*  |   -   |  7.2  |9.0 | 1.4M   |   0.5G   |
+| mobilevitv2_075*  |   -   |  2.2  | 54.7 | 2.9M   |   1.0G   |
+| mobilevitv2_100*  |   -   |  6.9  | 51.1 | 4.9M   |   1.8G   |
+| mobilevitv2_125*  |   -   |  27.2  | 59.2 | 7.5M   |   2.8G   |
+| mobilevitv2_150*  |   -   |  32.9  | 33.3 |10.6M   |   4.0G   |
+| mobilevitv2_175*  |   -   |  18.2  | 63.3 |14.3M   |   5.5G   |
+| mobilevitv2_200*  |   -   |  36.2  | 73.1 |18.4M   |   7.2G   |
 ||
-| mobilevit_xx_small  |   -   |  0  | 0 | 1.3M   |   0.36G   |
-| mobilevit_x_small   |   -   |  0.1  | 0.2 | 2.3M   |   0.89G   |
-| mobilevit_small     |   -   |  3.2  | 6.0 | 5.6M   |   2.0 G   |
+| mobilevit_xx_small  |   -   |  0  | 24.6 | 1.3M   |   0.36G   |
+| mobilevit_x_small   |   -   |  0.1  | 56.3 | 2.3M   |   0.89G   |
+| mobilevit_small     |   -   |  3.2  | 72.2 | 5.6M   |   2.0 G   |
 ||
-| LeViT_128S     |   -   |  43.5  | 41.1 | 7.8M   |   0.30G   |
-| LeViT_128      |   -   |  77.9  | 76.1 | 9.2M   |   0.41G   |
-| LeViT_192      |   -   |  78.0  | 78.5 | 11 M   |   0.66G   |
-| LeViT_256      |   -   |  80.0  | 80.9 | 19 M   |   1.12G   |
+| LeViT_128S     |   -   |  43.5  | 75.7 | 7.8M   |   0.30G   |
+| LeViT_128      |   -   |  77.9  | 77.4 | 9.2M   |   0.41G   |
+| LeViT_192      |   -   |  78.0  | 79.7 | 11 M   |   0.66G   |
+| LeViT_256      |   -   |  80.0  | 81.3 | 19 M   |   1.12G   |
 ||
-|resnet50 | - | 79.5 | 80.8 | 25.6M | 4.1G |
+|resnet50 | - | 79.5 | 79.6 | 25.6M | 4.1G |
 ||
-|mobilenetv3_large_100 | - | 71.1 | 67.5 |  5.5M | 0.29G |
-|tf_efficientnetv2_b0  | - | 77.1 | 75.9 |  7.1M | 0.72G |
-|tf_efficientnetv2_b1  | - | 78.1 | 76.8 |  8.1M | 1.2G |
-|tf_efficientnetv2_b2  | - | 78.7 | 77.3 | 10.1M | 1.7G |
-|tf_efficientnetv2_b3  | - | 80.2 | 79.9 | 14.4M | 3.0G |
+|mobilenetv3_large_100 | - | 71.1 | 65.1 |  5.5M | 0.29G |
+|tf_efficientnetv2_b0  | - | 77.1 | 75.0 |  7.1M | 0.72G |
+|tf_efficientnetv2_b1  | - | 78.1 | 77.1 |  8.1M | 1.2G |
+|tf_efficientnetv2_b2  | - | 78.7 | 76.8 | 10.1M | 1.7G |
+|tf_efficientnetv2_b3  | - | 80.2 | 81.3 | 14.4M | 3.0G |
 
 * use onnxruntime tensorrt backend to get accuracy
 
