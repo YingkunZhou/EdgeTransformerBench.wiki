@@ -52,7 +52,15 @@ sudo apt install libopencv-dev
 sudo apt install libomp-dev
 ```
 
+- python
+
+```bash
+pip install -r requirements.txt
+```
+
 # Android prerequisite
+
+First install **termux** app in android devices.
 
 - compiler
 
