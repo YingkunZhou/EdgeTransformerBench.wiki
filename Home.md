@@ -52,10 +52,11 @@ sudo apt install libopencv-dev
 sudo apt install libomp-dev
 ```
 
-- python
+- python (also for MacOS)
 
 ```bash
 pip install -r requirements.txt
+pip install coremltools # only for MacOS
 ```
 
 # Android prerequisite
