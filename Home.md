@@ -59,6 +59,12 @@ pip install -r requirements.txt
 pip install coremltools # only for MacOS
 ```
 
+## for raspberry pi
+
+```bash
+sudo apt install mesa-vulkan-drivers libvulkan-dev
+```
+
 # Android prerequisite
 
 First install **termux** app in android devices.
