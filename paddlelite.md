@@ -295,15 +295,7 @@ pytorch2paddle(module=torch.jit.load('.pt/efficientformerv2_s0.pt'),
 ```
 </details>
 
-- EMO
-<details>
-  <summary>❌convert error!</summary>
-
-```log
-========= 1 OPs are not supported yet ===========
-========== aten::pad ============
-```
-</details>
+- EMO ✅ see `convert-tools/emo.patch`
 
 <details>
   <summary>✅ mod src code</summary>
