@@ -215,7 +215,7 @@ pip install xxxxx.whl
 - EMO ✅ see `convert-tools/emo.patch`
 
 <details>
-  <summary>✅ mod src code</summary>
+  <summary> mod src code</summary>
 
 ```diff
 diff --git a/python/sota/emo.py b/python/sota/emo.py
