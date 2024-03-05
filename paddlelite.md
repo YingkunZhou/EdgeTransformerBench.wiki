@@ -212,19 +212,43 @@ pip install xxxxx.whl
 ```
 </details>
 
-- EMO
+- EMO ✅ see `convert-tools/emo.patch`
+
 <details>
-<summary> ❌conversion error!</summary>
+  <summary>✅ mod src code</summary>
 
-```bash
-# the same as tf_efficientnetv2
-Exception: The padding value is wrong!
-Exception: convert failed node:_stage3_1_Pad_output_0, op_type is Pad
-```
+```diff
+diff --git a/python/sota/emo.py b/python/sota/emo.py
+index ebe3c9e..562a4d5 100644
+--- a/python/sota/emo.py
++++ b/python/sota/emo.py
+@@ -175,16 +175,7 @@ class iRMB(nn.Module):
+         x = self.norm(x)
+         B, C, H, W = x.shape
+         if self.attn_s:
+-            # padding
+-            if self.window_size <= 0:
+-                window_size_W, window_size_H = W, H
+-            else:
+-                window_size_W, window_size_H = self.window_size, self.window_size
+-            pad_l, pad_t = 0, 0
+-            pad_r = (window_size_W - W % window_size_W) % window_size_W
+-            pad_b = (window_size_H - H % window_size_H) % window_size_H
+-            x = F.pad(x, (pad_l, pad_r, pad_t, pad_b, 0, 0,))
+-            n1, n2 = (H + pad_b) // window_size_H, (W + pad_r) // window_size_W
++            n1, n2 = H // self.window_size, W // self.window_size
+             x = rearrange(x, 'b c (h1 n1) (w1 n2) -> (b n1 n2) c h1 w1', n1=n1, n2=n2).contiguous()
+             # attention
+             b, c, h, w = x.shape
+@@ -206,8 +197,6 @@ class iRMB(nn.Module):
+                 x_spa = rearrange(x_spa, 'b heads (h w) dim_head -> b (heads dim_head) h w', heads=self.num_head, h=h, w=w).contiguous()
+             # unpadding
+             x = rearrange(x_spa, '(b n1 n2) c h1 w1 -> b c (h1 n1) (w1 n2)', n1=n1, n2=n2).contiguous()
+-            if pad_r > 0 or pad_b > 0:
+-                x = x[:, :, :H, :W].contiguous()
+         else:
+             x = self.v(x)
 
-其中pytorch --> onnx的过程中，有一段信息明显的报错：
-```log
-torch.onnx.errors.SymbolicValueError: Unsupported: ONNX export of Pad in opset 9. The sizes of the padding must be constant. Please try opset version 11
 ```
 </details>
 
@@ -292,46 +316,6 @@ pytorch2paddle(module=torch.jit.load('.pt/efficientformerv2_s0.pt'),
 ```log
 ========= 1 OPs are not supported yet ===========
 ========== aten::linalg_vector_norm ============
-```
-</details>
-
-- EMO ✅ see `convert-tools/emo.patch`
-
-<details>
-  <summary>✅ mod src code</summary>
-
-```diff
-diff --git a/python/sota/emo.py b/python/sota/emo.py
-index ebe3c9e..562a4d5 100644
---- a/python/sota/emo.py
-+++ b/python/sota/emo.py
-@@ -175,16 +175,7 @@ class iRMB(nn.Module):
-         x = self.norm(x)
-         B, C, H, W = x.shape
-         if self.attn_s:
--            # padding
--            if self.window_size <= 0:
--                window_size_W, window_size_H = W, H
--            else:
--                window_size_W, window_size_H = self.window_size, self.window_size
--            pad_l, pad_t = 0, 0
--            pad_r = (window_size_W - W % window_size_W) % window_size_W
--            pad_b = (window_size_H - H % window_size_H) % window_size_H
--            x = F.pad(x, (pad_l, pad_r, pad_t, pad_b, 0, 0,))
--            n1, n2 = (H + pad_b) // window_size_H, (W + pad_r) // window_size_W
-+            n1, n2 = H // self.window_size, W // self.window_size
-             x = rearrange(x, 'b c (h1 n1) (w1 n2) -> (b n1 n2) c h1 w1', n1=n1, n2=n2).contiguous()
-             # attention
-             b, c, h, w = x.shape
-@@ -206,8 +197,6 @@ class iRMB(nn.Module):
-                 x_spa = rearrange(x_spa, 'b heads (h w) dim_head -> b (heads dim_head) h w', heads=self.num_head, h=h, w=w).contiguous()
-             # unpadding
-             x = rearrange(x_spa, '(b n1 n2) c h1 w1 -> b c (h1 n1) (w1 n2)', n1=n1, n2=n2).contiguous()
--            if pad_r > 0 or pad_b > 0:
--                x = x[:, :, :H, :W].contiguous()
-         else:
-             x = self.v(x)
-
 ```
 </details>
 
