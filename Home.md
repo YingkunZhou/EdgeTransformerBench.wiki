@@ -2,7 +2,7 @@ Welcome to the EdgeTransformerPerf wiki!
 
 # **ALL** type of OS
 
-please use `pip intall gdown` and use gdown to download pretrained or converted models first. Otherwise, you would need to download pretaineed models weights which mentioned in [README.md](https://github.com/YingkunZhou/EdgeTransformerBench/blob/main/README.md)
+please use `pip intall gdown`. Otherwise, you would need to download pretaineed models weights which mentioned in [README.md](https://github.com/YingkunZhou/EdgeTransformerBench/blob/main/README.md) one by one and struggle to convert models by yourself.
 
 # Linux/Ubuntu prerequisite
 
