@@ -69,7 +69,7 @@ pip install coremltools # only for MacOS
 sudo apt install libgles2-mesa-dev libegl1-mesa-dev xorg-dev
 ```
 
-if you have no GPU, comment https://github.com/YingkunZhou/EdgeTransformerBench/blob/main/Makefile#L133
+if you have no GPU, comment https://github.com/YingkunZhou/EdgeTransformerBench/blob/main/Makefile#L133 ~L136
 
 ## for raspberry pi
 
