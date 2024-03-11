@@ -63,6 +63,14 @@ pip install -r requirements.txt
 pip install coremltools # only for MacOS
 ```
 
+- tensorflow lite gpu delegation
+
+```bash
+sudo apt install libgles2-mesa-dev libegl1-mesa-dev xorg-dev
+```
+
+if you have no GPU, comment https://github.com/YingkunZhou/EdgeTransformerBench/blob/main/Makefile#L133
+
 ## for raspberry pi
 
 ```bash
