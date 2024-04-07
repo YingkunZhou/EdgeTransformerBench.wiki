@@ -44,6 +44,12 @@ export CXX=/usr/bin/clang++-16
 
 However, the default compiler to build our benchmark test suite has no limitation, which can be GCC or clang, and any version you like, because we only care about and try to keep the performance reproducibility of DNN frameworks shared library.
 
+- opencl
+
+```bash
+sudo apt install ocl-icd-dev ocl-icd-libopencl1 ocl-icd-opencl-dev opencl-c-headers opencl-clhpp-headers opencl-headers
+```
+
 - opencv
 
 ```bash
