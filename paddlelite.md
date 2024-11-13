@@ -196,6 +196,7 @@ cd Paddle-Lite
 # make publish_inference
 find . | grep "\.whl"
 pip install xxxxx.whl
+./lite/tools/build.sh build_optimize_tool
 ```
 </details>
 
