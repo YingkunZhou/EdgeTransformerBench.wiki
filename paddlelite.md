@@ -197,6 +197,7 @@ cd Paddle-Lite
 find . | grep "\.whl"
 pip install xxxxx.whl
 ./lite/tools/build.sh build_optimize_tool
+pip install six requests onnx==1.14
 ```
 </details>
 
