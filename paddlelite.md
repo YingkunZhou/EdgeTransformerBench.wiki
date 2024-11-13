@@ -185,8 +185,8 @@ index 3cbc530eb..da86762e0 100644
 conda install patchelf
 git clone --depth=1 https://github.com/PaddlePaddle/Paddle-Lite.git
 # conda gcc/g++ 12.3.0 doesn't work!
-export CC=/usr/bin/gcc
-export CXX=/usr/bin/g++ 
+###export CC=/usr/bin/gcc
+###export CXX=/usr/bin/g++ 
 export CXXFLAGS="-Wno-error=array-bounds -Wno-error=pessimizing-move"
 # $HOME/miniforge3/envs/py3.8/lib/python3.8/site-packages/setuptools/_vendor/packaging/version.py:196
 # version = '0.0+e241420'
