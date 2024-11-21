@@ -1,0 +1,2 @@
+- the runtime environment already installed on orangepi aipro devboard os
+- the model conversion from onnx to cann format, environment settup please see doc: https://zvwsh0pm8t2.feishu.cn/wiki/VbjBwM7zuiq9l9kfve1cVZY5nUb?from=from_copylink
