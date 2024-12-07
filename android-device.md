@@ -3,7 +3,7 @@
 https://apkpure.com/termux/com.termux/
 
 ```bash
-pkg install root-repo
+pkg install root-repo x11-repo
 pkg upgrade
 pkg install openssh
 passwd
