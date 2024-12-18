@@ -1,6 +1,7 @@
 ```python
 import timm
 params = [sum(p.numel() for p in timm.create_model(i).parameters())/1000000.0 for i in timm.list_models()]
+open('timm-1.0.12.log', 'a').write('\n'.join([str(p) for p in params]))
 
 n = [0 for i in range(10)]
 for p in params:
@@ -15,7 +16,6 @@ for p in params:
     elif p <= 45: n[8] += 1
     elif p <= 50: n[9] += 1
     
-open('timm-1.0.12.log', 'a').write('\n'.join([str(p) for p in params]))
 params = [i.strip() for i in open('timm-1.0.12.log', 'r').readlines()]
 params = [float(p) for p in params]
 ```
