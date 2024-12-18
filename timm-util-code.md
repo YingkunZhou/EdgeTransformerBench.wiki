@@ -86,6 +86,7 @@ def check_size(name):
 ```
 
 ```python
+import timm
 params = [float(i.strip()) for i in open('timm.log', 'r').readlines()]
 names = zip(timm.list_models(), params)
 candidate = []
