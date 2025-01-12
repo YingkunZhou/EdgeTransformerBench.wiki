@@ -56,6 +56,12 @@ However, the default compiler to build our benchmark test suite has no limitatio
 sudo apt install ocl-icd-dev ocl-icd-libopencl1 ocl-icd-opencl-dev opencl-c-headers opencl-clhpp-headers opencl-headers
 ```
 
+- vulkan
+
+```bash
+sudo apt install mesa-vulkan-drivers libvulkan-dev
+```
+
 - opencv
 
 ```bash
@@ -82,11 +88,6 @@ sudo apt install libgles2-mesa-dev libegl1-mesa-dev xorg-dev
 
 if you have no GPU, comment https://github.com/YingkunZhou/EdgeTransformerBench/blob/main/Makefile#L133 ~L136
 
-## for raspberry pi
-
-```bash
-sudo apt install mesa-vulkan-drivers libvulkan-dev
-```
 
 # Android prerequisite
 
