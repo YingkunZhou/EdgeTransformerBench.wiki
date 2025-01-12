@@ -72,7 +72,6 @@ sudo apt install libomp-dev
 
 ```bash
 pip install -r requirement.txt
-pip install coremltools # only for MacOS
 ```
 
 - tensorflow lite gpu delegation
@@ -115,3 +114,27 @@ pkg install openssh git opencv \
   clinfo opencl-vendor-driver clpeak \
   vulkan-tools vulkan-headers
 ```
+
+# MacOS prerequisite
+
+First install apple xcode sdk commandline tools
+
+```bash
+xcode -select --install
+pip install coremltools
+```
+
+# Nvidia Jetson prerequisite
+
+First install [JetPack SDK](https://developer.nvidia.com/embedded/jetpack-sdk-51) >= 5.1, the Tensorrt environment is already settled.
+
+# Huawei [Orange Pi AIPro](http://www.orangepi.cn/html/hardWare/computerAndMicrocontrollers/details/Orange-Pi-AIpro.html) prerequisite
+
+First Install the official ubuntu mirror, then CANN acl environment is already settled.
+
+# Intel OpenVINO prerequisite
+
+First refer to the OpenVINO [installation](https://docs.openvino.ai/2024/get-started/install-openvino.html) webpage
+
+GPU and NPU are required additional environment configurations. Please refer to https://docs.openvino.ai/2024/get-started/configurations.html
+for more details.
