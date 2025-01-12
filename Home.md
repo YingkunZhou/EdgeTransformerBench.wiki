@@ -68,7 +68,7 @@ sudo apt install libopencv-dev
 sudo apt install libomp-dev
 ```
 
-- python (also for MacOS)
+- python (also for MacOS and Windows)
 
 ```bash
 pip install -r requirement.txt
