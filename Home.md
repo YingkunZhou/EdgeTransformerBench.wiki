@@ -65,7 +65,7 @@ sudo apt install libomp-dev
 - python (also for MacOS)
 
 ```bash
-pip install -r requirements.txt
+pip install -r requirement.txt
 pip install coremltools # only for MacOS
 ```
 
