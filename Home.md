@@ -14,12 +14,18 @@ wget http://ports.ubuntu.com/pool/main/g/gcc-10/libstdc++6_10.5.0-1ubuntu1\~20.0
 sudo dpkg -i libstdc++6_10.5.0-1ubuntu1~20.04_arm64.deb
 ```
 
+If use pre-built libraries, G++ GNU toolchains is enough to compile the C++ API based testsuite binaries
+```bash
+sudo apt install build-essential
+```
+
+
 we use clang-16 as default compiler toolchain to build DNN frameworks shared library, like NCNN, MNN, etc. 
 
 <details>
 <summary>/etc/apt/sources.list</summary>
 
-```apt
+```bash
 deb http://apt.llvm.org/focal/ llvm-toolchain-focal main
 deb-src http://apt.llvm.org/focal/ llvm-toolchain-focal main
 # 16
@@ -102,6 +108,8 @@ the compiler to build test suite, use the clang/GCC which Termux will provide.
 The package which you will need in Termux as following, including compiler toolchain, opencv, opencl, vulkan related packages
 
 ```bash
+pkg install root-repo x11-repo
+pkg update
 pkg install openssh git opencv \
   make pkg-config clang \
   clinfo opencl-vendor-driver clpeak \
